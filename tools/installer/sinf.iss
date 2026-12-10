@@ -3,15 +3,24 @@
 ; Puts the Windows package (tools/package-windows.ps1 → out\Sinf) into Program Files, so one
 ; flash drive sets up a whole computer room:
 ;
-;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05
+;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05 /AUTOSTART=1
+;     [/EXITPASSWORD=…]
 ;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=teacher
 ;
 ; - /ROLE and /PC are written to {app}\setup.json; Sinf reads it at the first start of each Windows
 ;   user and skips the role window (apps/desktop-core/SetupFile.cs). Without them the wizard asks
 ;   and a silent install leaves the question to Sinf — unless Sinf was installed here before: then
 ;   the role and the name of that install are kept (an update, B6).
-; - A student computer starts Sinf with Windows for every user (HKLM Run): the "Ученик" account
-;   the kiosk runs under is not the administrator who installs.
+; - A student computer starts Sinf with Windows for every user (HKLM Run) only when asked: the
+;   wizard's checkbox or /AUTOSTART=1, off by default. The author's laptop, set up as a student's
+;   computer to try the kiosk, opened the kiosk at every start of Windows and had to be rescued in
+;   Safe Mode (test finding 5). An update keeps the choice. With the agent Sinf is the student
+;   account's shell anyway.
+; - The wizard asks a student computer for its exit password (finding 4): until the computer meets
+;   its teacher, whose room password it then also accepts (H3), the kiosk let anyone out. Sinf.exe
+;   --set-exit-password keeps only its hash in HKLM\SOFTWARE\Sinf, where only administrators write;
+;   the password travels in an environment variable, never on a command line. /EXITPASSWORD= does the
+;   same silently, but Inno Setup writes the command line into its /LOG file.
 ; - WebView2 Runtime is installed from the bundled offline installer when it is missing (CLAUDE.md
 ;   §3.2): school internet is not to be relied on.
 ; - The firewall lets Sinf in (and on the teacher's computer its lesson server), so Windows asks no
@@ -86,7 +95,7 @@ ru.RoleTitle=Что это за компьютер?
 ru.RoleSubtitle=Один и тот же Sinf ставится на компьютер учителя и на компьютеры учеников.
 ru.RolePrompt=Выберите роль этого компьютера в кабинете:
 ru.RoleTeacher=Компьютер учителя — пульт урока и сервер класса
-ru.RoleStudent=Компьютер ученика — закрытая среда (киоск), запускается вместе с Windows
+ru.RoleStudent=Компьютер ученика — экран ученика на весь экран (киоск)
 ru.RoleNeeded=Выберите роль компьютера.
 ru.PcTitle=Имя компьютера
 ru.PcSubtitle=Так компьютер будет называться в рассадке и на плитках учителя.
@@ -96,9 +105,18 @@ ru.PcNeeded=Введите имя компьютера, не больше 20 з�
 ru.WebView2=Устанавливается среда WebView2…
 ru.Firewall=Настраивается брандмауэр Windows…
 ru.LaunchSinf=Открыть Sinf
-ru.AgentTitle=Закрытая среда
-ru.AgentSubtitle=Агент Sinf превращает компьютер ученика в киоск на уровне Windows.
-ru.AgentPrompt=Агент создаёт учётку «Ученик» с автовходом, ставит Sinf вместо рабочего стола, отключает диспетчер задач и смену пользователя и поднимает Sinf, если его закрыть. Отключается командой «Sinf.Agent.exe disable» или удалением Sinf. Первый раз включите его на запасном компьютере.
+ru.AgentTitle=Запуск и закрытая среда
+ru.AgentSubtitle=Как Sinf открывается на компьютере ученика.
+ru.AgentPrompt=Без галочек Sinf открывают из меню «Пуск» или с рабочего стола. «Запускать при входе в Windows» — для компьютеров класса. Агент создаёт учётку «Ученик» с автовходом, ставит Sinf вместо рабочего стола, отключает диспетчер задач и смену пользователя и поднимает Sinf, если его закрыть; отключается командой «Sinf.Agent.exe disable» или удалением Sinf. Первый раз включайте агент на запасном компьютере, не на своём.
+ru.AutostartCheck=Запускать Sinf при входе в Windows
+ru.ExitTitle=Пароль выхода
+ru.ExitSubtitle=Этим паролем выходят из Sinf на этом компьютере.
+ru.ExitPrompt=Кнопка «Выход» на экране ученика и сочетание Ctrl+Alt+Shift+F12 спрашивают этот пароль. Пароль учеников, заданный на компьютере учителя, тоже подойдёт, когда этот компьютер найдёт учителя. Не короче 8 знаков.
+ru.ExitKeep=Пароль уже задан. Оставьте поля пустыми, чтобы не менять его.
+ru.ExitLabel=Пароль:
+ru.ExitAgain=Ещё раз:
+ru.ExitNeeded=Задайте пароль выхода, не короче 8 знаков.
+ru.ExitMismatch=Пароли не совпадают.
 ru.AgentCheck=Включить закрытую среду (агент)
 ru.AgentOn=Включается закрытая среда…
 
@@ -112,13 +130,15 @@ Source: "{#WebView2Installer}"; DestDir: "{tmp}"; Flags: deleteafterinstall; Che
 
 [Icons]
 Name: "{autoprograms}\Sinf"; Filename: "{app}\Sinf.exe"
-; Only the teacher opens Sinf by hand; a student computer opens it with Windows.
-Name: "{autodesktop}\Sinf"; Filename: "{app}\Sinf.exe"; Check: IsTeacher
+; Whoever opens Sinf by hand gets a desktop icon: the teacher, and a student computer without autostart.
+Name: "{autodesktop}\Sinf"; Filename: "{app}\Sinf.exe"; Check: OpensByHand
 
 [Registry]
-Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Sinf"; ValueData: """{app}\Sinf.exe"""; Flags: uninsdeletevalue; Check: IsStudent
-; Installed again as a teacher's computer: it no longer starts with Windows.
-Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "Sinf"; Flags: deletevalue; Check: IsTeacher
+; The exit password's hash lives here (finding 4) and goes with the program.
+Root: HKLM; Subkey: "Software\Sinf"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Sinf"; ValueData: """{app}\Sinf.exe"""; Flags: uninsdeletevalue; Check: WantsAutostart
+; Installed again without it (or as the teacher's computer): it no longer starts with Windows.
+Root: HKLM; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "Sinf"; Flags: deletevalue; Check: OpensByHand
 
 [Run]
 #ifexist WebView2Installer
@@ -143,6 +163,8 @@ Type: filesandordirs; Name: "{app}\updates"
 var
   RolePage: TInputOptionWizardPage;
   PcPage: TInputQueryWizardPage;
+  ExitPage: TInputQueryWizardPage;
+  { The student computer's start: [0] — with Windows, [1] — the agent (B7). }
   AgentPage: TInputOptionWizardPage;
   { Was the agent's service here before this install? 0 — not asked yet, 1 — yes, 2 — no. }
   AgentBefore: Integer;
@@ -262,7 +284,76 @@ begin
   else if WizardSilent or (AgentPage = nil) then
     Result := AgentParam = '1'
   else
+    Result := AgentPage.Values[1];
+end;
+
+{ With Windows (finding 5): /AUTOSTART=1 or 0 when given; else what this computer had before (an
+  update keeps it; an install from before the choice existed had it on); else off. }
+function AutostartParam: String;
+var
+  Command: String;
+begin
+  Result := Trim(ExpandConstant('{param:AUTOSTART|}'));
+  if (Result = '1') or (Result = '0') then
+    Exit;
+  Result := GetPreviousData('Autostart', '');
+  if (Result = '1') or (Result = '0') then
+    Exit;
+  Result := InstalledSetupValue('autostart');
+  if (Result = '1') or (Result = '0') then
+    Exit;
+  if RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Sinf', Command)
+    and (Command <> '') then
+    Result := '1'
+  else
+    Result := '0';
+end;
+
+function WantsAutostart: Boolean;
+begin
+  if not IsStudent then
+    Result := False
+  else if WizardSilent or (AgentPage = nil) then
+    Result := AutostartParam = '1'
+  else
     Result := AgentPage.Values[0];
+end;
+
+function OpensByHand: Boolean;
+begin
+  Result := not WantsAutostart;
+end;
+
+function SetEnvironmentVariable(lpName: String; lpValue: String): Boolean;
+  external 'SetEnvironmentVariableW@kernel32.dll stdcall';
+
+{ An exit password from an earlier install (finding 4): then the wizard may leave it as it is. }
+function HasExitPassword: Boolean;
+begin
+  Result := RegValueExists(HKLM, 'Software\Sinf', 'ExitPasswordHash');
+end;
+
+function ChosenExitPassword: String;
+begin
+  if WizardSilent or (ExitPage = nil) then
+    Result := ExpandConstant('{param:EXITPASSWORD|}')
+  else
+    Result := ExitPage.Values[0];
+end;
+
+{ Only the hash is kept, by Sinf itself; the password reaches it in an environment variable. }
+procedure SaveExitPassword;
+var
+  Password: String;
+  Code: Integer;
+begin
+  Password := ChosenExitPassword;
+  if (not IsStudent) or (Password = '') then
+    Exit;
+  SetEnvironmentVariable('SINF_EXIT_PASSWORD', Password);
+  Exec(ExpandConstant('{app}\Sinf.exe'), '--set-exit-password', '', SW_HIDE, ewWaitUntilTerminated, Code);
+  SetEnvironmentVariable('SINF_EXIT_PASSWORD', '');
+  Log('Sinf.exe --set-exit-password: ' + IntToStr(Code));
 end;
 
 procedure RunAgent(const Command: String);
@@ -297,6 +388,10 @@ begin
     SetPreviousData(PreviousDataKey, 'Agent', '1')
   else
     SetPreviousData(PreviousDataKey, 'Agent', '0');
+  if WantsAutostart then
+    SetPreviousData(PreviousDataKey, 'Autostart', '1')
+  else
+    SetPreviousData(PreviousDataKey, 'Autostart', '0');
 end;
 
 { The updater's tasks (B6): as SYSTEM, every 30 minutes and 5 minutes after Windows starts. Made
@@ -341,15 +436,25 @@ begin
   PcPage.Add(CustomMessage('PcLabel'), False);
   PcPage.Values[0] := PcParam;
 
-  AgentPage := CreateInputOptionPage(PcPage.ID, CustomMessage('AgentTitle'),
+  ExitPage := CreateInputQueryPage(PcPage.ID, CustomMessage('ExitTitle'),
+    CustomMessage('ExitSubtitle'), CustomMessage('ExitPrompt'));
+  ExitPage.Add(CustomMessage('ExitLabel'), True);
+  ExitPage.Add(CustomMessage('ExitAgain'), True);
+  if HasExitPassword then
+    ExitPage.SubCaptionLabel.Caption := CustomMessage('ExitPrompt') + #13#10#13#10 + CustomMessage('ExitKeep');
+
+  AgentPage := CreateInputOptionPage(ExitPage.ID, CustomMessage('AgentTitle'),
     CustomMessage('AgentSubtitle'), CustomMessage('AgentPrompt'), False, False);
+  AgentPage.Add(CustomMessage('AutostartCheck'));
   AgentPage.Add(CustomMessage('AgentCheck'));
-  AgentPage.Values[0] := AgentParam = '1';
+  AgentPage.Values[0] := AutostartParam = '1';
+  AgentPage.Values[1] := AgentParam = '1';
 end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
   Result := ((PcPage <> nil) and (PageID = PcPage.ID) and (RolePage.SelectedValueIndex <> 1))
+    or ((ExitPage <> nil) and (PageID = ExitPage.ID) and (RolePage.SelectedValueIndex <> 1))
     or ((AgentPage <> nil) and (PageID = AgentPage.ID) and (RolePage.SelectedValueIndex <> 1));
 end;
 
@@ -369,6 +474,23 @@ begin
     if (Pc = '') or (Length(Pc) > 20) then
     begin
       MsgBox(CustomMessage('PcNeeded'), mbError, MB_OK);
+      Result := False;
+    end;
+  end;
+  { Only in the wizard: Inno Setup calls this in a silent install too, where the password comes from
+    /EXITPASSWORD (optional) and an empty page would stop the install for good. }
+  if (ExitPage <> nil) and (CurPageID = ExitPage.ID) and not WizardSilent then
+  begin
+    if (ExitPage.Values[0] = '') and (ExitPage.Values[1] = '') and HasExitPassword then
+      Exit;
+    if Length(ExitPage.Values[0]) < 8 then
+    begin
+      MsgBox(CustomMessage('ExitNeeded'), mbError, MB_OK);
+      Result := False;
+    end
+    else if ExitPage.Values[0] <> ExitPage.Values[1] then
+    begin
+      MsgBox(CustomMessage('ExitMismatch'), mbError, MB_OK);
       Result := False;
     end;
   end;
@@ -437,6 +559,7 @@ begin
   if CurStep <> ssPostInstall then
     Exit;
   CreateUpdateTasks;
+  SaveExitPassword;
   { The agent (B7): on when wanted — again after an update, which keeps the choice; off when not. }
   if WantsAgent then
   begin
@@ -453,8 +576,10 @@ begin
     Exit;
   end;
   SetArrayLength(Lines, 1);
-  if Role = 'student' then
-    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '"}'
+  if (Role = 'student') and WantsAutostart then
+    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '","autostart":"1"}'
+  else if Role = 'student' then
+    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '","autostart":"0"}'
   else
     Lines[0] := '{"role":"teacher"}';
   SaveStringsToUTF8File(ExpandConstant('{app}\setup.json'), Lines, False);
