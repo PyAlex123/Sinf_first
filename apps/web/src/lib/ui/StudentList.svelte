@@ -1,203 +1,331 @@
 <script lang="ts">
-  import type { Pics, Student } from '@sinf/shared';
-  import { api } from '../api.js';
-  import { t } from '../i18n/index.svelte.js';
+  import type { ClassSummary, Pics, Student } from '@sinf/shared';
+  import { SvelteSet } from 'svelte/reactivity';
+  import { api, ApiError } from '../api.js';
+  import { average } from '../format.js';
+  import { i18n, t } from '../i18n/index.svelte.js';
+  import Avatar from './Avatar.svelte';
   import Badge from './Badge.svelte';
   import Button from './Button.svelte';
-  import Table from './Table.svelte';
+  import { dialogs } from './dialogs.svelte.js';
+  import Field from './Field.svelte';
+  import Icon from './Icon.svelte';
+  import Modal from './Modal.svelte';
+  import MoreMenu from './MoreMenu.svelte';
+  import Notice from './Notice.svelte';
+  import type { MenuItem } from './types.js';
 
-  /** Class roster with picture codes and a "new code" button (S1.6); editable on the class page (S2.2). */
+  /**
+   * The children of a class as rows (STAGE7 R3, ADR-027): initials, name, how the year goes, the
+   * code behind an eye, and the rare actions behind "⋯" — new code, "Мои работы", another class,
+   * the name, removal. Asks through the platform's own windows, never the browser's `confirm()`.
+   */
   let {
     students,
     pics,
-    editable = false,
+    stats = null,
+    showCodes = false,
+    targets = [],
     onChange,
     onRename,
     onRemove,
-    filesLink = false,
+    onMove,
   }: {
     students: Student[];
     pics: Pics;
-    editable?: boolean;
+    /** Lessons attended and the average for the school year so far; the rows stand without it. */
+    stats?: Map<string, { present: number; lessons: number; average: number | null }> | null;
+    /** Every code at once — the teacher reads them out at the first lesson. */
+    showCodes?: boolean;
+    /** Classes of the same school a child can be moved to. */
+    targets?: ClassSummary[];
     onChange: (student: Student) => void;
-    onRename?: (student: Student, lastName: string, firstName: string) => Promise<void>;
-    onRemove?: (student: Student) => Promise<void>;
-    /** A link to the child's "Мои работы" (H12). */
-    filesLink?: boolean;
+    onRename: (student: Student, lastName: string, firstName: string) => Promise<void>;
+    onRemove: (student: Student) => Promise<void>;
+    onMove: (student: Student, classId: string) => Promise<void>;
   } = $props();
+
+  const shown = new SvelteSet<string>();
   let busy = $state<string | null>(null);
-  let editing = $state<string | null>(null);
+
+  // The two windows of the list: a new name, another class.
+  let renaming = $state<Student | null>(null);
+  let renameOpen = $state(false);
   let lastName = $state('');
   let firstName = $state('');
+  let moving = $state<Student | null>(null);
+  let moveOpen = $state(false);
+  let target = $state('');
+  let formError = $state<string | null>(null);
 
-  function startEdit(s: Student): void {
-    editing = s.id;
-    lastName = s.lastName;
-    firstName = s.firstName;
+  const fullName = (s: Student): string => `${s.lastName} ${s.firstName}`;
+
+  function statsLine(s: Student): string {
+    const row = stats?.get(s.id);
+    if (!row) return '';
+    if (row.lessons === 0) return t('class.row.noLessons');
+    const lessons = t('class.row.lessons', { present: row.present, lessons: row.lessons });
+    return row.average === null
+      ? lessons
+      : `${lessons} · ${t('class.row.average', { average: average(row.average, i18n.locale) })}`;
   }
 
-  async function saveEdit(s: Student): Promise<void> {
-    if (!onRename || !lastName.trim() || !firstName.trim()) return;
+  function toggle(s: Student): void {
+    if (shown.has(s.id)) shown.delete(s.id);
+    else shown.add(s.id);
+  }
+
+  async function reissue(s: Student): Promise<void> {
+    const ok = await dialogs.confirm({
+      title: t('teacher.code.reissue'),
+      text: t('teacher.code.confirm', { name: fullName(s) }),
+      confirm: t('teacher.code.reissue'),
+    });
+    if (!ok) return;
     busy = s.id;
     try {
-      await onRename(s, lastName.trim(), firstName.trim());
-      editing = null;
+      const { student } = await api.reissueCode(s.id);
+      onChange(student);
+      shown.add(s.id);
+      dialogs.toast(t('class.code.issued', { name: fullName(s) }));
+    } catch {
+      dialogs.toast(t('common.error'), 'error');
     } finally {
       busy = null;
     }
   }
 
   async function remove(s: Student): Promise<void> {
-    if (!onRemove) return;
-    if (!confirm(t('class.remove.confirm', { name: `${s.lastName} ${s.firstName}` }))) return;
+    const ok = await dialogs.confirm({
+      title: t('class.remove.title'),
+      text: t('class.remove.confirm', { name: fullName(s) }),
+      confirm: t('class.remove'),
+      danger: true,
+    });
+    if (!ok) return;
     busy = s.id;
     try {
       await onRemove(s);
+    } catch {
+      dialogs.toast(t('common.error'), 'error');
     } finally {
       busy = null;
     }
   }
 
-  async function reissue(s: Student): Promise<void> {
-    if (!confirm(t('teacher.code.confirm', { name: `${s.lastName} ${s.firstName}` }))) return;
+  function openRename(s: Student): void {
+    renaming = s;
+    lastName = s.lastName;
+    firstName = s.firstName;
+    formError = null;
+    renameOpen = true;
+  }
+
+  async function saveName(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    const s = renaming;
+    if (!s || !lastName.trim() || !firstName.trim()) return;
     busy = s.id;
+    formError = null;
     try {
-      const { student } = await api.reissueCode(s.id);
-      onChange(student);
+      await onRename(s, lastName.trim(), firstName.trim());
+      renameOpen = false;
+    } catch {
+      formError = t('common.error');
     } finally {
       busy = null;
     }
+  }
+
+  function openMove(s: Student): void {
+    moving = s;
+    target = targets[0]?.id ?? '';
+    formError = null;
+    moveOpen = true;
+  }
+
+  async function saveMove(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
+    const s = moving;
+    if (!s || !target) return;
+    busy = s.id;
+    formError = null;
+    try {
+      await onMove(s, target);
+      moveOpen = false;
+    } catch (e) {
+      const code = e instanceof ApiError ? e.code : null;
+      formError =
+        code === 'has_history'
+          ? t('class.move.hasHistory')
+          : code === 'name_taken'
+            ? t('class.move.nameTaken')
+            : code === 'class_full'
+              ? t('class.move.full')
+              : t('common.error');
+    } finally {
+      busy = null;
+    }
+  }
+
+  function items(s: Student): MenuItem[] {
+    const visible = showCodes || shown.has(s.id);
+    return [
+      {
+        label: visible ? t('class.code.hide') : t('class.code.show'),
+        icon: visible ? 'eye-off' : 'eye',
+        onclick: () => toggle(s),
+      },
+      { label: t('teacher.code.reissue'), icon: 'refresh', onclick: () => void reissue(s) },
+      { label: t('files.title'), icon: 'folder', href: `/teacher/student/${s.id}/files` },
+      ...(s.isActive && targets.length > 0
+        ? [{ label: t('class.move'), icon: 'arrow' as const, onclick: () => openMove(s) }]
+        : []),
+      { label: t('class.rename'), icon: 'edit', onclick: () => openRename(s) },
+      {
+        label: t('class.remove'),
+        icon: 'trash',
+        danger: true,
+        onclick: () => void remove(s),
+      },
+    ];
   }
 </script>
 
-<div class="roster">
-  <Table>
-    <thead>
-      <tr>
-        <th>№</th>
-        <th>{t('teacher.students.title')}</th>
-        <th>{t('teacher.code')} <span class="order">({t('teacher.code.order')})</span></th>
-        <th><span class="visually-hidden">{t('common.actions')}</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each students as s (s.id)}
-        <tr>
-          <td class="num">{s.sortOrder}</td>
-          <td class="name">
-            {#if editing === s.id}
-              <span class="edit">
-                <input bind:value={lastName} aria-label={t('class.edit.lastName')} />
-                <input bind:value={firstName} aria-label={t('class.edit.firstName')} />
-              </span>
-            {:else}
-              <span class:off={!s.isActive}>{s.lastName} {s.firstName}</span>
-              {#if !s.isActive}<Badge>{t('class.inactive')}</Badge>{/if}
-            {/if}
-          </td>
-          <td>
-            <div class="code">
-              {#each s.code as key, i (i)}
-                {#if i > 0}<span class="arrow">→</span>{/if}
-                <span class="pic" title={key}>
-                  {#if s.codeKind === 'pics'}{@html pics[key] ?? ''}{:else}<b>{key}</b>{/if}
-                </span>
-              {/each}
-            </div>
-          </td>
-          <td class="actions">
-            <div>
-              {#if editing === s.id}
-                <Button size="sm" disabled={busy === s.id} onclick={() => saveEdit(s)}>
-                  {t('common.save')}
-                </Button>
-                <Button variant="ghost" size="sm" onclick={() => (editing = null)}>
-                  {t('common.cancel')}
-                </Button>
-              {:else}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={busy === s.id}
-                  onclick={() => reissue(s)}
-                >
-                  {t('teacher.code.reissue')}
-                </Button>
-                {#if filesLink}
-                  <Button variant="ghost" size="sm" href={`/teacher/student/${s.id}/files`}>
-                    {t('files.title')}
-                  </Button>
-                {/if}
-                {#if editable}
-                  <Button variant="ghost" size="sm" onclick={() => startEdit(s)}>
-                    {t('class.edit')}
-                  </Button>
-                  <Button
-                    variant="danger-ghost"
-                    size="sm"
-                    disabled={busy === s.id}
-                    onclick={() => remove(s)}
-                  >
-                    {t('class.remove')}
-                  </Button>
-                {/if}
-              {/if}
-            </div>
-          </td>
-        </tr>
-      {/each}
-    </tbody>
-  </Table>
-</div>
+<ul class="rows">
+  {#each students as s (s.id)}
+    {@const visible = showCodes || shown.has(s.id)}
+    <li
+      class="row"
+      class:off={!s.isActive}
+      data-student-row
+      data-name={fullName(s)}
+      aria-busy={busy === s.id}
+    >
+      <span class="num">{s.sortOrder}</span>
+      <Avatar name={fullName(s)} />
+      <div class="who">
+        <span class="name">{fullName(s)}</span>
+        {#if !s.isActive}<Badge>{t('class.inactive')}</Badge>{/if}
+        {#if stats}<span class="meta">{statsLine(s)}</span>{/if}
+      </div>
+      <div class="code" data-code={visible ? s.code.join('') : undefined}>
+        {#if visible}
+          {#each s.code as key, i (i)}
+            <span class="pic" title={key}>
+              {#if s.codeKind === 'pics'}{@html pics[key] ?? ''}{:else}<b>{key}</b>{/if}
+            </span>
+          {/each}
+        {:else}
+          <span class="hidden" aria-label={t('class.code.hidden')}>
+            {#each s.code as _, i (i)}<span aria-hidden="true">•</span>{/each}
+          </span>
+        {/if}
+      </div>
+      <button
+        type="button"
+        class="eye"
+        aria-pressed={visible}
+        aria-label={t(visible ? 'class.code.hideOf' : 'class.code.showOf', { name: fullName(s) })}
+        disabled={showCodes}
+        onclick={() => toggle(s)}
+      >
+        <Icon name={visible ? 'eye-off' : 'eye'} size={20} />
+      </button>
+      <MoreMenu label={t('class.actions', { name: fullName(s) })} items={items(s)} />
+    </li>
+  {/each}
+</ul>
+
+<Modal bind:open={renameOpen} title={t('class.rename')}>
+  <form class="form" onsubmit={saveName}>
+    <Field label={t('class.edit.lastName')}>
+      <!-- svelte-ignore a11y_autofocus -->
+      <input bind:value={lastName} required maxlength="60" autofocus />
+    </Field>
+    <Field label={t('class.edit.firstName')}>
+      <input bind:value={firstName} required maxlength="60" />
+    </Field>
+    {#if formError}<Notice kind="error">{formError}</Notice>{/if}
+    <div class="actions">
+      <Button variant="ghost" onclick={() => (renameOpen = false)}>{t('common.cancel')}</Button>
+      <Button type="submit" disabled={busy !== null}>{t('common.save')}</Button>
+    </div>
+  </form>
+</Modal>
+
+<Modal bind:open={moveOpen} title={t('class.move.title', { name: moving ? fullName(moving) : '' })}>
+  <form class="form" onsubmit={saveMove}>
+    <Field label={t('class.move.to')} hint={t('class.move.hint')}>
+      <select bind:value={target}>
+        {#each targets as c (c.id)}
+          <option value={c.id}>{c.name}</option>
+        {/each}
+      </select>
+    </Field>
+    {#if formError}<Notice kind="error">{formError}</Notice>{/if}
+    <div class="actions">
+      <Button variant="ghost" onclick={() => (moveOpen = false)}>{t('common.cancel')}</Button>
+      <Button type="submit" disabled={busy !== null || !target}>{t('class.move.submit')}</Button>
+    </div>
+  </form>
+</Modal>
 
 <style>
-  .roster {
-    background: var(--c-surface);
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-1) 0;
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-3) var(--space-4);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
   }
-  .order {
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0;
+  .row {
+    display: grid;
+    grid-template-columns: 2.2em auto minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 64px;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  }
+  .row + .row {
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .num {
+    color: var(--c-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px var(--space-2);
+    min-width: 0;
   }
   .name {
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--c-dark);
   }
-  /* The name column takes the slack; number, code and actions stay as wide as their content. */
-  .roster :global(td:not(.name)),
-  .roster :global(th:not(:nth-child(2))) {
-    width: 1%;
-    white-space: nowrap;
-  }
-  .name .off {
+  .off .name {
     text-decoration: line-through;
     color: var(--c-muted);
   }
-  .edit {
-    display: flex;
-    gap: var(--space-2);
-  }
-  .edit input {
-    min-width: 0;
-    min-height: var(--control-sm);
-    padding: 0 var(--space-2);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius);
-    font: inherit;
+  .meta {
+    flex-basis: 100%;
+    font-size: var(--text-sm);
+    color: var(--c-muted);
   }
   .code {
-    /* Inside the cell, not the cell itself: a flex `td` drops out of the table row. */
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 6px;
   }
   .pic {
     display: inline-block;
-    width: 44px;
-    height: 33px;
+    width: 40px;
+    height: 30px;
     border: 1px solid var(--c-line);
     border-radius: var(--radius-sm);
     overflow: hidden;
@@ -213,9 +341,73 @@
     align-items: center;
     justify-content: center;
     height: 100%;
+    font-variant-numeric: tabular-nums;
   }
-  .arrow {
+  .hidden {
+    display: flex;
+    gap: 10px;
+    padding: 0 var(--space-2);
     color: var(--c-line-strong);
     font-weight: 800;
+    letter-spacing: 0;
+  }
+  .eye {
+    display: grid;
+    place-items: center;
+    width: var(--control);
+    height: var(--control);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--c-muted);
+  }
+  .eye:hover:not(:disabled),
+  .eye[aria-pressed='true']:not(:disabled) {
+    background: var(--c-line-soft);
+    color: var(--c-dark);
+  }
+  .eye:disabled {
+    opacity: 0.4;
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+  /* A phone: the name takes the first line, the code and the buttons the second. */
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'avatar who who more'
+        'avatar code eye more';
+      gap: var(--space-1) var(--space-3);
+      padding: var(--space-3);
+    }
+    .num {
+      display: none;
+    }
+    .row > :global(.avatar) {
+      grid-area: avatar;
+      align-self: start;
+    }
+    .who {
+      grid-area: who;
+    }
+    .code {
+      grid-area: code;
+    }
+    .eye {
+      grid-area: eye;
+    }
+    .row > :global(.more) {
+      grid-area: more;
+      align-self: start;
+    }
   }
 </style>

@@ -1,6 +1,5 @@
 <script lang="ts">
   import {
-    DEFAULT_GRADE_THRESHOLDS,
     MAX_STUDENTS_PER_CLASS,
     parseRoster,
     type ClassSummary,
@@ -8,23 +7,26 @@
     type Student,
   } from '@sinf/shared';
   import { onMount } from 'svelte';
+  import { SvelteMap } from 'svelte/reactivity';
   import { api, ApiError } from '../../lib/api.js';
   import { loadPics } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
-  import Button from '../../lib/ui/Button.svelte';
-  import Card from '../../lib/ui/Card.svelte';
-  import EmptyState from '../../lib/ui/EmptyState.svelte';
+  import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
+  import Button from '../../lib/ui/Button.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
+  import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import Modal from '../../lib/ui/Modal.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
-  import PageHeader from '../../lib/ui/PageHeader.svelte';
   import StudentList from '../../lib/ui/StudentList.svelte';
-  import { licenseError } from '../../lib/license.js';
-  import ClassProgramBox from './ClassProgramBox.svelte';
-  import SeatPlan from './SeatPlan.svelte';
+  import ClassHeader from './ClassHeader.svelte';
 
-  /** Class page (S2.2): the register, pasting a roster, fixing names, cards for printing. */
+  /**
+   * The "Students" tab of a class (S2.2; STAGE7 R3): the children as rows, codes behind an eye,
+   * the rare actions behind "⋯", and pasting a list from Excel in a window.
+   */
 
   let { params }: PageProps = $props();
   const classId = $derived(params['id'] ?? '');
@@ -33,25 +35,35 @@
   let students = $state<Student[]>([]);
   let pics = $state<Pics>({});
   let error = $state<string | null>(null);
+  /** Attendance and average for the school year so far, by child. */
+  const stats = new SvelteMap<
+    string,
+    { present: number; lessons: number; average: number | null }
+  >();
+  let statsReady = $state(false);
+  let showCodes = $state(false);
+
+  // The "Add students" window.
+  let adding = $state(false);
   let busy = $state(false);
   let pasted = $state('');
-  let report = $state<{ added: number; skipped: string[] } | null>(null);
-  let canEditSettings = $state(false);
-  let savingSettings = $state(false);
-  /** The lesson being started from the programme card. */
-  let starting = $state<string | null>(null);
-  let startError = $state<string | null>(null);
+  let addError = $state<string | null>(null);
 
   /** What the paste holds, shown before anything is sent. */
   const preview = $derived(pasted.trim() ? parseRoster(pasted) : null);
   const room = $derived(MAX_STUDENTS_PER_CLASS - students.length);
+  /** Other classes of the same school: where a child can be moved. */
+  const targets = $derived(
+    cls
+      ? (me.value?.classes ?? []).filter((c) => c.id !== cls?.id && c.schoolId === cls?.schoolId)
+      : [],
+  );
 
   async function load(): Promise<void> {
     try {
       const [details, p] = await Promise.all([api.classDetails(classId), loadPics()]);
       cls = details.class;
       students = details.students;
-      canEditSettings = details.canEditSettings;
       pics = p;
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
@@ -59,34 +71,43 @@
         return;
       }
       error = e instanceof ApiError && e.status === 404 ? t('class.notFound') : t('common.error');
+      return;
     }
+    // The numbers beside the names are a courtesy: the list stands without them.
+    api.classReport(classId, {}).then(
+      (report) => {
+        stats.clear();
+        for (const s of report.students) stats.set(s.id, s);
+        statsReady = true;
+      },
+      () => undefined,
+    );
   }
 
-  /** The class's next lesson, started from its programme (moved here from the main page, R2). */
-  async function start(lessonId: string): Promise<void> {
-    starting = lessonId;
-    startError = null;
-    try {
-      const { session } = await api.createSession({ classId, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
-    } catch (e) {
-      startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
-      starting = null;
-    }
+  function openAdd(): void {
+    addError = null;
+    adding = true;
   }
 
-  async function addStudents(): Promise<void> {
+  async function addStudents(event: SubmitEvent): Promise<void> {
+    event.preventDefault();
     if (!preview || preview.students.length === 0) return;
     busy = true;
-    error = null;
+    addError = null;
     try {
       const res = await api.addStudents(classId, { students: preview.students });
       students = res.students;
       cls = res.class;
-      report = { added: res.added, skipped: res.skipped };
       pasted = '';
+      adding = false;
+      const added = t('class.add.added', { count: res.added });
+      dialogs.toast(
+        res.skipped.length > 0
+          ? `${added} · ${t('class.add.skipped', { names: res.skipped.join(', ') })}`
+          : added,
+      );
     } catch (e) {
-      error =
+      addError =
         e instanceof ApiError && e.code === 'class_full'
           ? t('class.full', { limit: MAX_STUDENTS_PER_CLASS })
           : t('common.error');
@@ -105,21 +126,22 @@
     const details = await api.removeStudent(student.id);
     students = details.students;
     cls = details.class;
+    dialogs.toast(t('class.removed', { name: `${student.lastName} ${student.firstName}` }));
   }
 
-  /** Grades are worked out when results are read, so the switch applies to past lessons too. */
-  async function setStarsToGrade(value: boolean): Promise<void> {
-    savingSettings = true;
-    error = null;
-    try {
-      const details = await api.setStarsToGrade(classId, value);
-      cls = details.class;
-      canEditSettings = details.canEditSettings;
-    } catch {
-      error = t('common.error');
-    } finally {
-      savingSettings = false;
-    }
+  async function move(student: Student, to: string): Promise<void> {
+    const res = await api.moveStudent(student.id, to);
+    students = res.students;
+    cls = res.class;
+    const name = `${student.lastName} ${student.firstName}`;
+    const where = targets.find((c) => c.id === to)?.name ?? '';
+    dialogs.toast(
+      res.codeChanged
+        ? t('class.move.doneNewCode', { name, class: where })
+        : t('class.move.done', { name, class: where }),
+    );
+    // Both classes changed size: the menu's class list asks again.
+    void me.load(true);
   }
 
   onMount(() => void load());
@@ -131,139 +153,107 @@
   {:else if !cls}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {:else}
-    <PageHeader
-      crumbs={[{ href: '/teacher/classes', label: t('classes.title') }, { label: cls.name }]}
-      title={t('teacher.class', { name: cls.name })}
-      subtitle={`${t('teacher.students', { count: cls.studentCount })} · ${
-        cls.schoolName ?? t('class.personal')
-      }`}
-    >
+    <ClassHeader {classId} {cls} tab="students">
       {#snippet actions()}
-        <Button variant="secondary" href={`/teacher/journal/${cls?.id}`}>
-          {t('teacher.journal')}
-        </Button>
-        <Button variant="secondary" href={`/teacher/class/${cls?.id}/report`}>
-          {t('report.open')}
-        </Button>
-        <Button variant="secondary" href={`/teacher/class/${cls?.id}/cards`}>
-          {t('teacher.cards')}
-        </Button>
-        <!-- "Собрать работы" (H12): every child's folder in one ZIP, a folder per child. -->
-        <Button variant="secondary" href={`/api/classes/${cls?.id}/works.zip`} download>
-          {t('files.collect')}
-        </Button>
+        <Button onclick={openAdd}><Icon name="plus" />{t('class.add.title')}</Button>
       {/snippet}
-    </PageHeader>
+    </ClassHeader>
 
-    <div class="cols">
-      <section class="stack">
-        <h2>{t('teacher.students.title')}</h2>
-        {#if students.length === 0}
-          <EmptyState
-            icon="student"
-            title={t('class.noStudents')}
-            text={t('class.noStudents.hint')}
-          />
-        {:else}
-          <StudentList
-            {students}
-            {pics}
-            editable
-            filesLink
-            onChange={(u: Student) => (students = students.map((s) => (s.id === u.id ? u : s)))}
-            onRename={rename}
-            onRemove={remove}
-          />
-        {/if}
-        <!-- Only on the classroom's teacher computer; elsewhere it shows nothing (H8). -->
-        {#if students.length > 0}<SeatPlan {classId} {students} />{/if}
-      </section>
-
-      <aside class="stack">
-        <ClassProgramBox {classId} busyId={starting} onStart={(id: string) => void start(id)} />
-        {#if startError}<Notice kind="error">{startError}</Notice>{/if}
-        <Card>
-          <h2>{t('class.settings.title')}</h2>
-          <label class="switch">
-            <input
-              type="checkbox"
-              checked={cls.settings.starsToGrade}
-              disabled={!canEditSettings || savingSettings}
-              onchange={(e) => void setStarsToGrade(e.currentTarget.checked)}
-            />
-            <span>{t('class.settings.starsToGrade')}</span>
-          </label>
-          <p class="muted small">
-            {canEditSettings
-              ? t('class.settings.hint', cls.settings.gradeThresholds ?? DEFAULT_GRADE_THRESHOLDS)
-              : t('class.settings.locked')}
-          </p>
-        </Card>
-        <Card>
-          <h2>{t('class.add.title')}</h2>
-          <p class="muted small">{t('class.add.hint')}</p>
-          <textarea
-            class="paste"
-            bind:value={pasted}
-            rows="6"
-            placeholder={t('class.add.placeholder')}
-            aria-label={t('class.add.title')}
-          ></textarea>
-          {#if preview}
-            <p class="count">
-              <Icon name="check" size={16} />
-              {t('class.add.found', { count: preview.students.length })}
-            </p>
-            {#if room < preview.students.length}
-              <Notice kind="warn">{t('class.add.tooMany', { room })}</Notice>
-            {/if}
-            {#if preview.problems.length > 0}
-              <ul class="problems">
-                {#each preview.problems as p (p.line)}
-                  <li>
-                    <b>{t('class.add.line', { line: p.line })}</b>
-                    «{p.text}» — {t(`class.add.problem.${p.reason}`)}
-                  </li>
-                {/each}
-              </ul>
-            {/if}
-          {/if}
-          {#if error}<Notice kind="error">{error}</Notice>{/if}
-          {#if report}
-            <Notice kind="ok">
-              {t('class.add.added', { count: report.added })}
-              {#if report.skipped.length > 0}
-                · {t('class.add.skipped', { names: report.skipped.join(', ') })}
-              {/if}
-            </Notice>
-          {/if}
-          <div class="go">
-            <Button
-              size="lg"
-              block
-              disabled={busy || !preview || preview.students.length === 0}
-              onclick={addStudents}
-            >
-              {t('class.add.submit')}
-            </Button>
-          </div>
-        </Card>
-      </aside>
-    </div>
+    {#if students.length === 0}
+      <EmptyState icon="student" title={t('class.noStudents')} text={t('class.noStudents.hint')}>
+        <Button variant="secondary" onclick={openAdd}>{t('class.add.title')}</Button>
+      </EmptyState>
+    {:else}
+      <div class="bar">
+        <p class="muted small">{t('class.codes.hint')}</p>
+        <Button
+          variant="secondary"
+          size="sm"
+          aria-pressed={showCodes}
+          data-show-codes
+          onclick={() => (showCodes = !showCodes)}
+        >
+          <Icon name={showCodes ? 'eye-off' : 'eye'} size={18} />
+          {showCodes ? t('class.codes.hideAll') : t('class.codes.showAll')}
+        </Button>
+      </div>
+      <StudentList
+        {students}
+        {pics}
+        stats={statsReady ? stats : null}
+        {showCodes}
+        {targets}
+        onChange={(u: Student) => (students = students.map((s) => (s.id === u.id ? u : s)))}
+        onRename={rename}
+        onRemove={remove}
+        onMove={move}
+      />
+    {/if}
   {/if}
 </AppShell>
 
+<Modal bind:open={adding} title={t('class.add.title')} width={560}>
+  <form class="add" onsubmit={addStudents}>
+    <p class="muted small">{t('class.add.hint')}</p>
+    <!-- svelte-ignore a11y_autofocus -->
+    <textarea
+      class="paste"
+      bind:value={pasted}
+      rows="8"
+      placeholder={t('class.add.placeholder')}
+      aria-label={t('class.add.title')}
+      autofocus
+    ></textarea>
+    {#if preview}
+      <p class="count">
+        <Icon name="check" size={16} />
+        {t('class.add.found', { count: preview.students.length })}
+      </p>
+      {#if room < preview.students.length}
+        <Notice kind="warn">{t('class.add.tooMany', { room })}</Notice>
+      {/if}
+      {#if preview.problems.length > 0}
+        <ul class="problems">
+          {#each preview.problems as p (p.line)}
+            <li>
+              <b>{t('class.add.line', { line: p.line })}</b>
+              «{p.text}» — {t(`class.add.problem.${p.reason}`)}
+            </li>
+          {/each}
+        </ul>
+      {/if}
+    {/if}
+    {#if addError}<Notice kind="error">{addError}</Notice>{/if}
+    <div class="actions">
+      <Button variant="ghost" onclick={() => (adding = false)}>{t('common.cancel')}</Button>
+      <Button type="submit" disabled={busy || !preview || preview.students.length === 0}>
+        {t('class.add.submit')}
+      </Button>
+    </div>
+  </form>
+</Modal>
+
 <style>
-  /* The roster is the page; pasting a list is the tool beside it. */
-  .cols {
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
-    align-items: start;
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .bar p {
+    margin: 0;
+  }
+  .add {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .add p {
+    margin: 0;
   }
   .paste {
     width: 100%;
-    margin-top: var(--space-3);
     padding: var(--space-2) var(--space-3);
     border: 1px solid var(--c-field-line);
     border-radius: var(--radius);
@@ -275,38 +265,18 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    margin: var(--space-3) 0;
     font-weight: 600;
     color: var(--c-ok);
   }
   .problems {
-    margin: 0 0 var(--space-3);
+    margin: 0;
     padding-left: var(--space-4);
     color: var(--c-muted);
     font-size: var(--text-sm);
   }
-  .go {
-    margin-top: var(--space-4);
-  }
-  .switch {
+  .actions {
     display: flex;
-    align-items: flex-start;
+    justify-content: flex-end;
     gap: var(--space-2);
-    margin-top: var(--space-3);
-    font-weight: 600;
-    color: var(--c-dark);
-    cursor: pointer;
-  }
-  .switch input {
-    width: 20px;
-    height: 20px;
-    margin: 2px 0 0;
-    flex: none;
-    accent-color: var(--c-accent);
-  }
-  @media (max-width: 900px) {
-    .cols {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>

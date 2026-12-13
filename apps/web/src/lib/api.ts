@@ -50,6 +50,7 @@ import {
   SessionResponseSchema,
   SessionStateSchema,
   StudentCodeResponseSchema,
+  MoveStudentResponseSchema,
   TeacherSchema,
   type CreateSession,
   type JoinRequest,
@@ -384,6 +385,14 @@ export const api = {
     ),
   removeStudent: (studentId: string) =>
     request('DELETE', `/api/students/${encodeURIComponent(studentId)}`, ClassDetailsResponseSchema),
+  /** To another class of the same school; only a child without lessons here (STAGE7 R3). */
+  moveStudent: (studentId: string, classId: string) =>
+    request(
+      'POST',
+      `/api/students/${encodeURIComponent(studentId)}/move`,
+      MoveStudentResponseSchema,
+      { classId },
+    ),
   reissueCode: (studentId: string) =>
     request(
       'POST',

@@ -8,10 +8,10 @@
   import Card from '../../lib/ui/Card.svelte';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
-  import PageHeader from '../../lib/ui/PageHeader.svelte';
   import PeriodPicker from '../../lib/ui/PeriodPicker.svelte';
   import ReportRows from '../../lib/ui/ReportRows.svelte';
   import Table from '../../lib/ui/Table.svelte';
+  import ClassHeader from './ClassHeader.svelte';
 
   /** A class's report (PLAN.md 8.2; stage 6, B1): the class over a period, and each child. */
   let { params }: PageProps = $props();
@@ -45,12 +45,9 @@
 </script>
 
 <AppShell>
-  <PageHeader
-    crumbs={[
-      { href: '/teacher/classes', label: t('classes.title') },
-      { href: `/teacher/class/${classId}`, label: report?.summary.name ?? '…' },
-      { label: t('report.classTitle') },
-    ]}
+  <ClassHeader
+    {classId}
+    tab="report"
     title={report ? t('report.classOf', { name: report.summary.name }) : t('report.classTitle')}
     subtitle={report
       ? t('report.period', { from: registerDate(report.from), to: registerDate(report.to) })
@@ -67,7 +64,7 @@
         </Button>
       {/if}
     {/snippet}
-  </PageHeader>
+  </ClassHeader>
   <Card><PeriodPicker bind:from bind:to onapply={() => void load()} /></Card>
   {#if error}<Notice kind="error">{error}</Notice>{/if}
   {#if report}

@@ -249,7 +249,7 @@ const check = (name, pass, extra = '') => {
   check('Excel скачался', size > 1000, `${download.suggestedFilename()}, ${size} байт`);
 
   // ---------- оценки 2–5: включаем у класса
-  await teacher.goto(`${BASE}/teacher/class/${classId}`);
+  await teacher.goto(`${BASE}/teacher/class/${classId}/program`);
   await teacher.waitForSelector('.switch input');
   await teacher.locator('.switch input').check();
   await teacher.waitForTimeout(500);
@@ -292,9 +292,7 @@ const check = (name, pass, extra = '') => {
   }
   const journalMs = (Date.now() - t0) / 10;
 
-  // The class page asks for the seating, which only a classroom computer has (H8): a 404 off it.
-  const real = errors.filter((e) => !e.includes('status of 404'));
-  check('ошибок в консоли нет', real.length === 0, real.slice(0, 3).join(' | '));
+  check('ошибок в консоли нет', errors.length === 0, errors.slice(0, 3).join(' | '));
   console.log(out.join('\n'));
   console.log(`\nзамер: журнал класса отвечает в среднем за ${journalMs.toFixed(1)} мс`);
   await browser.close();

@@ -56,6 +56,8 @@ export interface MenuItem {
   label: string;
   icon?: IconName;
   href?: string;
+  /** The link is a file the browser saves (a ZIP of works), not a page. */
+  download?: boolean;
   onclick?: () => void;
   /** For what cannot be taken back: red, and below a line. */
   danger?: boolean;

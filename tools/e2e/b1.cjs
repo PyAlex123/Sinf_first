@@ -72,7 +72,7 @@ const check = (name, pass, extra = '') => {
   );
 
   await page.goto(`${BASE}/teacher/class/class-1a`);
-  await page.locator('a:has-text("Отчёт")').click();
+  await page.locator('nav.tabs a:has-text("Отчёт")').click();
   await page.waitForURL('**/teacher/class/class-1a/report');
   await page.waitForSelector('[data-student="Алиев Тимур"]');
   check(
@@ -81,9 +81,7 @@ const check = (name, pass, extra = '') => {
   );
   await page.screenshot({ path: `${S}/b1-class.png`, fullPage: true });
 
-  // The class page asks for the seating, which only a classroom computer has (H8): a 404 off it.
-  const real = errors.filter((e) => !e.includes('status of 404'));
-  check('ошибок в консоли нет', real.length === 0, real.join(' | '));
+  check('ошибок в консоли нет', errors.length === 0, errors.join(' | '));
   await browser.close();
   console.log(out.join('\n'));
 })().catch((e) => {

@@ -223,6 +223,7 @@ export const authRoutes: FastifyPluginCallback<{
       schools,
       pendingSchool: waiting ?? null,
       isSuperadmin: me?.role === 'superadmin',
+      classroom: config.classroom,
     };
   });
   done();

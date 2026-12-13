@@ -97,6 +97,7 @@
             class="item"
             class:danger={item.danger}
             href={item.href}
+            download={item.download ? '' : undefined}
             onclick={() => run(item)}
           >
             {#if item.icon}<Icon name={item.icon} size={18} />{/if}{item.label}

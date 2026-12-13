@@ -6,11 +6,13 @@
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
+  import PageHeader from '../../lib/ui/PageHeader.svelte';
   import QrCode from '../../lib/ui/QrCode.svelte';
 
+  /** Cards with each child's code to cut out and hand over (S1.6, A8); in the class's frame (R3). */
   let { params }: PageProps = $props();
   const classId = $derived(params['id'] ?? '');
   let details = $state<ClassDetailsResponse | null>(null);
@@ -47,60 +49,76 @@
   });
 </script>
 
-<div class="no-print">
-  <Header back="/teacher" title={t('cards.title')}>
-    <Button onclick={() => window.print()}>
-      <Icon name="print" />
-      {t('cards.print')}
-    </Button>
-  </Header>
-  <p class="page hint">{t('cards.perPage')} {t('cards.qrHint')}</p>
-</div>
+<AppShell>
+  <div class="no-print">
+    <PageHeader
+      crumbs={[
+        { href: '/teacher/classes', label: t('classes.title') },
+        { href: `/teacher/class/${classId}`, label: details?.class.name ?? '…' },
+        { label: t('cards.title') },
+      ]}
+      title={t('cards.title')}
+      subtitle={details
+        ? `${details.class.name} · ${t('teacher.students', { count: details.students.length })}`
+        : undefined}
+    >
+      {#snippet actions()}
+        <Button onclick={() => window.print()} disabled={!details}>
+          <Icon name="print" />
+          {t('cards.print')}
+        </Button>
+      {/snippet}
+    </PageHeader>
+    <p class="hint">{t('cards.perPage')} {t('cards.qrHint')}</p>
+  </div>
 
-{#if error}
-  <main class="page"><Notice kind="error">{error}</Notice></main>
-{:else if !details}
-  <main class="page" aria-busy="true">{t('common.loading')}</main>
-{:else}
-  <main class="sheet">
-    {#each details.students as s (s.id)}
-      <article class="card">
-        <div class="cls">{details.class.name} · {t('app.name')}</div>
-        <div class="top">
-          <div class="name">{s.lastName} {s.firstName}</div>
-          <div class="qr" data-qr={qrOf(s.id, s.codeKind === 'digits', details.class.homeCode)}>
-            <QrCode value={qrOf(s.id, s.codeKind === 'digits', details.class.homeCode)} size={76} />
+  {#if error}
+    <Notice kind="error">{error}</Notice>
+  {:else if !details}
+    <p aria-busy="true" class="muted">{t('common.loading')}</p>
+  {:else}
+    <div class="sheet">
+      {#each details.students as s (s.id)}
+        <article class="card">
+          <div class="cls">{details.class.name} · {t('app.name')}</div>
+          <div class="top">
+            <div class="name">{s.lastName} {s.firstName}</div>
+            <div class="qr" data-qr={qrOf(s.id, s.codeKind === 'digits', details.class.homeCode)}>
+              <QrCode
+                value={qrOf(s.id, s.codeKind === 'digits', details.class.homeCode)}
+                size={76}
+              />
+            </div>
           </div>
-        </div>
-        <div class="code">
-          {#each s.code as key, i (i)}
-            {#if i > 0}<span class="arrow">→</span>{/if}
-            <span class="pic" class:digit={s.codeKind === 'digits'}>
-              {#if s.codeKind === 'pics'}{@html pics[key] ?? ''}{:else}<b>{key}</b>{/if}
-            </span>
-          {/each}
-        </div>
-        <div class="foot">
-          <span>{t('cards.hint')}</span>
-          <span>{t('cards.site')}: {site}</span>
-        </div>
-        {#if s.codeKind === 'digits' && details.class.homeCode}
-          <!-- "Мои работы" from home (H12): site/my, the class code, then one's own code. -->
-          <div class="foot homecode">
-            <span>{t('cards.home', { site: `${site}/my` })}</span>
-            <b>{t('cards.classCode', { code: details.class.homeCode })}</b>
+          <div class="code">
+            {#each s.code as key, i (i)}
+              {#if i > 0}<span class="arrow">→</span>{/if}
+              <span class="pic" class:digit={s.codeKind === 'digits'}>
+                {#if s.codeKind === 'pics'}{@html pics[key] ?? ''}{:else}<b>{key}</b>{/if}
+              </span>
+            {/each}
           </div>
-        {/if}
-      </article>
-    {/each}
-  </main>
-{/if}
+          <div class="foot">
+            <span>{t('cards.hint')}</span>
+            <span>{t('cards.site')}: {site}</span>
+          </div>
+          {#if s.codeKind === 'digits' && details.class.homeCode}
+            <!-- "Мои работы" from home (H12): site/my, the class code, then one's own code. -->
+            <div class="foot homecode">
+              <span>{t('cards.home', { site: `${site}/my` })}</span>
+              <b>{t('cards.classCode', { code: details.class.homeCode })}</b>
+            </div>
+          {/if}
+        </article>
+      {/each}
+    </div>
+  {/if}
+</AppShell>
 
 <style>
   .hint {
+    margin: var(--space-3) 0 0;
     color: var(--c-muted);
-    padding-top: var(--space-3);
-    padding-bottom: 0;
   }
   .sheet {
     display: grid;
@@ -108,8 +126,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6mm;
     max-width: 190mm;
-    margin: 0 auto;
-    padding: var(--space-4);
   }
   .card {
     height: 62mm;
@@ -214,6 +230,12 @@
     justify-content: space-between;
     font-size: 8pt;
     color: #5e6878;
+  }
+  /* A phone shows one card per line; paper always gets two (below). */
+  @media screen and (max-width: 600px) {
+    .sheet {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media print {
     @page {

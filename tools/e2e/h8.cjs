@@ -142,6 +142,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ---------- the seating on the class page
   await teacher.goto(`${BASE}/teacher/class/class-1a`);
+  // R3: the seating is a tab of its own, only on the classroom computer.
+  await teacher.click('nav.tabs a:has-text("Рассадка")');
+  await teacher.waitForURL('**/teacher/class/class-1a/seats');
   await teacher.waitForSelector('#seats-title');
   const seatOf = async (pc) =>
     (await teacher.locator(`.pc[data-pc="${pc}"] .who`).textContent()).trim();

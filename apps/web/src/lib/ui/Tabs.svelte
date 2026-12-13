@@ -95,10 +95,19 @@
     font-weight: 600;
     text-decoration: none;
   }
+  /* One line, whatever the width: on a phone the tabs scroll inside their strip, not the page. */
   .line {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-bottom: 1px solid var(--c-line);
   }
+  .line::-webkit-scrollbar {
+    display: none;
+  }
   .line > :is(a, button) {
+    flex: none;
+    white-space: nowrap;
     min-height: var(--control);
     padding: 0 14px;
     border-bottom: 3px solid transparent;
@@ -124,6 +133,11 @@
     color: var(--c-dark);
     font-weight: 700;
     box-shadow: var(--shadow-sm);
+  }
+  @media (max-width: 600px) {
+    .line > :is(a, button) {
+      padding: 0 10px;
+    }
   }
   .count {
     padding: 0 7px;

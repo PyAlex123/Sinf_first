@@ -11,7 +11,7 @@
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
-  import PageHeader from '../../lib/ui/PageHeader.svelte';
+  import ClassHeader from './ClassHeader.svelte';
 
   /**
    * The class journal (S1.13, W9): children down in register order, lessons across, and the
@@ -321,7 +321,9 @@
   {:else if !journal}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {:else}
-    <PageHeader
+    <ClassHeader
+      {classId}
+      tab="journal"
       title={t('journal.title', { name: journal.class.name })}
       subtitle={t('journal.count', { count: journal.lessons.length })}
     >
@@ -338,9 +340,6 @@
         <Button variant="secondary" href={`/teacher/journal/${classId}/import`}>
           {t('gradesImport.open')}
         </Button>
-        <Button variant="secondary" href={`/teacher/class/${journal?.class.id}`}>
-          {t('class.manage')}
-        </Button>
         <Button
           href={api.journalExportUrl(classId, i18n.locale)}
           download
@@ -349,7 +348,7 @@
           {t('journal.export')}
         </Button>
       {/snippet}
-    </PageHeader>
+    </ClassHeader>
 
     {#if actionError}
       <Notice kind="error">
