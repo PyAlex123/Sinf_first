@@ -30,7 +30,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('text=Мои уроки');
+  await teacher.waitForSelector('[data-dashboard]');
   const lessonId = await teacher.evaluate(async () => {
     const r = await fetch('/api/authored-lessons', {
       method: 'POST',

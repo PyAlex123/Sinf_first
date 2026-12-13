@@ -32,16 +32,18 @@ const LIVE = ['Алиев', 'Каримова'];
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
-  await teacher.locator('a:has-text("Демо")').click();
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
+  // «Демо» — в меню профиля внизу бокового меню.
+  await teacher.click('aside button[aria-haspopup=menu]');
+  await teacher.click('[role=menu] a[href="/teacher/demo"]');
   await button('Сбросить демо').click();
   await teacher.waitForSelector('text=Демо сброшено');
   check('чек-лист: демо сброшено', true);
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
 
   async function startLesson(title) {
-    await teacher.goto(`${BASE}/teacher`);
-    await teacher.waitForSelector('h2:has-text("Уроки")');
+    await teacher.goto(`${BASE}/teacher/lessons`);
+    await teacher.waitForSelector('.lcard');
     await teacher
       .locator('.lcard', { hasText: title })
       .locator('button:has-text("Начать урок")')

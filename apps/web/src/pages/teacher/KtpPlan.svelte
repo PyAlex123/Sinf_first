@@ -12,7 +12,7 @@
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -158,12 +158,11 @@
   });
 </script>
 
-<Header back="/teacher/ktp" title={plan ? `${plan.className} · ${plan.title}` : t('ktp.title')} />
-
-<main class="page stack">
+<AppShell>
   {#if error}<Notice kind="error">{error}</Notice>{/if}
   {#if plan}
     <PageHeader
+      crumbs={[{ href: '/teacher/ktp', label: t('ktp.title') }, { label: plan.className }]}
       title={`${plan.className} · ${plan.title}`}
       subtitle={t('ktp.meta', { count: plan.rows, done: plan.done })}
     >
@@ -402,7 +401,7 @@
       </form>
     </Card>
   {/if}
-</main>
+</AppShell>
 
 <style>
   .where p {

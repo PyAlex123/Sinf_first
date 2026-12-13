@@ -75,6 +75,9 @@
 
   /* Teal survives as the lesson-mode colour; nothing else uses it. */
   --c-teal: #186b5e;
+  /* Club lessons beside the state programme (the author's "Кружок · Paint"). */
+  --c-club: #6a32b0;
+  --c-club-soft: #f1eafa;
 
   /* ---------- shape */
   --radius-sm: 8px;

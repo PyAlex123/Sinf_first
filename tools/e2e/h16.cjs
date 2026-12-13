@@ -35,7 +35,9 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   check(
     'урок-образец есть в списке уроков',
     (await teacher.locator('text=Образец: Оформи документ').count()) > 0,

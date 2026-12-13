@@ -52,7 +52,7 @@ const tiles = (page) =>
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const { sessionId, kids } = await teacher.evaluate(async () => {
     const json = (m, u, b) =>
       fetch(u, {

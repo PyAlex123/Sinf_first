@@ -65,9 +65,8 @@ async function shot(page, name, width = 1366, height = 820) {
   await shot(p, '09-admin');
 
   // урок
-  await p.goto(`${BASE}/teacher`);
-  await p.waitForSelector('h1');
-  await p.click('text=Начать урок >> nth=0');
+  await p.goto(`${BASE}/teacher/lessons`);
+  await p.click('.lcard button:has-text("Начать урок") >> nth=0');
   await p.waitForURL('**/teacher/session/**');
   await p.waitForTimeout(900);
   await shot(p, '10-session');

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DEMO_TEACHER_ID } from '@sinf/shared';
   import type { Snippet } from 'svelte';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../api.js';
@@ -16,7 +17,17 @@
    * and opens by a button. The page itself goes into `<main id="main">`, which the "skip" link and
    * the router's focus-on-h1 lead to.
    */
-  let { children, wide = false }: { children: Snippet; wide?: boolean } = $props();
+  let {
+    children,
+    wide = false,
+    width,
+  }: {
+    children: Snippet;
+    /** The whole width: a table that needs it (the gradebook). */
+    wide?: boolean;
+    /** A narrower column for a form or a short page. */
+    width?: 'mid' | 'narrow';
+  } = $props();
 
   interface NavItem {
     id: string;
@@ -91,6 +102,9 @@
         ? { label: t('nav.mySchool'), icon: 'school', href: `/school/${school.id}` }
         : { label: t('nav.findSchool'), icon: 'school', href: '/teacher/schools' },
     ];
+    // The demo teacher's reset and virtual pupils (ADR-013).
+    if (person?.teacher.id === DEMO_TEACHER_ID)
+      list.push({ label: t('teacher.demo.open'), icon: 'play', href: '/teacher/demo' });
     if (person?.isSuperadmin) list.push({ label: t('admin.open'), icon: 'flag', href: '/admin' });
     list.push({
       label: t('teacher.logout'),
@@ -225,7 +239,14 @@
     </div>
   </aside>
 
-  <main id="main" tabindex="-1" bind:this={main} class:wide>
+  <main
+    id="main"
+    tabindex="-1"
+    bind:this={main}
+    class:wide
+    class:mid={width === 'mid'}
+    class:narrow={width === 'narrow'}
+  >
     {@render children()}
   </main>
 </div>
@@ -429,8 +450,30 @@
   main.wide {
     max-width: none;
   }
+  main.mid {
+    max-width: var(--page-mid);
+  }
+  main.narrow {
+    max-width: var(--page-narrow);
+  }
   main:focus {
     outline: none;
+  }
+
+  /* On paper only the page itself. */
+  @media print {
+    .skip,
+    .top,
+    .side {
+      display: none !important;
+    }
+    .shell {
+      display: block;
+    }
+    main {
+      max-width: none;
+      padding: 0;
+    }
   }
 
   /* A phone or a narrow window: the menu becomes a top bar and opens over the page by a button. */

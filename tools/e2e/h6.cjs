@@ -22,7 +22,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
   const code = details.students.find((s) => s.lastName === 'Алиев').code;
 
@@ -53,6 +53,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await pc.goto(`${BASE}/join`);
   await pc.waitForSelector('.waiting');
 
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })
     .locator('button:has-text("Начать урок")')

@@ -58,7 +58,9 @@ function png(w, h) {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
+  await page.goto(`${BASE}/teacher/lessons`);
+  await page.waitForSelector('section.own');
 
   // ---------- a new lesson from the template
   await page.locator('section.own button:has-text("Новый урок")').click();
@@ -135,7 +137,7 @@ function png(w, h) {
   check('название с <b> — текст, не разметка', !html.includes('<b>') && html.includes('&lt;b&gt;'));
 
   // ---------- a lesson held with it
-  await page.goto(`${BASE}/teacher`);
+  await page.goto(`${BASE}/teacher/lessons`);
   await page.waitForSelector(`li[data-lesson="${lessonId}"]`);
   await page.locator(`li[data-lesson="${lessonId}"] button:has-text("Начать")`).click();
   await page.waitForURL(/\/teacher\/session\//);

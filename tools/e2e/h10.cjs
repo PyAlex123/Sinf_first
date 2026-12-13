@@ -24,7 +24,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
 
   // A short lesson held through the API: two children came, the class turns stars into grades.
   const sessionId = await teacher.evaluate(async () => {

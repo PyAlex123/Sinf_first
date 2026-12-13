@@ -14,7 +14,7 @@
   import Card from '../lib/ui/Card.svelte';
   import EmptyState from '../lib/ui/EmptyState.svelte';
   import Field from '../lib/ui/Field.svelte';
-  import Header from '../lib/ui/Header.svelte';
+  import AppShell from '../lib/ui/AppShell.svelte';
   import Notice from '../lib/ui/Notice.svelte';
   import PageHeader from '../lib/ui/PageHeader.svelte';
   import Table from '../lib/ui/Table.svelte';
@@ -96,9 +96,7 @@
   }
 </script>
 
-<Header back="/teacher" />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('admin.title')} />
 
   {#if error}<Notice kind="error">{error}</Notice>{/if}
@@ -185,7 +183,7 @@
     <!-- Reports about the library (W8). -->
     <AdminReports />
   {/if}
-</main>
+</AppShell>
 
 <style>
   form {

@@ -27,7 +27,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
 
   // ---------- a browser lesson: the child saves a drawing into their folder
   const { sessionId, token } = await teacher.evaluate(async () => {

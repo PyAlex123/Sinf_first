@@ -38,8 +38,12 @@ async function appHeartbeat(token, version) {
   await page.click('button[type=submit]');
   await page.waitForURL('**/teacher');
   await page.waitForSelector('h1');
-  await page.click('a[href^="/school/"]');
+  // «Моя школа» — в меню профиля внизу бокового меню.
+  await page.click('aside button[aria-haspopup=menu]');
+  await page.click('[role=menu] a[href^="/school/"]');
   await page.waitForURL('**/school/**');
+  // Компьютеры — своя вкладка страницы школы (A5); после перезагрузки она остаётся открытой.
+  await page.click('[data-tab=computers]');
   await page.waitForSelector('h2:has-text("Компьютеры школы")');
 
   // директор добавляет компьютер

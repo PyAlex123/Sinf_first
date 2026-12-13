@@ -6,7 +6,7 @@
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import PeriodPicker from '../../lib/ui/PeriodPicker.svelte';
@@ -44,10 +44,13 @@
   onMount(() => void load());
 </script>
 
-<Header back={`/teacher/class/${classId}`} title={t('report.classTitle')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader
+    crumbs={[
+      { href: '/teacher/classes', label: t('classes.title') },
+      { href: `/teacher/class/${classId}`, label: report?.summary.name ?? '…' },
+      { label: t('report.classTitle') },
+    ]}
     title={report ? t('report.classOf', { name: report.summary.name }) : t('report.classTitle')}
     subtitle={report
       ? t('report.period', { from: registerDate(report.from), to: registerDate(report.to) })
@@ -97,7 +100,7 @@
       <p class="muted small">{t('report.lowHint')}</p>
     </Card>
   {/if}
-</main>
+</AppShell>
 
 <style>
   .low {

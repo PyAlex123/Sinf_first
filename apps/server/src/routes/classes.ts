@@ -11,6 +11,7 @@ import {
   UpdateStudentSchema,
   type AddStudentsResponse,
   type ClassDetailsResponse,
+  type ClassesOverviewResponse,
   type ClassSettings,
   type ClassSummary,
   type SeatPlan,
@@ -25,6 +26,7 @@ import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
 import { requireClassSeat, requirePersonalSeat } from '../services/licenses.js';
 import { ApiHttpError, notFound } from '../errors.js';
+import { classesOverview } from '../services/class-overview.js';
 import { moveSeat, seatPlan } from '../services/seats.js';
 import {
   DEFAULT_CODE_PICS,
@@ -75,7 +77,7 @@ function byName(
 
 /** Class details and student codes for the teacher (S1.6); creating classes and rosters (S2.2). */
 export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
-  const { db } = app.ctx;
+  const { db, content } = app.ctx;
 
   /** The register: virtual students of the demo (S1.15) are not on it and get no cards. */
   const studentsOf = (classId: string): StudentRow[] =>
@@ -148,6 +150,18 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
       });
     });
   };
+
+  // Every class the teacher sees, at a glance (STAGE7 R2): main page and "My classes".
+  app.get(
+    '/classes/overview',
+    { preHandler: requireTeacher },
+    (request): ClassesOverviewResponse => ({
+      classes: classesOverview(db, content, (request.teacher as Teacher).id, {
+        // On a school computer eMaktab is not kept (W12): the website reminds.
+        emaktab: app.sync?.link() == null,
+      }),
+    }),
+  );
 
   app.get('/classes/:id', { preHandler: requireTeacher }, (request): ClassDetailsResponse => {
     const { id } = Params.parse(request.params);

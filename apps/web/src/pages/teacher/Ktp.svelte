@@ -7,7 +7,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -41,9 +41,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" title={t('ktp.title')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('ktp.title')} subtitle={t('ktp.subtitle')}>
     {#snippet actions()}
       <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
@@ -81,7 +79,7 @@
       </li>
     {/each}
   </ul>
-</main>
+</AppShell>
 
 <style>
   .list {

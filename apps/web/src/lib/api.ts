@@ -3,6 +3,7 @@ import type { ApiError as ApiErrorBody } from '@sinf/shared';
 import {
   ApiErrorSchema,
   ClassDetailsResponseSchema,
+  ClassesOverviewResponseSchema,
   CourseListResponseSchema,
   JoinClassesResponseSchema,
   JoinLookupResponseSchema,
@@ -183,6 +184,8 @@ export const api = {
     request('POST', '/api/admin/reset-link', ResetLinkResponseSchema, { email }),
   logout: () => request('DELETE', '/api/auth/teacher', OkSchema),
   me: () => request('GET', '/api/me', MeResponseSchema),
+  /** Every class the teacher sees, at a glance (STAGE7 R2). */
+  classesOverview: () => request('GET', '/api/classes/overview', ClassesOverviewResponseSchema),
   courses: () => request('GET', '/api/courses', CourseListResponseSchema),
   lesson: (id: string) => request('GET', `/api/lessons/${encodeURIComponent(id)}`, LessonSchema),
   quiz: (id: string) =>

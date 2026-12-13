@@ -24,12 +24,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
+  // «Демо» — в меню профиля внизу бокового меню.
+  await teacher.click('aside button[aria-haspopup=menu]');
   check(
-    'у демо-класса есть кнопка «Демо»',
-    (await teacher.locator('a:has-text("Демо")').count()) === 1,
+    'у демо-учителя есть пункт «Демо»',
+    (await teacher.locator('[role=menu] a[href="/teacher/demo"]').count()) === 1,
   );
+  await teacher.keyboard.press('Escape');
 
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
     .locator('button:has-text("Начать урок")')
@@ -144,11 +149,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.locator('button:has-text("Сбросить демо")').click();
   await teacher.waitForSelector('text=Демо сброшено');
   await teacher.goto(`${BASE}/teacher/journal/class-1a`);
-  await teacher.waitForSelector('h1');
-  check(
-    'после сброса журнал пуст',
-    (await teacher.locator('text=Пока нет проведённых уроков').count()) === 1,
-  );
+  const empty = await teacher
+    .waitForSelector('text=Пока нет проведённых уроков', { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  check('после сброса журнал пуст', empty);
 
   check('ошибок в консоли нет', errors.length === 0, errors.slice(0, 3).join(' | '));
   console.log(out.join('\n'));

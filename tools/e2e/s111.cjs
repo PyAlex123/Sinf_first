@@ -21,9 +21,11 @@ const HOW_MANY = 4;
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
 
   // урок кружка: «Радуга», 16 шагов практики
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })
     .locator('button:has-text("Начать урок")')

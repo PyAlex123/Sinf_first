@@ -19,7 +19,7 @@ const check = (name, pass, extra = '') => {
   await author.fill('input[type=email]', 'demo@sinf.local');
   await author.fill('input[type=password]', 'demo1234');
   await author.click('button[type=submit]');
-  await author.waitForSelector('text=Мои уроки');
+  await author.waitForSelector('[data-dashboard]');
   const lessonId = await author.evaluate(async () => {
     const json = (m, u, b) =>
       fetch(u, {
@@ -59,7 +59,7 @@ const check = (name, pass, extra = '') => {
     await inputs.nth(2).fill('reader-pass-123');
   }
   await reader.locator('form button[type=submit]').click();
-  await reader.waitForSelector('text=Мои уроки', { timeout: 10000 });
+  await reader.waitForSelector('[data-dashboard]', { timeout: 10000 });
   await reader.goto(`${BASE}/teacher/library`);
   await reader.waitForSelector(`[data-item="${lessonId}"]`);
   check('опубликованный урок в библиотеке', true);
@@ -83,7 +83,7 @@ const check = (name, pass, extra = '') => {
   await reader.waitForURL(/\/teacher\/lessons\/u-[0-9a-f]{32}\/edit$/);
   const copyId = reader.url().split('/').at(-2);
   check('копия открылась в конструкторе как своя', copyId !== lessonId);
-  await reader.goto(`${BASE}/teacher`);
+  await reader.goto(`${BASE}/teacher/lessons`);
   await reader.waitForSelector(`li[data-lesson="${copyId}"]`);
   check('копия в «Мои уроки»', true);
 

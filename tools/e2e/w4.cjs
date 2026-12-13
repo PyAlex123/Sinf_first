@@ -24,7 +24,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('text=Мои уроки');
+  await teacher.waitForSelector('[data-dashboard]');
 
   // A lesson whose first stage is a test at the children's computers.
   const lessonId = await teacher.evaluate(async () => {

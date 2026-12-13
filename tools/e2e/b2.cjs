@@ -75,7 +75,7 @@ async function login(browser, email, password) {
     (await teacher.locator('[data-license-state]').innerText()).includes('действует'),
   );
 
-  await teacher.goto(`${BASE}/teacher`);
+  await teacher.goto(`${BASE}/teacher/classes`);
   await teacher.locator('button:has-text("Создать класс")').click();
   await teacher.fill('input[placeholder="5Б"]', '5Б');
   await teacher.locator('form button[type=submit]').click();

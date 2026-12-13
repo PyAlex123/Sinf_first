@@ -7,7 +7,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -73,9 +73,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" />
-
-<main class="page mid stack">
+<AppShell width="mid">
   {#if error && !status}
     <Notice kind="error">{error}</Notice>
   {:else if !status}
@@ -124,7 +122,7 @@
       <Button variant="danger" disabled={busy} onclick={reset}>{t('demo.reset.button')}</Button>
     </Card>
   {/if}
-</main>
+</AppShell>
 
 <style>
   .now {

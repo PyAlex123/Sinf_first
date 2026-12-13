@@ -15,11 +15,13 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import StudentList from '../../lib/ui/StudentList.svelte';
+  import { licenseError } from '../../lib/license.js';
+  import ClassProgramBox from './ClassProgramBox.svelte';
   import SeatPlan from './SeatPlan.svelte';
 
   /** Class page (S2.2): the register, pasting a roster, fixing names, cards for printing. */
@@ -36,6 +38,9 @@
   let report = $state<{ added: number; skipped: string[] } | null>(null);
   let canEditSettings = $state(false);
   let savingSettings = $state(false);
+  /** The lesson being started from the programme card. */
+  let starting = $state<string | null>(null);
+  let startError = $state<string | null>(null);
 
   /** What the paste holds, shown before anything is sent. */
   const preview = $derived(pasted.trim() ? parseRoster(pasted) : null);
@@ -54,6 +59,19 @@
         return;
       }
       error = e instanceof ApiError && e.status === 404 ? t('class.notFound') : t('common.error');
+    }
+  }
+
+  /** The class's next lesson, started from its programme (moved here from the main page, R2). */
+  async function start(lessonId: string): Promise<void> {
+    starting = lessonId;
+    startError = null;
+    try {
+      const { session } = await api.createSession({ classId, lessonId });
+      router.navigate(`/teacher/session/${session.id}`);
+    } catch (e) {
+      startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
+      starting = null;
     }
   }
 
@@ -107,15 +125,14 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" />
-
-<main class="page stack">
+<AppShell>
   {#if error && !cls}
     <Notice kind="error">{error}</Notice>
   {:else if !cls}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {:else}
     <PageHeader
+      crumbs={[{ href: '/teacher/classes', label: t('classes.title') }, { label: cls.name }]}
       title={t('teacher.class', { name: cls.name })}
       subtitle={`${t('teacher.students', { count: cls.studentCount })} · ${
         cls.schoolName ?? t('class.personal')
@@ -163,6 +180,8 @@
       </section>
 
       <aside class="stack">
+        <ClassProgramBox {classId} busyId={starting} onStart={(id: string) => void start(id)} />
+        {#if startError}<Notice kind="error">{startError}</Notice>{/if}
         <Card>
           <h2>{t('class.settings.title')}</h2>
           <label class="switch">
@@ -232,7 +251,7 @@
       </aside>
     </div>
   {/if}
-</main>
+</AppShell>
 
 <style>
   /* The roster is the page; pasting a list is the tool beside it. */

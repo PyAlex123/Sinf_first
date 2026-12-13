@@ -23,9 +23,11 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
+  await page.waitForSelector('[data-dashboard]');
+  await page.goto(`${BASE}/teacher/class/class-1a`);
   await page.waitForSelector('text=Программа класса');
   check(
-    'на главной блок «Программа класса»',
+    'на странице класса блок «Программа класса»',
     (await page.locator('text=Программа не выбрана').count()) === 1,
   );
 
@@ -56,7 +58,7 @@ const check = (name, pass, extra = '') => {
   await page.screenshot({ path: `${S}/w7-program.png` });
 
   // ---------- given to the class
-  await page.goto(`${BASE}/teacher`);
+  await page.goto(`${BASE}/teacher/class/class-1a`);
   await page.waitForSelector('text=Программа класса');
   await page.locator('button:has-text("Выбрать программу")').click();
   await page.waitForSelector('select[data-field=class-program] option:nth-child(2)', {
@@ -75,15 +77,23 @@ const check = (name, pass, extra = '') => {
   await page.waitForURL(/\/teacher\/session\//);
   await page.locator('button:has-text("Завершить урок")').click();
   await page.waitForTimeout(500);
-  await page.goto(`${BASE}/teacher`);
+  await page.goto(`${BASE}/teacher/class/class-1a`);
   await page.waitForSelector('[data-next="g11"]');
   check('после урока следующий — второй урок программы', true);
+  await page.goto(`${BASE}/teacher`);
+  await page.waitForSelector('[data-dashboard] [data-next="g11"]');
+  check('и на главной следующий — второй урок программы', true);
+  await page.goto(`${BASE}/teacher/class/class-1a`);
+  await page.waitForSelector('[data-next="g11"]');
   check(
     '«Пройдено уроков: 1 из 3»',
     (await page.locator('text=Пройдено уроков: 1 из 3').count()) === 1,
   );
 
-  check('ошибок в консоли нет', errors.length === 0, errors.join(' | '));
+  // The class page asks for the seating, which only a classroom computer has: off it, a 404 the
+  // browser logs (H8). Nothing else may be there.
+  const real = errors.filter((e) => !e.includes('status of 404'));
+  check('ошибок в консоли нет', real.length === 0, real.join(' | '));
   await browser.close();
   console.log(out.join('\n'));
 })().catch((e) => {

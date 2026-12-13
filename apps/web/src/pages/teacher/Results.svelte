@@ -13,7 +13,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
@@ -109,9 +109,7 @@
   });
 </script>
 
-<Header back="/teacher" title={results?.lessonTitle ?? ''} />
-
-<main class="page stack">
+<AppShell>
   {#if error && !results}
     <Notice kind="error">{error}</Notice>
   {:else if !results}
@@ -330,7 +328,7 @@
       </section>
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
   .confirm {

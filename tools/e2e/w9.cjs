@@ -27,7 +27,7 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
 
   await page.goto(`${BASE}/teacher/journal/class-1a`);
   await page.locator('button:has-text("Столбец без урока")').click();

@@ -17,8 +17,8 @@
   }: {
     title: string;
     /** The count under the title: "8 classes · 186 students". */
-    subtitle?: string;
-    eyebrow?: string;
+    subtitle?: string | undefined;
+    eyebrow?: string | undefined;
     /** The way back instead of the eyebrow: "My classes › 1A". The last one is this page. */
     crumbs?: { href?: string; label: string }[];
     actions?: Snippet;

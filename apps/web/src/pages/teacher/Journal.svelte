@@ -8,7 +8,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
@@ -314,9 +314,7 @@
   onkeydown={onWindowKey}
 />
 
-<Header back="/teacher" />
-
-<main class="page stack">
+<AppShell>
   {#if loadError}
     <Notice kind="error">{loadError}</Notice>
     <div><Button variant="secondary" onclick={load}>{t('common.retry')}</Button></div>
@@ -558,7 +556,7 @@
       {/if}
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
   /* A year of lessons is wider than any screen: the names stay, the dates scroll. */

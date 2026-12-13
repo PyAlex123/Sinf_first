@@ -15,7 +15,7 @@
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import ResetLink from '../../lib/ui/ResetLink.svelte';
@@ -223,9 +223,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" />
-
-<main class="page stack">
+<AppShell>
   {#if error && !data}
     <Notice kind="error">{error}</Notice>
   {:else if !data}
@@ -596,7 +594,7 @@
       </Card>
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
   .who {

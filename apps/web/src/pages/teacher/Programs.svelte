@@ -8,7 +8,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -69,9 +69,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" title={t('programs.title')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('programs.title')} subtitle={t('programs.subtitle')} />
   {#if error}<Notice kind="error">{error}</Notice>{/if}
 
@@ -142,7 +140,7 @@
       </li>
     {/each}
   </ul>
-</main>
+</AppShell>
 
 <style>
   .tabs {
