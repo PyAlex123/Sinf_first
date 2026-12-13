@@ -42,6 +42,6 @@
   }
   .active {
     background: var(--c-dark);
-    color: #fff;
+    color: var(--c-surface);
   }
 </style>

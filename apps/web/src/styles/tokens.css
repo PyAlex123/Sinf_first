@@ -1,7 +1,10 @@
 /*
- * Design tokens of the platform UI. Lesson content keeps the author's own CSS (ADR-010).
+ * Design tokens of the platform UI (ADR-027, palette "Registan in green"). Lesson content keeps the
+ * author's own CSS (ADR-010).
  *
  * The rules behind the numbers:
+ * — every colour, radius and shadow of a screen comes from here, so a new look is a change of this
+ *   file, not of forty pages (tools/design-lint.mjs keeps raw colours out of components);
  * — every step is a multiple of 4, so blocks line up without eyeballing;
  * — the type scale has real steps, so a glance tells a title from a caption;
  * — colours are named by the job they do, not by how they look, and an action colour never doubles
@@ -9,30 +12,61 @@
  */
 :root {
   /* ---------- colour: surfaces and text */
-  --c-bg: #f6f4ee;
-  --c-bg-2: #eceff3;
+  --c-bg: #f2f6f4;
+  --c-bg-2: #e8efeb;
   --c-surface: #ffffff;
-  --c-line: #dfe3e9;
-  --c-line-strong: #c3cad4;
+  /* The head of a table, the hover of a row. */
+  --c-surface-2: #f7faf8;
+  --c-line: #d5e0db;
+  --c-line-soft: #e3ebe7;
+  --c-line-strong: #b4c4bc;
   /* A text field is recognised by its frame alone, so the frame carries 3:1 (WCAG 1.4.11). */
-  --c-field-line: #7e8897;
-  --c-dark: #13233a;
-  --c-text: #3f4a5c;
-  --c-muted: #5e6878;
+  --c-field-line: #75887f;
+  --c-dark: #10261f;
+  --c-text: #2f443c;
+  --c-muted: #56695f;
+  /* Text on a coloured button; one name, so a dark accent and a light one both stay readable. */
+  --c-on-accent: #ffffff;
 
   /* ---------- colour: meaning
    * accent        — the action on the screen (one primary button per screen)
-   * accent-strong — the same action pressed or hovered; darker, never lighter
-   * accent-soft   — a tint to carry the accent behind text
+   * accent-strong — the same action pressed or hovered, and links; darker, never lighter
+   * accent-soft   — a tint to carry the accent behind text: the chosen menu item, a chosen chip
+   * accent-ink    — text on that tint
    */
-  --c-accent: #b04a12;
-  --c-accent-strong: #8c3a0d;
-  --c-accent-soft: #fbeee5;
-  --c-danger: #b3261e;
-  --c-danger-strong: #8e1d17;
+  --c-accent: #12805c;
+  --c-accent-strong: #0d6b4c;
+  --c-accent-soft: #dff1e8;
+  --c-accent-softer: #eef7f2;
+  --c-accent-ink: #0b3327;
+  --c-link: #0d6b4c;
+
+  /* The one dark card of a screen ("the next lesson") and the dark pages (projector, lock). */
+  --c-forest: #0b3327;
+  --c-forest-2: #17513f;
+  --c-forest-line: #8fb5a4;
+  --c-forest-ornament: #1b4f3f;
+  --c-on-forest: #ffffff;
+  --c-on-forest-2: #d6e5de;
+  --c-on-forest-muted: #b9d3c8;
+  /* Behind a dialog: the page stays visible, but clearly out of reach. */
+  --c-scrim: rgba(16, 38, 31, 0.4);
+
+  /* Saffron: "now", a raised hand, the badge of something waiting; always with dark text. */
+  --c-sun: #f0b429;
+  --c-sun-strong: #c98a0a;
+  --c-sun-soft: #fdf0d2;
+  --c-sun-softer: #fdf7e6;
+  --c-sun-ink: #5c3b00;
+  --c-on-sun: #10261f;
+
+  --c-danger: #c23a22;
+  --c-danger-strong: #9c2c18;
   --c-danger-soft: #fdecea;
   --c-ok: #2a7430;
-  --c-ok-soft: #e8f3e9;
+  --c-ok-soft: #e6f3ea;
+  --c-warn: var(--c-sun-ink);
+  --c-warn-soft: var(--c-sun-soft);
   --c-info: #186b5e;
   --c-info-soft: #e4efed;
   /* The glyph stays gold; the number beside it needs ink that reads at 4.5:1 (ADR-010). */
@@ -46,10 +80,18 @@
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 18px;
+  --radius-xl: 22px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(19, 35, 58, 0.06);
-  --shadow: 0 2px 8px rgba(19, 35, 58, 0.08);
-  --shadow-lg: 0 8px 24px rgba(19, 35, 58, 0.12);
+  --shadow-sm: 0 1px 2px rgba(16, 38, 31, 0.05);
+  --shadow: 0 2px 8px rgba(16, 38, 31, 0.08);
+  /* An ordinary card: a line and a shadow you notice only when it is gone. */
+  --shadow-card: 0 1px 2px rgba(16, 38, 31, 0.05), 0 8px 24px rgba(16, 38, 31, 0.06);
+  /* Menus and dialogs: they float above the page, so they say so. */
+  --shadow-lg: 0 14px 32px rgba(16, 38, 31, 0.16);
+  /* The "bottom" of a button: a pressable thing looks pressable. */
+  --depth-accent: inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+  --depth-plain: inset 0 -3px 0 var(--c-line-soft);
+  --depth-sun: inset 0 -4px 0 rgba(92, 59, 0, 0.28);
 
   /* ---------- rhythm: one 4px grid for everything */
   --space-1: 4px;
@@ -61,16 +103,17 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* ---------- type */
+  /* ---------- type: one font built into the app (ADR-027), the system one while it loads */
   --font:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif;
   --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
+  --text-sm: 13px;
+  --text-md: 15px;
   --text-lg: 20px;
-  --text-xl: 26px;
-  --text-2xl: 34px;
-  --text-3xl: 44px;
+  --text-xl: 25px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
   --leading-tight: 1.15;
   --leading-normal: 1.45;
 
@@ -86,5 +129,7 @@
   /* A list or a form reads badly across a wide screen, so pages come in three widths. */
   --page-mid: 720px;
   --page-narrow: 460px;
+  /* The teacher's menu on the left; below --shell-break it folds into a top bar. */
+  --menu-w: 248px;
   --focus-ring: 3px;
 }

@@ -62,6 +62,8 @@ class Router {
   current = $state.raw<Match | undefined>(undefined);
   page = $state.raw<Component<PageProps> | undefined>(undefined);
   notFound = $state(false);
+  /** Pages opened in this visit: the first one is not a "navigation" (STAGE7 R1, focus on h1). */
+  opened = 0;
   private routes: CompiledRoute[] = [];
   private loadId = 0;
 
@@ -80,7 +82,11 @@ class Router {
         event.altKey ||
         anchor.target === '_blank' ||
         anchor.hasAttribute('download') ||
-        anchor.origin !== location.origin
+        anchor.origin !== location.origin ||
+        // "#main" and the like on this same page: the browser scrolls, we do not reload the page.
+        (anchor.hash !== '' &&
+          anchor.pathname === location.pathname &&
+          anchor.search === location.search)
       ) {
         return;
       }
@@ -88,6 +94,11 @@ class Router {
       this.navigate(anchor.pathname + anchor.search);
     });
     void this.resolve();
+  }
+
+  /** Whether this site has a page at `path` — the menu shows a section once its page exists. */
+  knows(path: string): boolean {
+    return matchPath(this.routes, path) !== undefined;
   }
 
   navigate(url: string, options: { replace?: boolean } = {}): void {
@@ -114,6 +125,7 @@ class Router {
     this.current = match;
     this.page = mod.default;
     this.notFound = false;
+    this.opened += 1;
     window.scrollTo(0, 0);
   }
 }
