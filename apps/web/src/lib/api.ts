@@ -51,6 +51,7 @@ import {
   SessionStateSchema,
   StudentCodeResponseSchema,
   MoveStudentResponseSchema,
+  LessonPrepSchema,
   TeacherSchema,
   type CreateSession,
   type JoinRequest,
@@ -195,6 +196,8 @@ export const api = {
   practice: (id: string) =>
     request('GET', `/api/lessons/${encodeURIComponent(id)}/practice`, PracticeResponseSchema),
   pics: (url: string) => request('GET', url, PicsSchema),
+  /** The teacher's scenario as data, a file of the course (`lesson.teacherPrep`, STAGE7 R4). */
+  lessonPrep: (url: string) => request('GET', url, LessonPrepSchema),
   /** The course a lesson plays in; a teacher's own lesson has one made for it (ADR-019). */
   lessonCourse: (id: string) =>
     request('GET', `/api/lessons/${encodeURIComponent(id)}/course`, CourseSchema),

@@ -10,6 +10,7 @@ import {
   type Course,
   type GameLevel,
   type Lesson,
+  type LessonPrep,
   type LessonGroup,
   type Screen,
   type ScreenKind,
@@ -18,6 +19,7 @@ import {
 import { find, findAll, getAttr, hasClass, removeNode, textContent } from './dom.js';
 import { collectImageSources, linkImages, takeImageDefs, type ImageDef } from './images.js';
 import { MediaStore } from './media.js';
+import { parsePrep } from './prep.js';
 import { hasActiveContent, isSafeCss, sanitizeTree } from './sanitize.js';
 import { scopeCss } from './scope-css.js';
 import { readKidsFile, readTeacherFile, type RawApp, type RawScreen } from './sources.js';
@@ -117,11 +119,13 @@ export async function importCourse(options: ImportOptions): Promise<ImportReport
   // 2. Build lessons and scenarios.
   const lessons: Lesson[] = [];
   const scenarios = new Map<string, string>();
+  const preps = new Map<string, LessonPrep>();
   for (const p of prepared) {
     const stages = parseTimeline(p.scenario);
     linkImages(p.scenario, p.scenarioImages, media);
     sanitizeTree(p.scenario);
     scenarios.set(p.app.id, serialize(p.scenario));
+    preps.set(p.app.id, parsePrep(p.scenario));
 
     const stageKeys = fillMissingStages(p.screens.map(rawStage));
     const urls: string[] = [];
@@ -167,6 +171,7 @@ export async function importCourse(options: ImportOptions): Promise<ImportReport
         stages,
         screens,
         teacherScenario: courseUrl(courseId, `scenarios/${p.app.id}.html`),
+        teacherPrep: courseUrl(courseId, `scenarios/${p.app.id}.json`),
         media: [...new Set(urls)],
       }),
     );
@@ -202,6 +207,7 @@ export async function importCourse(options: ImportOptions): Promise<ImportReport
   files.set('lesson.css', scopeCss(kids.css, LESSON_ROOT_CLASS));
   for (const lesson of lessons) files.set(`lessons/${lesson.id}.json`, json(lesson));
   for (const [id, html] of scenarios) files.set(`scenarios/${id}.html`, html);
+  for (const [id, prep] of preps) files.set(`scenarios/${id}.json`, json(prep));
   for (const file of media.files()) files.set(`media/${file.name}`, file.bytes);
 
   const report = buildReport(courseId, lessons, media, files);

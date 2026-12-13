@@ -71,14 +71,23 @@
       <div class="next" data-next={info.next.lessonId}>
         <span>{t('programs.next', { quarter: info.next.quarter })}</span>
         <b>{info.next.title}</b>
-        <Button
-          size="sm"
-          disabled={busyId === info.next.lessonId}
-          onclick={() => info?.next && onStart(info.next.lessonId)}
-        >
-          <Icon name="play" size={16} />
-          {t('teacher.lesson.start')}
-        </Button>
+        <div class="go">
+          <Button
+            size="sm"
+            disabled={busyId === info.next.lessonId}
+            onclick={() => info?.next && onStart(info.next.lessonId)}
+          >
+            <Icon name="play" size={16} />
+            {t('teacher.lesson.start')}
+          </Button>
+          <Button
+            size="sm"
+            variant="secondary"
+            href={`/teacher/lesson/${info.next.lessonId}/prep?class=${classId}`}
+          >
+            {t('dash.prepare')}
+          </Button>
+        </div>
       </div>
     {:else}
       <p class="muted small">{t('programs.allDone')}</p>
@@ -132,6 +141,12 @@
   .next span {
     font-size: var(--text-sm);
     color: var(--c-muted);
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
   }
   .actions {
     display: flex;

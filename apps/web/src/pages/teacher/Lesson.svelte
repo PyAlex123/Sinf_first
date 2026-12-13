@@ -34,9 +34,9 @@
         : `${t('teacher.lesson.number', { num: bundle.lesson.num })}. ${bundle.lesson.title}`
       : ''}
   >
-    {#if bundle?.lesson.teacherScenario}
-      <a class="scenario" href={bundle.lesson.teacherScenario} target="_blank" rel="noopener">
-        {t('teacher.lesson.scenario')} ↗
+    {#if bundle}
+      <a class="scenario" href={`/teacher/lesson/${lessonId}/prep`} data-prep-link>
+        {t('dash.prepare')}
       </a>
     {/if}
   </Header>

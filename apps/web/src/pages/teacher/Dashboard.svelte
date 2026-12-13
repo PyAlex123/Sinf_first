@@ -242,7 +242,7 @@
                     <Button
                       variant="on-dark"
                       size="lg"
-                      href={`/teacher/lesson/${cls.next.lessonId}`}
+                      href={`/teacher/lesson/${cls.next.lessonId}/prep?class=${cls.id}`}
                     >
                       {t('dash.prepare')}
                     </Button>
