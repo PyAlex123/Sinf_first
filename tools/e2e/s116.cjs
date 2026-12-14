@@ -93,7 +93,7 @@ const LIVE = ['Алиев', 'Каримова'];
 
   /** The link the projector's QR holds: the lesson code from the teacher's header. */
   async function joinLink() {
-    const code = (await teacher.locator('.joincode b').innerText()).trim();
+    const code = (await teacher.locator('[data-class-panel] .code b').innerText()).trim();
     const shown = await projector
       .waitForFunction((c) => document.body.innerText.includes(c), code, { timeout: 5000 })
       .then(() => true)
