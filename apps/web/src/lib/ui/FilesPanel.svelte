@@ -22,6 +22,7 @@
   import Button from './Button.svelte';
   import EmptyState from './EmptyState.svelte';
   import Notice from './Notice.svelte';
+  import { dialogs } from './dialogs.svelte.js';
 
   /**
    * "Мои работы" (H12): the files of one child, for the child (lesson or home) or their teacher.
@@ -88,7 +89,12 @@
   }
 
   async function remove(file: StudentFile): Promise<void> {
-    if (!confirm(t('files.confirmDelete', { name: file.name }))) return;
+    const sure = await dialogs.confirm({
+      title: t('files.confirmDelete', { name: file.name }),
+      confirm: t('files.delete'),
+      danger: true,
+    });
+    if (!sure) return;
     busy = true;
     try {
       folder = await deleteFile(access, file);
@@ -282,7 +288,7 @@
     max-height: 70vh;
     border: 1px solid var(--c-line);
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--c-surface);
   }
   .preview figcaption {
     display: flex;

@@ -91,7 +91,7 @@
   }
 </script>
 
-<section class="practice" class:closed={!open} aria-label={t('lessonPractice.title')}>
+<section class="practice" aria-label={t('lessonPractice.title')}>
   <header>
     <button type="button" class="toggle" aria-expanded={open} onclick={() => (open = !open)}>
       <b>{t('lessonPractice.title')}</b>
@@ -159,20 +159,11 @@
 
 <style>
   .practice {
-    position: fixed;
-    top: var(--space-3);
-    right: var(--space-3);
-    z-index: 30;
-    width: min(360px, calc(100vw - 2 * var(--space-3)));
-    max-height: calc(100vh - 220px);
-    overflow: auto;
-    padding: var(--space-3);
-    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
     background: var(--c-surface);
-    box-shadow: var(--shadow-lg);
-  }
-  .practice.closed {
-    width: auto;
+    box-shadow: var(--shadow-card);
   }
   .toggle {
     display: flex;
@@ -180,18 +171,21 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    min-height: var(--control);
     padding: 0;
     border: 0;
     background: none;
     font: inherit;
+    font-size: var(--text-lg);
     color: var(--c-dark);
     text-align: left;
+    cursor: pointer;
   }
   .score {
-    padding: 2px var(--space-2);
+    padding: 2px var(--space-3);
     border-radius: var(--radius-pill);
-    background: var(--c-teal);
-    color: #fff;
+    background: var(--c-accent);
+    color: var(--c-on-accent);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -209,17 +203,20 @@
   .ghost {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    min-height: var(--control);
-    padding: 0 var(--space-3);
-    border-radius: var(--radius-pill);
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-lg);
+    font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
   .main {
     border: 0;
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
+    box-shadow: var(--depth-accent);
   }
   .main.busy {
     opacity: 0.7;
@@ -231,6 +228,7 @@
     border: 1px solid var(--c-field-line);
     background: var(--c-surface);
     color: var(--c-dark);
+    box-shadow: var(--depth-plain);
   }
   .hint,
   .warn,

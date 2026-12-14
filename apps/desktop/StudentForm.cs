@@ -620,6 +620,16 @@ internal sealed class StudentForm : Form
                 case "pip":
                     SetPip(root.TryGetProperty("on", out var po) && po.ValueKind == JsonValueKind.True);
                     break;
+                case "exit":
+                    // "Выход (пароль учителя)" of the page's waiting screen (STAGE7 R6): the same
+                    // password as the key combination; the page itself frees nothing. Under the
+                    // teacher's "Attention!" only the combination opens the dialog.
+                    if (!lockedByTeacher)
+                    {
+                        AskPassword();
+                    }
+
+                    break;
             }
         }
         catch (JsonException)

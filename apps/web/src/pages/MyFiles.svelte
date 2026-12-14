@@ -5,9 +5,13 @@
   import { home } from '../lib/files.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import type { PageProps } from '../lib/router.svelte.js';
+  import Avatar from '../lib/ui/Avatar.svelte';
+  import Brand from '../lib/ui/Brand.svelte';
   import Button from '../lib/ui/Button.svelte';
+  import CodePad from '../lib/ui/CodePad.svelte';
   import FilesPanel from '../lib/ui/FilesPanel.svelte';
   import LangSwitch from '../lib/ui/LangSwitch.svelte';
+  import NamePicker from '../lib/ui/NamePicker.svelte';
   import Notice from '../lib/ui/Notice.svelte';
 
   /**
@@ -31,6 +35,8 @@
   let busy = $state(false);
 
   const chosen = $derived(lookup?.students.find((s) => s.id === studentId) ?? null);
+  /** Three steps, as in a browser lesson (ADR-027): the class code, one's name, one's own code. */
+  const stepNumber = $derived(step === 'class' ? 1 : step === 'name' ? 2 : step === 'code' ? 3 : 0);
 
   onMount(() => {
     void (async () => {
@@ -99,6 +105,13 @@
     }
   }
 
+  function pick(s: { id: string }): void {
+    studentId = s.id;
+    entered = [];
+    error = null;
+    step = 'code';
+  }
+
   async function logout(): Promise<void> {
     await home.logout();
     me = null;
@@ -109,78 +122,78 @@
 </script>
 
 <main class="my">
-  <div class="top">
-    <a class="home" href="/">{t('app.name')}</a>
+  <header class="top">
+    <Brand href="/" class="home" />
     <LangSwitch />
-  </div>
+  </header>
+
+  {#if stepNumber > 0}
+    <p class="kicker">
+      {[
+        t('join.step', { n: stepNumber, total: 3 }),
+        ...(lookup && step !== 'class' ? [t('join.inClass', { name: lookup.class.name })] : []),
+      ].join(' · ')}
+    </p>
+  {/if}
 
   {#if step === 'checking'}
     <p class="muted" aria-busy="true">{t('common.loading')}</p>
   {:else if step === 'files' && me}
-    <div class="head">
-      <div>
+    <section class="head">
+      <Avatar name={me.student.name} size={56} tone="sun" />
+      <div class="who">
         <h1>{t('my.title')}</h1>
         <p class="muted">{me.student.name} · {me.student.className}</p>
       </div>
-      <Button variant="secondary" size="sm" onclick={logout}>{t('my.logout')}</Button>
-    </div>
+      <Button variant="secondary" onclick={logout}>{t('my.logout')}</Button>
+    </section>
     <FilesPanel access={{ kind: 'home' }} />
   {:else if step === 'class'}
-    <h1>{t('my.title')}</h1>
-    <p class="muted">{t('my.classCode.hint')}</p>
-    <form
-      class="codeform"
-      onsubmit={(e) => {
-        e.preventDefault();
-        void findClass();
-      }}
-    >
-      <input
-        class="code"
-        inputmode="numeric"
-        autocomplete="off"
-        maxlength="6"
-        placeholder="123456"
-        aria-label={t('my.classCode')}
-        bind:value={classCode}
-        oninput={() => (classCode = classCode.replace(/\D/g, '').slice(0, 6))}
-      />
-      <Button type="submit" size="lg" disabled={classCode.length !== 6 || busy}>
-        {t('join.code.enter')}
-      </Button>
-    </form>
+    <section class="card">
+      <h1>{t('my.title')}</h1>
+      <p class="muted">{t('my.classCode.hint')}</p>
+      <form
+        class="codeform"
+        onsubmit={(e) => {
+          e.preventDefault();
+          void findClass();
+        }}
+      >
+        <input
+          class="code"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="6"
+          placeholder="123456"
+          aria-label={t('my.classCode')}
+          bind:value={classCode}
+          oninput={() => (classCode = classCode.replace(/\D/g, '').slice(0, 6))}
+        />
+        <Button type="submit" size="xl" block disabled={classCode.length !== 6 || busy}>
+          {t('join.code.enter')}
+        </Button>
+      </form>
+    </section>
   {:else if step === 'name' && lookup}
     <h1>{t('join.pickName')}</h1>
-    <p class="muted">{lookup.class.name}</p>
-    <div class="names">
-      {#each lookup.students as s (s.id)}
-        <button
-          type="button"
-          onclick={() => {
-            studentId = s.id;
-            entered = [];
-            error = null;
-            step = 'code';
-          }}>{s.lastName} {s.firstName}</button
-        >
-      {/each}
-    </div>
+    <NamePicker students={lookup.students} onpick={pick} hint={t('join.notListed')} />
   {:else if step === 'code' && chosen}
-    <h1>{t('join.hello', { name: chosen.firstName })}</h1>
-    <p class="muted">{t('join.code.digits')}</p>
-    <div class="slots">
-      {#each Array.from({ length: CODE_LENGTH }) as _, i (i)}
-        <div class="slot" class:filled={!!entered[i]}>
-          {#if entered[i]}<b>•</b>{/if}
-        </div>
-      {/each}
-    </div>
-    <div class="digits">
-      {#each DIGITS as d (d)}
-        <button type="button" class="digit" disabled={busy} onclick={() => press(d)}>{d}</button>
-      {/each}
-    </div>
-    <Button variant="ghost" onclick={() => (step = 'name')}>{t('join.notMe')}</Button>
+    <section class="card">
+      <Avatar name={`${chosen.firstName} ${chosen.lastName}`} size={72} tone="sun" />
+      <h1>{t('join.hello', { name: chosen.firstName })}</h1>
+      <p class="muted">{t('join.code.digits')}</p>
+      <CodePad
+        kind="digits"
+        choices={DIGITS}
+        {entered}
+        length={CODE_LENGTH}
+        {busy}
+        mask
+        onpress={(d: string) => void press(d)}
+        onclear={() => (entered = [])}
+      />
+      <Button variant="ghost" size="lg" onclick={() => (step = 'name')}>{t('join.notMe')}</Button>
+    </section>
   {/if}
 
   {#if error}
@@ -191,9 +204,9 @@
 <style>
   .my {
     min-height: 100vh;
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
-    padding: var(--space-4);
+    padding: var(--space-3) var(--space-4) var(--space-6);
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
@@ -202,72 +215,75 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-  .home {
-    font-weight: 800;
-    color: var(--c-dark);
-    text-decoration: none;
-  }
-  .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
     gap: var(--space-3);
+  }
+  .kicker {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: var(--text-sm);
+    font-weight: 700;
   }
   h1 {
     margin: 0;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+  .muted {
+    margin: 0;
+    color: var(--c-muted);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+  }
+  .who {
+    flex: 1;
+    min-width: 0;
   }
   .codeform {
     display: flex;
+    flex-direction: column;
     gap: var(--space-3);
-    flex-wrap: wrap;
+    width: min(100%, 360px);
   }
   .code {
-    font-size: var(--text-xl);
+    width: 100%;
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
     letter-spacing: 0.2em;
-    width: 9ch;
-    padding: var(--space-2) var(--space-3);
-    border: 2px solid var(--c-field-line);
-    border-radius: var(--radius);
-  }
-  .names {
-    display: grid;
-    gap: var(--space-2);
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-  .names button,
-  .digit {
     padding: var(--space-3);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-lg);
-    background: var(--c-surface);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .slots {
-    display: flex;
-    gap: var(--space-2);
-  }
-  .slot {
-    width: 48px;
-    height: 56px;
     border: 2px solid var(--c-field-line);
-    border-radius: var(--radius);
-    display: grid;
-    place-items: center;
-    font-size: var(--text-xl);
+    border-radius: var(--radius-lg);
+    color: var(--c-dark);
+    background: var(--c-surface);
   }
-  .slot.filled {
-    border-color: var(--c-dark);
+  .code:focus {
+    border-color: var(--c-accent);
   }
-  .digits {
-    display: grid;
-    grid-template-columns: repeat(5, 64px);
-    gap: var(--space-2);
-  }
-  .digit {
-    font-size: var(--text-xl);
-    height: 64px;
+  @media (max-width: 560px) {
+    .card {
+      padding: var(--space-5) var(--space-3);
+    }
+    .head {
+      flex-wrap: wrap;
+    }
   }
 </style>

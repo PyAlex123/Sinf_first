@@ -3,7 +3,16 @@
    * A person's initials in a circle (ADR-027). No photos — we keep no faces of children
    * (CLAUDE.md §3.4) — and the initials are hidden from screen readers, which read the name beside.
    */
-  let { name, size = 36 }: { name: string; size?: number } = $props();
+  let {
+    name,
+    size = 36,
+    tone = 'mint',
+  }: {
+    name: string;
+    size?: number;
+    /** `sun` — the child greeted on the way in (ADR-027); `mint` everywhere else. */
+    tone?: 'mint' | 'sun';
+  } = $props();
 
   const initials = $derived(
     name
@@ -15,7 +24,7 @@
   );
 </script>
 
-<span class="avatar" style:--size="{size}px" aria-hidden="true">{initials}</span>
+<span class="avatar {tone}" style:--size="{size}px" aria-hidden="true">{initials}</span>
 
 <style>
   .avatar {
@@ -30,5 +39,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .sun {
+    background: var(--c-sun);
+    color: var(--c-on-sun);
+    box-shadow: inset 0 calc(var(--size) * -0.05) 0 var(--c-sun-strong);
   }
 </style>

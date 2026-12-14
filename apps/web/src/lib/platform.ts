@@ -92,7 +92,12 @@ export type HostCommand =
    * "Мой экран в окне" while a program is open (H14): the lesson window becomes a small picture in
    * a corner, over the program; off brings it back to full screen.
    */
-  | { type: 'pip'; on: boolean };
+  | { type: 'pip'; on: boolean }
+  /**
+   * "Выход (пароль учителя)" on the waiting screen (CLAUDE.md §8): the app asks for the room's
+   * password, the same as for the administrator's key combination. The page itself frees nothing.
+   */
+  | { type: 'exit' };
 
 /** What the classroom app tells the page. */
 export type HostEvent =

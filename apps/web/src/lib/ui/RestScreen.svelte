@@ -9,15 +9,14 @@
     <svg viewBox="0 0 240 120">
       <path
         d="M20 60 Q60 20 100 60 Q60 100 20 60 Z M140 60 Q180 20 220 60 Q180 100 140 60 Z"
-        fill="#fff"
-        stroke="#13233a"
+        class="lid"
         stroke-width="6"
         stroke-linejoin="round"
       />
       <path
         d="M20 60 Q60 78 100 60 M140 60 Q180 78 220 60"
+        class="lash"
         fill="none"
-        stroke="#13233a"
         stroke-width="8"
         stroke-linecap="round"
       />
@@ -32,8 +31,8 @@
     position: absolute;
     inset: 0;
     z-index: 50;
-    background: #ede3ff;
-    color: #3a1d6e;
+    background: var(--c-rest-soft);
+    color: var(--c-rest);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -42,13 +41,20 @@
     padding: var(--space-5);
     text-align: center;
   }
+  .lid {
+    fill: var(--c-surface);
+    stroke: var(--c-rest);
+  }
+  .lash {
+    stroke: var(--c-rest);
+  }
   .eyes svg {
     width: min(50vw, 320px);
     height: auto;
   }
   h1 {
     font-size: clamp(32px, 6vw, 64px);
-    color: #3a1d6e;
+    color: var(--c-rest);
     margin: 0;
   }
   p {

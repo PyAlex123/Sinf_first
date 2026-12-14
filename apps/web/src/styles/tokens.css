@@ -79,6 +79,13 @@
   /* The rest between practice halves: "eyes off the screens" is neither a warning nor an action. */
   --c-rest: #6a32b0;
   --c-rest-soft: #ede3ff;
+  /* The four answers of the live quiz: a child calls them by colour, the same on the projector
+     and in the hand (S1.12). White text on each, 3:1 at least — the letters are big. */
+  --c-quiz-1: #d64545;
+  --c-quiz-2: #2f6fd0;
+  --c-quiz-3: #c98306;
+  --c-quiz-4: #2e8b57;
+  --c-on-quiz: #ffffff;
   /* The quiz podium: gold, silver, bronze. */
   --c-medal-1: #f2c14e;
   --c-medal-2: #d7dde5;

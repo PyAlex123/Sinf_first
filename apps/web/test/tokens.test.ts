@@ -67,6 +67,7 @@ const TEXT: [string, string][] = [
   ['--c-warn', '--c-warn-soft'],
   ['--c-info', '--c-info-soft'],
   ['--c-star-ink', '--c-surface'],
+  ['--c-rest', '--c-rest-soft'],
 ];
 
 const EDGES: [string, string][] = [
@@ -76,12 +77,24 @@ const EDGES: [string, string][] = [
   ['--c-forest-line', '--c-forest'],
 ];
 
+/** Big text only (WCAG AA large: 3:1) — the letters and words on the quiz answers. */
+const LARGE: [string, string][] = [
+  ['--c-on-quiz', '--c-quiz-1'],
+  ['--c-on-quiz', '--c-quiz-2'],
+  ['--c-on-quiz', '--c-quiz-3'],
+  ['--c-on-quiz', '--c-quiz-4'],
+];
+
 describe('colour tokens', () => {
   it.each(TEXT)('text %s on %s is readable (4.5:1)', (fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each(EDGES)('edge %s on %s is visible (3:1)', (fg, bg) => {
+    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(3);
+  });
+
+  it.each(LARGE)('large text %s on %s is readable (3:1)', (fg, bg) => {
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(3);
   });
 });
