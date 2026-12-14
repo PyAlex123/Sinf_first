@@ -100,7 +100,8 @@
       }));
     return [...listed, ...others];
   });
-  const total = $derived(roster && roster.length > 0 ? roster.length : participants.length);
+  /** Everybody on the list: the class, and anyone in the lesson who is not on it (the demo's virtual ones). */
+  const total = $derived(rows.length);
 
   // ---------- what the children see
   const sees = $derived(
