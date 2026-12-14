@@ -696,9 +696,11 @@
     overflow: hidden;
   }
   /* A long slide of the author's (sized by the window) scrolls inside the card instead of being
-     cut off; its look stays the author's (ADR-010 §4). */
+     cut off; its look stays the author's (ADR-010 §4). "safe" keeps the top of a too-tall slide in
+     view: a row slide centres vertically with align-items, a column one with justify-content. */
   .lessoncard :global(.slide) {
     overflow-y: auto;
+    align-items: safe center;
     justify-content: safe center;
   }
   /* The practice's task (H16) beside the lesson, not on it. */

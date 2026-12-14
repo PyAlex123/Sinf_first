@@ -346,6 +346,52 @@ const TAP = 56;
   await kid.waitForSelector('text=Урок закончился', { timeout: 8000 });
   check('конец урока — карточка «Урок закончился»', true);
 
+  // ---------- the practice in a real program: the task beside the lesson, not on it
+  const { session: s2 } = await json('POST', '/api/sessions', {
+    classId: 'class-1a',
+    lessonId: 'proba-dokument',
+  });
+  const joined = await json('POST', '/api/join', {
+    sessionId: s2.id,
+    studentId: who('Алиев').id,
+    code: who('Алиев').code,
+  });
+  const doer = await (
+    await browser.newContext({ viewport: { width: 1366, height: 768 } })
+  ).newPage();
+  watch(doer, 'практика');
+  await doer.goto(`${BASE}/health`);
+  await doer.evaluate(
+    ([id, tk]) => sessionStorage.setItem(`sinf.participant.${id}`, tk),
+    [s2.id, joined.token],
+  );
+  await doer.goto(`${BASE}/s/${s2.id}`);
+  await doer.locator('button:has-text("Начать")').click();
+  await doer.waitForSelector('[data-student-bar]');
+  await driver.evaluate((id) => {
+    window.__ws2 = new WebSocket(`ws://${location.host}/ws?session=${id}&role=teacher`);
+    return new Promise((r) => (window.__ws2.onopen = r));
+  }, s2.id);
+  await driver.evaluate(() =>
+    window.__ws2.send(JSON.stringify({ v: 1, type: 'teacher.stage.set', index: 2 })),
+  );
+  await doer.waitForSelector('section.practice', { timeout: 8000 });
+  await wait(500);
+  const lessonBox = await box(doer, '.lessoncard');
+  const taskBox = await box(doer, 'section.practice');
+  check(
+    'практика: карточка задания рядом с уроком, не на нём',
+    taskBox.x >= lessonBox.x + lessonBox.width - 1,
+    `урок до ${Math.round(lessonBox.x + lessonBox.width)}, задание с ${Math.round(taskBox.x)}`,
+  );
+  const slideTop = await doer.evaluate(() => {
+    const slide = document.querySelector('.lessoncard .slide');
+    const first = slide?.firstElementChild?.getBoundingClientRect();
+    return first ? Math.round(first.top - slide.getBoundingClientRect().top) : null;
+  });
+  check('практика: верх длинного слайда виден', slideTop !== null && slideTop >= 0, `${slideTop}`);
+  await doer.screenshot({ path: `${S}/r6-practice.png` });
+
   // ---------- "Мои работы" at home, on a phone
   const me = await json('GET', '/api/me');
   let cls = me.classes.find((c) => c.name === '5Д');
