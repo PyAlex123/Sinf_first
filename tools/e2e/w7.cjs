@@ -75,7 +75,8 @@ const check = (name, pass, extra = '') => {
   // ---------- after the lesson, the next one
   await page.locator('[data-next="g10"] button:has-text("Начать")').click();
   await page.waitForURL(/\/teacher\/session\//);
-  await page.locator('button:has-text("Завершить урок")').click();
+  await page.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await page.locator('dialog[open] button:has-text("Завершить урок")').click();
   await page.waitForTimeout(500);
   await page.goto(`${BASE}/teacher/class/class-1a/program`);
   await page.waitForSelector('[data-next="g11"]');

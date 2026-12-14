@@ -12,6 +12,7 @@
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
+  import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
 
   /**
@@ -146,12 +147,9 @@
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
-  /** "на экран" in the scenario: the children's screen of that step (`data-open` is its index). */
-  function openScreen(event: MouseEvent): void {
-    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-open]');
-    if (!button || !lesson) return;
-    const n = Number(button.dataset['open']);
-    if (!Number.isInteger(n) || n < 0 || n >= lesson.screens.length) return;
+  /** "на экран" in the scenario: the children's screen of that step. */
+  function openScreen(n: number): void {
+    if (!lesson || n >= lesson.screens.length) return;
     screen = n;
     go('screens');
   }
@@ -258,7 +256,7 @@
             {#if prep?.goal || (prep && prep.words.length > 0)}
               <section class="box">
                 <h3>{t('prep.goal')}</h3>
-                <div class="scn">{@html prep.goal}</div>
+                <ScenarioHtml html={prep.goal} />
                 {#if prep.words.length > 0}
                   <p class="words">
                     {#each prep.words as w (w)}<span>{w}</span>{/each}
@@ -296,9 +294,7 @@
               <a href={`#prep-stage-${s.n}`}>{s.n}. {s.title}</a>
             {/each}
           </nav>
-          <!-- svelte-ignore a11y_click_events_have_key_events -->
-          <!-- svelte-ignore a11y_no_static_element_interactions -->
-          <div class="stagelist" onclick={openScreen}>
+          <div class="stagelist">
             {#each stages as s (s.n)}
               <section class="stage" id={`prep-stage-${s.n}`} data-stage={s.n}>
                 <header>
@@ -307,7 +303,7 @@
                   <span class="mins">{t('dash.minutes', { count: s.minutes })} · {s.range}</span>
                   {#if s.place}<span class="place {s.place}">{placeLabel(s.place)}</span>{/if}
                 </header>
-                {#if s.html}<div class="scn">{@html s.html}</div>{/if}
+                {#if s.html}<ScenarioHtml html={s.html} onOpen={openScreen} />{/if}
               </section>
             {/each}
           </div>
@@ -352,17 +348,13 @@
             {#if prep.grading}
               <section class="block">
                 <h3>{t('prep.grading')}</h3>
-                <div class="scn">
-                  {@html prep.grading}
-                </div>
+                <ScenarioHtml html={prep.grading} />
               </section>
             {/if}
             {#if prep.mistakes}
               <section class="block" data-mistakes>
                 <h3>{t('prep.mistakes')}</h3>
-                <div class="scn">
-                  {@html prep.mistakes}
-                </div>
+                <ScenarioHtml html={prep.mistakes} />
               </section>
             {/if}
           {:else}
@@ -756,140 +748,6 @@
   .count {
     color: var(--c-muted);
     font-weight: 600;
-  }
-
-  /* The author's scenario: lines to say, what the children do, figures, steps, tables. */
-  .scn {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    line-height: var(--leading-normal);
-  }
-  .scn :global(p),
-  .scn :global(h4),
-  .scn :global(ol),
-  .scn :global(ul),
-  .scn :global(figure) {
-    margin: 0;
-  }
-  .scn :global(h4) {
-    margin-top: var(--space-2);
-    font-size: var(--text-md);
-    color: var(--c-dark);
-  }
-  .scn :global(.say) {
-    margin: 0;
-    padding: var(--space-3) var(--space-4);
-    border-left: 4px solid var(--c-accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    background: var(--c-accent-softer);
-  }
-  .scn :global(.say > span),
-  .scn :global(.kids > span) {
-    display: block;
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--c-accent-ink);
-  }
-  .scn :global(.say i) {
-    font-style: normal;
-    font-size: var(--text-lg);
-    color: var(--c-dark);
-  }
-  .scn :global(.kids) {
-    padding: var(--space-2) var(--space-4);
-    border-left: 4px solid var(--c-sun);
-    background: var(--c-sun-softer);
-  }
-  .scn :global(.kids > span) {
-    color: var(--c-sun-ink);
-  }
-  .scn :global(.note) {
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius);
-    background: var(--c-bg);
-    color: var(--c-muted);
-    font-size: var(--text-sm);
-  }
-  .scn :global(.fig) {
-    max-width: 640px;
-  }
-  .scn :global(.fig-box svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
-  }
-  .scn :global(figcaption) {
-    margin-top: 4px;
-    font-size: var(--text-sm);
-    color: var(--c-muted);
-  }
-  .scn :global(.stepcard) {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius);
-  }
-  .scn :global(.sc-head) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .scn :global(.sc-head h4) {
-    margin: 0;
-  }
-  .scn :global(.sc-n) {
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--c-line-soft);
-    font-weight: 700;
-  }
-  .scn :global(.stars) {
-    color: var(--c-star-ink);
-  }
-  .scn :global([data-open]) {
-    margin-left: auto;
-    min-height: var(--control-sm);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--c-surface);
-    color: var(--c-accent-ink);
-    font: inherit;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .scn :global([data-open]:hover) {
-    border-color: var(--c-accent);
-  }
-  .scn :global(ol),
-  .scn :global(ul) {
-    padding-left: var(--space-5);
-  }
-  .scn :global(.tbl) {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .scn :global(.tbl th),
-  .scn :global(.tbl td) {
-    padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--c-line-soft);
-    text-align: left;
-    vertical-align: top;
-  }
-  .scn :global(.tbl th) {
-    font-size: var(--text-sm);
-    color: var(--c-muted);
   }
 
   @media (max-width: 900px) {

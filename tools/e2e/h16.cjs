@@ -71,7 +71,7 @@ const check = (name, pass, extra = '') => {
   });
 
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
-  await teacher.waitForSelector('button:has-text("Пропустить")');
+  await teacher.waitForSelector('[data-stage-skip]');
 
   const kidCtx = await browser.newContext({
     viewport: { width: 1366, height: 768 },
@@ -90,9 +90,9 @@ const check = (name, pass, extra = '') => {
   check('до практики карточки практики нет', (await kid.locator('section.practice').count()) === 0);
 
   // Greeting → task → practice.
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await teacher.waitForTimeout(300);
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await kid.waitForSelector('section.practice', { timeout: 8000 });
   check('на практике у ученика карточка с заданием', true);
   check(
@@ -150,7 +150,7 @@ const check = (name, pass, extra = '') => {
   );
 
   // Leaving the practice hands the work in; a change afterwards does not count.
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await kid.waitForSelector('section.practice', { state: 'detached', timeout: 8000 });
   check('после практики карточка исчезает', true);
   await teacher.waitForTimeout(31_000);
@@ -179,7 +179,8 @@ const check = (name, pass, extra = '') => {
   check('после сдачи ребёнок ещё может сохранять', late === 200);
 
   // The lesson ends; the results.
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForTimeout(500);
   await teacher.goto(`${BASE}/teacher/session/${sessionId}/results`);
   await teacher.waitForSelector('section[aria-label="Работы практики"]', { timeout: 8000 });

@@ -31,6 +31,7 @@ const HOW_MANY = 5;
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**', { timeout: 15000 });
+  await teacher.click('[data-view=screens]');
   await teacher.waitForTimeout(600);
   const code = (await teacher.locator('text=/Код урока: ?[0-9]{4}/').first().innerText()).match(
     /[0-9]{4}/,
@@ -89,7 +90,7 @@ const HOW_MANY = 5;
 
   // --- учитель доводит урок до рефлексии: викторина должна стартовать сама
   for (let i = 0; i < 4; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(1000);
@@ -121,6 +122,8 @@ const HOW_MANY = 5;
   await students[0].page.screenshot({ path: `${S}/24-quiz-student.png` });
 
   // --- очки: быстрый обошёл медленного, мимо — ноль
+  // While the quiz runs the lesson view shows the question; the scores are on the tiles.
+  await teacher.click('[data-view=screens]');
   const scoreOf = async (name) => {
     const tile = teacher.locator('.tile', { hasText: name.split(' ')[0] }).first();
     const text = (await tile.innerText()).replace(/\s+/g, ' ');

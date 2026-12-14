@@ -94,7 +94,7 @@
     height: 100%;
     display: grid;
     place-items: center;
-    background: #111;
+    background: var(--c-screen);
     overflow: hidden;
   }
   .pic {
@@ -113,9 +113,9 @@
     width: 14px;
     height: 14px;
     margin: -2px 0 0 -2px;
-    border-left: 3px solid #fff;
-    border-top: 3px solid #fff;
-    box-shadow: -1px -1px 0 #000;
+    border-left: 3px solid var(--c-on-screen);
+    border-top: 3px solid var(--c-on-screen);
+    box-shadow: -1px -1px 0 var(--c-screen);
     transform: rotate(-12deg);
     pointer-events: none;
   }

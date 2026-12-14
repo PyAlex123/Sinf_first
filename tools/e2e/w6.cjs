@@ -47,6 +47,7 @@ const check = (name, pass, extra = '') => {
     return { sessionId: session.id, kids };
   });
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
+  await teacher.click('[data-tool=message]');
   await teacher.waitForSelector('.msgbox');
 
   const pages = [];
@@ -88,6 +89,7 @@ const check = (name, pass, extra = '') => {
   }
 
   // ---------- to one child only
+  await teacher.click('[data-view=screens]');
   await teacher.locator('button.pick:has-text("Каримова")').first().click();
   await teacher.fill('textarea[data-field=message]', 'Мадина, подойди ко мне');
   await teacher.locator('.msgbox button:has-text("Выбранным")').click();
@@ -101,8 +103,9 @@ const check = (name, pass, extra = '') => {
 
   // ---------- free mode: open this screen for everybody
   await teacher.locator('button:has-text("Свободно")').click();
+  await teacher.click('[data-view=lesson]');
   // The lesson's first stage has a few screens: the teacher steps to the next one.
-  await teacher.locator('button[aria-label="Дальше"]').first().click();
+  await teacher.locator('[data-slide=next]').click();
   await teacher.waitForTimeout(300);
   const teacherAt = Number((await teacher.locator('.pos').innerText()).match(/\d+/)?.[0]);
   await teacher.locator('button:has-text("Открыть этот экран у всех")').click();

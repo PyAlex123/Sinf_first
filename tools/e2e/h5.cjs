@@ -85,6 +85,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc.waitForSelector('.names button', { timeout: 6000 });
   await pc.locator('.names button', { hasText: 'Алиев' }).click();
   const room = await pc.evaluate(async () => (await fetch('/api/join/room?pc=x')).json());
@@ -124,18 +125,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // Leaving the practice photographs it again; then the results show the picture.
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await wait(250);
   }
   await wait(5600);
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await wait(1200);
   const all = await pc.evaluate(() =>
     window.__toHost.filter((m) => m.type === 'screenshot').map((m) => m.reason),
   );
   check('конец практики — снимок сам', all.includes('stage_end'), JSON.stringify(all));
 
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await teacher.waitForSelector('.gallery img', { timeout: 6000 });
   const loaded = await teacher

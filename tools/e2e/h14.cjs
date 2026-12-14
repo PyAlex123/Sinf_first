@@ -160,10 +160,10 @@ function source(url, headers) {
     students.push(p);
   }
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
-  await teacher.waitForSelector('.demobox');
+  await teacher.waitForSelector('[data-sees=mine]');
 
   // ---------- "Мой экран: весь экран"
-  await teacher.locator('button:has-text("Мой экран: весь экран")').click();
+  await teacher.click('[data-sees=mine]');
   await teacher.waitForSelector('text=Ученики видят ваш экран');
   check(
     'учитель включил «Мой экран», панель просит приложение снимать',
@@ -231,7 +231,8 @@ function source(url, headers) {
   );
 
   // ---------- "В окне"
-  await teacher.locator('button:has-text("Мой экран: в окне")').click();
+  await teacher.click('[data-sees=mine]');
+  await teacher.locator('[data-class-panel] button:has-text("В окне")').click();
   const host2 = await source(`${BASE.replace('http', 'ws')}/ws/demo?session=${sessionId}`, {
     'x-host-token': HOST_TOKEN,
   });
@@ -259,6 +260,7 @@ function source(url, headers) {
   host2.ws.close();
 
   // ---------- a child's screen to the class
+  await teacher.click('[data-view=screens]');
   await teacher.waitForSelector('.tile:has-text("ПК-05") .act[aria-label="Экран крупно"]', {
     timeout: 10000,
   });

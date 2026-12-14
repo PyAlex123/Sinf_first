@@ -47,6 +47,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc.waitForSelector('.names button', { timeout: 6000 });
   await pc.locator('.names button', { hasText: 'Алиев' }).click();
   const room = await pc.evaluate(async () => (await fetch('/api/join/room?pc=x')).json());
@@ -82,7 +83,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     JSON.stringify(await sent()),
   );
 
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await wait(600);
   check('после конца урока ввод разблокирован', (await sent()).at(-1) === false);
 

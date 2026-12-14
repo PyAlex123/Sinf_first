@@ -112,7 +112,7 @@ const check = (name, pass, extra = '') => {
     return { sessionId: session.id, token: joined.token };
   }, lessonId);
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
-  await teacher.waitForSelector('button:has-text("Пропустить")');
+  await teacher.waitForSelector('[data-stage-skip]');
   const kid = await (
     await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true })
   ).newPage();
@@ -126,7 +126,7 @@ const check = (name, pass, extra = '') => {
   await kid.waitForSelector('button:has-text("Начать")', { timeout: 8000 });
   await kid.locator('button:has-text("Начать")').first().click();
 
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await kid.waitForSelector('section.practice', { timeout: 8000 });
   const [dl] = await Promise.all([
     kid.waitForEvent('download'),
@@ -141,7 +141,7 @@ const check = (name, pass, extra = '') => {
   check('сданный файл проверен: «1 из 1» у ученика и учителя', true);
 
   // ---------- the quiz in the reflection
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   // The quiz starts by itself with its stage (S1.12); the button is only a fallback.
   await teacher
     .locator('button:has-text("Начать викторину")')

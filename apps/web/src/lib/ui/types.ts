@@ -58,6 +58,8 @@ export interface MenuItem {
   href?: string;
   /** The link is a file the browser saves (a ZIP of works), not a page. */
   download?: boolean;
+  /** The link opens in a new window (the projector). */
+  newTab?: boolean;
   onclick?: () => void;
   /** For what cannot be taken back: red, and below a line. */
   danger?: boolean;

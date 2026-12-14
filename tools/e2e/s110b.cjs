@@ -19,6 +19,7 @@ const check = (name, pass, extra = '') =>
   await teacher.goto(`${BASE}/teacher/lessons`);
   await teacher.click('.lcard button:has-text("Начать урок") >> nth=0');
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   const code = (await teacher.locator('text=/Код урока: ?\\d{4}/').first().innerText()).match(
     /[0-9]{4}/,
   )[0];

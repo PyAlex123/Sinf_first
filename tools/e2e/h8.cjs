@@ -92,6 +92,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   const sessionUrl = teacher.url();
   const pc12 = await computer('ПК-12');
   const pc5 = await computer('ПК-5');
@@ -177,7 +178,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ---------- the next lesson greets by the corrected seating
   await teacher.goto(sessionUrl);
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await pc12.waitForSelector('.waiting', { timeout: 10000 });
   await teacher.goto(`${BASE}/teacher/lessons`);
@@ -187,6 +189,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc12.waitForSelector('text=Привет, Мадина!', { timeout: 8000 });
   check('следующий урок: ПК-12 здоровается с Мадиной по исправленной рассадке', true);
 

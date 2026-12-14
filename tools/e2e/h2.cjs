@@ -84,7 +84,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('оба ученика вошли без кода урока', true);
 
   // ---------- the lesson ends: back to waiting
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await pc5.waitForSelector('.waiting', { timeout: 10000 });
   check(

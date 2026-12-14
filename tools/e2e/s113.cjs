@@ -45,6 +45,7 @@ const check = (name, pass, extra = '') => {
       .locator('button:has-text("Начать урок")')
       .click();
     await teacher.waitForURL('**/teacher/session/**', { timeout: 15000 });
+    await teacher.click('[data-view=screens]');
     await teacher.waitForTimeout(600);
     const code = (await teacher.locator('text=/Код урока: ?[0-9]{4}/').first().innerText()).match(
       /[0-9]{4}/,
@@ -103,7 +104,8 @@ const check = (name, pass, extra = '') => {
   }
 
   async function endLesson(sessionId) {
-    await teacher.locator('button:has-text("Завершить урок")').click();
+    await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+    await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
     await teacher.waitForURL(`**/teacher/session/${sessionId}/results`, { timeout: 10000 });
     await teacher.waitForSelector('table', { timeout: 10000 });
   }
@@ -141,7 +143,7 @@ const check = (name, pass, extra = '') => {
   await solve(kids[2], g10.sessionId, [[22, 3]]);
 
   for (let i = 0; i < 4; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await kids[0].page.waitForSelector('.opt', { timeout: 8000 });
@@ -185,7 +187,7 @@ const check = (name, pass, extra = '') => {
   for (let i = 0; i < 3; i++) kids2.push(await joinAs(i, k10.code));
   await teacher.waitForTimeout(500);
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(500);

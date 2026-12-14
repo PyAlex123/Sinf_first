@@ -100,6 +100,7 @@ const tiles = (page) =>
   await wait(800);
 
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
+  await teacher.click('[data-tool=apps]');
   await teacher.waitForSelector('.appsbox');
   const offered = await teacher.locator('.appsbox label').allInnerTexts();
   check(

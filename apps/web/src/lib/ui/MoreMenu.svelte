@@ -97,6 +97,8 @@
             class="item"
             class:danger={item.danger}
             href={item.href}
+            target={item.newTab ? '_blank' : undefined}
+            rel={item.newTab ? 'noopener' : undefined}
             download={item.download ? '' : undefined}
             onclick={() => run(item)}
           >

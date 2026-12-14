@@ -73,6 +73,17 @@
   --c-star: #e0940a;
   --c-star-ink: #9c6700;
 
+  /* A live screen broadcast: a black frame, as on any video, and the pointer drawn over it. */
+  --c-screen: #111111;
+  --c-on-screen: #ffffff;
+  /* The rest between practice halves: "eyes off the screens" is neither a warning nor an action. */
+  --c-rest: #6a32b0;
+  --c-rest-soft: #ede3ff;
+  /* The quiz podium: gold, silver, bronze. */
+  --c-medal-1: #f2c14e;
+  --c-medal-2: #d7dde5;
+  --c-medal-3: #e0a46b;
+
   /* Teal survives as the lesson-mode colour; nothing else uses it. */
   --c-teal: #186b5e;
   /* Club lessons beside the state programme (the author's "Кружок · Paint"). */

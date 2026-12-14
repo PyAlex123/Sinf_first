@@ -13,7 +13,15 @@
     title,
     children,
     width = 460,
-  }: { open?: boolean; title: string; children: Snippet; width?: number } = $props();
+    class: kind = '',
+  }: {
+    open?: boolean;
+    title: string;
+    children: Snippet;
+    width?: number;
+    /** A name for the window, for its own styles and for the scenarios (`zoom`). */
+    class?: string;
+  } = $props();
 
   let box = $state<HTMLDialogElement | null>(null);
 
@@ -26,7 +34,7 @@
 
 <dialog
   bind:this={box}
-  class="modal"
+  class="modal {kind}"
   style:--width="{width}px"
   aria-labelledby="modal-title"
   onclose={() => (open = false)}

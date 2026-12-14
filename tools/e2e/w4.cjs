@@ -118,6 +118,7 @@ const check = (name, pass, extra = '') => {
     return { sessionId: session.id, token: joined.token };
   }, lessonId);
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
+  await teacher.click('[data-view=screens]');
   await teacher.waitForSelector('[data-test]', { timeout: 8000 });
 
   const kid = await (
@@ -177,7 +178,8 @@ const check = (name, pass, extra = '') => {
     .catch(() => false);
   check('после перезагрузки ответ не дать второй раз', stays);
 
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForTimeout(500);
   await teacher.goto(`${BASE}/teacher/session/${sessionId}/results`);
   await teacher.waitForSelector('th:has-text("Тест")');

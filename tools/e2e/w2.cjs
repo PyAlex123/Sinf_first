@@ -148,7 +148,8 @@ function png(w, h) {
     (await page.locator('button:has-text("Сценарий")').count()) === 0,
   );
   await page.screenshot({ path: `${S}/w2-session.png` });
-  await page.locator('button:has-text("Завершить урок")').click();
+  await page.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await page.locator('dialog[open] button:has-text("Завершить урок")').click();
 
   check('ошибок в консоли нет', errors.length === 0, errors.join(' | '));
   await browser.close();

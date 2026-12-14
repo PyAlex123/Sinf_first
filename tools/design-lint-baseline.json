@@ -24,12 +24,6 @@
   "apps/web/src/lib/ui/RestScreen.svelte": {
     "colors": 6
   },
-  "apps/web/src/lib/ui/ScreenView.svelte": {
-    "colors": 4
-  },
-  "apps/web/src/lib/ui/StageTimer.svelte": {
-    "colors": 4
-  },
   "apps/web/src/pages/AdminLicense.svelte": {
     "dialogs": 1
   },
@@ -41,9 +35,6 @@
   },
   "apps/web/src/pages/landing/PanelMock.svelte": {
     "colors": 1
-  },
-  "apps/web/src/pages/Present.svelte": {
-    "colors": 5
   },
   "apps/web/src/pages/Student.svelte": {
     "colors": 13
@@ -90,10 +81,6 @@
     "dialogs": 2
   },
   "apps/web/src/pages/teacher/SchoolInvites.svelte": {
-    "dialogs": 1
-  },
-  "apps/web/src/pages/teacher/Session.svelte": {
-    "colors": 10,
     "dialogs": 1
   }
 }

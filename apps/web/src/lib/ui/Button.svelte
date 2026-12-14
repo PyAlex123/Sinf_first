@@ -24,6 +24,7 @@
     variant = 'primary',
     size = 'md',
     href,
+    target,
     download = false,
     disabled = false,
     block = false,
@@ -34,6 +35,8 @@
     variant?: Variant;
     size?: Size;
     href?: string;
+    /** `_blank`: the link opens in a new window (the projector); the router then leaves it alone. */
+    target?: string;
     /** The link is a file to save (the journal in Excel); the router then leaves it alone. */
     download?: boolean;
     disabled?: boolean;
@@ -48,6 +51,8 @@
     class="btn {variant} {size}"
     class:block
     {href}
+    {target}
+    rel={target === '_blank' ? 'noopener' : undefined}
     download={download ? '' : undefined}
     role="button">{@render children()}</a
   >

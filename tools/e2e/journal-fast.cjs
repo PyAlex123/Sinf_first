@@ -104,6 +104,7 @@ const cellText = (page, cell) =>
 
   // The message field: the arrows move the caret, not the class's slide.
   await page.goto(sessionUrl);
+  await page.click('[data-tool=message]');
   const field = page.locator('textarea[data-field=message]');
   await field.waitFor();
   const before = await page.locator('text=/Экран \\d+ из \\d+/').first().innerText();

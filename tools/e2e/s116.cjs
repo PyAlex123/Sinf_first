@@ -26,6 +26,11 @@ const LIVE = ['Алиев', 'Каримова'];
   teacher.on('console', (m) => m.type() === 'error' && errors.push(`учитель: ${m.text()}`));
   teacher.on('dialog', (d) => void d.accept());
   const button = (text) => teacher.locator(`button:has-text("${text}")`).first();
+  /** A rare action of the lesson lives behind "⋯" in the dark band (STAGE7 R5). */
+  const menu = async (text) => {
+    await teacher.click('[data-topbar] .more .trigger');
+    await teacher.locator(`[role=menu] [role=menuitem]:has-text("${text}")`).click();
+  };
 
   // ---------- чек-лист: вход и сброс демо
   await teacher.goto(`${BASE}/teacher/login`);
@@ -98,12 +103,13 @@ const LIVE = ['Алиев', 'Каримова'];
   }
 
   async function addVirtual(n) {
-    await teacher.locator('a:has-text("Виртуальные ученики")').click();
+    await menu('Виртуальные ученики');
     await teacher.waitForSelector('input[type=number]');
     await teacher.fill('input[type=number]', String(n));
     await button('Добавить в урок').click();
     await teacher.waitForSelector('text=Добавлено');
     await teacher.locator('a:has-text("К панели урока")').click();
+    await teacher.click('[data-view=screens]');
     await teacher.waitForSelector('.tiles');
   }
 
@@ -130,7 +136,7 @@ const LIVE = ['Алиев', 'Каримова'];
   check('класс из 20 за 20 секунд', (await teacher.locator('.tile').count()) === 20);
 
   // ---------- 2:00 презентация и «Внимание!»
-  await button('Презентация').click();
+  await teacher.click('[data-sees=slides]');
   const before = await kids[0].locator('body').innerText();
   const t0 = Date.now();
   await teacher.keyboard.press('ArrowRight');
@@ -145,11 +151,11 @@ const LIVE = ['Алиев', 'Каримова'];
 
   // ---------- 3:30 практика
   for (let i = 0; i < 3; i++) {
-    await button('Пропустить').click();
+    await teacher.locator('[data-stage-skip]').click();
     await wait(250);
   }
   await button('Свободно').click();
-  await button('×1').click();
+  await menu('Демо-скорость');
   await wait(15000);
   const stars = (await teacher.locator('.tile .tmeta .stars').allInnerTexts()).map((s) =>
     Number((s.match(/\d+/) ?? ['0'])[0]),
@@ -158,8 +164,8 @@ const LIVE = ['Алиев', 'Каримова'];
   await teacher.screenshot({ path: `${S}/52-show-practice.png` });
 
   // ---------- 5:30 викторина
-  await button('×10').click();
-  await button('Пропустить').click();
+  await menu('Обычная скорость');
+  await teacher.locator('[data-stage-skip]').click();
   await projector.waitForSelector('.quiz', { timeout: 10000 });
   for (const kid of kids) await kid.locator('.opt').nth(1).click();
   await projector.waitForSelector('.right', { timeout: 20000 });
@@ -182,7 +188,8 @@ const LIVE = ['Алиев', 'Каримова'];
   await wait(400);
 
   // ---------- 7:30 итоги, журнал, Excel
-  await button('Завершить урок').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL(`**/teacher/session/${g10}/results`);
   await teacher.waitForSelector('tbody tr');
   const aliev = (await teacher.locator('tbody tr', { hasText: 'Алиев Тимур' }).innerText()).replace(
@@ -210,10 +217,10 @@ const LIVE = ['Алиев', 'Каримова'];
   const painter = await liveStudent('Алиев', joinUrl2);
   await addVirtual(12);
   for (let i = 0; i < 3; i++) {
-    await button('Пропустить').click();
+    await teacher.locator('[data-stage-skip]').click();
     await wait(250);
   }
-  await button('Презентация').click();
+  await teacher.click('[data-sees=slides]');
   await wait(400);
   // Practice opens with explanations; the teacher flips on to "Шаг 1".
   for (let i = 0; i < 15 && (await painter.locator('.did').count()) === 0; i++) {
@@ -222,11 +229,13 @@ const LIVE = ['Алиев', 'Каримова'];
   }
   await painter.locator('button:has-text("Я сделал этот шаг")').click();
   await wait(500);
+  await teacher.click('[data-view=screens]');
   const tile = teacher.locator('.tile', { hasText: 'Алиев Тимур' });
   check('шаг Paint виден на плитке', /шагов: 1 из 16/.test(await tile.innerText()));
   await tile.locator('.star').nth(2).click();
   await wait(300);
-  await button('Завершить урок').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL(`**/teacher/session/${k10}/results`);
   await teacher.waitForSelector('.gallery');
   const card = (
