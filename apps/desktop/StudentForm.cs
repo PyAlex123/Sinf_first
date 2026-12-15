@@ -364,7 +364,7 @@ internal sealed class StudentForm : Form
             [installerHash],
             offerSetup: false,
             $"Найден компьютер учителя «{found.Name ?? "без имени"}», ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}. "
-            + "Сверьте ключ с синей полосой окна учителя и введите пароль выхода этого компьютера, чтобы ему доверять.");
+            + "Сверьте ключ с окном учителя (⚙ Кабинет → Ключ этого компьютера) и введите пароль выхода этого компьютера, чтобы ему доверять.");
         SetLock(false);
         dialogOpen = true;
         var answer = dialog.ShowDialog(this);

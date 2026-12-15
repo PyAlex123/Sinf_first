@@ -43,6 +43,9 @@ internal sealed class AppPaths
 
     public string ConfigFile => Path.Combine(Data, "config.json");
 
+    /// <summary>The student computers the teacher's beacon has heard (K2), for "ПК на связи: N из M".</summary>
+    public string ComputersFile => Path.Combine(Data, "computers.json");
+
     /// <summary>
     /// The teacher's computer's private key (H9). Student computers remember its public half, so a new
     /// key means walking round the room with the students' password: it is kept apart from the
@@ -118,7 +121,8 @@ internal sealed record HostConfig(
     string? TeacherUrl = null,
     string? ExitPasswordHash = null,
     string? TeacherKey = null,
-    string? SetupApplied = null)
+    string? SetupApplied = null,
+    string? RoomName = null)
 {
     public const string TeacherRole = "teacher";
     public const string StudentRole = "student";
