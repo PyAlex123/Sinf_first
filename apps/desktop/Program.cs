@@ -54,12 +54,18 @@ internal static class Program
         // Taken at the first start and after a reinstall that says something new (finding 2).
         var fromInstaller = ReadSetupFile(paths);
         if (!setup
-            && SetupFile.Decide(fromInstaller, config.Role, config.PcName, config.SetupApplied) is { } decision)
+            && SetupFile.Decide(fromInstaller, config.Role, config.PcName, config.SetupApplied, config.RoomCode) is { } decision)
         {
             config = config with { Role = decision.Role, PcName = decision.PcName, SetupApplied = decision.AppliedKey };
-            if (decision.NewRole)
+            if (decision.Role == HostConfig.StudentRole && decision.RoomCode is not null)
             {
-                // As after `--setup`: a computer that changed its kind meets its teacher anew (H9).
+                config = config with { RoomCode = decision.RoomCode };
+            }
+
+            if (decision.NewRole || decision.NewRoom)
+            {
+                // As after `--setup`: a computer that changed its kind or its room meets its teacher
+                // anew (H9, ADR-028).
                 config = config with { TeacherKey = null, TeacherUrl = null };
             }
 
@@ -89,6 +95,11 @@ internal static class Program
             // A student computer set up again meets its teacher anew (H9): the first signed answer is
             // remembered. The exit password stays until the new teacher hands over its own.
             config = config with { Role = dialog.Role, PcName = dialog.PcName, TeacherKey = null, TeacherUrl = null };
+            if (dialog.Role == HostConfig.StudentRole)
+            {
+                // The room code typed (ADR-028); empty — the first meeting as before.
+                config = config with { RoomCode = dialog.RoomCode };
+            }
             // The installer's file is taken as seen, so it does not undo this choice at the next start.
             if (fromInstaller is not null)
             {

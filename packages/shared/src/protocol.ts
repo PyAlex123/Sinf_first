@@ -189,18 +189,102 @@ export const LessonAppSchema = z.enum(LESSON_APPS);
 export type LessonApp = z.infer<typeof LessonAppSchema>;
 
 /**
+ * A program of the classroom (K8, ADR-029): set on the teacher's computer, beyond the eight above.
+ * Its id is `room-1` … `room-20`; what travels besides the id is only the program's file name, and a
+ * student computer looks for that file under Program Files alone (apps/desktop-core/RoomApps.cs).
+ */
+export const ROOM_APPS_MAX = 20;
+export type RoomAppId = `room-${number}`;
+const ROOM_APP_ID = /^room-([1-9]|1\d|20)$/;
+export const RoomAppIdSchema = z.custom<RoomAppId>(
+  (value) => typeof value === 'string' && ROOM_APP_ID.test(value),
+  'Not a classroom program',
+);
+
+/**
+ * Programs a student computer must never start for a lesson, whatever the teacher writes: shells,
+ * script hosts, system tools, Sinf itself. The same list is in apps/desktop-core/RoomApps.cs.
+ */
+export const ROOM_EXE_DENIED = [
+  'bash',
+  'cmd',
+  'conhost',
+  'control',
+  'cscript',
+  'explorer',
+  'mmc',
+  'msiexec',
+  'mshta',
+  'net',
+  'net1',
+  'powershell',
+  'powershell_ise',
+  'pwsh',
+  'reg',
+  'regedit',
+  'regedt32',
+  'regsvr32',
+  'rundll32',
+  'sc',
+  'schtasks',
+  'taskkill',
+  'taskmgr',
+  'wscript',
+  'wsl',
+  'wt',
+  'sh',
+  'git-bash',
+  'git-cmd',
+  'mintty',
+  'wmic',
+  'certutil',
+  'bitsadmin',
+  'cmstp',
+  'forfiles',
+  'hh',
+  'at',
+] as const;
+
+/** A bare file name ending in `.exe`, not one of the denied programs. */
+export function isRoomExe(exe: string): boolean {
+  if (!/^[\p{L}\p{N}][\p{L}\p{N} ._()+-]{0,63}\.exe$/iu.test(exe)) return false;
+  const name = exe.slice(0, -4).toLowerCase();
+  return !(ROOM_EXE_DENIED as readonly string[]).includes(name) && !name.startsWith('sinf');
+}
+
+export const RoomAppSchema = z.strictObject({
+  id: RoomAppIdSchema,
+  name: z.string().trim().min(1).max(40),
+  exe: z.string().refine(isRoomExe, 'Not an allowed program file'),
+});
+export type RoomApp = z.infer<typeof RoomAppSchema>;
+
+/** A program tile: one of the eight, or one of the classroom's. */
+export const AppIdSchema = z.union([LessonAppSchema, RoomAppIdSchema]);
+export type AppId = z.infer<typeof AppIdSchema>;
+
+export function isRoomAppId(app: string): app is RoomAppId {
+  return RoomAppIdSchema.safeParse(app).success;
+}
+
+/**
  * Which program tiles the children see (CLAUDE.md §4.2; H15). `all: null` — what the lesson's stage
  * gives by itself; the teacher can change it for everybody or for chosen children. A new stage
  * brings back the lesson's own set.
  */
 export const AppsStateSchema = z.strictObject({
-  all: z.array(LessonAppSchema).nullable(),
-  byParticipant: z.record(id, z.array(LessonAppSchema)),
+  all: z.array(AppIdSchema).nullable(),
+  byParticipant: z.record(id, z.array(AppIdSchema)),
   /**
    * The programs the school allows (stage 5, A3; ADR-021), fixed when the lesson starts; null —
    * every one. Nothing outside it is ever shown, whatever the lesson or the teacher says.
    */
   allowed: z.array(LessonAppSchema).nullable().default(null),
+  /**
+   * The classroom's own programs (K8, ADR-029), fixed when the lesson starts on the teacher's
+   * computer. The school's list does not cover them: the teacher's computer is the classroom's own.
+   */
+  room: z.array(RoomAppSchema).max(ROOM_APPS_MAX).default([]),
 });
 export type AppsState = z.infer<typeof AppsStateSchema>;
 
@@ -222,7 +306,7 @@ export const SessionStateSchema = z.strictObject({
   /** A screen broadcast, while it is on (H14). */
   demo: DemoStateSchema.nullable().default(null),
   /** Program tiles set by the teacher (H15); by default the lesson's own. */
-  apps: AppsStateSchema.default({ all: null, byParticipant: {}, allowed: null }),
+  apps: AppsStateSchema.default({ all: null, byParticipant: {}, allowed: null, room: [] }),
   participants: z.record(id, ParticipantSchema),
 });
 export type SessionState = z.infer<typeof SessionStateSchema>;
@@ -289,7 +373,10 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
     v,
     type: z.literal('teacher.apps.set'),
     targets: LockTargetsSchema,
-    apps: z.array(LessonAppSchema).max(LESSON_APPS.length).nullable(),
+    apps: z
+      .array(AppIdSchema)
+      .max(LESSON_APPS.length + ROOM_APPS_MAX)
+      .nullable(),
   }),
   z.strictObject({ v, type: z.literal('student.screen.set'), index: screenIndex }),
   z.strictObject({

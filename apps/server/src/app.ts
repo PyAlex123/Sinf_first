@@ -5,7 +5,7 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
 import { readTeacher } from './auth/teacher.js';
 import { teacherAllowedFrom } from './auth/local.js';
-import type { Config } from './config.js';
+import { readRoomApps, type Config } from './config.js';
 import type { ContentStore } from './content/index.js';
 import type { Db } from './db/index.js';
 import { errorHandler } from './errors.js';
@@ -104,6 +104,7 @@ export async function buildApp(
   });
 
   const store = new SessionStore(ctx.db, ctx.content, app.log);
+  store.roomApps = () => readRoomApps(ctx.config);
   app.decorate('sessions', store);
   const virtual = new VirtualStudents(store, ctx.content, app.log);
   app.decorate('virtual', virtual);

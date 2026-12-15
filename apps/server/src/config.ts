@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
+import { ROOM_APPS_MAX, RoomAppSchema, type RoomApp } from '@sinf/shared';
 import { z } from 'zod';
 
 /** Server configuration from environment variables (`.env.example` lists them). */
@@ -191,6 +192,36 @@ export function readPlatformLink(config: Config): PlatformLink | null {
   }
   return config.platformLink;
 }
+
+/**
+ * The classroom's own programs (K8, ADR-029) as the teacher's window keeps them in the same file.
+ * Read when a lesson starts, so a change in the window counts from the next lesson. Anything that
+ * does not pass the rules is left out rather than failing the lesson.
+ */
+export function readRoomApps(config: Config): RoomApp[] {
+  if (!config.classroom || !config.platformConfigFile) return [];
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(config.platformConfigFile, 'utf8'));
+    const file = RoomAppsFileSchema.safeParse(parsed);
+    if (!file.success || !file.data.RoomApps) return [];
+    const apps: RoomApp[] = [];
+    for (const entry of file.data.RoomApps) {
+      const app = RoomAppSchema.safeParse({ id: entry.Id, name: entry.Name, exe: entry.Exe });
+      if (app.success && !apps.some((a) => a.id === app.data.id) && apps.length < ROOM_APPS_MAX) {
+        apps.push(app.data);
+      }
+    }
+    return apps;
+  } catch {
+    return [];
+  }
+}
+
+const RoomAppsFileSchema = z.looseObject({
+  RoomApps: z
+    .array(z.looseObject({ Id: z.unknown(), Name: z.unknown(), Exe: z.unknown() }))
+    .nullish(),
+});
 
 /** Only the two fields we need from the app's settings file; everything else is its own business. */
 const PlatformFileSchema = z.looseObject({

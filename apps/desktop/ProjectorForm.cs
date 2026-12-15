@@ -18,6 +18,7 @@ internal sealed class ProjectorForm : Form
     private readonly CoreWebView2Environment environment;
     private readonly string address;
     private readonly Func<string, bool> isOurs;
+    private readonly string? lanUrl;
 
     /// <summary>A clicker key from the page: <c>next</c>, <c>prev</c> or <c>attention</c>.</summary>
     public event Action<string>? KeyPressed;
@@ -25,10 +26,17 @@ internal sealed class ProjectorForm : Form
     /// <param name="environment">The panel's own WebView2 environment: the same profile, the same sign-in.</param>
     /// <param name="url">The projector page of the lesson on this computer's server.</param>
     /// <param name="isOurs">The panel's rule for addresses: only this computer's lesson server.</param>
-    public ProjectorForm(CoreWebView2Environment environment, string url, ProjectorPlace place, Func<string, bool> isOurs)
+    /// <param name="lanUrl">The room's address for the children, shown with the lesson's code and QR.</param>
+    public ProjectorForm(
+        CoreWebView2Environment environment,
+        string url,
+        ProjectorPlace place,
+        Func<string, bool> isOurs,
+        string? lanUrl)
     {
         this.environment = environment;
         this.isOurs = isOurs;
+        this.lanUrl = lanUrl;
         address = place.Solo ? $"{url}?solo=1" : url;
 
         Text = "Sinf — проектор";
@@ -74,6 +82,8 @@ internal sealed class ProjectorForm : Form
             isDesktop = true,
             role = "teacher",
             version = typeof(ProjectorForm).Assembly.GetName().Version?.ToString() ?? "0",
+            lanUrl,
+            window = "projector",
         });
         await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.sinfHost = {host};")
             .ConfigureAwait(true);

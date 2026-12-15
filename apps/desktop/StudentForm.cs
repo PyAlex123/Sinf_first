@@ -29,27 +29,8 @@ internal sealed class StudentForm : Form
     private readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(2) };
     private readonly CancellationTokenSource life = new();
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
-    private readonly Panel waiting = new() { Dock = DockStyle.Fill, BackColor = Palette.Forest };
-    private readonly Label title = new()
-    {
-        AutoSize = false,
-        Dock = DockStyle.Top,
-        Height = 120,
-        TextAlign = ContentAlignment.BottomCenter,
-        ForeColor = Palette.OnForest,
-        Text = "Ищем компьютер учителя…",
-    };
-    private readonly Label status = new()
-    {
-        AutoSize = false,
-        Dock = DockStyle.Top,
-        Height = 80,
-        TextAlign = ContentAlignment.MiddleCenter,
-        ForeColor = Palette.OnForestSoft,
-    };
-    private readonly Button manual = new() { Text = "Ввести адрес вручную", AutoSize = true };
-    /// <summary>The way out anyone can see (finding 4): it asks for the password, as the key combination does.</summary>
-    private readonly Button exitButton = new() { Text = "Выход", AutoSize = false, Size = new Size(200, 60) };
+    /// <summary>"Ищем компьютер учителя…" (K9): a card and a dark bar, as the page's waiting screen.</summary>
+    private readonly SearchPanel waiting;
     private readonly System.Windows.Forms.Timer watch = new();
 
     private readonly bool dev;
@@ -60,6 +41,10 @@ internal sealed class StudentForm : Form
     private bool lockedByTeacher;
     /// <summary>Teacher computers an administrator said no to since Sinf started (review 2026-11-25).</summary>
     private readonly HashSet<string> refusedTeachers = [];
+    /// <summary>The room code's key (ADR-028): only its room's teacher is met. Null without a code.</summary>
+    private RoomKey? roomKey;
+    /// <summary>Slows down anyone guessing the room code by answering this computer.</summary>
+    private readonly RoomGate roomGate = new();
     /// <summary>Thumbnails for the teacher's tiles, only while a teacher's panel is open (H5).</summary>
     private readonly System.Windows.Forms.Timer thumbs = new();
     private byte[] lastFingerprint = [];
@@ -101,6 +86,7 @@ internal sealed class StudentForm : Form
         this.paths = paths;
         this.config = config;
         this.dev = dev;
+        waiting = new SearchPanel(config.PcName, config.RoomCode);
         // For the updater (B6): a child in a lesson here, and the teacher's server it found.
         beat = new ActivityBeat(paths, () => new Core.Activity(
             DateTimeOffset.UtcNow,
@@ -168,10 +154,8 @@ internal sealed class StudentForm : Form
             };
         }
 
-        BackColor = Palette.Forest;
+        BackColor = Palette.Background;
         Font = new Font("Segoe UI", 12f);
-        title.Font = new Font("Segoe UI", 26f, FontStyle.Bold);
-        status.Font = new Font("Segoe UI", 13f);
         try
         {
             Icon = new Icon(Path.Combine(paths.Root, "sinf.ico"));
@@ -181,48 +165,8 @@ internal sealed class StudentForm : Form
             // The window keeps the default icon.
         }
 
-        manual.FlatStyle = FlatStyle.Flat;
-        manual.BackColor = Palette.Surface;
-        manual.ForeColor = Palette.Text;
-        manual.Padding = new Padding(12, 6, 12, 6);
-        manual.Click += (_, _) => EnterAddress();
-        var bottom = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 70,
-            FlowDirection = FlowDirection.LeftToRight,
-            Padding = new Padding(0, 10, 0, 0),
-        };
-        bottom.Controls.Add(manual);
-        bottom.Resize += (_, _) => manual.Left = (bottom.Width - manual.Width) / 2;
-        var name = new Label
-        {
-            AutoSize = false,
-            Dock = DockStyle.Bottom,
-            Height = 40,
-            TextAlign = ContentAlignment.MiddleCenter,
-            ForeColor = Palette.OnForestSoft,
-            Text = config.PcName ?? string.Empty,
-        };
-
-        exitButton.FlatStyle = FlatStyle.Flat;
-        exitButton.BackColor = Palette.Surface;
-        exitButton.ForeColor = Palette.Text;
-        exitButton.Font = new Font("Segoe UI", 15f, FontStyle.Bold);
-        exitButton.Click += (_, _) => AskPassword();
-        var exitBar = new Panel { Dock = DockStyle.Bottom, Height = 96 };
-        exitBar.Controls.Add(exitButton);
-        exitBar.Resize += (_, _) =>
-        {
-            exitButton.Left = exitBar.Width - exitButton.Width - 32;
-            exitButton.Top = (exitBar.Height - exitButton.Height) / 2;
-        };
-
-        waiting.Controls.Add(bottom);
-        waiting.Controls.Add(status);
-        waiting.Controls.Add(title);
-        waiting.Controls.Add(name);
-        waiting.Controls.Add(exitBar);
+        waiting.ManualClicked += EnterAddress;
+        waiting.ExitClicked += AskPassword;
         Controls.Add(view);
         Controls.Add(waiting);
 
@@ -267,6 +211,7 @@ internal sealed class StudentForm : Form
         }
 
         searching = true;
+        var since = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             while (!life.IsCancellationRequested)
@@ -279,11 +224,15 @@ internal sealed class StudentForm : Form
                 url ??= await FindTeacherAsync().ConfigureAwait(true);
                 if (url is not null && await IsAliveAsync(url).ConfigureAwait(true))
                 {
+                    ShowHelp(null);
                     await OpenLessonAsync(url).ConfigureAwait(true);
                     return;
                 }
 
-                status.Text = "Компьютер учителя пока не отвечает. Учитель запустил Sinf? Ищем снова…";
+                var network = TeacherFinder.BroadcastTargets().Count > 1;
+                waiting.Status = "Компьютер учителя пока не отвечает. Учитель запустил Sinf? Ищем снова…";
+                waiting.SetLine(network ? SearchLine.Searching : SearchLine.NoNetwork);
+                ShowHelp(SearchHelp.Lines(since.Elapsed, network, config.RoomCode));
                 await Task.Delay(SearchPause, life.Token).ConfigureAwait(true);
             }
         }
@@ -304,14 +253,44 @@ internal sealed class StudentForm : Form
     /// </summary>
     private async Task<string?> FindTeacherAsync() =>
         Accept(await TeacherFinder
-            .FindAsync(pinnedKey: config.TeacherKey, token: life.Token, pc: config.PcName, refused: refusedTeachers)
+            .FindAsync(
+                pinnedKey: config.TeacherKey,
+                token: life.Token,
+                pc: config.PcName,
+                refused: refusedTeachers,
+                room: await RoomKeyAsync().ConfigureAwait(true),
+                gate: roomGate)
             .ConfigureAwait(true));
+
+    /// <summary>Drawn once from the code (a stretched key takes a moment), off the window's thread.</summary>
+    private async Task<RoomKey?> RoomKeyAsync()
+    {
+        if (roomKey is null && config.RoomCode is { } code)
+        {
+            roomKey = await Task.Run(() => RoomKey.From(code)).ConfigureAwait(true);
+        }
+
+        return roomKey;
+    }
 
     /// <summary>Is the computer at this address still our teacher's? Asked over UDP, signed (H9).</summary>
     private async Task<string?> ConfirmTeacherAsync(string url) =>
         Accept(await TeacherFinder
-            .ConfirmAsync(url, config.TeacherKey, token: life.Token, pc: config.PcName, refused: refusedTeachers)
+            .ConfirmAsync(
+                url,
+                config.TeacherKey,
+                token: life.Token,
+                pc: config.PcName,
+                refused: refusedTeachers,
+                room: await RoomKeyAsync().ConfigureAwait(true),
+                gate: roomGate)
             .ConfigureAwait(true));
+
+    /// <summary>The check list under the search line (K4); null takes it away.</summary>
+    private void ShowHelp(IReadOnlyList<string>? lines)
+    {
+        waiting.SetHelp(lines);
+    }
 
     /// <summary>The installer's exit password, which an administrator confirms a first teacher with.</summary>
     private static string? InstallerHash() =>
@@ -324,16 +303,24 @@ internal sealed class StudentForm : Form
             return null;
         }
 
-        // The first teacher of a new computer: an administrator confirms it with the installer's exit
-        // password (author's decision 2026-11-25); without one, the first is trusted, as before (H9).
+        // The first teacher of a new computer: with a room code, the one that proves it (ADR-028);
+        // otherwise an administrator confirms it with the installer's exit password (author's decision
+        // 2026-11-25); without either, the first is trusted, as before (H9).
         var installer = InstallerHash();
-        switch (TeacherTrustRule.Decide(config.TeacherKey, found.TeacherKey, installer is not null, refusedTeachers))
+        var decision = TeacherTrustRule.Decide(
+            config.TeacherKey,
+            found.TeacherKey,
+            installer is not null,
+            refusedTeachers,
+            hasRoomCode: config.RoomCode is not null,
+            roomProven: found.RoomProven);
+        switch (decision)
         {
             case TeacherTrust.Refuse:
                 return null;
             case TeacherTrust.AskAdministrator when !AdministratorConfirms(found, installer!):
                 refusedTeachers.Add(found.TeacherKey);
-                status.Text = "Компьютер учителя не подтверждён — ищем дальше…";
+                waiting.Status = "Компьютер учителя не подтверждён — ищем дальше…";
                 return null;
         }
 
@@ -349,7 +336,8 @@ internal sealed class StudentForm : Form
         }
 
         // The same eight characters stand in the teacher's window: an administrator can compare them.
-        status.Text = $"Компьютер учителя найден · ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}";
+        waiting.Status = $"Компьютер учителя найден · ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}";
+        waiting.SetLine(SearchLine.Connecting);
         ApplySignedLock(found.Locked);
         return found.Url;
     }
@@ -364,7 +352,7 @@ internal sealed class StudentForm : Form
             [installerHash],
             offerSetup: false,
             $"Найден компьютер учителя «{found.Name ?? "без имени"}», ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}. "
-            + "Сверьте ключ с синей полосой окна учителя и введите пароль выхода этого компьютера, чтобы ему доверять.");
+            + "Сверьте ключ с окном учителя (⚙ Кабинет → Ключ этого компьютера) и введите пароль выхода этого компьютера, чтобы ему доверять.");
         SetLock(false);
         dialogOpen = true;
         var answer = dialog.ShowDialog(this);
@@ -436,8 +424,8 @@ internal sealed class StudentForm : Form
         }
         catch (WebView2RuntimeNotFoundException)
         {
-            title.Text = "Нет компонента WebView2 Runtime";
-            status.Text = "Попросите администратора установить Microsoft Edge WebView2 Runtime.";
+            waiting.Title = "Нет компонента WebView2 Runtime";
+            waiting.Status = "Попросите администратора установить Microsoft Edge WebView2 Runtime.";
             return;
         }
 
@@ -583,7 +571,21 @@ internal sealed class StudentForm : Form
                     break;
                 case "hello":
                     // The page asks which programs this computer has: tiles only for those (H15).
-                    PostToPage(new { type = "installed", apps = AppLauncher.Installed() });
+                    // With the classroom's own programs of the lesson (K8): each is looked for under
+                    // Program Files only, away from the window's thread, since a slow disk takes time.
+                    var room = RoomApps.Accept(
+                        root.TryGetProperty("room", out var roomList) && roomList.ValueKind == JsonValueKind.Array
+                            ? roomList.EnumerateArray()
+                                .Where(e => e.ValueKind == JsonValueKind.Object)
+                                .Select(e => (
+                                    e.TryGetProperty("id", out var rid) && rid.ValueKind == JsonValueKind.String ? rid.GetString() : null,
+                                    e.TryGetProperty("exe", out var rexe) && rexe.ValueKind == JsonValueKind.String ? rexe.GetString() : null))
+                                .ToList()
+                            : []);
+                    AppLauncher.SetRoom(room);
+                    _ = Task.Run(AppLauncher.Installed).ContinueWith(
+                        found => BeginInvoke(() => PostToPage(new { type = "installed", apps = found.Result })),
+                        TaskContinuationOptions.OnlyOnRanToCompletion);
                     break;
                 case "launch":
                     _ = StartAppAsync(
@@ -802,7 +804,7 @@ internal sealed class StudentForm : Form
     /// </summary>
     private void CloseApps(IReadOnlyList<string>? keep = null)
     {
-        closing = keep is null ? null : AppCatalog.ToClose(keep, AppLauncher.RunningIds());
+        closing = keep is null ? null : AppCatalog.ToClose(keep, AppLauncher.RunningIds(), AppLauncher.Catalog);
         if (closing is { Count: 0 } || !AppLauncher.AnyRunning())
         {
             return;
@@ -982,8 +984,9 @@ internal sealed class StudentForm : Form
         watch.Stop();
         view.Visible = false;
         waiting.Visible = true;
-        title.Text = "Ищем компьютер учителя…";
-        status.Text = reason;
+        waiting.Title = SearchScreen.Title;
+        waiting.Status = reason;
+        waiting.SetLine(SearchLine.Searching);
         _ = SearchAsync();
     }
 
@@ -1017,7 +1020,7 @@ internal sealed class StudentForm : Form
         // The remembered address is tried first by the search loop, which is already running.
         config = config with { TeacherUrl = url };
         HostConfig.Save(paths, config);
-        status.Text = "Подключаемся…";
+        waiting.Status = "Подключаемся…";
     }
 
     /// <summary>

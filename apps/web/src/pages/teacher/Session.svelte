@@ -98,12 +98,20 @@
     return () => hostSend({ type: 'share', on: false, sessionId });
   });
 
+  /** The app's small panel over programs (K5) shows "Attention!" as it is in the lesson. */
+  $effect(() => {
+    if (!canShareMine || !session) return;
+    hostSend({ type: 'attention', on: !!session.lock.all });
+  });
+
   /**
    * The projector (§4.4, K1). In the teacher's app it is a window of its own — on the second screen,
    * or over the whole screen with a small panel — and this page stays; the app says when it is open.
    * In a browser it is a new tab, as before.
    */
   let projectorOpen = $state(false);
+  /** The room's computers, as the teacher's app hears them (K6); null in a browser. */
+  let computers = $state<{ online: number; known: number } | null>(null);
   function toggleProjector(): void {
     hostSend({ type: 'projector', on: !projectorOpen, sessionId });
   }
@@ -322,7 +330,9 @@
     document.addEventListener('keydown', onKey);
     const stopHost = onHostEvent((event) => {
       if (event.type === 'projector') projectorOpen = event.open;
+      if (event.type === 'computers') computers = { online: event.online, known: event.known };
       if (event.type === 'key') onClicker(event.key);
+      if (event.type === 'stopShare' && session?.demo) store?.demoStop();
     });
     return () => {
       document.removeEventListener('keydown', onKey);
@@ -374,7 +384,12 @@
       {session}
       {stages}
       title={summary.lessonTitle}
-      subtitle={[className, t('stage.of', { n: stageIndex + 1, total: stages.length })]
+      subtitle={[
+        className,
+        t('stage.of', { n: stageIndex + 1, total: stages.length }),
+        // Always in sight (finding 2026-12-15): phones and browsers come in with it.
+        `${t('present.code')} ${summary.joinCode}`,
+      ]
         .filter(Boolean)
         .join(' · ')}
       {menu}
@@ -590,6 +605,7 @@
           {stages}
           classId={summary.classId}
           joinCode={summary.joinCode}
+          {computers}
           {participants}
           {roster}
           bind:selected

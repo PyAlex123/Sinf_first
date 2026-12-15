@@ -4,6 +4,7 @@
     LinkSchema,
     remainingMs,
     SCREENSHOT_BEFORE_END_MS,
+    type AppId,
     type LessonApp,
     type Participant,
     type PracticeTask,
@@ -11,6 +12,8 @@
     type Stage,
   } from '@sinf/shared';
   import { onMount } from 'svelte';
+  import { appName } from '../../../lib/apps.js';
+  import { platform } from '../../../lib/platform.js';
   import { t } from '../../../lib/i18n/index.svelte.js';
   import type { SessionStore } from '../../../lib/stores/session.svelte.js';
   import Button from '../../../lib/ui/Button.svelte';
@@ -32,6 +35,7 @@
     stages,
     classId,
     joinCode,
+    computers,
     participants,
     roster,
     selected = $bindable(),
@@ -48,6 +52,8 @@
     stages: readonly Stage[];
     classId: string;
     joinCode: string;
+    /** The room's computers the teacher's app hears (K6); null in a browser. */
+    computers: { online: number; known: number } | null;
     participants: readonly Participant[];
     /** The class list, for who has not come in yet; null until it loads or when it cannot. */
     roster: readonly RosterEntry[] | null;
@@ -140,7 +146,12 @@
     messageSent = true;
     setTimeout(() => (messageSent = false), 3000);
   }
-  let appChoice = $state<LessonApp[]>([]);
+  let appChoice = $state<AppId[]>([]);
+  /** The school's programs, then the classroom's own (K8). */
+  const appOptions = $derived<AppId[]>([
+    ...(session.apps.allowed ?? LESSON_APPS),
+    ...session.apps.room.map((r) => r.id),
+  ]);
 
   // ---------- the practice card
   const isPractice = $derived(stages[session.stage.index]?.key === 'practice');
@@ -329,7 +340,21 @@
         <a class="link small" href={`/teacher/class/${classId}/seats`}>{t('class.tab.seats')}</a>
       {/if}
     </div>
-    <p class="code">{t('present.code')}: <b>{joinCode}</b></p>
+    <!-- The lesson's code is always in sight (finding 2026-12-15, after K6 had folded it away). -->
+    <p class="code" data-join-code>{t('present.code')}: <b>{joinCode}</b></p>
+    {#if canShareMine}
+      <!-- In the room (K6): the computers come in by themselves; the code is for phones and browsers. -->
+      {#if computers && computers.known > 0}
+        <p class="soft" data-room-pcs>
+          {t('session.pcs', { online: computers.online, known: computers.known })}
+        </p>
+      {/if}
+      <p class="soft" data-join-other>
+        {platform.lanUrl
+          ? t('session.joinOther.at', { url: platform.lanUrl.replace(/^https?:\/\//, '') })
+          : t('session.joinOther.hint')}
+      </p>
+    {/if}
     {#each store.moves as m (m.n)}
       <div class="moved">
         <Notice kind="warn">
@@ -466,12 +491,12 @@
               ? t('session.apps.lesson')
               : t('session.apps.now', {
                   list:
-                    session.apps.all.map((a) => t(`apps.${a}`)).join(', ') ||
+                    session.apps.all.map((a) => appName(a, session.apps.room)).join(', ') ||
                     t('session.apps.none'),
                 })}
           </p>
           <div class="appchecks">
-            {#each session.apps.allowed ?? LESSON_APPS as app (app)}
+            {#each appOptions as app (app)}
               <label>
                 <input
                   type="checkbox"
@@ -481,7 +506,7 @@
                       ? [...appChoice, app]
                       : appChoice.filter((x) => x !== app))}
                 />
-                {t(`apps.${app}`)}
+                {appName(app, session.apps.room)}
               </label>
             {/each}
           </div>
@@ -501,6 +526,10 @@
             >
           </div>
           <p class="soft">{t('session.apps.hint')}</p>
+          {#if classroom && session.apps.room.length === 0}
+            <!-- K8: where the classroom's own programs are added. -->
+            <p class="soft" data-room-apps-hint>{t('session.apps.roomHint')}</p>
+          {/if}
           <!-- The school's own list (stage 5, A3): what is not on it is not offered at all. -->
           {#if session.apps.allowed && session.apps.allowed.length < LESSON_APPS.length}
             <p class="soft" data-school-apps>

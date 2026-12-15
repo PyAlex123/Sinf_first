@@ -46,8 +46,10 @@ async function signIn(p) {
 (async () => {
   const browser = await chromium.launch();
   const errors = [];
-  const app = { isDesktop: true, role: 'teacher', version: '0.1.0.0', lanUrl: BASE };
-  const teacher = await page(browser, app);
+  const panelHost = { isDesktop: true, role: 'teacher', version: '0.1.0.0', lanUrl: BASE };
+  // The panel's window and the projector's own window (finding 2026-12-15: each says which it is).
+  const app = { ...panelHost, window: 'projector' };
+  const teacher = await page(browser, { ...panelHost, window: 'main' });
   teacher.on('console', (m) => m.type() === 'error' && errors.push(`учитель: ${m.text()}`));
   await signIn(teacher);
   const sessionId = await teacher.evaluate(async () => {
@@ -148,6 +150,30 @@ async function signIn(p) {
     check('буквы в поле ввода не включают «Внимание» (поля нет — правило в keys.test.ts)', true);
   }
 
+  // ---------- K5: the app's small panel over programs
+  check(
+    'панель сообщает приложению, включено ли «Внимание» (для мини-панели)',
+    (await asked(teacher, 'attention')).at(-1)?.on === false,
+  );
+  await tell(teacher, { type: 'key', key: 'attention' });
+  await teacher.waitForSelector('text=Снять у всех');
+  await teacher.waitForFunction(
+    () => window.__toHost.filter((m) => m.type === 'attention').at(-1)?.on === true,
+  );
+  check('«Внимание» включено — приложение знает об этом', true);
+  await tell(teacher, { type: 'key', key: 'attention' });
+  await teacher.waitForFunction(
+    () => window.__toHost.filter((m) => m.type === 'attention').at(-1)?.on === false,
+  );
+  await teacher.click('[data-sees=mine]');
+  await teacher.waitForSelector('text=Ученики видят ваш экран');
+  await tell(teacher, { type: 'stopShare' });
+  await teacher.waitForFunction(() => !document.body.innerText.includes('Ученики видят ваш экран'));
+  check(
+    '«Стоп показ» на мини-панели заканчивает «Мой экран»',
+    (await asked(teacher, 'share')).at(-1)?.on === false,
+  );
+
   // The projector goes with the lesson page.
   await button.click();
   await tell(teacher, { type: 'projector', open: true });
@@ -218,6 +244,26 @@ async function signIn(p) {
     (await asked(second2, 'key')).at(-1)?.key === 'next',
   );
 
+  // ---------- Finding 2026-12-15: «Проектор» on the home page opened the show in the panel's window
+  await teacher.goto(`${BASE}/teacher`);
+  await teacher.waitForSelector(`[data-live="${sessionId}"]`);
+  const projectorsBefore = (await asked(teacher, 'projector')).length;
+  await teacher.locator(`[data-live="${sessionId}"] [data-dash-projector]`).click();
+  await teacher.waitForTimeout(200);
+  check(
+    'главная в приложении: «Проектор» у идущего урока открывает окно проектора, главная остаётся',
+    (await asked(teacher, 'projector')).at(-1)?.on === true &&
+      (await asked(teacher, 'projector')).length === projectorsBefore + 1 &&
+      new URL(teacher.url()).pathname === '/teacher',
+  );
+  await teacher.goto(`${BASE}/present/${sessionId}`);
+  await teacher.waitForURL(`**/teacher/session/${sessionId}`);
+  check(
+    'страница проектора в главном окне не остаётся: окно проектора открыто, панель — снова урок',
+    (await asked(teacher, 'projector')).at(-1)?.on === true &&
+      (await asked(teacher, 'projector')).at(-1)?.sessionId === sessionId,
+  );
+
   // ---------- A browser: as before
   const web = await page(browser, null);
   await signIn(web);
@@ -235,6 +281,26 @@ async function signIn(p) {
     'в браузере у показа нет панели приложения, есть «Полный экран»',
     (await webShow.locator('[data-solo-panel]').count()) === 0 &&
       (await webShow.locator('[aria-label="Полный экран"]').count()) === 1,
+  );
+
+  // The big code and QR (nobody in yet): the room's address, not 127.0.0.1 (finding 2026-12-15).
+  const fresh = await web.evaluate(async () => {
+    const r = await fetch('/api/sessions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ classId: 'class-1a', lessonId: 'k10' }),
+    });
+    return (await r.json()).session.id;
+  });
+  const room = await page(browser, { ...app, lanUrl: 'http://192.168.50.7:3000' });
+  room.on('console', (m) => m.type() === 'error' && errors.push(`проектор: ${m.text()}`));
+  await room.goto(`${BASE}/present/${fresh}`);
+  await room.waitForSelector('.url');
+  const shown = await room.locator('.url').innerText();
+  check(
+    'код и QR на проекторе ведут на адрес кабинета, а не на 127.0.0.1',
+    shown.startsWith('192.168.50.7:3000/join?code='),
+    shown,
   );
 
   check('нет ошибок в консоли', errors.length === 0, errors.join(' | '));

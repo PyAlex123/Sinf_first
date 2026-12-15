@@ -1,4 +1,4 @@
-import type { LessonApp } from '@sinf/shared';
+import type { AppId, RoomAppId } from '@sinf/shared';
 import type { ClickerKey } from './keys.js';
 /**
  * Adapter between the web code and the desktop host (CLAUDE.md §5.5). The desktop app injects
@@ -18,6 +18,11 @@ export interface Platform {
   readonly lanUrl: string | null;
   /** What the school calls this student computer, e.g. `ПК-05` (student's window only). */
   readonly pcName: string | null;
+  /**
+   * Which window of the teacher's app this page is in: the panel, or the projector's own window
+   * (K1). The projector page in the panel's window is a mistake to put right, never to show.
+   */
+  readonly window: 'main' | 'projector' | null;
 }
 
 interface SinfHost {
@@ -26,6 +31,7 @@ interface SinfHost {
   version?: unknown;
   lanUrl?: unknown;
   pcName?: unknown;
+  window?: unknown;
 }
 
 const BROWSER: Platform = {
@@ -34,6 +40,7 @@ const BROWSER: Platform = {
   version: null,
   lanUrl: null,
   pcName: null,
+  window: null,
 };
 
 /** Reads what the host injected; anything malformed reads as "not there". */
@@ -50,6 +57,7 @@ export function readPlatform(host: unknown): Platform {
       typeof h.pcName === 'string' && h.pcName.trim().length > 0
         ? h.pcName.trim().slice(0, 20)
         : null,
+    window: h.window === 'main' || h.window === 'projector' ? h.window : null,
   };
 }
 
@@ -64,18 +72,21 @@ export type HostCommand =
   | { type: 'thumbs'; on: boolean }
   /** Photograph the screen now and hand the picture back (H5). */
   | { type: 'screenshot'; reason: 'manual' | 'before_end' | 'stage_end' }
-  /** Which programs does this computer have? The app answers with `installed` (H15). */
-  | { type: 'hello' }
+  /**
+   * Which programs does this computer have? The app answers with `installed` (H15). `room` — the
+   * classroom's own programs of this lesson (K8): the app looks for each file under Program Files.
+   */
+  | { type: 'hello'; room?: { id: RoomAppId; exe: string }[] }
   /**
    * Open a lesson program, or bring it back to the front (H6, H15): an id of the app's own list,
    * never a path; a file only by its name in the lesson's working folder.
    */
-  | { type: 'launch'; app: LessonApp; file?: string }
+  | { type: 'launch'; app: AppId; file?: string }
   /**
    * Close the lesson's programs, asking to save first: all of them (the practice is over, H6), or
    * those not in `keep` (the teacher changed the tiles, H15).
    */
-  | { type: 'closeApps'; keep?: LessonApp[] }
+  | { type: 'closeApps'; keep?: AppId[] }
   /** The stage's time left, for the strip over a program (H15); null when paused or untimed. */
   | { type: 'timer'; inMs: number | null }
   /**
@@ -97,6 +108,8 @@ export type HostCommand =
   | { type: 'projector'; on: boolean; sessionId: string }
   /** A key or a button of the projector window, handed to the lesson panel; `close` ends the show. */
   | { type: 'key'; key: ClickerKey | 'close' }
+  /** Whether the class is under "Attention!" — for the teacher's small panel over programs (K5). */
+  | { type: 'attention'; on: boolean }
   /**
    * "Мой экран в окне" while a program is open (H14): the lesson window becomes a small picture in
    * a corner, over the program; off brings it back to full screen.
@@ -124,6 +137,10 @@ export type HostEvent =
   | { type: 'projector'; open: boolean }
   /** A clicker key pressed while the projector window had the focus (K1). */
   | { type: 'key'; key: ClickerKey }
+  /** "Стоп показ" on the teacher's small panel over programs (K5): "Мой экран" ends. */
+  | { type: 'stopShare' }
+  /** The room's student computers the teacher's app hears (K6): on the line, and all it knows. */
+  | { type: 'computers'; online: number; known: number }
   /** A screenshot asked for: base64 JPEG up to 1920 px (H5). */
   | {
       type: 'screenshot';
@@ -145,8 +162,16 @@ function channel(): WebViewChannel | null {
   return chrome?.webview ?? null;
 }
 
-/** What the teacher's app takes from its pages: its screen for the class (H14) and the projector (K1). */
-const TEACHER_COMMANDS: ReadonlySet<HostCommand['type']> = new Set(['share', 'projector', 'key']);
+/**
+ * What the teacher's app takes from its pages: its screen for the class (H14), the projector (K1) and
+ * the state of "Attention!" for its small panel over programs (K5).
+ */
+const TEACHER_COMMANDS: ReadonlySet<HostCommand['type']> = new Set([
+  'share',
+  'projector',
+  'key',
+  'attention',
+]);
 
 /** Sends a command to the classroom app; in a browser there is nobody to hear it. */
 export function hostSend(command: HostCommand): void {
