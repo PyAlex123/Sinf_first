@@ -27,11 +27,14 @@ internal sealed class MainForm : Form
     private readonly ToolStripMenuItem schoolItem = new("Привязать к школе…");
     private readonly ToolStripMenuItem updateItem = new("Обновить материалы");
     private readonly ToolStripMenuItem keyItem = new("Ключ этого компьютера…") { Enabled = false };
+    private readonly ToolStripMenuItem roomItem = new("Кабинет и код…");
     private readonly ToolStripMenuItem fullScreenItem = new("Во весь экран");
     /// <summary>Counts the computers on the line every two seconds; the beacon writes them down.</summary>
     private readonly System.Windows.Forms.Timer statusTimer = new() { Interval = 2000 };
     private SeenComputers computers = new();
     private string? lanUrl;
+    /// <summary>Drawn from the room code (ADR-028): the beacon proves it in every answer.</summary>
+    private RoomKey? roomKey;
     /// <summary>What the platform last said about this computer (unpaired by the school, …).</summary>
     private string? platformNote;
     private readonly Label splash = new()
@@ -152,12 +155,13 @@ internal sealed class MainForm : Form
         schoolItem.Click += (_, _) => PairWithSchool();
         updateItem.Click += async (_, _) => await UpdateContentAsync(manual: true).ConfigureAwait(true);
         keyItem.Click += (_, _) => ShowKey();
+        roomItem.Click += (_, _) => ShowRoom(firstRun: false);
         fullScreenItem.Click += (_, _) => ToggleFullScreen();
         roomMenu.Items.AddRange(
         [
             addressItem,
             new ToolStripMenuItem("Пароль учеников…", null, (_, _) => SetExitPassword()),
-            new ToolStripMenuItem("Название кабинета…", null, (_, _) => RenameRoom()),
+            roomItem,
             new ToolStripSeparator(),
             schoolItem,
             updateItem,
@@ -180,17 +184,39 @@ internal sealed class MainForm : Form
         titleLabel.Text = string.IsNullOrWhiteSpace(config.RoomName) ? "Sinf · ПК учителя" : $"Sinf · {config.RoomName}";
     }
 
-    private void RenameRoom()
+    /// <summary>
+    /// The room's code (ADR-028, K3): made once, at the first start of this version, and kept. A new
+    /// code is made only from the room's window, by the teacher.
+    /// </summary>
+    /// <returns>True when the code was just made: the room's window is shown at this start.</returns>
+    private bool EnsureRoomCode()
     {
-        using var dialog = new RoomNameDialog(config.RoomName);
+        var made = false;
+        if (!Core.RoomCode.TryNormalize(config.RoomCode, out _))
+        {
+            config = config with { RoomCode = Core.RoomCode.New() };
+            HostConfig.Save(paths, config);
+            made = true;
+        }
+
+        roomKey = RoomKey.From(config.RoomCode);
+        roomItem.Text = $"Кабинет и код: {Core.RoomCode.Format(config.RoomCode!)}…";
+        return made;
+    }
+
+    /// <summary>The room's name and code; at the first start it comes by itself.</summary>
+    private void ShowRoom(bool firstRun)
+    {
+        using var dialog = new RoomWizard(config.RoomName, config.RoomCode!, firstRun);
         if (dialog.ShowDialog(this) != DialogResult.OK)
         {
             return;
         }
 
-        config = config with { RoomName = dialog.RoomName };
+        config = config with { RoomName = dialog.RoomName, RoomCode = dialog.RoomCode };
         HostConfig.Save(paths, config);
         ShowTitle();
+        EnsureRoomCode();
     }
 
     /// <summary>
@@ -368,6 +394,7 @@ internal sealed class MainForm : Form
         addressItem.Text = lanUrl is null ? "Адрес для учеников: сети нет" : $"Адрес для учеников: {lanUrl} — копировать";
         addressItem.Enabled = lanUrl is not null;
         LoadComputers();
+        var firstRoom = EnsureRoomCode();
         StartBeacon(lanUrl);
         keyItem.Enabled = identity is not null;
         ShowStatus();
@@ -394,6 +421,12 @@ internal sealed class MainForm : Form
         bar.Visible = true;
         ShowSchool();
         platform.StartHeartbeat(config);
+        if (firstRoom)
+        {
+            // The code is what the student computers are installed with: the teacher sees it first.
+            ShowRoom(firstRun: true);
+        }
+
         if (!config.HasExitPassword)
         {
             // Without it the student kiosks have no way out for the administrator (H3).
@@ -478,7 +511,8 @@ internal sealed class MainForm : Form
                 identity,
                 () => config.ExitPasswordHash,
                 isLocked: LockedOnServer,
-                seen: computers);
+                seen: computers,
+                room: () => roomKey);
         }
         catch (System.Net.Sockets.SocketException)
         {

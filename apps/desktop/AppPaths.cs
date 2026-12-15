@@ -122,7 +122,8 @@ internal sealed record HostConfig(
     string? ExitPasswordHash = null,
     string? TeacherKey = null,
     string? SetupApplied = null,
-    string? RoomName = null)
+    string? RoomName = null,
+    string? RoomCode = null)
 {
     public const string TeacherRole = "teacher";
     public const string StudentRole = "student";
@@ -144,6 +145,9 @@ internal sealed record HostConfig(
     /// this key are believed; null until the first teacher is found, and again after `--setup`.
     /// </summary>
     public bool KnowsTeacher => TeacherKey is not null;
+
+    // RoomName, RoomCode (K2, K3; ADR-028): on the teacher's computer, the room it runs and the code it
+    // made for it; on a student's, the code the installer was given (null: the old first meeting).
 
     // SetupApplied: which setup.json this user has taken (SetupFile.Key), so a reinstall as the other
     // kind of computer takes effect, while the same file does not undo a later `--setup` (finding 2).

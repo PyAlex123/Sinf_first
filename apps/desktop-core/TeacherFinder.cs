@@ -21,17 +21,22 @@ public static class TeacherFinder
     /// <param name="pinnedKey">The teacher this computer met first; null on a computer that has met none.</param>
     /// <param name="pc">This computer's name: the teacher's answer says whether it stays locked.</param>
     /// <param name="refused">Keys an administrator refused on this computer (review 2026-11-25): passed over.</param>
+    /// <param name="room">This computer's room key (ADR-028). Before it knows its teacher, only an answer
+    /// that proves the room code counts; the others are counted by <paramref name="gate"/>.</param>
+    /// <param name="gate">Slows down guessing the code: while it pauses, no new teacher is heard.</param>
     public static async Task<TeacherFound?> FindAsync(
         IReadOnlyList<IPEndPoint>? targets = null,
         TimeSpan? wait = null,
         string? pinnedKey = null,
         CancellationToken token = default,
         string? pc = null,
-        IReadOnlySet<string>? refused = null)
+        IReadOnlySet<string>? refused = null,
+        RoomKey? room = null,
+        RoomGate? gate = null)
     {
         using var socket = new UdpClient(new IPEndPoint(IPAddress.Any, 0)) { EnableBroadcast = true };
         var nonce = Discovery.NewNonce();
-        var request = Discovery.Request(nonce, pc);
+        var request = Discovery.Request(nonce, pc, room?.Tag);
         foreach (var target in targets ?? BroadcastTargets())
         {
             try
@@ -62,11 +67,30 @@ public static class TeacherFinder
                 continue;
             }
 
-            var found = Discovery.ReadAnswer(received.Buffer, nonce, pinnedKey, pc);
-            if (found is not null && refused?.Contains(found.TeacherKey) != true)
+            var found = Discovery.ReadAnswer(received.Buffer, nonce, pinnedKey, pc, room);
+            if (found is null || refused?.Contains(found.TeacherKey) == true)
             {
-                return found;
+                continue;
             }
+
+            // A new computer with a room code meets only its room's teacher (ADR-028): an answer
+            // without the proof may be a guess, and a pause follows too many of them.
+            if (pinnedKey is null && room is not null)
+            {
+                var now = DateTimeOffset.UtcNow;
+                if (gate?.IsPaused(now) == true)
+                {
+                    continue;
+                }
+
+                if (!found.RoomProven)
+                {
+                    gate?.Bad(now);
+                    continue;
+                }
+            }
+
+            return found;
         }
     }
 
@@ -81,7 +105,9 @@ public static class TeacherFinder
         TimeSpan? wait = null,
         CancellationToken token = default,
         string? pc = null,
-        IReadOnlySet<string>? refused = null)
+        IReadOnlySet<string>? refused = null,
+        RoomKey? room = null,
+        RoomGate? gate = null)
     {
         if (!TeacherAddress.TryNormalize(url, out var normal)
             || !IPAddress.TryParse(new Uri(normal).Host, out var host))
@@ -89,7 +115,7 @@ public static class TeacherFinder
             return Task.FromResult<TeacherFound?>(null);
         }
 
-        return FindAsync([new IPEndPoint(host, Discovery.Port)], wait, pinnedKey, token, pc, refused);
+        return FindAsync([new IPEndPoint(host, Discovery.Port)], wait, pinnedKey, token, pc, refused, room, gate);
     }
 
     /// <summary>The broadcast address of every working IPv4 network here, plus 255.255.255.255.</summary>

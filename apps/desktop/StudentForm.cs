@@ -60,6 +60,10 @@ internal sealed class StudentForm : Form
     private bool lockedByTeacher;
     /// <summary>Teacher computers an administrator said no to since Sinf started (review 2026-11-25).</summary>
     private readonly HashSet<string> refusedTeachers = [];
+    /// <summary>The room code's key (ADR-028): only its room's teacher is met. Null without a code.</summary>
+    private RoomKey? roomKey;
+    /// <summary>Slows down anyone guessing the room code by answering this computer.</summary>
+    private readonly RoomGate roomGate = new();
     /// <summary>Thumbnails for the teacher's tiles, only while a teacher's panel is open (H5).</summary>
     private readonly System.Windows.Forms.Timer thumbs = new();
     private byte[] lastFingerprint = [];
@@ -304,13 +308,37 @@ internal sealed class StudentForm : Form
     /// </summary>
     private async Task<string?> FindTeacherAsync() =>
         Accept(await TeacherFinder
-            .FindAsync(pinnedKey: config.TeacherKey, token: life.Token, pc: config.PcName, refused: refusedTeachers)
+            .FindAsync(
+                pinnedKey: config.TeacherKey,
+                token: life.Token,
+                pc: config.PcName,
+                refused: refusedTeachers,
+                room: await RoomKeyAsync().ConfigureAwait(true),
+                gate: roomGate)
             .ConfigureAwait(true));
+
+    /// <summary>Drawn once from the code (a stretched key takes a moment), off the window's thread.</summary>
+    private async Task<RoomKey?> RoomKeyAsync()
+    {
+        if (roomKey is null && config.RoomCode is { } code)
+        {
+            roomKey = await Task.Run(() => RoomKey.From(code)).ConfigureAwait(true);
+        }
+
+        return roomKey;
+    }
 
     /// <summary>Is the computer at this address still our teacher's? Asked over UDP, signed (H9).</summary>
     private async Task<string?> ConfirmTeacherAsync(string url) =>
         Accept(await TeacherFinder
-            .ConfirmAsync(url, config.TeacherKey, token: life.Token, pc: config.PcName, refused: refusedTeachers)
+            .ConfirmAsync(
+                url,
+                config.TeacherKey,
+                token: life.Token,
+                pc: config.PcName,
+                refused: refusedTeachers,
+                room: await RoomKeyAsync().ConfigureAwait(true),
+                gate: roomGate)
             .ConfigureAwait(true));
 
     /// <summary>The installer's exit password, which an administrator confirms a first teacher with.</summary>
@@ -324,10 +352,18 @@ internal sealed class StudentForm : Form
             return null;
         }
 
-        // The first teacher of a new computer: an administrator confirms it with the installer's exit
-        // password (author's decision 2026-11-25); without one, the first is trusted, as before (H9).
+        // The first teacher of a new computer: with a room code, the one that proves it (ADR-028);
+        // otherwise an administrator confirms it with the installer's exit password (author's decision
+        // 2026-11-25); without either, the first is trusted, as before (H9).
         var installer = InstallerHash();
-        switch (TeacherTrustRule.Decide(config.TeacherKey, found.TeacherKey, installer is not null, refusedTeachers))
+        var decision = TeacherTrustRule.Decide(
+            config.TeacherKey,
+            found.TeacherKey,
+            installer is not null,
+            refusedTeachers,
+            hasRoomCode: config.RoomCode is not null,
+            roomProven: found.RoomProven);
+        switch (decision)
         {
             case TeacherTrust.Refuse:
                 return null;

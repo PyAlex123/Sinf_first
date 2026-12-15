@@ -5,7 +5,8 @@
 .DESCRIPTION
   Run on a Windows runner (administrator) after the installer was built. Fails on the first thing
   that is not as it should be:
-    1. a student computer, silently: files, setup.json with the role and the name, no start with
+    1. a student computer, silently: files, setup.json with the role, the name and the room code
+       (ADR-028; kept by an update, a wrong one left out), no start with
        Windows unless asked (finding 5), then with /AUTOSTART=1 — for every user, and kept by an
        update; the exit password's hash in HKLM, which users may read and not change (finding 4);
        the firewall rule for Sinf.exe and none for the server;
@@ -82,12 +83,13 @@ function SelfTest([string]$When) {
 }
 
 Write-Host '1. Компьютер ученика, тихо'
-Install @('/ROLE=student', '/PC=ПК-05') 'student.log'
+Install @('/ROLE=student', '/PC=ПК-05', '/ROOM=482-193') 'student.log'
 Expect (Test-Path (Join-Path $app 'Sinf.exe')) 'Sinf.exe на месте'
 Expect (Test-Path (Join-Path $app 'server/node.exe')) 'сервер на месте'
 Expect (Test-Path (Join-Path $app 'content')) 'уроки на месте'
 $setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Expect ($setupJson.role -eq 'student' -and $setupJson.pc -eq 'ПК-05') "setup.json: $($setupJson | ConvertTo-Json -Compress)"
+Expect ($setupJson.room -eq '482193') "код кабинета в setup.json: $($setupJson.room)"
 Expect (-not (Autostart)) 'без /AUTOSTART с Windows не запускается'
 Expect (Test-Path (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'Sinf.lnk')) 'значок на рабочем столе — открывать вручную'
 Expect (Rule 'Sinf') 'брандмауэр пускает Sinf.exe'
@@ -113,6 +115,11 @@ $writers = (Get-Acl 'HKLM:\SOFTWARE\Sinf').Access | Where-Object {
 Expect (-not $writers) 'пользователи не могут менять пароль выхода'
 Install @('/UPDATE=1') 'student-update.log'
 Expect ((Autostart) -eq "`"$app\Sinf.exe`"") 'обновление сохранило запуск с Windows'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.room -eq '482193') "обновление сохранило код кабинета: $($setupJson.room)"
+Install @('/ROLE=student', '/PC=ПК-05', '/ROOM=12345') 'student-badroom.log'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.room -eq '482193') "неверный /ROOM не заменил код: $($setupJson.room)"
 
 Write-Host '2. Тот же компьютер — учителя'
 Install @('/ROLE=teacher') 'teacher.log'

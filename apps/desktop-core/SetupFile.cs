@@ -5,14 +5,23 @@ namespace Sinf.Desktop.Core;
 /// <summary>What the installer was told about this computer (stage 3, H17).</summary>
 /// <param name="Role">"teacher" or "student".</param>
 /// <param name="PcName">The student computer's name in the room, "ПК-05"; null for the teacher.</param>
-public sealed record SetupChoice(string Role, string? PcName);
+/// <param name="RoomCode">The room's code from the teacher's computer (ADR-028); students only, optional.</param>
+public sealed record SetupChoice(string Role, string? PcName, string? RoomCode = null);
 
 /// <summary>What a Windows user's settings become after reading <c>setup.json</c>.</summary>
 /// <param name="Role">The installer's role.</param>
 /// <param name="PcName">The installer's computer name; null for the teacher.</param>
 /// <param name="NewRole">The role is not the one this user had: the teacher met before is forgotten.</param>
 /// <param name="AppliedKey">Remembered, so the same file is taken only once.</param>
-public sealed record SetupDecision(string Role, string? PcName, bool NewRole, string AppliedKey);
+/// <param name="RoomCode">The installer's room code; null when it gave none.</param>
+/// <param name="NewRoom">The computer moved to another room: the teacher met before is forgotten too.</param>
+public sealed record SetupDecision(
+    string Role,
+    string? PcName,
+    bool NewRole,
+    string AppliedKey,
+    string? RoomCode = null,
+    bool NewRoom = false);
 
 /// <summary>
 /// <c>setup.json</c> beside Sinf.exe (stage 3, H17; ADR-018). The installer writes it from
@@ -38,9 +47,11 @@ public static class SetupFile
     /// <summary>Larger than this is not ours: a few dozen bytes are expected.</summary>
     public const int MaxBytes = 4096;
 
-    /// <summary>One installer choice as the app remembers it: "teacher" or "student:ПК-05".</summary>
+    /// <summary>One installer choice as the app remembers it: "teacher", "student:ПК-05" or "student:ПК-05:482193".</summary>
     public static string Key(SetupChoice choice) =>
-        choice.PcName is null ? choice.Role : $"{choice.Role}:{choice.PcName}";
+        choice.PcName is null ? choice.Role
+        : choice.RoomCode is null ? $"{choice.Role}:{choice.PcName}"
+        : $"{choice.Role}:{choice.PcName}:{choice.RoomCode}";
 
     /// <summary>
     /// Null — nothing to take: no usable file, or this file was taken already (a later choice by hand
@@ -50,7 +61,13 @@ public static class SetupFile
     /// <param name="role">This user's saved role; null when none yet.</param>
     /// <param name="pcName">This user's saved computer name.</param>
     /// <param name="appliedKey">The <see cref="Key"/> of the file taken last; null when none.</param>
-    public static SetupDecision? Decide(SetupChoice? choice, string? role, string? pcName, string? appliedKey)
+    /// <param name="roomCode">This user's saved room code.</param>
+    public static SetupDecision? Decide(
+        SetupChoice? choice,
+        string? role,
+        string? pcName,
+        string? appliedKey,
+        string? roomCode = null)
     {
         if (choice is null)
         {
@@ -64,7 +81,9 @@ public static class SetupFile
             return null;
         }
 
-        return new SetupDecision(choice.Role, choice.PcName, NewRole: hasRole && role != choice.Role, key);
+        var newRole = hasRole && role != choice.Role;
+        var newRoom = hasRole && !newRole && choice.RoomCode is not null && choice.RoomCode != roomCode;
+        return new SetupDecision(choice.Role, choice.PcName, newRole, key, choice.RoomCode, newRoom);
     }
 
     public static SetupChoice? Parse(string? json)
@@ -101,7 +120,21 @@ public static class SetupFile
             var pc = root.TryGetProperty("pc", out var pcValue) && pcValue.ValueKind == JsonValueKind.String
                 ? pcValue.GetString()
                 : null;
-            return Core.PcName.TryNormalize(pc, out var name) ? new SetupChoice(StudentRole, name) : null;
+            if (!Core.PcName.TryNormalize(pc, out var name))
+            {
+                return null;
+            }
+
+            // A wrong code would never find the teacher: better the role window than a silent kiosk.
+            var room = root.TryGetProperty("room", out var roomValue) && roomValue.ValueKind == JsonValueKind.String
+                ? roomValue.GetString()
+                : null;
+            if (string.IsNullOrWhiteSpace(room))
+            {
+                return new SetupChoice(StudentRole, name);
+            }
+
+            return Core.RoomCode.TryNormalize(room, out var code) ? new SetupChoice(StudentRole, name, code) : null;
         }
         catch (JsonException)
         {
