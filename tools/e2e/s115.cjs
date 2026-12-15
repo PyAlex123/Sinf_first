@@ -154,6 +154,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---------- сброс демо
   await teacher.goto(`${BASE}/teacher/demo`);
   await teacher.locator('button:has-text("Сбросить демо")').click();
+  await teacher.locator('dialog.dialog[open] button:has-text("Сбросить демо")').click();
   await teacher.waitForSelector('text=Демо сброшено');
   await teacher.goto(`${BASE}/teacher/journal/class-1a`);
   const empty = await teacher

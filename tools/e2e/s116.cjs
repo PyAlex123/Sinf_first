@@ -42,6 +42,7 @@ const LIVE = ['Алиев', 'Каримова'];
   await teacher.click('aside button[aria-haspopup=menu]');
   await teacher.click('[role=menu] a[href="/teacher/demo"]');
   await button('Сбросить демо').click();
+  await teacher.locator('dialog.dialog[open] button:has-text("Сбросить демо")').click();
   await teacher.waitForSelector('text=Демо сброшено');
   check('чек-лист: демо сброшено', true);
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());

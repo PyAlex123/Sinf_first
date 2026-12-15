@@ -4,6 +4,7 @@
   import { api, ApiError } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
@@ -55,7 +56,14 @@
   }
 
   async function reset(): Promise<void> {
-    if (!confirm(t('demo.reset.confirm'))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('demo.reset.confirm'),
+        confirm: t('demo.reset.button'),
+        danger: true,
+      }))
+    )
+      return;
     busy = true;
     message = null;
     error = null;

@@ -10,6 +10,7 @@
   import { api, ApiError } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Badge from '../../lib/ui/Badge.svelte';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
@@ -20,6 +21,7 @@
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import ResetLink from '../../lib/ui/ResetLink.svelte';
   import Table from '../../lib/ui/Table.svelte';
+  import Tabs from '../../lib/ui/Tabs.svelte';
   import SchoolInvites from './SchoolInvites.svelte';
   import SchoolReports from './SchoolReports.svelte';
   import SchoolSettings from './SchoolSettings.svelte';
@@ -53,6 +55,13 @@
   let wanted = $state<string>(typeof location === 'undefined' ? '' : location.hash.slice(1));
   const tab = $derived<Tab>(
     (tabs as string[]).includes(wanted) ? (wanted as Tab) : (tabs[0] ?? 'teachers'),
+  );
+  /** Requests waiting for an answer show as a number on "Teachers". */
+  const tabItems = $derived(
+    tabs.map((one) => {
+      const waiting = one === 'teachers' && isAdmin ? (data?.requests.length ?? 0) : 0;
+      return { id: one, label: t(`school.tab.${one}`), ...(waiting > 0 ? { count: waiting } : {}) };
+    }),
   );
   function openTab(next: Tab): void {
     wanted = next;
@@ -200,7 +209,14 @@
   }
 
   async function newCode(device: Device): Promise<void> {
-    if (device.paired && !confirm(t('devices.recodeConfirm', { name: device.name }))) return;
+    if (
+      device.paired &&
+      !(await dialogs.confirm({
+        title: t('devices.recodeConfirm', { name: device.name }),
+        confirm: t('devices.recode'),
+      }))
+    )
+      return;
     busy = device.id;
     try {
       const res = await api.newDeviceCode(device.id);
@@ -211,7 +227,14 @@
   }
 
   async function removeDevice(device: Device): Promise<void> {
-    if (!confirm(t('devices.removeConfirm', { name: device.name }))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('devices.removeConfirm', { name: device.name }),
+        confirm: t('devices.remove'),
+        danger: true,
+      }))
+    )
+      return;
     busy = device.id;
     try {
       devices = (await api.removeDevice(device.id)).devices;
@@ -222,6 +245,9 @@
 
   onMount(() => void load());
 </script>
+
+<!-- A link to another tab of this page ("#updates") opens that tab. -->
+<svelte:window onhashchange={() => (wanted = location.hash.slice(1))} />
 
 <AppShell>
   {#if error && !data}
@@ -268,23 +294,12 @@
   {#if data && !editing}
     {#if error}<Notice kind="error">{error}</Notice>{/if}
 
-    <div class="tabs" role="tablist">
-      {#each tabs as one (one)}
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === one}
-          class:on={tab === one}
-          onclick={() => openTab(one)}
-          data-tab={one}
-        >
-          {t(`school.tab.${one}`)}
-          {#if one === 'teachers' && isAdmin && data.requests.length > 0}
-            <span class="count">{data.requests.length}</span>
-          {/if}
-        </button>
-      {/each}
-    </div>
+    <Tabs
+      label={data.school.name}
+      tabs={tabItems}
+      selected={tab}
+      onselect={(id) => openTab(id as Tab)}
+    />
 
     {#if tab === 'overview'}
       <div class="overview" data-overview>
@@ -632,35 +647,6 @@
     .add {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-  .tabs {
-    display: flex;
-    gap: var(--space-1);
-    flex-wrap: wrap;
-  }
-  .tabs button {
-    min-height: var(--control-sm);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--c-surface);
-    font-weight: 700;
-    color: var(--c-muted);
-  }
-  .tabs button.on {
-    border-color: var(--c-accent);
-    background: var(--c-accent-soft);
-    color: var(--c-accent-strong);
-  }
-  .count {
-    display: inline-block;
-    min-width: 1.4em;
-    margin-left: var(--space-1);
-    border-radius: var(--radius-pill);
-    background: var(--c-accent);
-    color: var(--c-surface);
-    font-size: var(--text-xs);
-    text-align: center;
   }
   .overview {
     display: grid;

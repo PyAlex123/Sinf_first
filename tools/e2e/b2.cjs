@@ -43,6 +43,7 @@ async function login(browser, email, password) {
 
   await demo.locator('button:has-text("Лицензия…")').click();
   await root.locator('button:has-text("Отозвать")').first().click();
+  await root.locator('dialog.dialog[open] button:has-text("Отозвать")').click();
   await root.waitForFunction(() =>
     /нет лицензии/.test(document.querySelector('[data-license="Demo School"]')?.textContent ?? ''),
   );

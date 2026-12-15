@@ -1,38 +1,8 @@
 {
-  "apps/web/src/demo/DemoApp.svelte": {
-    "colors": 3
-  },
   "apps/web/src/lib/images.ts": {
     "colors": 1
   },
   "apps/web/src/lib/pdf-slides.ts": {
     "colors": 1
-  },
-  "apps/web/src/lib/ui/QrCode.svelte": {
-    "colors": 1
-  },
-  "apps/web/src/pages/AdminLicense.svelte": {
-    "dialogs": 1
-  },
-  "apps/web/src/pages/AdminUpdates.svelte": {
-    "dialogs": 1
-  },
-  "apps/web/src/pages/Landing.svelte": {
-    "colors": 1
-  },
-  "apps/web/src/pages/landing/PanelMock.svelte": {
-    "colors": 1
-  },
-  "apps/web/src/pages/teacher/Cards.svelte": {
-    "colors": 11
-  },
-  "apps/web/src/pages/teacher/Demo.svelte": {
-    "dialogs": 1
-  },
-  "apps/web/src/pages/teacher/School.svelte": {
-    "dialogs": 2
-  },
-  "apps/web/src/pages/teacher/SchoolInvites.svelte": {
-    "dialogs": 1
   }
 }

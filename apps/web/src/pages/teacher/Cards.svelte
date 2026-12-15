@@ -129,20 +129,20 @@
   }
   .card {
     height: 62mm;
-    border: 1px dashed #9aa3ad;
+    border: 1px dashed var(--c-print-cut);
     border-radius: 4mm;
     padding: 4mm 5mm;
-    background: #fff;
+    background: var(--c-print-paper);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     break-inside: avoid;
     page-break-inside: avoid;
-    color: #13233a;
+    color: var(--c-print-ink);
   }
   .cls {
     font-size: 10pt;
-    color: #5e6878;
+    color: var(--c-print-muted);
   }
   .top {
     display: flex;
@@ -179,10 +179,10 @@
     display: inline-block;
     width: 30mm;
     height: 22mm;
-    border: 1px solid #d9dde3;
+    border: 1px solid var(--c-print-line);
     border-radius: 3mm;
     overflow: hidden;
-    background: #fff;
+    background: var(--c-print-paper);
   }
   /* Four digits must fit half a sheet: narrow cells, the digit itself as big as before. */
   .pic.digit {
@@ -202,11 +202,11 @@
   }
   .arrow {
     font-size: 18pt;
-    color: #b04a12;
+    color: var(--c-print-mark);
     font-weight: 800;
   }
   .homecode {
-    border-top: 1px dotted #c8ced6;
+    border-top: 1px dotted var(--c-print-dots);
     padding-top: 1.5mm;
   }
   .homecode {
@@ -215,7 +215,7 @@
   }
   .homecode b {
     font-size: 10pt;
-    color: #13233a;
+    color: var(--c-print-ink);
     white-space: nowrap;
   }
   /* The site's address gives way to the class code: one line, cut if it must be. */
@@ -229,7 +229,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 8pt;
-    color: #5e6878;
+    color: var(--c-print-muted);
   }
   /* A phone shows one card per line; paper always gets two (below). */
   @media screen and (max-width: 600px) {
@@ -243,7 +243,7 @@
       margin: 8mm;
     }
     :global(body) {
-      background: #fff;
+      background: var(--c-print-paper);
     }
     .no-print {
       display: none;

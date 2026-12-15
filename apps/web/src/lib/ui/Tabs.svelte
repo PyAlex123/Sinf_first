@@ -46,6 +46,7 @@
     {#each tabs as tab (tab.id)}
       <a
         href={tab.href}
+        data-tab={tab.id}
         class:on={tab.id === selected}
         aria-current={tab.id === selected ? 'page' : undefined}
       >
@@ -67,6 +68,7 @@
       <button
         type="button"
         role="tab"
+        data-tab={tab.id}
         class:on={tab.id === selected}
         aria-selected={tab.id === selected}
         tabindex={tab.id === selected ? 0 : -1}

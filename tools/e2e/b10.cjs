@@ -105,7 +105,7 @@ const check = (name, pass, extra = '') => {
   await admin.fill('input[type=password]', 'root-pass-1234');
   await admin.click('button[type=submit]');
   await admin.waitForURL(`${BASE}/teacher`);
-  await admin.goto(`${BASE}/admin`);
+  await admin.goto(`${BASE}/admin#pilots`);
   const row = admin.locator('[data-pilot-request="Школа № 12"]');
   await row.waitFor();
   const text = await row.innerText();

@@ -96,6 +96,7 @@ async function appHeartbeat(token, version) {
     .locator('tr:has-text("ПК-05")')
     .locator('button:has-text("Отвязать и выдать код")')
     .click();
+  await page.locator('dialog.dialog[open] button:has-text("Отвязать и выдать код")').click();
   await page.waitForSelector('code.pair', { timeout: 10000 });
   const after = await appHeartbeat(token);
   check(
@@ -106,6 +107,7 @@ async function appHeartbeat(token, version) {
 
   // удаление машины
   await page.locator('tr:has-text("ПК-05")').locator('button:has-text("Удалить")').click();
+  await page.locator('dialog.dialog[open] button:has-text("Удалить")').click();
   await page.waitForTimeout(900);
   check('машина удалена из школы', (await page.locator('tr:has-text("ПК-05")').count()) === 0);
 

@@ -90,6 +90,18 @@
   --c-medal-1: #f2c14e;
   --c-medal-2: #d7dde5;
   --c-medal-3: #e0a46b;
+  /* A photo opened large (the demo's screenshots): the page goes almost dark behind it. */
+  --c-scrim-strong: rgba(11, 51, 39, 0.92);
+
+  /* Paper: the children's code cards and a QR code. Plain ink on white, greys a school printer
+     keeps; the screen colours above are not for paper. */
+  --c-print-paper: #ffffff;
+  --c-print-ink: #10261f;
+  --c-print-muted: #56695f;
+  --c-print-cut: #9aa3ad;
+  --c-print-line: #d9dde3;
+  --c-print-dots: #c8ced6;
+  --c-print-mark: #0d6b4c;
 
   /* Teal survives as the lesson-mode colour; nothing else uses it. */
   --c-teal: #186b5e;

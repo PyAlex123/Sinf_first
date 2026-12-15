@@ -14,14 +14,11 @@ namespace Sinf.Desktop;
 /// </summary>
 internal sealed class MainForm : Form
 {
-    private static readonly Color BarColor = Color.FromArgb(19, 35, 58);
-    private static readonly Color AccentColor = Color.FromArgb(255, 106, 0);
-
     private readonly AppPaths paths;
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
-    private readonly Panel bar = new() { Dock = DockStyle.Top, Height = 52, BackColor = BarColor };
-    private readonly Label addressLabel = new() { AutoSize = true, ForeColor = Color.White };
-    private readonly Label accountLabel = new() { AutoSize = true, ForeColor = Color.Gainsboro };
+    private readonly Panel bar = new() { Dock = DockStyle.Top, Height = 52, BackColor = Palette.Forest };
+    private readonly Label addressLabel = new() { AutoSize = true, ForeColor = Palette.OnForest };
+    private readonly Label accountLabel = new() { AutoSize = true, ForeColor = Palette.OnForestSoft };
     private readonly Button copyButton = new() { Text = "Копировать адрес", AutoSize = true };
     private readonly Button fullScreenButton = new() { Text = "Во весь экран", AutoSize = true };
     private readonly Button reloadButton = new() { Text = "Обновить", AutoSize = true };
@@ -35,7 +32,7 @@ internal sealed class MainForm : Form
         Dock = DockStyle.Fill,
         TextAlign = ContentAlignment.MiddleCenter,
         Text = "Запускаем Sinf…",
-        ForeColor = BarColor,
+        ForeColor = Palette.Text,
     };
 
     // When the start fails, the reason is on the screen: the end of the server's log, where it is
@@ -54,8 +51,8 @@ internal sealed class MainForm : Form
         ReadOnly = true,
         ScrollBars = ScrollBars.Vertical,
         BorderStyle = BorderStyle.FixedSingle,
-        BackColor = Color.FromArgb(246, 247, 249),
-        ForeColor = Color.FromArgb(19, 35, 58),
+        BackColor = Palette.Background,
+        ForeColor = Palette.Text,
     };
     private readonly Button openLogButton = new() { Text = "Открыть журнал", AutoSize = true };
     private readonly Button retryButton = new() { Text = "Повторить", AutoSize = true };
@@ -83,7 +80,7 @@ internal sealed class MainForm : Form
         Text = "Sinf";
         WindowState = FormWindowState.Maximized;
         MinimumSize = new Size(1024, 640);
-        BackColor = Color.White;
+        BackColor = Palette.Background;
         Font = new Font("Segoe UI", 9.75f);
         splash.Font = new Font("Segoe UI", 14f);
         try
@@ -115,7 +112,8 @@ internal sealed class MainForm : Form
             WrapContents = false,
         };
         addressLabel.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
-        addressLabel.ForeColor = AccentColor;
+        // Saffron reads on the dark bar; the emerald of the buttons would not.
+        addressLabel.ForeColor = Palette.Sun;
         left.Controls.Add(addressLabel);
         left.Controls.Add(accountLabel);
 
@@ -130,7 +128,9 @@ internal sealed class MainForm : Form
         foreach (var button in new[] { reloadButton, fullScreenButton, updateButton, schoolButton, exitPasswordButton, demoPasswordButton, copyButton })
         {
             button.FlatStyle = FlatStyle.Flat;
-            button.BackColor = Color.White;
+            button.BackColor = Palette.Surface;
+            button.ForeColor = Palette.Text;
+            button.FlatAppearance.BorderColor = Palette.Forest;
             button.Margin = new Padding(6, 0, 0, 0);
             button.Padding = new Padding(10, 4, 10, 4);
             right.Controls.Add(button);
@@ -166,7 +166,8 @@ internal sealed class MainForm : Form
         foreach (var button in new[] { retryButton, openLogButton })
         {
             button.FlatStyle = FlatStyle.Flat;
-            button.BackColor = Color.White;
+            button.BackColor = Palette.Surface;
+            button.ForeColor = Palette.Text;
             button.Padding = new Padding(10, 4, 10, 4);
             button.Margin = new Padding(0, 0, 8, 0);
             buttons.Controls.Add(button);
