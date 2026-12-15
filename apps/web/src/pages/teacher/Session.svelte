@@ -449,6 +449,7 @@
                     bind:index
                     navigation="locked"
                     header={false}
+                    interactive={false}
                   />
                 </div>
                 <div class="bar" data-slidebar>

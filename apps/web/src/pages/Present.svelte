@@ -222,6 +222,7 @@
         bind:index
         navigation="locked"
         header={false}
+        interactive={false}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />
