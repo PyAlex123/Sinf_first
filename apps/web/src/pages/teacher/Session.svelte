@@ -101,6 +101,15 @@
   const count = $derived(bundle?.lesson.screens.length ?? 0);
   const next = $derived(bundle?.lesson.screens[(session?.screenIndex ?? 0) + 1]);
   const stages = $derived(bundle?.lesson.stages ?? []);
+  /**
+   * The next screen belongs to another stage: "Next" starts that stage for the whole class (the stage
+   * follows the teacher's screen), so the button says so — "Next stage: practice".
+   */
+  const nextStage = $derived.by(() => {
+    const here = bundle?.lesson.screens[session?.screenIndex ?? 0];
+    if (!next || !here || next.stage === here.stage) return null;
+    return stages.find((stage) => stage.key === next.stage) ?? null;
+  });
   const stageIndex = $derived(session?.stage.index ?? 0);
   /** The stage's part of the author's scenario (R4), without the old window over the page. */
   const scenario = $derived(
@@ -476,9 +485,12 @@
                   <Button
                     disabled={session.screenIndex >= count - 1}
                     data-slide="next"
+                    data-next-stage={nextStage?.key}
                     onclick={() => go(1)}
                   >
-                    {t('common.next')}<Icon name="forward" size={16} />
+                    {nextStage
+                      ? t('stage.next', { title: capitalize(nextStage.title) })
+                      : t('common.next')}<Icon name="forward" size={16} />
                   </Button>
                 </div>
               </section>
