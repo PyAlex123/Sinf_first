@@ -12,6 +12,7 @@
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
@@ -128,9 +129,13 @@
     );
   }
 
-  function remove(row: KtpRow): void {
-    if (!confirm(t('ktp.row.deleteConfirm', { topic: row.topic }))) return;
-    void change(() => api.deleteKtpRow(id, row.id));
+  async function remove(row: KtpRow): Promise<void> {
+    const sure = await dialogs.confirm({
+      title: t('ktp.row.deleteConfirm', { topic: row.topic }),
+      confirm: t('own.delete'),
+      danger: true,
+    });
+    if (sure) void change(() => api.deleteKtpRow(id, row.id));
   }
 
   function add(event: SubmitEvent): void {
@@ -370,7 +375,7 @@
                         onclick={() => startEdit(row)}
                         data-edit={row.position}>{t('own.edit')}</button
                       >
-                      <button type="button" class="link muted" onclick={() => remove(row)}
+                      <button type="button" class="link muted" onclick={() => void remove(row)}
                         >{t('own.delete')}</button
                       >
                     </div>

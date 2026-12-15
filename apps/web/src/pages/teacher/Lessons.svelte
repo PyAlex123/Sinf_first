@@ -19,11 +19,11 @@
   import OwnLessons from './OwnLessons.svelte';
 
   /**
-   * "Lessons" (STAGE7 R2): the teacher's own lessons and the imported courses — the state
-   * programme and the club — with "Start lesson" for the class chosen above. Until stage 7 they lay
-   * on the main page; the library and the practice tasks are the next tabs.
+   * "Lessons" (STAGE7 R2, R8): the imported courses — the state programme and the club — or, on the
+   * "My lessons" tab (`MyLessons.svelte`), the teacher's own, each with "Start lesson" for the class
+   * chosen above. The library and the practice tasks are the next tabs.
    */
-  let { query }: PageProps = $props();
+  let { query, tab = 'course' }: PageProps & { tab?: 'course' | 'mine' } = $props();
 
   let courses = $state<Course[] | null>(null);
   let error = $state<string | null>(null);
@@ -57,7 +57,7 @@
     error = null;
     try {
       await me.load();
-      courses = await loadCourses();
+      courses = tab === 'course' ? await loadCourses() : [];
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return;
       error = e instanceof Error ? e.message : t('common.error');
@@ -81,9 +81,12 @@
 </script>
 
 <AppShell>
-  <PageHeader title={t('nav.lessons')} subtitle={t('lessons.subtitle')}>
+  <PageHeader
+    title={t('nav.lessons')}
+    subtitle={t(tab === 'mine' ? 'lessons.mineSubtitle' : 'lessons.subtitle')}
+  >
     {#snippet filters()}
-      <LessonTabs selected="course" />
+      <LessonTabs selected={tab} />
       {#if classes.length > 1}
         <div class="for">
           <span class="muted">{t('lessons.forClass')}</span>
@@ -112,14 +115,14 @@
 
   {#if error || !courses}
     <Loading {error} onretry={load} />
-  {:else}
+  {:else if tab === 'mine'}
     <OwnLessons
       canStart={!!cls}
       busyId={busy}
       onStart={(id: string) => void start(id)}
       defaultGrade={cls?.grade ?? 5}
     />
-
+  {:else}
     <section class="ktp" aria-labelledby="course-lessons">
       <h2 id="course-lessons">{t('lessons.course')}</h2>
       <div class="khead" aria-hidden="true">
@@ -153,6 +156,13 @@
                     >
                       <Icon name="play" size={16} />
                       {t('teacher.lesson.start')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      href={`/teacher/lesson/${lesson.id}/prep${cls ? `?class=${cls.id}` : ''}`}
+                    >
+                      {t('dash.prepare')}
                     </Button>
                     <Button size="sm" variant="ghost" href={`/teacher/lesson/${lesson.id}`}>
                       {t('teacher.lesson.open')}

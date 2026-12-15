@@ -44,6 +44,14 @@
     block?: boolean;
     children: Snippet;
   } & HTMLButtonAttributes = $props();
+
+  // A link-button keeps its `data-*` and `aria-*` marks (tests and screen readers find it by them);
+  // the button-only attributes stay off the `<a>`.
+  const linkAttrs = $derived(
+    Object.fromEntries(
+      Object.entries(rest).filter(([k]) => k.startsWith('data-') || k.startsWith('aria-')),
+    ) as Record<`data-${string}` | `aria-${string}`, string>,
+  );
 </script>
 
 {#if href && !disabled}
@@ -54,6 +62,7 @@
     {target}
     rel={target === '_blank' ? 'noopener' : undefined}
     download={download ? '' : undefined}
+    {...linkAttrs}
     role="button">{@render children()}</a
   >
 {:else}

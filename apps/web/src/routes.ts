@@ -10,6 +10,7 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher', load: () => import('./pages/teacher/Dashboard.svelte') },
   { pattern: '/teacher/classes', load: () => import('./pages/teacher/Classes.svelte') },
   { pattern: '/teacher/lessons', load: () => import('./pages/teacher/Lessons.svelte') },
+  { pattern: '/teacher/lessons/mine', load: () => import('./pages/teacher/MyLessons.svelte') },
   { pattern: '/teacher/help', load: () => import('./pages/teacher/Help.svelte') },
   { pattern: '/teacher/calendar', load: () => import('./pages/teacher/Calendar.svelte') },
   { pattern: '/teacher/lesson/:id/prep', load: () => import('./pages/teacher/Prep.svelte') },
@@ -19,6 +20,7 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/ktp', load: () => import('./pages/teacher/Ktp.svelte') },
   { pattern: '/teacher/ktp/import', load: () => import('./pages/teacher/KtpImport.svelte') },
   { pattern: '/teacher/ktp/:id', load: () => import('./pages/teacher/KtpPlan.svelte') },
+  { pattern: '/teacher/programs/all', load: () => import('./pages/teacher/ProgramList.svelte') },
   { pattern: '/teacher/programs/:id', load: () => import('./pages/teacher/ProgramEditor.svelte') },
   {
     pattern: '/teacher/lessons/:id/edit',

@@ -47,7 +47,10 @@ const check = (name, pass, extra = '') => {
     await browser.newContext({ viewport: { width: 1366, height: 768 } })
   ).newPage();
   reader.on('console', (m) => m.type() === 'error' && errors.push(`читатель: ${m.text()}`));
-  reader.on('dialog', (d) => void d.accept('Не подходит для начальной школы'));
+  reader.on('dialog', (d) => {
+    errors.push(`окно браузера: ${d.message()}`);
+    void d.dismiss();
+  });
   await reader.goto(`${BASE}/teacher/register`);
   await reader
     .fill('input[autocomplete=name], input[name=fullName]', 'Учитель Читатель')
@@ -76,6 +79,9 @@ const check = (name, pass, extra = '') => {
   await reader.waitForSelector(`[data-item="${lessonId}"]`);
 
   await reader.locator(`[data-item="${lessonId}"] button:has-text("Пожаловаться")`).click();
+  // The reason is asked in our own window (STAGE7 R8), not the browser's prompt().
+  await reader.fill('dialog.dialog[open] textarea', 'Не подходит для начальной школы');
+  await reader.locator('dialog.dialog[open] .actions button:has-text("Отправить")').click();
   await reader.waitForSelector('text=Жалоба отправлена');
   check('жалоба отправлена', true);
 
@@ -83,7 +89,7 @@ const check = (name, pass, extra = '') => {
   await reader.waitForURL(/\/teacher\/lessons\/u-[0-9a-f]{32}\/edit$/);
   const copyId = reader.url().split('/').at(-2);
   check('копия открылась в конструкторе как своя', copyId !== lessonId);
-  await reader.goto(`${BASE}/teacher/lessons`);
+  await reader.goto(`${BASE}/teacher/lessons/mine`);
   await reader.waitForSelector(`li[data-lesson="${copyId}"]`);
   check('копия в «Мои уроки»', true);
 

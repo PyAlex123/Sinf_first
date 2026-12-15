@@ -7,6 +7,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import AppShell from '../../lib/ui/AppShell.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import LessonTabs from './LessonTabs.svelte';
@@ -59,7 +60,13 @@
   }
 
   async function report(item: LibraryItem): Promise<void> {
-    const reason = prompt(t('library.reportReason', { title: item.title }));
+    const reason = await dialogs.ask({
+      title: t('library.report'),
+      label: t('library.reportReason', { title: item.title }),
+      value: '',
+      confirm: t('library.reportSend'),
+      multiline: true,
+    });
     if (!reason || reason.trim().length < 3) return;
     try {
       await api.reportItem(item.kind, item.id, reason.trim());

@@ -32,10 +32,11 @@ const check = (name, pass, extra = '') => {
   );
 
   // ---------- a programme
-  await page.goto(`${BASE}/teacher/programs`);
+  await page.goto(`${BASE}/teacher/programs/all`);
   await page.fill('input[data-field=program-title]', '1 класс, информатика');
   await page.locator('button:has-text("Создать программу")').click();
   await page.waitForURL(/\/teacher\/programs\/p-[0-9a-f]{32}$/);
+  const programId = page.url().split('/').at(-1);
   await page.waitForSelector('[data-pick="g10"]');
   await page.selectOption('select[data-field=quarter]', '2');
   await page.locator('[data-pick="g10"]').click();
@@ -60,14 +61,9 @@ const check = (name, pass, extra = '') => {
   // ---------- given to the class
   await page.goto(`${BASE}/teacher/class/class-1a/program`);
   await page.waitForSelector('text=Программа класса');
+  // The programme is chosen in a window of programmes (STAGE7 R8), not a drop-down.
   await page.locator('button:has-text("Выбрать программу")').click();
-  await page.waitForSelector('select[data-field=class-program] option:nth-child(2)', {
-    state: 'attached',
-  });
-  const value = await page
-    .locator('select[data-field=class-program] option:nth-child(2)')
-    .getAttribute('value');
-  await page.selectOption('select[data-field=class-program]', value);
+  await page.locator(`dialog[open] [data-choose="${programId}"]`).click();
   await page.waitForSelector('[data-next="g10"]');
   check('следующий урок — первый урок программы', true);
   await page.screenshot({ path: `${S}/w7-next.png` });

@@ -87,8 +87,9 @@ const STEPS = ['overview', 'scenario', 'screens', 'quiz', 'grading'];
   await page.waitForSelector('[data-prep-link]');
   check(
     'урок: ссылка «Подготовиться к уроку» вместо сценария в новой вкладке',
-    (await page.locator('[data-prep-link]').getAttribute('href')) === '/teacher/lesson/g10/prep' &&
-      (await page.locator('a[target=_blank][href*="scenarios"]').count()) === 0,
+    (await page.locator('[data-prep-link]').getAttribute('href')).startsWith(
+      '/teacher/lesson/g10/prep',
+    ) && (await page.locator('a[target=_blank][href*="scenarios"]').count()) === 0,
   );
 
   // The prep page.
@@ -98,7 +99,7 @@ const STEPS = ['overview', 'scenario', 'screens', 'quiz', 'grading'];
   check('один h1 — урок', (await page.locator('h1').count()) === 1);
   const h1 = await page.locator('h1').innerText();
   check('заголовок — номер и название урока', /^Урок \d+\. /.test(h1), h1);
-  const sub = await page.locator('.top .sub').innerText();
+  const sub = await page.locator('header.bar .sub').innerText();
   check(
     'счётчики: минуты, этапы, экраны, вопросы викторины',
     /мин/.test(sub) && /этап/.test(sub) && /экран/.test(sub) && /вопрос/.test(sub),
@@ -193,7 +194,7 @@ const STEPS = ['overview', 'scenario', 'screens', 'quiz', 'grading'];
   // "Начать урок" starts the lesson for the class from the query.
   await page.goto(`${BASE}/teacher/lesson/g10/prep?class=class-1a`);
   await page.waitForSelector('[data-prep] .facts');
-  await page.click('.top button:has-text("Начать урок")');
+  await page.click('header.bar button:has-text("Начать урок")');
   await page.waitForURL(/\/teacher\/session\//);
   const sessionId = page.url().split('/').pop();
   check('«Начать урок» запускает урок класса', Boolean(sessionId));
