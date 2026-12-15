@@ -73,7 +73,8 @@ public class StudentInstallScriptTests
         Assert.Contains("set \"PC=%~1\"", text, StringComparison.Ordinal);
         Assert.Contains("if not defined PC call :ask PC", text, StringComparison.Ordinal);
         Assert.Contains("if not defined ARGS call :ask AUTO", text, StringComparison.Ordinal);
-        Assert.Contains("if defined ARGS exit /b 2", text, StringComparison.Ordinal);
+        Assert.Contains("if defined ARGS exit 2", text, StringComparison.Ordinal);
+        Assert.Equal(2, text.Split("if defined ARGS exit 1").Length - 1);
         Assert.DoesNotContain("\r\n  pause\r\n", text, StringComparison.Ordinal);
         Assert.DoesNotContain("\r\npause\r\n", text, StringComparison.Ordinal);
     }

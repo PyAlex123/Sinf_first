@@ -29,6 +29,7 @@ for %%f in (Sinf-setup-*.exe) do set "SETUP=%%~ff"
 if not defined SETUP (
   echo Рядом с этим файлом нет Sinf-setup-....exe. Положите его на флешку и запустите снова.
   if not defined ARGS pause
+  if defined ARGS exit 1
   exit /b 1
 )
 echo Sinf — установка на компьютер ученика
@@ -45,7 +46,8 @@ if "!ROOM:~5,1!"=="" set "BAD=1"
 if not "!ROOM:~6!"=="" set "BAD=1"
 if defined BAD (
   echo Код кабинета — ровно 6 цифр.
-  if defined ARGS exit /b 2
+  rem "exit /b" from a block reaches "cmd /c" as 0: a script that called us needs the code.
+  if defined ARGS exit 2
   set "ROOM="
   goto room
 )
@@ -68,6 +70,7 @@ set "RC=!errorlevel!"
 if not "!RC!"=="0" (
   echo Установка не удалась, код !RC!. Подробности — в файле !TEMP!\Sinf-setup.log
   if not defined ARGS pause
+  if defined ARGS exit 1
   exit /b 1
 )
 echo Готово: Sinf стоит на этом компьютере как «!PC!».
