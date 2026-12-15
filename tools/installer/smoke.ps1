@@ -133,13 +133,19 @@ function FromFlash([string]$Script, [string]$Answers, [string]$Name) {
     [IO.File]::WriteAllText($cmd, $Script, (New-Object Text.UTF8Encoding($false)))
     $answerFile = Join-Path $flash 'answers.txt'
     [IO.File]::WriteAllText($answerFile, $Answers, (New-Object Text.UTF8Encoding($false)))
-    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList '/c', "`"$cmd`"" -WorkingDirectory $flash `
-        -RedirectStandardInput $answerFile -RedirectStandardOutput (Join-Path $logs "flash-$Name.txt") -NoNewWindow -PassThru
+    $out = Join-Path $logs "flash-$Name.txt"
+    # cmd itself reads the answers from the file: set /p then takes one line at a time. Through
+    # Start-Process -RedirectStandardInput they come down a pipe that set /p drains at once and that
+    # never closes, and the next set /p waits for ever.
+    $line = "/d /c `"`"$cmd`" < `"$answerFile`" > `"$out`" 2>&1`""
+    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $line -WorkingDirectory $flash -NoNewWindow -PassThru
     if (-not $p.WaitForExit(600000)) {
+        $p.Kill($true)
         Get-Process -Name 'Sinf-setup*' -ErrorAction SilentlyContinue | Stop-Process -Force
+        if (Test-Path $out) { Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" } }
         throw "«Установить ученику.cmd» не закончил за 10 минут: $Name"
     }
-    Get-Content (Join-Path $logs "flash-$Name.txt") -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" }
+    Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" }
     if ($p.ExitCode -ne 0) { throw "«Установить ученику.cmd»: код $($p.ExitCode) ($Name)" }
 }
 $template = Get-Content 'tools/installer/install-student.cmd' -Raw -Encoding UTF8
