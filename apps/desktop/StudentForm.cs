@@ -29,37 +29,8 @@ internal sealed class StudentForm : Form
     private readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(2) };
     private readonly CancellationTokenSource life = new();
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
-    private readonly Panel waiting = new() { Dock = DockStyle.Fill, BackColor = Palette.Forest };
-    private readonly Label title = new()
-    {
-        AutoSize = false,
-        Dock = DockStyle.Top,
-        Height = 120,
-        TextAlign = ContentAlignment.BottomCenter,
-        ForeColor = Palette.OnForest,
-        Text = "Ищем компьютер учителя…",
-    };
-    private readonly Label status = new()
-    {
-        AutoSize = false,
-        Dock = DockStyle.Top,
-        Height = 80,
-        TextAlign = ContentAlignment.MiddleCenter,
-        ForeColor = Palette.OnForestSoft,
-    };
-    /// <summary>What to check when the teacher is not found for half a minute (K4).</summary>
-    private readonly Label help = new()
-    {
-        AutoSize = false,
-        Dock = DockStyle.Top,
-        Height = 0,
-        TextAlign = ContentAlignment.TopCenter,
-        ForeColor = Palette.OnForest,
-        Padding = new Padding(80, 8, 80, 0),
-    };
-    private readonly Button manual = new() { Text = "Ввести адрес вручную", AutoSize = true };
-    /// <summary>The way out anyone can see (finding 4): it asks for the password, as the key combination does.</summary>
-    private readonly Button exitButton = new() { Text = "Выход", AutoSize = false, Size = new Size(200, 60) };
+    /// <summary>"Ищем компьютер учителя…" (K9): a card and a dark bar, as the page's waiting screen.</summary>
+    private readonly SearchPanel waiting;
     private readonly System.Windows.Forms.Timer watch = new();
 
     private readonly bool dev;
@@ -115,6 +86,7 @@ internal sealed class StudentForm : Form
         this.paths = paths;
         this.config = config;
         this.dev = dev;
+        waiting = new SearchPanel(config.PcName, config.RoomCode);
         // For the updater (B6): a child in a lesson here, and the teacher's server it found.
         beat = new ActivityBeat(paths, () => new Core.Activity(
             DateTimeOffset.UtcNow,
@@ -182,10 +154,8 @@ internal sealed class StudentForm : Form
             };
         }
 
-        BackColor = Palette.Forest;
+        BackColor = Palette.Background;
         Font = new Font("Segoe UI", 12f);
-        title.Font = new Font("Segoe UI", 26f, FontStyle.Bold);
-        status.Font = new Font("Segoe UI", 13f);
         try
         {
             Icon = new Icon(Path.Combine(paths.Root, "sinf.ico"));
@@ -195,50 +165,8 @@ internal sealed class StudentForm : Form
             // The window keeps the default icon.
         }
 
-        manual.FlatStyle = FlatStyle.Flat;
-        manual.BackColor = Palette.Surface;
-        manual.ForeColor = Palette.Text;
-        manual.Padding = new Padding(12, 6, 12, 6);
-        manual.Click += (_, _) => EnterAddress();
-        var bottom = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 70,
-            FlowDirection = FlowDirection.LeftToRight,
-            Padding = new Padding(0, 10, 0, 0),
-        };
-        bottom.Controls.Add(manual);
-        bottom.Resize += (_, _) => manual.Left = (bottom.Width - manual.Width) / 2;
-        var name = new Label
-        {
-            AutoSize = false,
-            Dock = DockStyle.Bottom,
-            Height = 40,
-            TextAlign = ContentAlignment.MiddleCenter,
-            ForeColor = Palette.OnForestSoft,
-            Text = config.PcName ?? string.Empty,
-        };
-
-        exitButton.FlatStyle = FlatStyle.Flat;
-        exitButton.BackColor = Palette.Surface;
-        exitButton.ForeColor = Palette.Text;
-        exitButton.Font = new Font("Segoe UI", 15f, FontStyle.Bold);
-        exitButton.Click += (_, _) => AskPassword();
-        var exitBar = new Panel { Dock = DockStyle.Bottom, Height = 96 };
-        exitBar.Controls.Add(exitButton);
-        exitBar.Resize += (_, _) =>
-        {
-            exitButton.Left = exitBar.Width - exitButton.Width - 32;
-            exitButton.Top = (exitBar.Height - exitButton.Height) / 2;
-        };
-
-        help.Font = new Font("Segoe UI", 12f);
-        waiting.Controls.Add(bottom);
-        waiting.Controls.Add(help);
-        waiting.Controls.Add(status);
-        waiting.Controls.Add(title);
-        waiting.Controls.Add(name);
-        waiting.Controls.Add(exitBar);
+        waiting.ManualClicked += EnterAddress;
+        waiting.ExitClicked += AskPassword;
         Controls.Add(view);
         Controls.Add(waiting);
 
@@ -301,11 +229,10 @@ internal sealed class StudentForm : Form
                     return;
                 }
 
-                status.Text = "Компьютер учителя пока не отвечает. Учитель запустил Sinf? Ищем снова…";
-                ShowHelp(SearchHelp.Lines(
-                    since.Elapsed,
-                    TeacherFinder.BroadcastTargets().Count > 1,
-                    config.RoomCode));
+                var network = TeacherFinder.BroadcastTargets().Count > 1;
+                waiting.Status = "Компьютер учителя пока не отвечает. Учитель запустил Sinf? Ищем снова…";
+                waiting.SetLine(network ? SearchLine.Searching : SearchLine.NoNetwork);
+                ShowHelp(SearchHelp.Lines(since.Elapsed, network, config.RoomCode));
                 await Task.Delay(SearchPause, life.Token).ConfigureAwait(true);
             }
         }
@@ -362,10 +289,7 @@ internal sealed class StudentForm : Form
     /// <summary>The check list under the search line (K4); null takes it away.</summary>
     private void ShowHelp(IReadOnlyList<string>? lines)
     {
-        help.Text = lines is null
-            ? string.Empty
-            : "Не находим компьютер учителя. Проверьте:\n\n" + string.Join("\n", lines.Select(line => $"•  {line}"));
-        help.Height = lines is null ? 0 : 260;
+        waiting.SetHelp(lines);
     }
 
     /// <summary>The installer's exit password, which an administrator confirms a first teacher with.</summary>
@@ -396,7 +320,7 @@ internal sealed class StudentForm : Form
                 return null;
             case TeacherTrust.AskAdministrator when !AdministratorConfirms(found, installer!):
                 refusedTeachers.Add(found.TeacherKey);
-                status.Text = "Компьютер учителя не подтверждён — ищем дальше…";
+                waiting.Status = "Компьютер учителя не подтверждён — ищем дальше…";
                 return null;
         }
 
@@ -412,7 +336,8 @@ internal sealed class StudentForm : Form
         }
 
         // The same eight characters stand in the teacher's window: an administrator can compare them.
-        status.Text = $"Компьютер учителя найден · ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}";
+        waiting.Status = $"Компьютер учителя найден · ключ {TeacherIdentity.Fingerprint(found.TeacherKey)}";
+        waiting.SetLine(SearchLine.Connecting);
         ApplySignedLock(found.Locked);
         return found.Url;
     }
@@ -499,8 +424,8 @@ internal sealed class StudentForm : Form
         }
         catch (WebView2RuntimeNotFoundException)
         {
-            title.Text = "Нет компонента WebView2 Runtime";
-            status.Text = "Попросите администратора установить Microsoft Edge WebView2 Runtime.";
+            waiting.Title = "Нет компонента WebView2 Runtime";
+            waiting.Status = "Попросите администратора установить Microsoft Edge WebView2 Runtime.";
             return;
         }
 
@@ -1059,8 +984,9 @@ internal sealed class StudentForm : Form
         watch.Stop();
         view.Visible = false;
         waiting.Visible = true;
-        title.Text = "Ищем компьютер учителя…";
-        status.Text = reason;
+        waiting.Title = SearchScreen.Title;
+        waiting.Status = reason;
+        waiting.SetLine(SearchLine.Searching);
         _ = SearchAsync();
     }
 
@@ -1094,7 +1020,7 @@ internal sealed class StudentForm : Form
         // The remembered address is tried first by the search loop, which is already running.
         config = config with { TeacherUrl = url };
         HostConfig.Save(paths, config);
-        status.Text = "Подключаемся…";
+        waiting.Status = "Подключаемся…";
     }
 
     /// <summary>
