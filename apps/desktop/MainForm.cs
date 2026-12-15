@@ -66,6 +66,10 @@ internal sealed class MainForm : Form
     /// <summary>Answers student computers that look for this lesson on the network (ADR-014 §3).</summary>
     private TeacherBeacon? beacon;
     private TeacherIdentity? identity;
+    /// <summary>The panel's WebView2 environment; the projector window shares it (one profile, one sign-in).</summary>
+    private CoreWebView2Environment? webEnvironment;
+    /// <summary>The projector window while it is open (K1).</summary>
+    private ProjectorForm? projector;
     /// <summary>For the beacon's question to the lesson server; short, the student asks again in 5 s.</summary>
     private readonly HttpClient lockClient = new() { Timeout = TimeSpan.FromMilliseconds(700) };
     private FormWindowState beforeFullScreen = FormWindowState.Maximized;
@@ -460,6 +464,7 @@ internal sealed class MainForm : Form
             .CreateAsync(browserExecutableFolder: null, userDataFolder: paths.WebViewDir)
             .ConfigureAwait(true);
         await view.EnsureCoreWebView2Async(environment).ConfigureAwait(true);
+        webEnvironment = environment;
 
         var core = view.CoreWebView2;
         var settings = core.Settings;
@@ -482,14 +487,23 @@ internal sealed class MainForm : Form
         await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.sinfHost = {host};")
             .ConfigureAwait(true);
 
-        // Everything stays in this window: no new windows, no navigation away from our own server.
+        // Everything stays in this window — no new windows, no navigation away from our own server —
+        // except the projector, which gets a window of its own so the panel stays (K1).
         core.NewWindowRequested += (_, e) =>
         {
             e.Handled = true;
-            if (IsOurs(e.Uri))
+            if (!IsOurs(e.Uri))
             {
-                core.Navigate(e.Uri);
+                return;
             }
+
+            if (ProjectorAddress.SessionId(e.Uri) is { } lesson)
+            {
+                OpenProjector(lesson);
+                return;
+            }
+
+            core.Navigate(e.Uri);
         };
         core.NavigationStarting += (_, e) =>
         {
@@ -499,7 +513,8 @@ internal sealed class MainForm : Form
             }
         };
 
-        // The panel asks this app for one thing only: to film this screen for the class (H14).
+        // The panel asks this app for two things: to film this screen for the class (H14) and to open
+        // or close the projector (K1).
         core.WebMessageReceived += (_, e) =>
         {
             if (server is not null && Uri.TryCreate(e.Source, UriKind.Absolute, out var from) && IsOurs(from.ToString()))
@@ -517,16 +532,27 @@ internal sealed class MainForm : Form
         {
             using var document = JsonDocument.Parse(json);
             var root = document.RootElement;
-            if (root.ValueKind != JsonValueKind.Object
-                || !root.TryGetProperty("type", out var type)
-                || type.GetString() != "share")
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("type", out var type))
             {
                 return;
             }
 
             var on = root.TryGetProperty("on", out var o) && o.ValueKind == JsonValueKind.True;
-            var sessionId = root.TryGetProperty("sessionId", out var s) ? s.GetString() : null;
-            _ = SetShareAsync(on ? sessionId : null);
+            var sessionId = root.TryGetProperty("sessionId", out var s) && s.ValueKind == JsonValueKind.String
+                ? s.GetString()
+                : null;
+            switch (type.GetString())
+            {
+                case "share":
+                    _ = SetShareAsync(on ? sessionId : null);
+                    break;
+                case "projector" when on && sessionId is not null:
+                    OpenProjector(sessionId);
+                    break;
+                case "projector":
+                    projector?.Close();
+                    break;
+            }
         }
         catch (JsonException)
         {
@@ -563,6 +589,63 @@ internal sealed class MainForm : Form
         catch (Exception error) when (error is System.Net.WebSockets.WebSocketException or OperationCanceledException)
         {
             await next.DisposeAsync().ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>
+    /// The projector of this lesson in a window of its own (§4.4, K1): on the second screen when there
+    /// is one, else over the teacher's screen with the page's own small panel. A new show replaces an
+    /// old one; the panel hears when it opens and closes, and the clicker keys pressed there.
+    /// </summary>
+    private void OpenProjector(string sessionId)
+    {
+        if (server is null || webEnvironment is null)
+        {
+            return;
+        }
+
+        var url = $"{server.LocalUrl}/present/{sessionId}";
+        if (ProjectorAddress.SessionId(url) != sessionId)
+        {
+            return;
+        }
+
+        projector?.Close();
+        var place = ProjectorScreen.Choose(
+            Screen.AllScreens.Select(ToArea).ToList(),
+            ToArea(Screen.FromControl(this)));
+        var form = new ProjectorForm(webEnvironment, url, place, IsOurs);
+        form.KeyPressed += key => PostToPanel(new { type = "key", key });
+        form.FormClosed += (_, _) =>
+        {
+            if (projector == form)
+            {
+                projector = null;
+                PostToPanel(new { type = "projector", open = false });
+            }
+
+            // A window shown with Show() disposes itself when it closes.
+        };
+        projector = form;
+        // Not owned by this window: minimising the panel must not take the projector's picture away.
+        form.Show();
+        PostToPanel(new { type = "projector", open = true });
+        if (!place.Solo)
+        {
+            // The focus stays on the panel, where the clicker already turns the lesson.
+            Activate();
+        }
+    }
+
+    private static ScreenArea ToArea(Screen screen) =>
+        new(screen.Bounds.X, screen.Bounds.Y, screen.Bounds.Width, screen.Bounds.Height, screen.Primary);
+
+    /// <summary>Tells the panel page something (K1); it hears it through <c>onHostEvent</c>.</summary>
+    private void PostToPanel(object message)
+    {
+        if (!IsDisposed)
+        {
+            view.CoreWebView2?.PostWebMessageAsJson(JsonSerializer.Serialize(message));
         }
     }
 
@@ -664,6 +747,8 @@ internal sealed class MainForm : Form
 
         // Hold the window open until the server is really gone, otherwise node.exe can outlive it.
         e.Cancel = true;
+        projector?.Close();
+        projector = null;
         var stopping = server;
         server = null;
         view.Visible = false;

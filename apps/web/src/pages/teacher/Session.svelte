@@ -11,8 +11,8 @@
   import { api, ApiError } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
-  import { turnsSlide } from '../../lib/keys.js';
-  import { hostSend, platform } from '../../lib/platform.js';
+  import { clickerKey, turnsSlide, type ClickerKey } from '../../lib/keys.js';
+  import { hostSend, onHostEvent, platform } from '../../lib/platform.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import { SessionStore } from '../../lib/stores/session.svelte.js';
@@ -97,6 +97,16 @@
     hostSend({ type: 'share', on: true, sessionId });
     return () => hostSend({ type: 'share', on: false, sessionId });
   });
+
+  /**
+   * The projector (§4.4, K1). In the teacher's app it is a window of its own — on the second screen,
+   * or over the whole screen with a small panel — and this page stays; the app says when it is open.
+   * In a browser it is a new tab, as before.
+   */
+  let projectorOpen = $state(false);
+  function toggleProjector(): void {
+    hostSend({ type: 'projector', on: !projectorOpen, sessionId });
+  }
 
   const count = $derived(bundle?.lesson.screens.length ?? 0);
   const next = $derived(bundle?.lesson.screens[(session?.screenIndex ?? 0) + 1]);
@@ -206,12 +216,18 @@
     if (!session || !summary) return [];
     const items: MenuItem[] = [
       { label: t('stage.prev'), icon: 'back', onclick: () => store?.backStage() },
-      {
-        label: t('session.projector'),
-        icon: 'screen',
-        href: `/present/${summary.id}`,
-        newTab: true,
-      },
+      canShareMine
+        ? {
+            label: projectorOpen ? t('session.projector.close') : t('session.projector.open'),
+            icon: 'screen',
+            onclick: toggleProjector,
+          }
+        : {
+            label: t('session.projector'),
+            icon: 'screen',
+            href: `/present/${summary.id}`,
+            newTab: true,
+          },
       {
         label: session.demoSpeed > 1 ? t('stage.demoSpeed.stop') : t('stage.demoSpeed.start'),
         icon: 'clock',
@@ -244,9 +260,27 @@
 
   /** The arrows turn the class's slide, but never while the teacher types a message (review). */
   function onKey(event: KeyboardEvent): void {
-    if (!turnsSlide(event) || quiz) return;
-    if (event.key === 'ArrowRight' || event.key === 'PageDown') go(1);
-    if (event.key === 'ArrowLeft' || event.key === 'PageUp') go(-1);
+    if (!turnsSlide(event)) return;
+    const key = clickerKey(event);
+    if (key) onClicker(key);
+  }
+
+  /**
+   * A clicker's key, from this page or from the projector window (K1): forward and back turn the
+   * class's screen (not during the quiz, which runs on its own); the black-screen key is "Attention!".
+   */
+  function onClicker(key: ClickerKey): void {
+    if (key === 'attention') {
+      toggleAttention();
+      return;
+    }
+    if (!quiz) go(key === 'next' ? 1 : -1);
+  }
+
+  function toggleAttention(): void {
+    if (!store || !session) return;
+    if (session.lock.all) store.unlock('all');
+    else store.lock('all', lockWords);
   }
 
   onMount(() => {
@@ -286,8 +320,15 @@
       }
     })();
     document.addEventListener('keydown', onKey);
+    const stopHost = onHostEvent((event) => {
+      if (event.type === 'projector') projectorOpen = event.open;
+      if (event.type === 'key') onClicker(event.key);
+    });
     return () => {
       document.removeEventListener('keydown', onKey);
+      stopHost();
+      // The projector shows this lesson; it goes with the page.
+      if (projectorOpen) hostSend({ type: 'projector', on: false, sessionId: id });
       s.disconnect();
     };
   });
@@ -480,9 +521,15 @@
                       >{t('session.openForAll')}</Button
                     >
                   {/if}
-                  <Button variant="ghost" href={`/present/${summary.id}`} target="_blank">
-                    {t('session.toProjector')} ↗
-                  </Button>
+                  {#if canShareMine}
+                    <Button variant="ghost" onclick={toggleProjector} data-projector>
+                      {projectorOpen ? t('session.projector.close') : t('session.projector.open')}
+                    </Button>
+                  {:else}
+                    <Button variant="ghost" href={`/present/${summary.id}`} target="_blank">
+                      {t('session.toProjector')} ↗
+                    </Button>
+                  {/if}
                   <Button
                     disabled={session.screenIndex >= count - 1}
                     data-slide="next"

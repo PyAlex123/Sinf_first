@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
+  import { clickerKey, type ClickerKey } from '../lib/keys.js';
+  import { hostSend, platform } from '../lib/platform.js';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import type { PageProps } from '../lib/router.svelte.js';
@@ -85,6 +87,30 @@
     if (session) index = session.screenIndex;
   });
 
+  /**
+   * In the teacher's app the projector is a window of its own (K1): its keys go to the lesson panel
+   * through the app, so a clicker works whichever window has the focus, and Esc ends the show. With
+   * one screen (the projector repeats it) the window covers everything, so a small panel here turns
+   * the lesson, calls "Attention!" and closes the show.
+   */
+  const inApp = platform.isDesktop && platform.role === 'teacher';
+  const solo =
+    inApp && typeof location !== 'undefined' && new URLSearchParams(location.search).has('solo');
+  const lockedAll = $derived(!!session?.lock.all);
+  function send(key: ClickerKey | 'close'): void {
+    hostSend({ type: 'key', key });
+  }
+  function onKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      send('close');
+      return;
+    }
+    const key = clickerKey(event);
+    if (!key) return;
+    event.preventDefault();
+    send(key);
+  }
+
   function toggleFullscreen(): void {
     if (document.fullscreenElement) {
       void document.exitFullscreen();
@@ -114,7 +140,11 @@
           e instanceof ApiError && e.status === 404 ? t('common.notFound') : t('common.error');
       }
     })();
-    return () => s.disconnect();
+    if (inApp) document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      s.disconnect();
+    };
   });
 </script>
 
@@ -242,15 +272,51 @@
           : t('present.participants', { count: online })}
       </span>
       <span class="code">{t('present.code')}: <b>{joinCode}</b></span>
+      {#if !inApp}
+        <!-- The app's projector window already fills its screen. -->
+        <Button
+          variant="on-dark"
+          size="sm"
+          onclick={toggleFullscreen}
+          aria-label={t('present.fullscreen')}
+        >
+          <Icon name="screen" />
+        </Button>
+      {/if}
+    </div>
+  {/if}
+  {#if solo}
+    <nav class="solo" aria-label={t('present.panel')} data-solo-panel>
       <Button
         variant="on-dark"
         size="sm"
-        onclick={toggleFullscreen}
-        aria-label={t('present.fullscreen')}
+        onclick={() => send('prev')}
+        aria-label={t('common.back')}
       >
-        <Icon name="screen" />
+        <Icon name="back" size={16} />
       </Button>
-    </div>
+      <Button variant="on-dark" size="sm" onclick={() => send('next')} data-solo="next">
+        {t('common.next')}<Icon name="forward" size={16} />
+      </Button>
+      <Button
+        variant={lockedAll ? 'on-dark' : 'danger'}
+        size="sm"
+        onclick={() => send('attention')}
+        data-solo="attention"
+      >
+        <Icon name={lockedAll ? 'unlock' : 'lock'} size={16} />
+        {lockedAll ? t('session.unlock.all') : t('session.lock.all')}
+      </Button>
+      <Button
+        variant="on-dark"
+        size="sm"
+        onclick={() => send('close')}
+        aria-label={t('present.close')}
+        data-solo="close"
+      >
+        <Icon name="close" size={16} />
+      </Button>
+    </nav>
   {/if}
 </div>
 
@@ -466,6 +532,20 @@
     padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
     color: var(--c-on-forest);
     font-weight: 600;
+    z-index: 40;
+  }
+  /* The show's own panel when the projector repeats the teacher's only screen (K1), opposite the band. */
+  .solo {
+    position: fixed;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--c-forest);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-pill);
+    padding: var(--space-1);
     z-index: 40;
   }
   .hud :global(.clock) {
