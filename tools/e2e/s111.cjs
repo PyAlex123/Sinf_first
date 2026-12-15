@@ -21,14 +21,17 @@ const HOW_MANY = 4;
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
 
   // урок кружка: «Радуга», 16 шагов практики
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**', { timeout: 15000 });
+  await teacher.click('[data-view=screens]');
   await teacher.waitForTimeout(600);
   const code = (await teacher.locator('text=/Код урока: ?[0-9]{4}/').first().innerText()).match(
     /[0-9]{4}/,
@@ -84,12 +87,12 @@ const HOW_MANY = 4;
 
   // --- учитель доводит урок до практики
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(600);
   const stageName = await teacher
-    .locator('.timer .stage')
+    .locator('[data-stage-chip][aria-current=step] .name')
     .first()
     .innerText()
     .catch(() => '');

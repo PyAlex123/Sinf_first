@@ -43,6 +43,7 @@ function release(version, bytes) {
   await page.click('button[type=submit]');
   await page.waitForURL(`${BASE}/teacher`);
   await page.goto(`${BASE}/admin`);
+  await page.locator('[data-tab=updates]').click();
   await page.waitForSelector('h2:has-text("Обновления Windows-приложения")');
   check('у суперадмина есть «Обновления»', true);
   check(
@@ -111,8 +112,8 @@ function release(version, bytes) {
   await page.waitForSelector('.notice:has-text("Размер не совпадает")');
   check('файл не того размера — подсказка «нужен файл Sinf-update-0.3.900.exe»', true);
 
-  page.once('dialog', (d) => void d.accept());
   await page.locator('[data-update="0.3.900"] button:has-text("Удалить")').click();
+  await page.locator('dialog.dialog[open] button:has-text("Удалить")').click();
   await page.waitForSelector('text=Обновлений ещё не загружено.');
   const after = await (await anon.request.get(`${BASE}/api/updates/latest`)).json();
   check('удалённая версия больше не раздаётся', after.update === null);

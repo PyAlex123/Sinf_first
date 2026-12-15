@@ -13,7 +13,7 @@
     "start": "node apps/server/dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && node tools/design-lint.mjs",
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck",
     "seed": "pnpm --filter @sinf/server seed",

@@ -5,9 +5,10 @@
   import { loadCourses } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Button from '../../lib/ui/Button.svelte';
-  import Header from '../../lib/ui/Header.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
+  import PageHeader from '../../lib/ui/PageHeader.svelte';
 
   /**
    * A programme by quarters (PLAN.md 3.8; stage 4, W7): the author's lessons and the teacher's own,
@@ -15,6 +16,8 @@
    */
   let { params }: PageProps = $props();
   const id = $derived(params['id'] ?? '');
+  const ROMAN = ['I', 'II', 'III', 'IV'] as const;
+  const quarterName = (q: number): string => t('programs.quarter', { n: ROMAN[q - 1] ?? q });
 
   interface Pick {
     id: string;
@@ -132,16 +135,25 @@
   }
 </script>
 
-<Header back="/teacher/programs" title={title || t('programs.title')}>
-  <span class="status" data-status={status}>{t(`editor.status.${status}`)}</span>
-  {#if program?.editable}
-    <Button size="sm" disabled={status === 'saved' || status === 'saving'} onclick={save}
-      >{t('common.save')}</Button
-    >
-  {/if}
-</Header>
+<AppShell>
+  <PageHeader
+    crumbs={[
+      { href: '/teacher/programs', label: t('programs.title') },
+      { href: '/teacher/programs/all', label: t('programs.all') },
+      { label: title || t('programs.title') },
+    ]}
+    title={title || t('programs.title')}
+  >
+    {#snippet actions()}
+      <span class="status" data-status={status}>{t(`editor.status.${status}`)}</span>
+      {#if program?.editable}
+        <Button disabled={status === 'saved' || status === 'saving'} onclick={save}
+          >{t('common.save')}</Button
+        >
+      {/if}
+    {/snippet}
+  </PageHeader>
 
-<main class="page stack">
   {#if error}<Notice kind="error">{error}</Notice>{/if}
   {#if status === 'conflict'}<Notice kind="error">{t('editor.conflict')}</Notice>{/if}
   {#if program}
@@ -172,7 +184,7 @@
       <section class="quarters">
         {#each [1, 2, 3, 4] as q (q)}
           <div class="quarter" data-quarter={q}>
-            <h2>{t('programs.quarter', { n: q })}</h2>
+            <h2>{quarterName(q)}</h2>
             <ol>
               {#each items as item, i (i)}
                 {#if item.quarter === q}
@@ -219,9 +231,7 @@
           <label>
             <span>{t('programs.toQuarter')}</span>
             <select bind:value={quarter} data-field="quarter">
-              {#each [1, 2, 3, 4] as q (q)}<option value={q}
-                  >{t('programs.quarter', { n: q })}</option
-                >{/each}
+              {#each [1, 2, 3, 4] as q (q)}<option value={q}>{quarterName(q)}</option>{/each}
             </select>
           </label>
           <input bind:value={search} placeholder={t('programs.search')} data-field="search" />
@@ -241,10 +251,11 @@
   {:else if !error}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {/if}
-</main>
+</AppShell>
 
 <style>
   .status {
+    align-self: center;
     font-size: var(--text-sm);
     color: var(--c-muted);
   }
@@ -284,9 +295,10 @@
   .quarter,
   .picker {
     padding: var(--space-3);
+    border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
     background: var(--c-surface);
-    box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / 0.08));
+    box-shadow: var(--shadow-card);
   }
   h2 {
     margin: 0 0 var(--space-2);
@@ -349,6 +361,14 @@
     .layout,
     .quarters {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .meta {
+      grid-template-columns: 1fr 1fr;
+    }
+    .meta .wide {
+      grid-column: 1 / -1;
     }
   }
 </style>

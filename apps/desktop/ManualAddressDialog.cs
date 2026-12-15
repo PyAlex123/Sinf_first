@@ -6,7 +6,7 @@ namespace Sinf.Desktop;
 internal sealed class ManualAddressDialog : Form
 {
     private readonly TextBox address = new() { Width = 260 };
-    private readonly Label error = new() { AutoSize = true, ForeColor = Color.Firebrick };
+    private readonly Label error = new() { AutoSize = true, ForeColor = Palette.Danger };
 
     public ManualAddressDialog(string? current)
     {

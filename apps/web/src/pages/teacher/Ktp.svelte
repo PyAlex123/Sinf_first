@@ -6,12 +6,16 @@
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
-  /** The teacher's KTPs (PLAN.md 5.2; stage 4, W10): one per class, imported from a file. */
+  /**
+   * The teacher's KTPs (PLAN.md 5.2; stage 4, W10; STAGE7 R8): one per class, imported from a file,
+   * each with how far the class is along it.
+   */
   let { params: _params }: PageProps = $props();
   let plans = $state<KtpPlanSummary[]>([]);
   let loaded = $state(false);
@@ -30,7 +34,12 @@
   }
 
   async function remove(plan: KtpPlanSummary): Promise<void> {
-    if (!confirm(t('ktp.deleteConfirm', { title: plan.title, className: plan.className }))) return;
+    const sure = await dialogs.confirm({
+      title: t('ktp.deleteConfirm', { title: plan.title, className: plan.className }),
+      confirm: t('own.delete'),
+      danger: true,
+    });
+    if (!sure) return;
     try {
       plans = (await api.deleteKtp(plan.id)).plans;
     } catch {
@@ -41,9 +50,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" title={t('ktp.title')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('ktp.title')} subtitle={t('ktp.subtitle')}>
     {#snippet actions()}
       <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
@@ -52,15 +59,31 @@
   {#if error}<Notice kind="error">{error}</Notice>{/if}
 
   {#if loaded && plans.length === 0}
-    <EmptyState title={t('ktp.none')} text={t('ktp.noneHint')} />
+    <Card>
+      <EmptyState icon="ktp" title={t('ktp.none')} text={t('ktp.noneHint')}>
+        <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
+      </EmptyState>
+    </Card>
   {/if}
   <ul class="list">
     {#each plans as plan (plan.id)}
       <li data-ktp={plan.id}>
         <Card>
           <div class="row">
+            <span class="cls" aria-hidden="true">{plan.className}</span>
             <div class="info">
               <b>{plan.className} · {plan.title}</b>
+              <div
+                class="bar"
+                role="progressbar"
+                aria-label={t('ktp.progress')}
+                aria-valuemin={0}
+                aria-valuemax={plan.rows}
+                aria-valuenow={plan.done}
+              >
+                <span style:width="{plan.rows ? Math.round((plan.done / plan.rows) * 100) : 0}%"
+                ></span>
+              </div>
               <div class="muted small">
                 {t('ktp.meta', { count: plan.rows, done: plan.done })}
                 {#if plan.planned !== null && plan.done < plan.planned}
@@ -81,7 +104,7 @@
       </li>
     {/each}
   </ul>
-</main>
+</AppShell>
 
 <style>
   .list {
@@ -99,6 +122,35 @@
   }
   .info {
     flex: 1 1 240px;
+    min-width: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .info b {
+    color: var(--c-dark);
+  }
+  .cls {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+    font-weight: 800;
+  }
+  .bar {
+    height: 6px;
+    max-width: 360px;
+    border-radius: var(--radius-pill);
+    background: var(--c-bg-2);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--c-accent);
   }
   .muted {
     color: var(--c-muted);

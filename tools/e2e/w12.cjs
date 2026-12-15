@@ -23,7 +23,7 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
 
   // A lesson held and graded (one child, five stars — a suggestion), and an oral check today.
   await page.evaluate(async () => {
@@ -46,15 +46,15 @@ const check = (name, pass, extra = '') => {
   });
 
   await page.goto(`${BASE}/teacher`);
-  await page.waitForSelector('[data-emaktab-reminders]');
-  const home = await page.locator('[data-emaktab-reminders]').innerText();
+  await page.waitForSelector('[data-todo=emaktab]');
+  const home = await page.locator('[data-todo=emaktab]').first().innerText();
   check(
     'на главной — напоминание про eMaktab',
     /1А/.test(home) && /Устно/.test(home) && /ч/.test(home),
     home.trim(),
   );
 
-  await page.locator('[data-emaktab-reminders] a').first().click();
+  await page.locator('[data-todo=emaktab]').first().click();
   await page.waitForURL('**/teacher/journal/class-1a');
   await page.waitForSelector('[data-emaktab-due]');
   const banner = await page.locator('[data-emaktab-due]').innerText();
@@ -82,9 +82,9 @@ const check = (name, pass, extra = '') => {
   check('напоминание в журнале ушло', (await page.locator('[data-emaktab-due]').count()) === 0);
 
   await page.goto(`${BASE}/teacher`);
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard] [data-class-row]');
   await page.waitForTimeout(500);
-  check('и на главной тоже', (await page.locator('[data-emaktab-reminders]').count()) === 0);
+  check('и на главной тоже', (await page.locator('[data-todo=emaktab]').count()) === 0);
 
   await page.goto(`${BASE}/teacher/journal/class-1a`);
   await page.locator('button[data-emaktab].moved').click();

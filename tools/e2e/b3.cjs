@@ -24,17 +24,22 @@ const check = (name, pass, extra = '') => {
   const loaded = [];
   page.on('request', (r) => /\/assets\/en-.*\.js$/.test(r.url()) && loaded.push(r.url()));
   await page.goto(`${BASE}/`);
-  await page.waitForSelector('.lang button');
-  check('три языка в переключателе', (await page.locator('.lang button').count()) === 3);
+  // One button opens the choice (STAGE7 canvas); the landing (B10) has a full and a compact one,
+  // one of them shows, by the screen's width.
+  const switchButton = '[data-lang]:visible button[aria-haspopup="menu"]';
+  await page.waitForSelector(switchButton);
+  await page.click(switchButton);
+  check('три языка в переключателе', (await page.locator('[role="menuitemradio"]').count()) === 3);
   check('словарь английского не грузится, пока он не выбран', loaded.length === 0);
 
-  await page.click('.lang button:has-text("English")');
+  await page.click('[role="menuitemradio"]:has-text("English")');
   await page.waitForSelector('text=I’m a student');
   check('английский выбран', (await page.locator('html').getAttribute('lang')) === 'en');
   check('словарь подгрузился отдельным файлом', loaded.length === 1, loaded[0] ?? '');
 
   await page.reload();
-  await page.waitForSelector('text=I’m a teacher');
+  // The platform's start page is the landing (B10): its buttons are "I’m a student" and "Sign in".
+  await page.waitForSelector('text=I’m a student');
   check(
     'после перезагрузки язык остался',
     (await page.locator('html').getAttribute('lang')) === 'en',
@@ -47,8 +52,12 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
   await page.waitForURL(`${BASE}/teacher`);
-  await page.waitForSelector('text=Sign out');
-  check('кабинет учителя по-английски', true);
+  await page.waitForSelector('[data-dashboard] [data-class-row]');
+  check(
+    'кабинет учителя по-английски',
+    /Classes/.test(await page.locator('aside').innerText()) &&
+      /My classes/.test(await page.locator('[data-dashboard]').innerText()),
+  );
   await page.screenshot({ path: `${S}/b3-dashboard.png` });
 
   await page.goto(`${BASE}/teacher/journal/class-1a`);
@@ -64,7 +73,8 @@ const check = (name, pass, extra = '') => {
 
   // Back to Russian with one click; the dictionary is already there.
   await page.goto(`${BASE}/`);
-  await page.click('.lang button:has-text("Русский")');
+  await page.click(switchButton);
+  await page.click('[role="menuitemradio"]:has-text("Русский")');
   await page.waitForSelector('text=Я ученик');
   check('обратно на русский', (await page.locator('html').getAttribute('lang')) === 'ru');
 

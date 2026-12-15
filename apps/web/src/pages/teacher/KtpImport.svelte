@@ -16,7 +16,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -147,10 +147,12 @@
   });
 </script>
 
-<Header back="/teacher/ktp" title={t('ktp.import')} />
-
-<main class="page stack">
-  <PageHeader title={t('ktp.import')} subtitle={t('ktp.importHint')} />
+<AppShell>
+  <PageHeader
+    crumbs={[{ href: '/teacher/ktp', label: t('ktp.title') }, { label: t('ktp.import') }]}
+    title={t('ktp.import')}
+    subtitle={t('ktp.importHint')}
+  />
   {#if error}<Notice kind="error">{error}</Notice>{/if}
 
   <Card>
@@ -284,7 +286,7 @@
       </Card>
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
   .grid {

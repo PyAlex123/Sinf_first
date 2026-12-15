@@ -21,7 +21,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
   const code = details.students.find((s) => s.lastName === 'Алиев').code;
 
@@ -40,11 +40,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await pc.goto(`${BASE}/join`);
   await pc.waitForSelector('.waiting');
 
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc.waitForSelector('.names button', { timeout: 6000 });
   await pc.locator('.names button', { hasText: 'Алиев' }).click();
   const room = await pc.evaluate(async () => (await fetch('/api/join/room?pc=x')).json());
@@ -80,7 +83,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     JSON.stringify(await sent()),
   );
 
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await wait(600);
   check('после конца урока ввод разблокирован', (await sent()).at(-1) === false);
 

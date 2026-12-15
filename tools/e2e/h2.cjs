@@ -22,7 +22,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
   const codeOf = (last) => details.students.find((s) => s.lastName === last).code;
 
@@ -52,8 +52,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   }
 
   async function startLesson() {
-    await teacher.goto(`${BASE}/teacher`);
-    await teacher.waitForSelector('h2:has-text("Уроки")');
+    await teacher.goto(`${BASE}/teacher/lessons`);
+    await teacher.waitForSelector('.lcard');
     await teacher
       .locator('.lcard', { hasText: 'Предыдущий — последующий' })
       .locator('button:has-text("Начать урок")')
@@ -84,7 +84,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('оба ученика вошли без кода урока', true);
 
   // ---------- the lesson ends: back to waiting
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await pc5.waitForSelector('.waiting', { timeout: 10000 });
   check(

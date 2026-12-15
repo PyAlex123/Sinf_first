@@ -52,7 +52,7 @@ const tiles = (page) =>
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const { sessionId, kids } = await teacher.evaluate(async () => {
     const json = (m, u, b) =>
       fetch(u, {
@@ -104,6 +104,7 @@ const tiles = (page) =>
   check('пока программ нет — плиток нет', (await tiles(pcs[0])).length === 0);
 
   await teacher.goto(`${BASE}/teacher/session/${sessionId}`);
+  await teacher.click('[data-tool=apps]');
   await teacher.waitForSelector('.appsbox');
   check(
     'у учителя «Программы у учеников» — как в уроке',
@@ -127,6 +128,7 @@ const tiles = (page) =>
   await pcs[0].screenshot({ path: `${S}/151-h15-tiles.png` });
 
   // One child only: Paint.
+  await teacher.click('[data-view=screens]');
   await teacher.locator('.tile:has-text("ПК-06") .pick').click();
   for (const app of ['Word', 'Excel', 'Блокнот'])
     await teacher.locator(`.appsbox label:has-text("${app}") input`).uncheck();
@@ -156,11 +158,12 @@ const tiles = (page) =>
   await teacher.locator('.appsbox label:has-text("Блокнот") input').check();
   await teacher.locator('.appsbox button:has-text("Всем")').click();
   await pcs[0].waitForSelector('button.paint[data-app="notepad"]');
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await wait(600);
   check('следующий этап — снова программы урока', (await tiles(pcs[0])).length === 0);
 
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await wait(800);
   check(
     'конец урока — рабочую папку закрывают',

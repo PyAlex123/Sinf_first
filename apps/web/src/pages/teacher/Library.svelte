@@ -6,9 +6,11 @@
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
+  import LessonTabs from './LessonTabs.svelte';
 
   /**
    * The library (PLAN.md 3.9; stage 4, W8): lessons and programmes other teachers made public. Find
@@ -58,7 +60,13 @@
   }
 
   async function report(item: LibraryItem): Promise<void> {
-    const reason = prompt(t('library.reportReason', { title: item.title }));
+    const reason = await dialogs.ask({
+      title: t('library.report'),
+      label: t('library.reportReason', { title: item.title }),
+      value: '',
+      confirm: t('library.reportSend'),
+      multiline: true,
+    });
     if (!reason || reason.trim().length < 3) return;
     try {
       await api.reportItem(item.kind, item.id, reason.trim());
@@ -71,10 +79,10 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" title={t('library.title')} />
-
-<main class="page stack">
-  <PageHeader title={t('library.title')} subtitle={t('library.subtitle')} />
+<AppShell>
+  <PageHeader title={t('library.title')} subtitle={t('library.subtitle')}>
+    {#snippet filters()}<LessonTabs selected="library" />{/snippet}
+  </PageHeader>
   {#if error}<Notice kind="error">{error}</Notice>{/if}
   {#if notice}<Notice kind="ok">{notice}</Notice>{/if}
 
@@ -147,7 +155,7 @@
       </li>
     {/each}
   </ul>
-</main>
+</AppShell>
 
 <style>
   .filters {

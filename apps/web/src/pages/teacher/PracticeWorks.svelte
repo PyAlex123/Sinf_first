@@ -196,12 +196,12 @@
   .marks .yes.on {
     background: var(--c-ok);
     border-color: var(--c-ok);
-    color: #fff;
+    color: var(--c-on-accent);
   }
   .marks .no.on {
     background: var(--c-danger);
     border-color: var(--c-danger);
-    color: #fff;
+    color: var(--c-on-accent);
   }
   .small {
     font-size: var(--text-sm);

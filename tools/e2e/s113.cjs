@@ -29,7 +29,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
   const me = await teacher.evaluate(async () => (await fetch('/api/me')).json());
   const classId = me.classes[0].id;
   const details = await teacher.evaluate(
@@ -38,13 +38,14 @@ const check = (name, pass, extra = '') => {
   );
 
   async function startLesson(title) {
-    await teacher.goto(`${BASE}/teacher`);
-    await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+    await teacher.goto(`${BASE}/teacher/lessons`);
+    await teacher.waitForSelector('.lcard');
     await teacher
       .locator('.lcard', { hasText: title })
       .locator('button:has-text("Начать урок")')
       .click();
     await teacher.waitForURL('**/teacher/session/**', { timeout: 15000 });
+    await teacher.click('[data-view=screens]');
     await teacher.waitForTimeout(600);
     const code = (await teacher.locator('text=/Код урока: ?[0-9]{4}/').first().innerText()).match(
       /[0-9]{4}/,
@@ -103,7 +104,8 @@ const check = (name, pass, extra = '') => {
   }
 
   async function endLesson(sessionId) {
-    await teacher.locator('button:has-text("Завершить урок")').click();
+    await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+    await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
     await teacher.waitForURL(`**/teacher/session/${sessionId}/results`, { timeout: 10000 });
     await teacher.waitForSelector('table', { timeout: 10000 });
   }
@@ -141,7 +143,7 @@ const check = (name, pass, extra = '') => {
   await solve(kids[2], g10.sessionId, [[22, 3]]);
 
   for (let i = 0; i < 4; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await kids[0].page.waitForSelector('.opt', { timeout: 8000 });
@@ -185,7 +187,7 @@ const check = (name, pass, extra = '') => {
   for (let i = 0; i < 3; i++) kids2.push(await joinAs(i, k10.code));
   await teacher.waitForTimeout(500);
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(500);
@@ -249,7 +251,7 @@ const check = (name, pass, extra = '') => {
   check('Excel скачался', size > 1000, `${download.suggestedFilename()}, ${size} байт`);
 
   // ---------- оценки 2–5: включаем у класса
-  await teacher.goto(`${BASE}/teacher/class/${classId}`);
+  await teacher.goto(`${BASE}/teacher/class/${classId}/program`);
   await teacher.waitForSelector('.switch input');
   await teacher.locator('.switch input').check();
   await teacher.waitForTimeout(500);
@@ -276,14 +278,14 @@ const check = (name, pass, extra = '') => {
   await download2.saveAs(join(S, 's113-journal-grades.xlsx'));
 
   // ---------- по-узбекски
-  await teacher.locator('.lang button', { hasText: 'O‘zbekcha' }).click();
+  await teacher.selectOption('aside .lang select', 'uz');
   await teacher.waitForTimeout(400);
   const uzHead = await teacher.locator('h1').innerText();
   check('журнал по-узбекски', /jurnali/.test(uzHead), uzHead);
   const uzAbsent = await teacher.locator('td.absent').first().innerText();
   check('отсутствие по-узбекски — «yo‘q»', uzAbsent.trim() === 'yo‘q', uzAbsent);
   await teacher.screenshot({ path: `${S}/36-journal-uz.png`, fullPage: true });
-  await teacher.locator('.lang button', { hasText: 'Русский' }).click();
+  await teacher.selectOption('aside .lang select', 'ru');
 
   // ---------- время ответа
   const t0 = Date.now();

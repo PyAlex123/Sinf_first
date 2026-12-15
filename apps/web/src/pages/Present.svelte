@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
+  import { clickerKey, type ClickerKey } from '../lib/keys.js';
+  import { hostSend, platform } from '../lib/platform.js';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import type { PageProps } from '../lib/router.svelte.js';
@@ -85,6 +87,30 @@
     if (session) index = session.screenIndex;
   });
 
+  /**
+   * In the teacher's app the projector is a window of its own (K1): its keys go to the lesson panel
+   * through the app, so a clicker works whichever window has the focus, and Esc ends the show. With
+   * one screen (the projector repeats it) the window covers everything, so a small panel here turns
+   * the lesson, calls "Attention!" and closes the show.
+   */
+  const inApp = platform.isDesktop && platform.role === 'teacher';
+  const solo =
+    inApp && typeof location !== 'undefined' && new URLSearchParams(location.search).has('solo');
+  const lockedAll = $derived(!!session?.lock.all);
+  function send(key: ClickerKey | 'close'): void {
+    hostSend({ type: 'key', key });
+  }
+  function onKey(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      send('close');
+      return;
+    }
+    const key = clickerKey(event);
+    if (!key) return;
+    event.preventDefault();
+    send(key);
+  }
+
   function toggleFullscreen(): void {
     if (document.fullscreenElement) {
       void document.exitFullscreen();
@@ -114,7 +140,11 @@
           e instanceof ApiError && e.status === 404 ? t('common.notFound') : t('common.error');
       }
     })();
-    return () => s.disconnect();
+    if (inApp) document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      s.disconnect();
+    };
   });
 </script>
 
@@ -127,15 +157,22 @@
     <main class="center" aria-busy="true">{t('common.loading')}</main>
   {:else if showCode}
     <main class="codescreen">
-      <div class="col">
-        <div class="label">{t('present.code')}</div>
-        <div class="bigcode">{joinCode}</div>
-        <div class="lesson">{bundle.lesson.title}</div>
-      </div>
-      <div class="col">
-        <QrCode value={joinUrl} size={300} />
-        <div class="scan">{t('present.scan')}</div>
-        <div class="url">{joinUrl.replace(/^https?:\/\//, '')}</div>
+      <!-- Before anybody joined: the code, big, for the back row (STAGE7 R5). -->
+      <header class="band">
+        <span class="brand">Sinf</span>
+        <span class="lesson">{bundle.lesson.title}</span>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <div class="label">{t('present.code')}</div>
+          <div class="bigcode">{joinCode}</div>
+          <div class="scan">{t('session.joinHint')}</div>
+        </div>
+        <div class="col qr">
+          <QrCode value={joinUrl} size={280} />
+          <div class="scan">{t('present.scan')}</div>
+          <div class="url">{joinUrl.replace(/^https?:\/\//, '')}</div>
+        </div>
       </div>
     </main>
   {:else}
@@ -215,6 +252,7 @@
         bind:index
         navigation="locked"
         header={false}
+        interactive={false}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />
@@ -234,15 +272,51 @@
           : t('present.participants', { count: online })}
       </span>
       <span class="code">{t('present.code')}: <b>{joinCode}</b></span>
-      <Button
-        variant="secondary"
-        size="sm"
-        onclick={toggleFullscreen}
-        aria-label={t('present.fullscreen')}
-      >
-        <Icon name="screen" />
-      </Button>
+      {#if !inApp}
+        <!-- The app's projector window already fills its screen. -->
+        <Button
+          variant="on-dark"
+          size="sm"
+          onclick={toggleFullscreen}
+          aria-label={t('present.fullscreen')}
+        >
+          <Icon name="screen" />
+        </Button>
+      {/if}
     </div>
+  {/if}
+  {#if solo}
+    <nav class="solo" aria-label={t('present.panel')} data-solo-panel>
+      <Button
+        variant="on-dark"
+        size="sm"
+        onclick={() => send('prev')}
+        aria-label={t('common.back')}
+      >
+        <Icon name="back" size={16} />
+      </Button>
+      <Button variant="on-dark" size="sm" onclick={() => send('next')} data-solo="next">
+        {t('common.next')}<Icon name="forward" size={16} />
+      </Button>
+      <Button
+        variant={lockedAll ? 'on-dark' : 'danger'}
+        size="sm"
+        onclick={() => send('attention')}
+        data-solo="attention"
+      >
+        <Icon name={lockedAll ? 'unlock' : 'lock'} size={16} />
+        {lockedAll ? t('session.unlock.all') : t('session.lock.all')}
+      </Button>
+      <Button
+        variant="on-dark"
+        size="sm"
+        onclick={() => send('close')}
+        aria-label={t('present.close')}
+        data-solo="close"
+      >
+        <Icon name="close" size={16} />
+      </Button>
+    </nav>
   {/if}
 </div>
 
@@ -250,7 +324,7 @@
   .demo {
     position: fixed;
     inset: 0;
-    background: #111;
+    background: var(--c-screen);
   }
   .present {
     height: 100vh;
@@ -263,14 +337,41 @@
     text-align: center;
   }
   .codescreen {
-    min-height: 100vh;
     display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--c-bg);
+    text-align: center;
+  }
+  .band {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    background: var(--c-forest);
+    color: var(--c-on-forest);
+    text-align: left;
+  }
+  .brand {
+    color: var(--c-sun);
+    font-size: var(--text-xl);
+    font-weight: 800;
+  }
+  .cols {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 6vw;
-    flex-wrap: wrap;
+    padding: var(--space-6) var(--space-5);
+  }
+  .qr {
     padding: var(--space-5);
-    text-align: center;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
   }
   .col {
     display: flex;
@@ -283,15 +384,18 @@
     color: var(--c-muted);
   }
   .bigcode {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-xl);
+    background: var(--c-accent-soft);
     font-size: clamp(80px, 18vw, 220px);
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: 0.08em;
-    color: var(--c-dark);
+    color: var(--c-accent-ink);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
   .lesson {
     font-size: var(--text-xl);
-    color: var(--c-accent);
     font-weight: 700;
   }
   .scan {
@@ -396,38 +500,56 @@
     font-weight: 900;
   }
   .p0 .medal {
-    background: #f2c14e;
+    background: var(--c-medal-1);
   }
   .p1 .medal {
-    background: #d7dde5;
+    background: var(--c-medal-2);
   }
   .p2 .medal {
-    background: #e0a46b;
+    background: var(--c-medal-3);
   }
 
   .hud .code b {
-    color: var(--c-dark);
+    color: var(--c-sun);
+    letter-spacing: 0.06em;
   }
   .stagename {
-    color: var(--c-accent);
+    color: var(--c-sun);
     font-weight: 700;
     text-transform: lowercase;
   }
+  /* The lesson's band, small, at the bottom: the stage, the time, who is in, the code. */
   .hud {
     position: fixed;
-    top: var(--space-2);
-    right: var(--space-2);
+    right: var(--space-3);
+    bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background: var(--c-forest);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-pill);
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+    color: var(--c-on-forest);
+    font-weight: 600;
+    z-index: 40;
+  }
+  /* The show's own panel when the projector repeats the teacher's only screen (K1), opposite the band. */
+  .solo {
+    position: fixed;
+    left: var(--space-3);
+    bottom: var(--space-3);
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--c-line);
-    box-shadow: var(--shadow);
+    background: var(--c-forest);
+    box-shadow: var(--shadow-lg);
     border-radius: var(--radius-pill);
-    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
-    color: var(--c-dark);
-    font-weight: 600;
+    padding: var(--space-1);
     z-index: 40;
+  }
+  .hud :global(.clock) {
+    color: var(--c-on-forest);
   }
   .virt {
     margin-left: 0.4em;

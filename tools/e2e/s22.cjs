@@ -66,35 +66,49 @@ const PASTE =
   await page.click('button:has-text("Создать класс")');
   await page.waitForSelector('input[maxlength="20"]');
   await page.fill('input[maxlength="20"]', '5Б');
-  await page.selectOption('select', '5');
-  await page.click('button:has-text("Создать")');
+  await page.selectOption('dialog select', '5');
+  await page.click('dialog button[type=submit]');
   await page.waitForURL('**/teacher/class/**', { timeout: 10000 });
   // SPA оставляет старую разметку, пока не отрисуется новая: ждём именно заголовок класса.
   await page.waitForSelector('h1:has-text("5Б")', { timeout: 10000 });
   check('класс создан и открылся', true);
 
-  // вставка списка
-  await page.fill('textarea', PASTE);
+  // вставка списка — в окне «Добавить учеников» (R3)
+  const ROW = '[data-student-row]';
+  const openAdd = async () => {
+    await page.locator('button:has-text("Добавить учеников")').first().click();
+    await page.waitForSelector('dialog[open] textarea');
+  };
+  await openAdd();
+  await page.fill('dialog[open] textarea', PASTE);
   await page.waitForTimeout(300);
   const found = await page.locator('text=/Распознано учеников: \\d+/').first().innerText();
   check('разбор списка до отправки', found.includes('30'), found);
-  await page.click('button:has-text("Добавить в класс")');
-  await page.waitForSelector('tbody tr', { timeout: 10000 });
+  await page.click('dialog[open] button:has-text("Добавить в класс")');
+  await page.waitForSelector(ROW, { timeout: 10000 });
   await page.waitForTimeout(500);
-  const rows = await page.locator('tbody tr').count();
+  const rows = await page.locator(ROW).count();
   check('в классе 30 учеников', rows === 30, `строк: ${rows}`);
+  check('окно закрылось после добавления', (await page.locator('dialog[open]').count()) === 0);
 
-  const names = await page.locator('tbody tr .name').allInnerTexts();
+  const names = await page.locator(`${ROW} .name`).allInnerTexts();
   const sorted = [...names].sort((a, b) => a.localeCompare(b, 'ru'));
   check('список по алфавиту', JSON.stringify(names) === JSON.stringify(sorted));
-  const codes = await page.locator('tbody tr .code').allInnerTexts();
+  check(
+    'коды скрыты, пока их не попросят',
+    (await page.locator(`${ROW} [data-code]`).count()) === 0,
+  );
+  await page.click('[data-show-codes]');
+  const codes = await page.locator(`${ROW} .code`).allInnerTexts();
   check(
     'у всех есть код',
-    codes.every((c) => c.replace(/\s/g, '').length >= 4),
+    codes.length === 30 && codes.every((c) => c.replace(/\s/g, '').length >= 4),
   );
+  await page.click('[data-show-codes]');
 
-  // карточки
-  await page.click('a:has-text("Карточки для печати")');
+  // карточки — за «⋯» страницы
+  await page.click('button[aria-label^="Ещё: класс"]');
+  await page.click('[role=menu] a:has-text("Карточки для печати")');
   await page.waitForURL('**/cards');
   await page.waitForSelector('article.card', { timeout: 10000 });
   await page
@@ -108,31 +122,43 @@ const PASTE =
   check('от создания класса до карточек меньше минуты', elapsed < 60, `${elapsed} с`);
   await page.screenshot({ path: `${S}/s22-cards.png` });
 
-  // правка и удаление
+  // правка и удаление — через «⋯» строки и свои окна, без confirm() браузера
   await page.goBack();
-  await page.waitForSelector('tbody tr');
-  await page.locator('tbody tr').first().locator('button:has-text("Изменить")').click();
-  await page.locator('tbody tr').first().locator('input').first().fill('Яковлев');
-  await page.locator('tbody tr').first().locator('button:has-text("Сохранить")').click();
+  await page.waitForSelector(ROW);
+  const rowMenu = async (label) => {
+    await page.locator(ROW).first().locator('button[aria-haspopup=menu]').click();
+    await page.click(`[role=menu] button:has-text("${label}")`);
+  };
+  await rowMenu('Изменить имя');
+  await page.locator('dialog[open] input').first().fill('Яковлев');
+  await page.click('dialog[open] button[type=submit]');
   await page.waitForTimeout(600);
-  const afterRename = await page.locator('tbody tr .name').allInnerTexts();
+  const afterRename = await page.locator(`${ROW} .name`).allInnerTexts();
   check(
     'после правки фамилии список пересортирован',
     afterRename[afterRename.length - 1].startsWith('Яковлев'),
     afterRename[afterRename.length - 1],
   );
 
-  page.on('dialog', (d) => d.accept());
-  await page.locator('tbody tr').first().locator('button:has-text("Удалить")').click();
+  let native = 0;
+  page.on('dialog', (d) => {
+    native += 1;
+    void d.accept();
+  });
+  await rowMenu('Убрать из класса');
+  await page.waitForSelector('dialog[open] h2:has-text("Убрать ученика из класса?")');
+  await page.click('dialog[open] button:has-text("Убрать из класса")');
   await page.waitForTimeout(700);
-  check('ученик удалён', (await page.locator('tbody tr').count()) === 29);
+  check('ученик удалён', (await page.locator(ROW).count()) === 29);
+  check('без окон браузера (confirm)', native === 0);
 
   // повторная вставка тех же имён не создаёт повторов: двое вернутся (переименованный и удалённый),
   // остальные 28 будут пропущены как уже имеющиеся
-  await page.fill('textarea', PASTE);
-  await page.click('button:has-text("Добавить в класс")');
+  await openAdd();
+  await page.fill('dialog[open] textarea', PASTE);
+  await page.click('dialog[open] button:has-text("Добавить в класс")');
   await page.waitForTimeout(900);
-  const finalNames = await page.locator('tbody tr .name').allInnerTexts();
+  const finalNames = await page.locator(`${ROW} .name`).allInnerTexts();
   check(
     'повторная вставка не задваивает имена',
     new Set(finalNames).size === finalNames.length,
@@ -142,9 +168,10 @@ const PASTE =
   check('пропущенные показаны учителю', skipped > 0);
 
   // урок для нового класса + вход ученика
-  await page.goto(`${BASE}/teacher`);
-  await page.waitForSelector('h1');
-  await page.click('text=Начать урок >> nth=0');
+  // У 5Б нет программы — урок начинаем из раздела «Уроки».
+  await page.goto(`${BASE}/teacher/lessons`);
+  await page.waitForSelector('.lcard');
+  await page.click('.lcard button:has-text("Начать урок") >> nth=0');
   await page.waitForURL('**/teacher/session/**', { timeout: 10000 });
   const code = (await page.locator('text=/Код урока: ?\\d{4}/').first().innerText()).match(
     /[0-9]{4}/,

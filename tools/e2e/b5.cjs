@@ -31,8 +31,10 @@ const fixture = (path, name) => ({
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('h2:has-text("Уроки")');
-  await page.locator('a:has-text("Задания практики")').click();
+  await page.waitForSelector('[data-dashboard]');
+  // «Задания практики» — вкладка раздела «Уроки».
+  await page.goto(`${BASE}/teacher/lessons`);
+  await page.locator('nav.tabs a:has-text("Практика")').click();
   await page.waitForSelector('.crit');
 
   /** Switches the program, removes the sample's manual criteria and adds these checks. */

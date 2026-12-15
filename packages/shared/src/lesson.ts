@@ -304,6 +304,41 @@ export type LessonGroup = z.infer<typeof LessonGroupSchema>;
 
 const contentUrl = z.string().startsWith('/content/');
 
+/** One stage of the teacher's scenario: "2 · Постановка цели · 3 мин · 2–5" and what is said and done. */
+export const LessonPrepStageSchema = z.strictObject({
+  n: z.number().int().positive(),
+  title: nonEmpty,
+  minutes: z.number().int().nonnegative(),
+  /** Minutes of the lesson, "2–5". */
+  range: z.string(),
+  place: z.enum(['projector', 'computer']).nullable(),
+  /** The teacher's lines, the children's part, figures and steps: sanitized HTML. */
+  html: z.string(),
+});
+export type LessonPrepStage = z.infer<typeof LessonPrepStageSchema>;
+
+/**
+ * The teacher's scenario as data (STAGE7 R4, ADR-027): what "Подготовка к уроку" shows step by step —
+ * an overview, the stages with the teacher's lines, grading and typical mistakes. Written by the
+ * import next to the scenario's HTML (`scenarios/<id>.json`); the fragments are sanitized HTML of the
+ * author's file, empty when the scenario has no such part.
+ */
+export const LessonPrepSchema = z.strictObject({
+  /** One paragraph under the title: what the lesson is about. */
+  lead: z.string(),
+  /** "Длительность — 45 минут", "За компьютером — 18 минут: 9 + 9", … */
+  facts: z.array(z.strictObject({ label: nonEmpty, value: z.string() })),
+  goal: z.string(),
+  /** The words of the lesson: "сначала", "потом", … */
+  words: z.array(nonEmpty),
+  /** "Перед уроком": one item per thing to get ready. */
+  before: z.array(z.string()),
+  stages: z.array(LessonPrepStageSchema).min(1),
+  grading: z.string(),
+  mistakes: z.string(),
+});
+export type LessonPrep = z.infer<typeof LessonPrepSchema>;
+
 export const LessonSchema = z
   .strictObject({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -317,6 +352,8 @@ export const LessonSchema = z
     screens: z.array(ScreenSchema).min(1),
     /** URL of the sanitized teacher scenario (standalone HTML document); a teacher's own lesson has none. */
     teacherScenario: contentUrl.nullable(),
+    /** The same scenario as data for "Подготовка к уроку" (`LessonPrepSchema`, STAGE7 R4). */
+    teacherPrep: contentUrl.nullable().default(null),
     /** Every media URL the lesson's screens reference (and nothing else), for preloading and caching. */
     media: z.array(contentUrl),
   })

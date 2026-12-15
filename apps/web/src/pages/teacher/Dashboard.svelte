@@ -1,165 +1,148 @@
 <script lang="ts">
-  import type {
-    ClassSummary,
-    MySchool,
-    SchoolBrief,
-    Course,
-    JoinClass,
-    LessonSummary,
-    Pics,
-    Student,
-    Teacher,
-  } from '@sinf/shared';
-  import { DEMO_CLASS_ID, DEMO_TEACHER_ID } from '@sinf/shared';
+  import type { ClassOverview, EmaktabReminder } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
+  import { address, longDay, partOfDay, roman, sameDay, shortDay } from '../../lib/format.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
-  import { loadCourses, loadPics } from '../../lib/content.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
   import { platform } from '../../lib/platform.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
-  import Badge from '../../lib/ui/Badge.svelte';
+  import { me } from '../../lib/stores/me.svelte.js';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import Loading from '../../lib/ui/Loading.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
-  import EmaktabReminder from './EmaktabReminder.svelte';
-  import StudentList from '../../lib/ui/StudentList.svelte';
+  import PageHeader from '../../lib/ui/PageHeader.svelte';
   import SyncBox from '../../lib/ui/SyncBox.svelte';
-  import OwnLessons from './OwnLessons.svelte';
-  import ClassProgramBox from './ClassProgramBox.svelte';
+  import ClassRows from './ClassRows.svelte';
+  import CreateClass from './CreateClass.svelte';
 
+  /**
+   * The teacher's main page (STAGE7 R2, ADR-027): what to do now. One dark card — the next lesson
+   * of the class taught last, with "Start lesson" — then what is waiting ("To do") and the classes.
+   * Everything else lives in the menu: lessons, programmes, the plan, the school.
+   */
   let { params: _params }: PageProps = $props();
-  let teacher = $state<Teacher | null>(null);
-  let classes = $state<ClassSummary[]>([]);
-  let schoolsOfMine = $state<MySchool[]>([]);
-  let pendingSchool = $state<SchoolBrief | null>(null);
-  let isSuperadmin = $state(false);
-  let courses = $state<Course[]>([]);
-  let joinInfo = $state<JoinClass[]>([]);
-  let students = $state<Student[]>([]);
-  let pics = $state<Pics>({});
-  let showStudents = $state(false);
-  /** The page did not load: nothing to show but this and "Retry". */
+
+  let overview = $state<ClassOverview[] | null>(null);
+  let reminders = $state<EmaktabReminder[]>([]);
   let loadError = $state<string | null>(null);
-  /** An action failed (a lesson or a class not started): said on top, the page stays (review). */
+  /** An action failed (a lesson not started): said on top, the page stays (review 2026-11-25). */
   let actionError = $state<string | null>(null);
-  let busy = $state<string | null>(null);
-
-  let selectedId = $state<string | null>(null);
-  /** The class the teacher is working with; the first one until they pick another (S2.2). */
-  const cls = $derived(classes.find((c) => c.id === selectedId) ?? classes[0]);
-
+  let busy = $state(false);
   let creating = $state(false);
-  let newName = $state('');
-  let newGrade = $state(1);
-  let newSchoolId = $state<string | null>(null);
-  /** Schools seen among the teacher's classes; the picker only shows up when there are several. */
-  const schools = $derived(
-    classes
-      .filter((c) => c.schoolId && c.schoolName)
-      .map((c) => ({ id: c.schoolId as string, name: c.schoolName as string }))
-      .filter((school, i, all) => all.findIndex((s) => s.id === school.id) === i),
-  );
+  let chosenId = $state<string | null>(null);
 
-  async function createClass(event: SubmitEvent): Promise<void> {
-    event.preventDefault();
-    if (!newName.trim()) return;
-    busy = 'class';
-    actionError = null;
-    try {
-      const { class: created } = await api.createClass({
-        name: newName.trim(),
-        grade: newGrade,
-        ...(newSchoolId ? { schoolId: newSchoolId } : {}),
-      });
-      router.navigate(`/teacher/class/${created.id}`);
-    } catch (e) {
-      actionError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
-    } finally {
-      busy = null;
-    }
+  const teacher = $derived(me.value?.teacher ?? null);
+  const school = $derived(me.value?.schools[0] ?? null);
+
+  /** The class of the last lesson held: most likely the next one taught. */
+  const lastTaught = $derived.by(() => {
+    const list = overview ?? [];
+    const taught = list
+      .filter((c) => c.lastLessonAt)
+      .sort((a, b) => (b.lastLessonAt ?? '').localeCompare(a.lastLessonAt ?? ''));
+    return taught[0] ?? list.find((c) => c.next) ?? list[0] ?? null;
+  });
+  const cls = $derived(overview?.find((c) => c.id === chosenId) ?? lastTaught);
+  const running = $derived((overview ?? []).filter((c) => c.open && sameDay(c.open.startedAt)));
+
+  interface Todo {
+    key: string;
+    kind: 'emaktab' | 'finish' | 'school';
+    title: string;
+    sub: string;
+    href: string;
+    hours?: number;
   }
-  const active = $derived(joinInfo.find((j) => j.id === cls?.id)?.activeSession ?? null);
-
-  /** Lesson rows as in the author's KTP grid: lesson number → government programme lesson / club lesson. */
-  const rows = $derived.by(() => {
-    // A temporary index built inside a derived; not reactive state itself.
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const byNum = new Map<number, { gos?: LessonSummary; krujok?: LessonSummary }>();
-    for (const course of courses) {
-      for (const lesson of course.lessons) {
-        if (lesson.group === 'own') continue;
-        const row = byNum.get(lesson.num) ?? {};
-        row[lesson.group] = lesson;
-        byNum.set(lesson.num, row);
+  const todo = $derived.by((): Todo[] => {
+    const items: Todo[] = reminders.slice(0, 4).map((r, i) => ({
+      key: `e-${i}`,
+      kind: 'emaktab',
+      title: t('dash.todo.emaktab'),
+      sub: `${r.className} · ${r.lessonTitle} · ${t('dash.todo.for', { date: shortDay(r.date, i18n.locale) })}`,
+      href: `/teacher/journal/${r.classId}`,
+      hours: r.hoursLeft,
+    }));
+    for (const c of overview ?? []) {
+      if (c.open && !sameDay(c.open.startedAt)) {
+        items.push({
+          key: `f-${c.open.sessionId}`,
+          kind: 'finish',
+          title: t('dash.todo.finish'),
+          sub: `${c.name} · ${shortDay(c.open.startedAt, i18n.locale)} · ${c.open.lessonTitle}`,
+          href: `/teacher/session/${c.open.sessionId}`,
+        });
       }
     }
-    return [...byNum.entries()].sort(([a], [b]) => a - b);
+    const pending = me.value?.pendingSchool;
+    if (pending && (me.value?.schools.length ?? 0) === 0) {
+      items.push({
+        key: 'school',
+        kind: 'school',
+        title: t('dash.todo.school'),
+        sub: t('schools.pending', { name: pending.name }),
+        href: '/teacher/schools',
+      });
+    }
+    return items;
   });
+
+  function meta(c: ClassOverview): string {
+    const parts: string[] = [];
+    if (c.program) parts.push(c.program.title);
+    else if (c.source === 'state') parts.push(c.courseTitle ?? t('teacher.group.gos'));
+    if (c.next?.quarter) parts.push(t('dash.quarter', { quarter: roman(c.next.quarter) }));
+    if (c.next) parts.push(t('teacher.lesson.screens', { count: c.next.screens }));
+    if (c.next?.questions) parts.push(t('dash.questions', { count: c.next.questions }));
+    return parts.join(' · ');
+  }
 
   async function load(): Promise<void> {
     loadError = null;
     try {
-      const me = await api.me();
-      teacher = me.teacher;
-      classes = me.classes;
-      schoolsOfMine = me.schools;
-      pendingSchool = me.pendingSchool;
-      isSuperadmin = me.isSuperadmin;
-      const [c, j, p] = await Promise.all([loadCourses(), api.joinClasses(), loadPics()]);
-      courses = c;
-      joinInfo = j.classes;
-      pics = p;
-      const first = me.classes[0];
-      if (first) students = (await api.classDetails(first.id)).students;
+      await me.load();
+      const [o, r] = await Promise.all([
+        api.classesOverview(),
+        api.emaktabReminders().catch(() => ({ reminders: [] })),
+      ]);
+      overview = o.classes;
+      reminders = r.reminders;
     } catch (e) {
-      if (e instanceof ApiError && e.status === 401) {
-        router.navigate('/teacher/login', { replace: true });
-        return;
-      }
+      // The menu sends a signed-out visitor to sign in.
+      if (e instanceof ApiError && e.status === 401) return;
       loadError = e instanceof Error ? e.message : t('common.error');
     }
   }
 
   async function start(lessonId: string): Promise<void> {
     if (!cls) return;
-    busy = lessonId;
+    busy = true;
     actionError = null;
     try {
       const { session } = await api.createSession({ classId: cls.id, lessonId });
       router.navigate(`/teacher/session/${session.id}`);
     } catch (e) {
       actionError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
-      busy = null;
+      busy = false;
     }
-  }
-
-  async function logout(): Promise<void> {
-    await api.logout();
-    router.navigate('/', { replace: true });
   }
 
   onMount(() => void load());
 </script>
 
-<Header>
-  {#if teacher}
-    <span class="who muted small">{teacher.fullName}</span>
-    <Button variant="ghost" size="sm" onclick={logout}>{t('teacher.logout')}</Button>
-  {/if}
-</Header>
+<AppShell>
+  <div class="dash" data-dashboard>
+    <PageHeader
+      eyebrow={[longDay(new Date(), i18n.locale), school?.name].filter(Boolean).join(' · ')}
+      title={teacher
+        ? t(`dash.greeting.${partOfDay()}`, { name: address(teacher.fullName) })
+        : t('nav.home')}
+    />
 
-<main class="page">
-  {#if loadError}
-    <Notice kind="error">{loadError}</Notice>
-    <div><Button variant="secondary" onclick={load}>{t('common.retry')}</Button></div>
-  {:else if !teacher}
-    <p aria-busy="true" class="muted">{t('common.loading')}</p>
-  {:else}
     {#if actionError}
       <Notice kind="error">
         <span class="action-error" data-dashboard-error>
@@ -170,444 +153,431 @@
         </span>
       </Notice>
     {/if}
-    <!-- Grades waiting for eMaktab while it still takes them (PLAN.md 5.4, W12). -->
-    <EmaktabReminder />
-    <!-- Left: the class being taught. Right: the lessons to teach it. -->
-    <div class="cols">
-      <aside class="side stack">
-        {#if classes.length > 1}
-          <div class="picker" role="group" aria-label={t('teacher.class', { name: '' }).trim()}>
-            {#each classes as c (c.id)}
-              <button
-                type="button"
-                class="chip"
-                class:on={c.id === cls?.id}
-                aria-pressed={c.id === cls?.id}
-                onclick={() => (selectedId = c.id)}
-              >
-                {c.name}
-              </button>
-            {/each}
-          </div>
-        {/if}
 
-        {#if cls}
-          <Card>
-            <h1>{t('teacher.class', { name: cls.name })}</h1>
-            <p class="meta">
-              <span><Icon name="student" size={16} /></span>
-              {t('teacher.students', { count: cls.studentCount })}
-            </p>
-            <p class="meta">
-              <span><Icon name="school" size={16} /></span>
-              {cls.schoolName ?? t('class.personal')}
-            </p>
-            <div class="actions">
-              <Button variant="secondary" size="sm" href={`/teacher/class/${cls.id}`}>
-                {t('class.manage')}
-              </Button>
-              <Button variant="secondary" size="sm" href={`/teacher/journal/${cls.id}`}>
-                {t('teacher.journal')}
-              </Button>
-              {#if cls.id === DEMO_CLASS_ID && teacher?.id === DEMO_TEACHER_ID}
-                <Button variant="secondary" size="sm" href="/teacher/demo">
-                  {t('teacher.demo.open')}
-                </Button>
-              {/if}
-              <Button variant="secondary" size="sm" href={`/teacher/class/${cls.id}/cards`}>
-                {t('teacher.cards')}
-              </Button>
-              <Button variant="ghost" size="sm" onclick={() => (showStudents = !showStudents)}>
-                {t('teacher.students.title')}
-                {showStudents ? '▴' : '▾'}
-              </Button>
-            </div>
-          </Card>
-        {:else}
-          <EmptyState
-            icon="student"
-            level={1}
-            title={t('teacher.noClasses')}
-            text={t('teacher.noClasses.hint')}
-          />
-        {/if}
-
-        {#if cls}
-          <ClassProgramBox
-            classId={cls.id}
-            busyId={busy}
-            onStart={(id: string) => void start(id)}
-          />
-        {/if}
-
-        {#if active}
-          <Card accent>
-            <h2>{t('teacher.session.active', { title: active.lessonTitle })}</h2>
-            <div class="actions">
-              <Button size="sm" href={`/teacher/session/${active.id}`}>
-                {t('teacher.session.continue')}
-              </Button>
-              <Button variant="secondary" size="sm" href={`/present/${active.id}`}>
-                {t('session.projector')}
-              </Button>
-            </div>
-          </Card>
-        {/if}
-
-        {#if creating}
-          <Card>
-            <h2>{t('class.create.title')}</h2>
-            <form onsubmit={createClass}>
-              <Field label={t('class.create.name')}>
-                <input bind:value={newName} required maxlength="20" placeholder="5Б" />
-              </Field>
-              <Field label={t('class.create.grade')}>
-                <select bind:value={newGrade}>
-                  {#each Array.from({ length: 11 }, (_, i) => i + 1) as g (g)}
-                    <option value={g}>{g}</option>
-                  {/each}
-                </select>
-              </Field>
-              {#if schools.length > 1}
-                <Field label={t('class.create.school')}>
-                  <select bind:value={newSchoolId}>
-                    {#each schools as school (school.id)}
-                      <option value={school.id}>{school.name}</option>
-                    {/each}
-                  </select>
-                </Field>
-              {/if}
-              <div class="actions">
-                <Button type="submit" disabled={busy === 'class'}>
-                  {t('class.create.submit')}
-                </Button>
-                <Button variant="ghost" onclick={() => (creating = false)}>
-                  {t('common.cancel')}
-                </Button>
-              </div>
-            </form>
-          </Card>
-        {:else}
-          <Button variant="secondary" block onclick={() => (creating = true)}>
-            <Icon name="plus" />
-            {t('class.create.open')}
-          </Button>
-        {/if}
-        <!-- Practice tasks in real programs and their reference files (PLAN.md 3.7, H13). -->
-        <Button variant="ghost" block href="/teacher/practice">{t('teacher.practice')}</Button>
-        <!-- Lessons and programmes other teachers made public (PLAN.md 3.9, W8). -->
-        <Button variant="ghost" block href="/teacher/library">{t('library.title')}</Button>
-        <!-- The year's plan of each class, imported from Excel or Word (PLAN.md 5.2, W10). -->
-        <Button variant="ghost" block href="/teacher/ktp">{t('ktp.title')}</Button>
-
-        <!-- Where this teacher belongs: their school, or the way to ask for one. -->
-        <Card muted>
-          <h3>{t('teacher.school')}</h3>
-          <div class="schools">
-            {#each schoolsOfMine as school (school.id)}
-              <a class="school" href={`/school/${school.id}`}>
-                <Icon name="school" size={16} />
-                <span>{school.name}</span>
-                {#if school.role === 'admin'}<Badge tone="accent">{t('school.role.admin')}</Badge
-                  >{/if}
-              </a>
-            {/each}
-            {#if schoolsOfMine.length === 0}
-              {#if pendingSchool}
-                <p class="muted small">{t('schools.pending', { name: pendingSchool.name })}</p>
-              {:else}
-                <Button variant="secondary" size="sm" href="/teacher/schools">
-                  {t('teacher.school.find')}
-                </Button>
-              {/if}
-            {/if}
-            {#if isSuperadmin}
-              <Button variant="ghost" size="sm" href="/admin">{t('admin.open')}</Button>
-            {/if}
-          </div>
-        </Card>
-
-        <SyncBox />
-
-        <p class="muted small hint">
-          {platform.lanUrl
-            ? t('teacher.demo.hintDesktop', { url: platform.lanUrl })
-            : t('teacher.demo.hint')}
-        </p>
-      </aside>
-
-      <section class="lessons">
-        <OwnLessons
-          canStart={!!cls}
-          busyId={busy}
-          onStart={(id: string) => void start(id)}
-          defaultGrade={cls?.grade ?? 5}
-        />
-        <h2>{t('teacher.lessons')}</h2>
-        <div class="ktp">
-          <div class="khead">
-            <span></span>
-            <div class="kh">{t('teacher.group.gos')}</div>
-            <div class="kh kr">{t('teacher.group.krujok')}</div>
-          </div>
-          {#each rows as [num, row] (num)}
-            <div class="krow">
-              <div class="knum">
-                <small>{t('teacher.lesson.number', { num: '' }).trim()}</small>{num}
-              </div>
-              {#each [row.gos, row.krujok] as lesson, i (i)}
-                {#if lesson}
-                  <Card padded={false}>
-                    <div class="lcard" class:kr={lesson.group === 'krujok'}>
-                      <div class="icon">{@html lesson.icon}</div>
-                      <div class="info">
-                        <div class="group">{t(`teacher.group.${lesson.group}`)}</div>
-                        <b>{lesson.title}</b>
-                        <div class="ls">{lesson.sub}</div>
-                        <div class="ls">
-                          {t('teacher.lesson.screens', { count: lesson.screens })}
-                        </div>
-                      </div>
-                      <div class="btns">
-                        <Button
-                          size="sm"
-                          disabled={busy === lesson.id || !cls}
-                          onclick={() => start(lesson.id)}
-                        >
-                          <Icon name="play" size={16} />
-                          {t('teacher.lesson.start')}
-                        </Button>
-                        <Button size="sm" variant="ghost" href={`/teacher/lesson/${lesson.id}`}>
-                          {t('teacher.lesson.open')}
-                        </Button>
-                      </div>
-                    </div>
-                  </Card>
-                {:else}
-                  <div class="hole"></div>
-                {/if}
-              {/each}
-            </div>
-          {/each}
+    {#if loadError || !overview}
+      <Loading error={loadError} onretry={load} />
+    {:else if overview.length === 0}
+      <Card>
+        <EmptyState icon="student" title={t('teacher.noClasses')} text={t('dash.noClasses.hint')} />
+        <div class="center">
+          <Button onclick={() => (creating = true)}
+            ><Icon name="plus" />{t('class.create.open')}</Button
+          >
+          {#if !school}
+            <Button variant="secondary" href="/teacher/schools">{t('nav.findSchool')}</Button>
+          {/if}
         </div>
-      </section>
-    </div>
+      </Card>
+    {:else}
+      {#each running as c (c.id)}
+        <div class="live" data-live={c.open?.sessionId}>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="live-text">
+            <b>{t('dash.live')}</b> · {c.name} · {c.open?.lessonTitle}
+          </span>
+          <Button size="sm" href={`/teacher/session/${c.open?.sessionId}`}
+            >{t('teacher.session.continue')}</Button
+          >
+          <Button size="sm" variant="secondary" href={`/present/${c.open?.sessionId}`}
+            >{t('session.projector')}</Button
+          >
+        </div>
+      {/each}
 
-    {#if showStudents}
-      <section class="students">
-        <StudentList
-          {students}
-          {pics}
-          onChange={(u: Student) => (students = students.map((s) => (s.id === u.id ? u : s)))}
-        />
-      </section>
+      <div class="top">
+        {#if cls}
+          <Card tone="dark" label={t('dash.next')}>
+            <div class="feature">
+              <div class="fhead">
+                <span class="feyebrow">
+                  {t('dash.next')} · {cls.name} · {t('teacher.students', {
+                    count: cls.studentCount,
+                  })}
+                </span>
+                {#if overview.length > 1}
+                  <label class="pick">
+                    <span class="visually-hidden">{t('classes.col.class')}</span>
+                    <select
+                      value={cls.id}
+                      onchange={(e) => (chosenId = e.currentTarget.value)}
+                      data-field="dash-class"
+                    >
+                      {#each overview as c (c.id)}
+                        <option value={c.id}>{c.name}</option>
+                      {/each}
+                    </select>
+                  </label>
+                {/if}
+              </div>
+
+              {#if cls.next}
+                <div class="next" data-next={cls.next.lessonId}>
+                  <h2>{t('dash.lesson', { number: cls.next.number, title: cls.next.title })}</h2>
+                  <p class="fmeta">{meta(cls)}</p>
+                  {#if cls.next.stages.length > 0}
+                    <div class="stagebar" aria-hidden="true">
+                      {#each cls.next.stages as stage, i (i)}
+                        <span style:flex-grow={stage.minutes}></span>
+                      {/each}
+                    </div>
+                    <ol class="stages" aria-label={t('dash.stages')}>
+                      {#each cls.next.stages as stage, i (i)}
+                        <li>
+                          <b>{stage.title}</b>
+                          <span>{t('dash.minutes', { count: stage.minutes })}</span>
+                        </li>
+                      {/each}
+                    </ol>
+                  {/if}
+                  <div class="factions">
+                    <Button
+                      variant="sun"
+                      size="lg"
+                      disabled={busy}
+                      onclick={() => cls?.next && void start(cls.next.lessonId)}
+                    >
+                      <Icon name="play" />
+                      {t('teacher.lesson.start')}
+                    </Button>
+                    <Button
+                      variant="on-dark"
+                      size="lg"
+                      href={`/teacher/lesson/${cls.next.lessonId}/prep?class=${cls.id}`}
+                    >
+                      {t('dash.prepare')}
+                    </Button>
+                  </div>
+                </div>
+              {:else}
+                <h2>{cls.source === 'none' ? t('classes.noProgram') : t('dash.allDone')}</h2>
+                <p class="fmeta">
+                  {cls.source === 'none' ? t('dash.noProgram.hint') : t('dash.allDone.hint')}
+                </p>
+                <div class="factions">
+                  <Button variant="sun" size="lg" href={`/teacher/class/${cls.id}`}>
+                    {t('dash.chooseProgram')}
+                  </Button>
+                  {#if router.knows('/teacher/lessons')}
+                    <Button variant="on-dark" size="lg" href="/teacher/lessons"
+                      >{t('dash.allLessons')}</Button
+                    >
+                  {/if}
+                </div>
+              {/if}
+            </div>
+          </Card>
+        {/if}
+
+        <Card label={t('dash.todo')}>
+          <div class="chead">
+            <h2>{t('dash.todo')}</h2>
+            {#if todo.length > 0}<span class="count">{todo.length}</span>{/if}
+            <!-- The lessons held this week, and the one left open (STAGE7 R7). -->
+            {#if router.knows('/teacher/calendar')}
+              <a class="all" href="/teacher/calendar" data-dash-calendar>{t('dash.calendar')} ›</a>
+            {/if}
+          </div>
+          {#if todo.length > 0}
+            <ul class="todo">
+              {#each todo as item (item.key)}
+                <li>
+                  <a class="titem" href={item.href} data-todo={item.kind}>
+                    <span class="tile {item.kind}" aria-hidden="true">
+                      <Icon
+                        name={item.kind === 'emaktab'
+                          ? 'journal'
+                          : item.kind === 'finish'
+                            ? 'flag'
+                            : 'school'}
+                        size={18}
+                      />
+                    </span>
+                    <span class="ttext">
+                      <b>{item.title}</b>
+                      <span class="muted">{item.sub}</span>
+                    </span>
+                    {#if item.hours}
+                      <span class="hours">{t('classes.hours', { count: item.hours })}</span>
+                    {/if}
+                    <Icon name="forward" size={18} />
+                  </a>
+                </li>
+              {/each}
+            </ul>
+          {:else}
+            <p class="muted">{t('dash.todo.empty')}</p>
+          {/if}
+        </Card>
+      </div>
+
+      <Card label={t('dash.classes')}>
+        <div class="chead">
+          <h2>{t('dash.classes')}</h2>
+          <span class="muted">{t('classes.count', { count: overview.length })}</span>
+          {#if router.knows('/teacher/classes')}
+            <a class="all" href="/teacher/classes">{t('dash.allClasses')} ›</a>
+          {/if}
+        </div>
+        <ClassRows classes={overview.slice(0, 4)} />
+      </Card>
     {/if}
-  {/if}
-</main>
+
+    <SyncBox />
+
+    <p class="muted small">
+      {platform.lanUrl
+        ? t('teacher.demo.hintDesktop', { url: platform.lanUrl })
+        : t('teacher.demo.hint')}
+    </p>
+  </div>
+</AppShell>
+
+<CreateClass bind:open={creating} />
 
 <style>
-  .cols {
-    display: grid;
-    grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  .dash {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-5);
-    align-items: start;
-  }
-  .side {
-    position: sticky;
-    top: var(--space-4);
-    gap: var(--space-4);
-  }
-  .who {
-    overflow: hidden;
-    display: inline-block;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 30ch;
-  }
-  .picker {
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-  .chip {
-    min-height: var(--control-sm);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius-pill);
-    background: var(--c-surface);
-    font-weight: 700;
-    color: var(--c-muted);
-  }
-  .chip.on {
-    border-color: var(--c-accent);
-    background: var(--c-accent-soft);
-    color: var(--c-accent-strong);
-  }
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-1);
-    color: var(--c-muted);
-  }
-  .meta span {
-    display: inline-flex;
-    color: var(--c-line-strong);
-  }
-  .actions {
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    margin-top: var(--space-3);
-  }
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-  }
-  .schools {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-  .school {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--c-dark);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .school:hover {
-    color: var(--c-accent-strong);
-  }
-  .hint {
-    margin: 0;
-  }
-
-  .ktp {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .khead,
-  .krow {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-3);
-    align-items: stretch;
-  }
-  .kh {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--c-accent);
-  }
-  .kh.kr {
-    color: #6a32b0;
-  }
-  .knum {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: var(--c-bg-2);
-    border-radius: var(--radius-lg);
-    font-size: var(--text-lg);
-    font-weight: 800;
-    color: var(--c-dark);
-  }
-  .knum small {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    color: var(--c-muted);
-    font-weight: 700;
-  }
-  .lcard {
-    display: grid;
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: var(--space-3);
-    padding: var(--space-3);
-    height: 100%;
-    align-content: start;
-  }
-  .icon :global(svg) {
-    width: 72px;
-    height: 54px;
-    border-radius: var(--radius);
-    display: block;
-  }
-  .group {
-    font-size: var(--text-xs);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--c-accent);
-  }
-  .kr .group {
-    color: #6a32b0;
-  }
-  .lcard b {
-    display: block;
-    color: var(--c-dark);
-    font-size: var(--text-md);
-    line-height: var(--leading-tight);
-    margin: var(--space-1) 0;
-  }
-  .ls {
-    color: var(--c-muted);
-    font-size: var(--text-sm);
-  }
-  .btns {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-  /* A lesson number with no club lesson: the slot stays, so the rows keep lining up. */
-  .hole {
-    border: 1px dashed var(--c-line);
-    border-radius: var(--radius-lg);
-  }
-  .students {
-    margin-top: var(--space-5);
-  }
-
-  @media (max-width: 560px) {
-    /* On a phone the header has room for the brand and the way out, not for the name. */
-    .who {
-      display: none;
-    }
-  }
-  @media (max-width: 1000px) {
-    .cols {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .side {
-      position: static;
-    }
-  }
-  @media (max-width: 760px) {
-    .khead,
-    .krow {
-      grid-template-columns: 1fr;
-    }
-    .khead {
-      display: none;
-    }
-    .knum {
-      flex-direction: row;
-      gap: var(--space-2);
-      padding: var(--space-2);
-    }
   }
   .action-error {
-    display: inline-flex;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .center {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  .live {
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+  }
+  .live-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-accent);
+    flex: none;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: stretch;
+  }
+
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .fhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .feyebrow {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-sun);
+  }
+  .pick select {
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--c-forest-line);
+    border-radius: var(--radius);
+    background: var(--c-forest-2);
+    color: var(--c-on-forest);
+    font: inherit;
+    font-weight: 700;
+  }
+  .feature h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .fmeta {
+    margin: 0;
+    color: var(--c-on-forest-2);
+  }
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  /* The lesson's stages to scale: one segment per stage, as long as its minutes. */
+  .stagebar {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+    margin-top: var(--space-1);
+  }
+  .stagebar span {
+    flex-basis: 0;
+    min-width: 6px;
+    border-radius: 4px;
+    background: var(--c-forest-line);
+  }
+  .stagebar span:nth-child(even) {
+    background: var(--c-on-forest-muted);
+  }
+  .stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    column-gap: var(--space-4);
+    counter-reset: stage;
+  }
+  .stages li {
+    display: flex;
+    align-items: baseline;
     gap: var(--space-2);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--c-forest-2);
+    color: var(--c-on-forest-2);
+    font-size: var(--text-sm);
+    counter-increment: stage;
+  }
+  .stages li::before {
+    content: counter(stage);
+    min-width: 1.2em;
+    color: var(--c-on-forest-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stages b {
+    flex: 1;
+    color: var(--c-on-forest);
+    font-weight: 600;
+  }
+  .stages b::first-letter {
+    text-transform: uppercase;
+  }
+  .factions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .chead {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .chead h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  .count {
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: var(--radius-pill);
+    background: var(--c-sun);
+    color: var(--c-on-sun);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-align: center;
+    line-height: 22px;
+  }
+  .all {
+    margin-left: auto;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .todo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .todo li + li {
+    border-top: 1px solid var(--c-line-soft);
+  }
+  .titem {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 60px;
+    padding: var(--space-2);
+    border-radius: var(--radius);
+    color: var(--c-muted);
+    text-decoration: none;
+  }
+  .titem:hover {
+    background: var(--c-surface-2);
+    color: var(--c-muted);
+  }
+  .tile {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+  }
+  .tile.emaktab {
+    background: var(--c-sun-soft);
+    color: var(--c-sun-ink);
+  }
+  .tile.finish {
+    border: 1.5px dashed var(--c-danger);
+    color: var(--c-danger);
+  }
+  .tile.school {
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+  }
+  .ttext {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .ttext b {
+    color: var(--c-dark);
+  }
+  .ttext .muted {
+    font-size: var(--text-sm);
+  }
+  .hours {
+    flex: none;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--c-sun-soft);
+    color: var(--c-sun-ink);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 1100px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

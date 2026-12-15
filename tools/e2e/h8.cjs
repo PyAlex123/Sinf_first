@@ -24,7 +24,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
   const codeOf = (last) => details.students.find((s) => s.lastName === last).code;
 
@@ -85,12 +85,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   }
 
   // ---------- a lesson seats two children
-  await teacher.goto(`${BASE}/teacher`);
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   const sessionUrl = teacher.url();
   const pc12 = await computer('ПК-12');
   const pc5 = await computer('ПК-5');
@@ -141,6 +143,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ---------- the seating on the class page
   await teacher.goto(`${BASE}/teacher/class/class-1a`);
+  // R3: the seating is a tab of its own, only on the classroom computer.
+  await teacher.click('nav.tabs a:has-text("Рассадка")');
+  await teacher.waitForURL('**/teacher/class/class-1a/seats');
   await teacher.waitForSelector('#seats-title');
   const seatOf = async (pc) =>
     (await teacher.locator(`.pc[data-pc="${pc}"] .who`).textContent()).trim();
@@ -173,15 +178,18 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ---------- the next lesson greets by the corrected seating
   await teacher.goto(sessionUrl);
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await pc12.waitForSelector('.waiting', { timeout: 10000 });
-  await teacher.goto(`${BASE}/teacher`);
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc12.waitForSelector('text=Привет, Мадина!', { timeout: 8000 });
   check('следующий урок: ПК-12 здоровается с Мадиной по исправленной рассадке', true);
 

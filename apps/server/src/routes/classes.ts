@@ -5,14 +5,17 @@ import { z } from 'zod';
 import {
   AddStudentsSchema,
   CreateClassSchema,
+  MoveStudentSchema,
   MAX_STUDENTS_PER_CLASS,
   SeatUpdateSchema,
   UpdateClassSettingsSchema,
   UpdateStudentSchema,
   type AddStudentsResponse,
   type ClassDetailsResponse,
+  type ClassesOverviewResponse,
   type ClassSettings,
   type ClassSummary,
+  type MoveStudentResponse,
   type SeatPlan,
   type Student,
   type StudentCodeResponse,
@@ -25,6 +28,7 @@ import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
 import { requireClassSeat, requirePersonalSeat } from '../services/licenses.js';
 import { ApiHttpError, notFound } from '../errors.js';
+import { classesOverview } from '../services/class-overview.js';
 import { moveSeat, seatPlan } from '../services/seats.js';
 import {
   DEFAULT_CODE_PICS,
@@ -75,7 +79,7 @@ function byName(
 
 /** Class details and student codes for the teacher (S1.6); creating classes and rosters (S2.2). */
 export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
-  const { db } = app.ctx;
+  const { db, content } = app.ctx;
 
   /** The register: virtual students of the demo (S1.15) are not on it and get no cards. */
   const studentsOf = (classId: string): StudentRow[] =>
@@ -148,6 +152,18 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
       });
     });
   };
+
+  // Every class the teacher sees, at a glance (STAGE7 R2): main page and "My classes".
+  app.get(
+    '/classes/overview',
+    { preHandler: requireTeacher },
+    (request): ClassesOverviewResponse => ({
+      classes: classesOverview(db, content, (request.teacher as Teacher).id, {
+        // On a school computer eMaktab is not kept (W12): the website reminds.
+        emaktab: app.sync?.link() == null,
+      }),
+    }),
+  );
 
   app.get('/classes/:id', { preHandler: requireTeacher }, (request): ClassDetailsResponse => {
     const { id } = Params.parse(request.params);
@@ -346,6 +362,41 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
     return details(cls, request.teacher as Teacher);
   });
 
+  /** Has the child taken part in a lesson: joined it, answered a screen or left a trace? */
+  const hasHistory = (studentId: string): boolean =>
+    Boolean(
+      db
+        .select({ id: schema.attendance.studentId })
+        .from(schema.attendance)
+        .where(eq(schema.attendance.studentId, studentId))
+        .get() ??
+      db
+        .select({ id: schema.screenResults.studentId })
+        .from(schema.screenResults)
+        .where(eq(schema.screenResults.studentId, studentId))
+        .get() ??
+      db
+        .select({ id: schema.activityEvents.studentId })
+        .from(schema.activityEvents)
+        .where(eq(schema.activityEvents.studentId, studentId))
+        .get() ??
+      db
+        .select({ id: schema.grades.studentId })
+        .from(schema.grades)
+        .where(eq(schema.grades.studentId, studentId))
+        .get() ??
+      db
+        .select({ id: schema.quizAttempts.studentId })
+        .from(schema.quizAttempts)
+        .where(eq(schema.quizAttempts.studentId, studentId))
+        .get() ??
+      db
+        .select({ id: schema.practiceResults.studentId })
+        .from(schema.practiceResults)
+        .where(eq(schema.practiceResults.studentId, studentId))
+        .get(),
+    );
+
   /**
    * Removes a student. One who already took part in a lesson is only switched off, so the register and
    * the results of past lessons keep making sense.
@@ -353,23 +404,7 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
   app.delete('/students/:id', { preHandler: requireTeacher }, (request): ClassDetailsResponse => {
     const { id } = Params.parse(request.params);
     const { class: cls } = requireStudent(db, request.teacher as Teacher, id);
-    const used =
-      db
-        .select({ id: schema.attendance.studentId })
-        .from(schema.attendance)
-        .where(eq(schema.attendance.studentId, id))
-        .get() ??
-      db
-        .select({ id: schema.screenResults.studentId })
-        .from(schema.screenResults)
-        .where(eq(schema.screenResults.studentId, id))
-        .get() ??
-      db
-        .select({ id: schema.activityEvents.studentId })
-        .from(schema.activityEvents)
-        .where(eq(schema.activityEvents.studentId, id))
-        .get();
-    if (used) {
+    if (hasHistory(id)) {
       db.update(schema.students).set({ isActive: false }).where(eq(schema.students.id, id)).run();
       request.log.info({ studentId: id }, 'student deactivated (has lesson history)');
     } else {
@@ -378,6 +413,73 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
     }
     renumber(cls.id);
     return details(cls, request.teacher as Teacher);
+  });
+
+  /**
+   * Moves a child to another class of the same school (STAGE7 R3, ADR-027): pasted into the wrong
+   * class, or moved at the start of the year. The record moves with its "Мои работы"; the code stays
+   * when it fits the new class, otherwise a new one is issued. A child who already has lessons here is
+   * not moved: the journal and the results of those lessons belong to this class (the author decides
+   * how a transfer with history should work).
+   */
+  app.post('/students/:id/move', { preHandler: requireTeacher }, (request): MoveStudentResponse => {
+    const { id } = Params.parse(request.params);
+    const body = MoveStudentSchema.parse(request.body);
+    const teacher = request.teacher as Teacher;
+    const { student, class: from } = requireStudent(db, teacher, id);
+    const to = requireClass(db, teacher, body.classId);
+    if (to.id === from.id) throw new ApiHttpError(400, 'same_class', 'The child is already there');
+    if (to.schoolId !== from.schoolId) {
+      throw new ApiHttpError(400, 'other_school', 'Only within one school');
+    }
+    if (student.isVirtual) throw new ApiHttpError(400, 'virtual', 'A demo student stays put');
+    if (hasHistory(id)) {
+      throw new ApiHttpError(409, 'has_history', 'The child already has lessons in this class');
+    }
+    const others = studentsOf(to.id);
+    if (others.length >= MAX_STUDENTS_PER_CLASS) {
+      throw new ApiHttpError(
+        400,
+        'class_full',
+        `A class holds at most ${MAX_STUDENTS_PER_CLASS} students`,
+        { limit: MAX_STUDENTS_PER_CLASS, current: others.length, adding: 1 },
+      );
+    }
+    if (others.some((s) => nameKey(s) === nameKey(student))) {
+      throw new ApiHttpError(409, 'name_taken', 'A child of that name is already there');
+    }
+    // The code stays if it is of the new class's kind, made of its pictures and nobody's there.
+    const kind = codeKindFor(to.grade);
+    const taken = new Set(others.map((s) => s.codePublic));
+    const fits =
+      kind === student.codeKind &&
+      !taken.has(student.codePublic) &&
+      (kind === 'digits' ||
+        splitCode('pics', student.codePublic).every((pic) => to.settings.codePics.includes(pic)));
+    const code = fits
+      ? student.codePublic
+      : kind === 'pics'
+        ? randomPictureCode(to.settings.codePics, taken)
+        : randomDigitCode(taken);
+    db.transaction((tx) => {
+      // The seat was this class's: in the new one the child picks their computer again (H8).
+      tx.delete(schema.seats).where(eq(schema.seats.studentId, id)).run();
+      tx.update(schema.students)
+        .set({
+          classId: to.id,
+          sortOrder: others.length + 1,
+          ...(fits ? {} : { codeKind: kind, codePublic: code, codeHash: hashSecretSync(code) }),
+        })
+        .where(eq(schema.students.id, id))
+        .run();
+    });
+    renumber(from.id);
+    renumber(to.id);
+    request.log.info(
+      { studentId: id, from: from.id, to: to.id, codeChanged: !fits },
+      'student moved',
+    );
+    return { ...details(from, teacher), codeChanged: !fits };
   });
 
   /** Issues a new code; the old card stops working. */

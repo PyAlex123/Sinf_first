@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Icon from './Icon.svelte';
+  import type { IconName } from './types.js';
 
   /**
    * Nothing here yet. Says what this place is for and offers the one step that fills it, instead of
@@ -17,7 +18,7 @@
     level = 0,
     children,
   }: {
-    icon?: 'school' | 'student' | 'pc' | 'plus' | 'star';
+    icon?: IconName;
     title: string;
     text?: string;
     level?: 0 | 1 | 2 | 3;
