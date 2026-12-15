@@ -10,6 +10,7 @@ describe('readPlatform', () => {
       version: null,
       lanUrl: null,
       pcName: null,
+      window: null,
     });
     expect(readPlatform({ role: 'student' }).isDesktop).toBe(false);
   });
@@ -21,6 +22,7 @@ describe('readPlatform', () => {
         role: 'teacher',
         version: '0.1.0.0',
         lanUrl: 'http://192.168.1.15:3000',
+        window: 'main',
       }),
     ).toEqual({
       isDesktop: true,
@@ -28,7 +30,17 @@ describe('readPlatform', () => {
       version: '0.1.0.0',
       lanUrl: 'http://192.168.1.15:3000',
       pcName: null,
+      window: 'main',
     });
+    // The projector's own window (K1) says so, and knows the room's address for its QR.
+    expect(
+      readPlatform({
+        isDesktop: true,
+        role: 'teacher',
+        window: 'projector',
+        lanUrl: 'http://10.0.0.2:3000',
+      }),
+    ).toMatchObject({ window: 'projector', lanUrl: 'http://10.0.0.2:3000' });
   });
 
   it('reads a student window with its computer name', () => {
@@ -43,8 +55,15 @@ describe('readPlatform', () => {
       role: 'admin',
       lanUrl: 'javascript:alert(1)',
       pcName: 42,
+      window: 'popup',
     });
-    expect(p).toMatchObject({ isDesktop: true, role: null, lanUrl: null, pcName: null });
+    expect(p).toMatchObject({
+      isDesktop: true,
+      role: null,
+      lanUrl: null,
+      pcName: null,
+      window: null,
+    });
   });
 });
 

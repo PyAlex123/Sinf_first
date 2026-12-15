@@ -42,7 +42,13 @@ async function signIn(p) {
 (async () => {
   const browser = await chromium.launch();
   const errors = [];
-  const app = { isDesktop: true, role: 'teacher', version: '0.1.0.0', lanUrl: BASE };
+  const app = {
+    isDesktop: true,
+    role: 'teacher',
+    version: '0.1.0.0',
+    lanUrl: BASE,
+    window: 'main',
+  };
   const teacher = await page(browser, app);
   teacher.on('console', (m) => m.type() === 'error' && errors.push(`приложение: ${m.text()}`));
   await signIn(teacher);
@@ -75,17 +81,21 @@ async function signIn(p) {
   await teacher.waitForTimeout(200);
   check('счёт обновляется: «3 из 3»', (await pcs.innerText()).includes('3 из 3'));
 
-  const other = teacher.locator('[data-join-other]');
-  const code = other.locator('.code b');
+  // Finding 2026-12-15: the code is no longer folded away in the room.
+  const code = teacher.locator('[data-join-code] b');
   check(
-    'код урока — внутри свёрнутого «Вход с телефона или браузера» и не виден',
-    (await other.count()) === 1 &&
-      (await other.locator('summary').innerText()).includes('Вход с телефона или браузера') &&
-      (await code.textContent()) === joinCode &&
-      !(await code.isVisible()),
+    'код урока виден сразу — в блоке класса и в шапке урока',
+    (await code.isVisible()) &&
+      (await code.innerText()) === joinCode &&
+      (await teacher.locator('[data-topbar]').innerText()).includes(`Код урока ${joinCode}`),
   );
-  await other.locator('summary').click();
-  check('раскрыл — код виден', await code.isVisible());
+  const other = teacher.locator('[data-join-other]');
+  check(
+    'под кодом — откуда войти с телефона: адрес кабинета',
+    (await other.count()) === 1 &&
+      (await other.innerText()).includes(BASE.replace(/^https?:\/\//, '')),
+    (await other.count()) ? await other.innerText() : 'нет строки',
+  );
 
   // Nothing selected = everybody.
   check(

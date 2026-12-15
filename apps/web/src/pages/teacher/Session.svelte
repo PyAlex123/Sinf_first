@@ -384,7 +384,12 @@
       {session}
       {stages}
       title={summary.lessonTitle}
-      subtitle={[className, t('stage.of', { n: stageIndex + 1, total: stages.length })]
+      subtitle={[
+        className,
+        t('stage.of', { n: stageIndex + 1, total: stages.length }),
+        // Always in sight (finding 2026-12-15): phones and browsers come in with it.
+        `${t('present.code')} ${summary.joinCode}`,
+      ]
         .filter(Boolean)
         .join(' · ')}
       {menu}

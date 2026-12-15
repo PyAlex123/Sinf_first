@@ -675,6 +675,8 @@ internal sealed class MainForm : Form
             role = "teacher",
             version = typeof(MainForm).Assembly.GetName().Version?.ToString() ?? "0",
             lanUrl,
+            // The panel's window: a projector page opened here goes to the projector's own window.
+            window = "main",
         });
         await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.sinfHost = {host};")
             .ConfigureAwait(true);
@@ -813,7 +815,7 @@ internal sealed class MainForm : Form
         var place = ProjectorScreen.Choose(
             Screen.AllScreens.Select(ToArea).ToList(),
             ToArea(Screen.FromControl(this)));
-        var form = new ProjectorForm(webEnvironment, url, place, IsOurs);
+        var form = new ProjectorForm(webEnvironment, url, place, IsOurs, lanUrl);
         form.KeyPressed += key => PostToPanel(new { type = "key", key });
         form.FormClosed += (_, _) =>
         {

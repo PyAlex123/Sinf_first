@@ -18,6 +18,11 @@ export interface Platform {
   readonly lanUrl: string | null;
   /** What the school calls this student computer, e.g. `ПК-05` (student's window only). */
   readonly pcName: string | null;
+  /**
+   * Which window of the teacher's app this page is in: the panel, or the projector's own window
+   * (K1). The projector page in the panel's window is a mistake to put right, never to show.
+   */
+  readonly window: 'main' | 'projector' | null;
 }
 
 interface SinfHost {
@@ -26,6 +31,7 @@ interface SinfHost {
   version?: unknown;
   lanUrl?: unknown;
   pcName?: unknown;
+  window?: unknown;
 }
 
 const BROWSER: Platform = {
@@ -34,6 +40,7 @@ const BROWSER: Platform = {
   version: null,
   lanUrl: null,
   pcName: null,
+  window: null,
 };
 
 /** Reads what the host injected; anything malformed reads as "not there". */
@@ -50,6 +57,7 @@ export function readPlatform(host: unknown): Platform {
       typeof h.pcName === 'string' && h.pcName.trim().length > 0
         ? h.pcName.trim().slice(0, 20)
         : null,
+    window: h.window === 'main' || h.window === 'projector' ? h.window : null,
   };
 }
 
