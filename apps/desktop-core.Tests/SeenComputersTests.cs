@@ -125,3 +125,84 @@ public class SeenComputersTests
         Assert.Equal(1, seen.Count(DateTimeOffset.UtcNow).Online);
     }
 }
+
+public class ComputerStateTests
+{
+    private static readonly DateTimeOffset Now = new(2026, 12, 15, 9, 0, 0, TimeSpan.Zero);
+
+    [Theory]
+    [InlineData(5, "на связи")]
+    [InlineData(45, "был меньше минуты назад")]
+    [InlineData(5 * 60, "был 5 мин назад")]
+    [InlineData(3 * 3600, "был 3 ч назад")]
+    public void Says_when_a_computer_was_last_heard(int secondsAgo, string expected)
+    {
+        Assert.Equal(expected, new SeenComputer("ПК-01", Now - TimeSpan.FromSeconds(secondsAgo)).State(Now));
+    }
+
+    [Fact]
+    public void Says_when_a_computer_runs_an_old_sinf()
+    {
+        Assert.Equal(
+            "на связи · старая версия Sinf, обновится сама",
+            new SeenComputer("ПК-01", Now, Version: 3).State(Now));
+    }
+
+    [Fact]
+    public void A_computer_of_another_room_is_shown_apart_and_not_counted()
+    {
+        var seen = new SeenComputers();
+        seen.SawStranger("ПК-09", Now);
+        seen.SawStranger(null, Now);
+        Assert.Equal((0, 0), seen.Count(Now));
+        Assert.Equal(["ПК-09"], seen.Strangers(Now, TimeSpan.FromMinutes(10)).Select(c => c.Pc));
+        Assert.Empty(seen.Strangers(Now + TimeSpan.FromMinutes(11), TimeSpan.FromMinutes(10)));
+
+        // Reinstalled with this room's code: it moves to this room.
+        seen.Saw("ПК-09", Now);
+        Assert.Empty(seen.Strangers(Now, TimeSpan.FromMinutes(10)));
+        Assert.Equal((1, 1), seen.Count(Now));
+    }
+
+    [Fact]
+    public void The_version_is_kept_and_a_new_one_is_saved()
+    {
+        var seen = new SeenComputers();
+        seen.Saw("ПК-01", Now, 3);
+        Assert.True(seen.TakeChanged());
+        seen.Saw("ПК-01", Now, 4);
+        Assert.True(seen.TakeChanged());
+        var again = SeenComputers.Parse(seen.Serialize());
+        Assert.Equal(4, again.List().Single().Version);
+        Assert.Equal(3, SeenComputers.Parse("[{\"Pc\":\"ПК-02\",\"LastSeen\":\"2026-12-15T09:00:00+00:00\",\"Version\":3}]").List().Single().Version);
+        Assert.Equal(Discovery.Version, SeenComputers.Parse("[{\"Pc\":\"ПК-02\",\"Version\":99}]").List().Single().Version);
+    }
+}
+
+public class SearchHelpTests
+{
+    [Fact]
+    public void Nothing_in_the_first_half_minute()
+    {
+        Assert.Null(SearchHelp.Lines(TimeSpan.FromSeconds(29), false, null));
+    }
+
+    [Fact]
+    public void Then_the_usual_causes_in_order()
+    {
+        var lines = SearchHelp.Lines(TimeSpan.FromSeconds(30), network: true, "482193")!;
+        Assert.StartsWith("Компьютер учителя включён", lines[0]);
+        Assert.Contains("Wi‑Fi", lines[1]);
+        Assert.Contains("«93»", lines[2]);
+        Assert.DoesNotContain("482193", string.Join(' ', lines));
+        Assert.Contains("Ввести адрес вручную", lines[^1]);
+    }
+
+    [Fact]
+    public void No_network_comes_first_and_no_code_is_said_so()
+    {
+        var lines = SearchHelp.Lines(TimeSpan.FromMinutes(5), network: false, null)!;
+        Assert.Contains("не подключён к сети", lines[0]);
+        Assert.Contains(lines, l => l.Contains("нет кода кабинета"));
+    }
+}

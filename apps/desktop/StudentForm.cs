@@ -47,6 +47,16 @@ internal sealed class StudentForm : Form
         TextAlign = ContentAlignment.MiddleCenter,
         ForeColor = Palette.OnForestSoft,
     };
+    /// <summary>What to check when the teacher is not found for half a minute (K4).</summary>
+    private readonly Label help = new()
+    {
+        AutoSize = false,
+        Dock = DockStyle.Top,
+        Height = 0,
+        TextAlign = ContentAlignment.TopCenter,
+        ForeColor = Palette.OnForest,
+        Padding = new Padding(80, 8, 80, 0),
+    };
     private readonly Button manual = new() { Text = "Ввести адрес вручную", AutoSize = true };
     /// <summary>The way out anyone can see (finding 4): it asks for the password, as the key combination does.</summary>
     private readonly Button exitButton = new() { Text = "Выход", AutoSize = false, Size = new Size(200, 60) };
@@ -222,7 +232,9 @@ internal sealed class StudentForm : Form
             exitButton.Top = (exitBar.Height - exitButton.Height) / 2;
         };
 
+        help.Font = new Font("Segoe UI", 12f);
         waiting.Controls.Add(bottom);
+        waiting.Controls.Add(help);
         waiting.Controls.Add(status);
         waiting.Controls.Add(title);
         waiting.Controls.Add(name);
@@ -271,6 +283,7 @@ internal sealed class StudentForm : Form
         }
 
         searching = true;
+        var since = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             while (!life.IsCancellationRequested)
@@ -283,11 +296,16 @@ internal sealed class StudentForm : Form
                 url ??= await FindTeacherAsync().ConfigureAwait(true);
                 if (url is not null && await IsAliveAsync(url).ConfigureAwait(true))
                 {
+                    ShowHelp(null);
                     await OpenLessonAsync(url).ConfigureAwait(true);
                     return;
                 }
 
                 status.Text = "Компьютер учителя пока не отвечает. Учитель запустил Sinf? Ищем снова…";
+                ShowHelp(SearchHelp.Lines(
+                    since.Elapsed,
+                    TeacherFinder.BroadcastTargets().Count > 1,
+                    config.RoomCode));
                 await Task.Delay(SearchPause, life.Token).ConfigureAwait(true);
             }
         }
@@ -340,6 +358,15 @@ internal sealed class StudentForm : Form
                 room: await RoomKeyAsync().ConfigureAwait(true),
                 gate: roomGate)
             .ConfigureAwait(true));
+
+    /// <summary>The check list under the search line (K4); null takes it away.</summary>
+    private void ShowHelp(IReadOnlyList<string>? lines)
+    {
+        help.Text = lines is null
+            ? string.Empty
+            : "Не находим компьютер учителя. Проверьте:\n\n" + string.Join("\n", lines.Select(line => $"•  {line}"));
+        help.Height = lines is null ? 0 : 260;
+    }
 
     /// <summary>The installer's exit password, which an administrator confirms a first teacher with.</summary>
     private static string? InstallerHash() =>

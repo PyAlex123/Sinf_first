@@ -133,6 +133,9 @@ internal sealed class MainForm : Form
         ShowTitle();
         left.Controls.Add(titleLabel);
         left.Controls.Add(statusLabel);
+        // "ПК на связи" opens the list of the room's computers (K4).
+        statusLabel.Cursor = Cursors.Hand;
+        statusLabel.Click += (_, _) => ShowComputers();
 
         var right = new FlowLayoutPanel
         {
@@ -159,6 +162,7 @@ internal sealed class MainForm : Form
         fullScreenItem.Click += (_, _) => ToggleFullScreen();
         roomMenu.Items.AddRange(
         [
+            new ToolStripMenuItem("Компьютеры кабинета…", null, (_, _) => ShowComputers()),
             addressItem,
             new ToolStripMenuItem("Пароль учеников…", null, (_, _) => SetExitPassword()),
             roomItem,
@@ -254,6 +258,13 @@ internal sealed class MainForm : Form
         {
             SaveComputers();
         }
+    }
+
+    private void ShowComputers()
+    {
+        using var dialog = new RoomComputersDialog(computers, config.RoomCode);
+        dialog.ShowDialog(this);
+        ShowStatus();
     }
 
     private void LoadComputers()

@@ -94,10 +94,11 @@ public sealed class TeacherBeacon : IDisposable
             if (key is not null && question.RoomTag is not null && question.RoomTag != key.Tag)
             {
                 Strangers++;
+                seen?.SawStranger(question.Pc, DateTimeOffset.UtcNow);
                 continue;
             }
 
-            seen?.Saw(question.Pc, DateTimeOffset.UtcNow);
+            seen?.Saw(question.Pc, DateTimeOffset.UtcNow, question.Version);
             if (url is null)
             {
                 continue;

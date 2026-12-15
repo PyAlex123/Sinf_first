@@ -3,7 +3,22 @@ using System.Text.Json;
 namespace Sinf.Desktop.Core;
 
 /// <summary>A student computer the teacher's beacon has heard, and when it last asked.</summary>
-public sealed record SeenComputer(string Pc, DateTimeOffset LastSeen);
+/// <param name="Version">The search protocol it asked with: an older one is a Sinf not updated yet.</param>
+public sealed record SeenComputer(string Pc, DateTimeOffset LastSeen, int Version = Discovery.Version)
+{
+    /// <summary>What the teacher reads in "Компьютеры кабинета" (K4): on the line, or when it was.</summary>
+    public string State(DateTimeOffset now)
+    {
+        var ago = now - LastSeen;
+        var text = ago <= SeenComputers.OnlineWindow ? "на связи"
+            : ago < TimeSpan.FromMinutes(1) ? "был меньше минуты назад"
+            : ago < TimeSpan.FromHours(1) ? $"был {(int)ago.TotalMinutes} мин назад"
+            : ago < TimeSpan.FromDays(1) ? $"был {(int)ago.TotalHours} ч назад"
+            : LastSeen == DateTimeOffset.MinValue ? "давно не был"
+            : $"был {LastSeen.ToLocalTime():dd.MM HH:mm}";
+        return Version < Discovery.Version ? $"{text} · старая версия Sinf, обновится сама" : text;
+    }
+}
 
 /// <summary>
 /// The student computers of this room, as the teacher's beacon hears them (K2): every student computer
@@ -21,11 +36,13 @@ public sealed class SeenComputers
     public const int MaxKnown = 100;
 
     private readonly object gate = new();
-    private readonly Dictionary<string, DateTimeOffset> seen = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (DateTimeOffset At, int Version)> seen = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Computers of another room that ask in this network (ADR-028): shown, not counted, not kept.</summary>
+    private readonly Dictionary<string, DateTimeOffset> strangers = new(StringComparer.OrdinalIgnoreCase);
     private bool changed;
 
     /// <summary>A question from <paramref name="pc"/> at <paramref name="at"/>; a missing or odd name is ignored.</summary>
-    public void Saw(string? pc, DateTimeOffset at)
+    public void Saw(string? pc, DateTimeOffset at, int version = Discovery.Version)
     {
         if (!PcName.TryNormalize(pc, out var name))
         {
@@ -34,17 +51,51 @@ public sealed class SeenComputers
 
         lock (gate)
         {
-            if (!seen.ContainsKey(name))
+            if (!seen.TryGetValue(name, out var before) || before.Version != version)
             {
                 changed = true;
-                if (seen.Count >= MaxKnown)
-                {
-                    var oldest = seen.MinBy(entry => entry.Value).Key;
-                    seen.Remove(oldest);
-                }
             }
 
-            seen[name] = at;
+            Bound(seen, name, entry => entry.At);
+            seen[name] = (at, version);
+            strangers.Remove(name);
+        }
+    }
+
+    /// <summary>A computer that asks with another room's code (ADR-028): it is put in the other room.</summary>
+    public void SawStranger(string? pc, DateTimeOffset at)
+    {
+        if (!PcName.TryNormalize(pc, out var name))
+        {
+            return;
+        }
+
+        lock (gate)
+        {
+            Bound(strangers, name, entry => entry);
+            strangers[name] = at;
+        }
+    }
+
+    /// <summary>Computers of another room heard within <paramref name="within"/>: "спрашивает другой кабинет".</summary>
+    public IReadOnlyList<SeenComputer> Strangers(DateTimeOffset now, TimeSpan within)
+    {
+        lock (gate)
+        {
+            return strangers
+                .Where(entry => now - entry.Value <= within)
+                .Select(entry => new SeenComputer(entry.Key, entry.Value))
+                .OrderBy(computer => computer.Pc, RoomOrder.Instance)
+                .ToList();
+        }
+    }
+
+    /// <summary>Makes room for <paramref name="name"/>: the one heard longest ago goes when the list is full.</summary>
+    private static void Bound<T>(Dictionary<string, T> list, string name, Func<T, DateTimeOffset> at)
+    {
+        if (!list.ContainsKey(name) && list.Count >= MaxKnown)
+        {
+            list.Remove(list.MinBy(entry => at(entry.Value)).Key);
         }
     }
 
@@ -53,7 +104,7 @@ public sealed class SeenComputers
     {
         lock (gate)
         {
-            return (seen.Values.Count(at => now - at <= OnlineWindow), seen.Count);
+            return (seen.Values.Count(entry => now - entry.At <= OnlineWindow), seen.Count);
         }
     }
 
@@ -63,7 +114,7 @@ public sealed class SeenComputers
         lock (gate)
         {
             return seen
-                .Select(entry => new SeenComputer(entry.Key, entry.Value))
+                .Select(entry => new SeenComputer(entry.Key, entry.Value.At, entry.Value.Version))
                 .OrderBy(computer => computer.Pc, RoomOrder.Instance)
                 .ToList();
         }
@@ -95,7 +146,8 @@ public sealed class SeenComputers
     {
         lock (gate)
         {
-            return JsonSerializer.Serialize(seen.Select(entry => new SeenComputer(entry.Key, entry.Value)).ToList());
+            return JsonSerializer.Serialize(
+                seen.Select(entry => new SeenComputer(entry.Key, entry.Value.At, entry.Value.Version)).ToList());
         }
     }
 
@@ -112,7 +164,10 @@ public sealed class SeenComputers
         {
             foreach (var computer in JsonSerializer.Deserialize<List<SeenComputer>>(json) ?? [])
             {
-                result.Saw(computer?.Pc, computer?.LastSeen ?? DateTimeOffset.MinValue);
+                result.Saw(
+                    computer?.Pc,
+                    computer?.LastSeen ?? DateTimeOffset.MinValue,
+                    computer is { Version: >= Discovery.OldestVersion and <= Discovery.Version } ? computer.Version : Discovery.Version);
             }
         }
         catch (JsonException)
