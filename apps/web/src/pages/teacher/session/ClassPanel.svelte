@@ -4,6 +4,7 @@
     LinkSchema,
     remainingMs,
     SCREENSHOT_BEFORE_END_MS,
+    type AppId,
     type LessonApp,
     type Participant,
     type PracticeTask,
@@ -11,6 +12,7 @@
     type Stage,
   } from '@sinf/shared';
   import { onMount } from 'svelte';
+  import { appName } from '../../../lib/apps.js';
   import { t } from '../../../lib/i18n/index.svelte.js';
   import type { SessionStore } from '../../../lib/stores/session.svelte.js';
   import Button from '../../../lib/ui/Button.svelte';
@@ -143,7 +145,12 @@
     messageSent = true;
     setTimeout(() => (messageSent = false), 3000);
   }
-  let appChoice = $state<LessonApp[]>([]);
+  let appChoice = $state<AppId[]>([]);
+  /** The school's programs, then the classroom's own (K8). */
+  const appOptions = $derived<AppId[]>([
+    ...(session.apps.allowed ?? LESSON_APPS),
+    ...session.apps.room.map((r) => r.id),
+  ]);
 
   // ---------- the practice card
   const isPractice = $derived(stages[session.stage.index]?.key === 'practice');
@@ -483,12 +490,12 @@
               ? t('session.apps.lesson')
               : t('session.apps.now', {
                   list:
-                    session.apps.all.map((a) => t(`apps.${a}`)).join(', ') ||
+                    session.apps.all.map((a) => appName(a, session.apps.room)).join(', ') ||
                     t('session.apps.none'),
                 })}
           </p>
           <div class="appchecks">
-            {#each session.apps.allowed ?? LESSON_APPS as app (app)}
+            {#each appOptions as app (app)}
               <label>
                 <input
                   type="checkbox"
@@ -498,7 +505,7 @@
                       ? [...appChoice, app]
                       : appChoice.filter((x) => x !== app))}
                 />
-                {t(`apps.${app}`)}
+                {appName(app, session.apps.room)}
               </label>
             {/each}
           </div>
@@ -518,6 +525,10 @@
             >
           </div>
           <p class="soft">{t('session.apps.hint')}</p>
+          {#if classroom && session.apps.room.length === 0}
+            <!-- K8: where the classroom's own programs are added. -->
+            <p class="soft" data-room-apps-hint>{t('session.apps.roomHint')}</p>
+          {/if}
           <!-- The school's own list (stage 5, A3): what is not on it is not offered at all. -->
           {#if session.apps.allowed && session.apps.allowed.length < LESSON_APPS.length}
             <p class="soft" data-school-apps>

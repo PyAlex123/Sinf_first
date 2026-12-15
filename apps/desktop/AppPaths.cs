@@ -123,7 +123,8 @@ internal sealed record HostConfig(
     string? TeacherKey = null,
     string? SetupApplied = null,
     string? RoomName = null,
-    string? RoomCode = null)
+    string? RoomCode = null,
+    IReadOnlyList<Core.RoomApp>? RoomApps = null)
 {
     public const string TeacherRole = "teacher";
     public const string StudentRole = "student";
@@ -148,6 +149,9 @@ internal sealed record HostConfig(
 
     // RoomName, RoomCode (K2, K3; ADR-028): on the teacher's computer, the room it runs and the code it
     // made for it; on a student's, the code the installer was given (null: the old first meeting).
+
+    // RoomApps (K8, ADR-029): on the teacher's computer, the room's own programs beyond the eight; the
+    // lesson server reads them from this file when a lesson starts.
 
     // SetupApplied: which setup.json this user has taken (SetupFile.Key), so a reinstall as the other
     // kind of computer takes effect, while the same file does not undo a later `--setup` (finding 2).

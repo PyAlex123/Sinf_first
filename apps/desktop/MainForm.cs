@@ -171,6 +171,7 @@ internal sealed class MainForm : Form
             new ToolStripMenuItem("Компьютеры кабинета…", null, (_, _) => ShowComputers()),
             addressItem,
             new ToolStripMenuItem("Пароль учеников…", null, (_, _) => SetExitPassword()),
+            new ToolStripMenuItem("Программы кабинета…", null, (_, _) => ShowRoomApps()),
             roomItem,
             new ToolStripSeparator(),
             schoolItem,
@@ -228,6 +229,22 @@ internal sealed class MainForm : Form
         HostConfig.Save(paths, config);
         ShowTitle();
         EnsureRoomCode();
+    }
+
+    /// <summary>
+    /// "Программы кабинета" (K8, ADR-029): the room's own programs beyond the eight. Saved in this
+    /// computer's settings, where the lesson server reads them at the start of the next lesson.
+    /// </summary>
+    private void ShowRoomApps()
+    {
+        using var dialog = new RoomAppsDialog(config.RoomApps ?? []);
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        config = config with { RoomApps = dialog.Apps };
+        HostConfig.Save(paths, config);
     }
 
     /// <summary>

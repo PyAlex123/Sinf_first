@@ -646,7 +646,21 @@ internal sealed class StudentForm : Form
                     break;
                 case "hello":
                     // The page asks which programs this computer has: tiles only for those (H15).
-                    PostToPage(new { type = "installed", apps = AppLauncher.Installed() });
+                    // With the classroom's own programs of the lesson (K8): each is looked for under
+                    // Program Files only, away from the window's thread, since a slow disk takes time.
+                    var room = RoomApps.Accept(
+                        root.TryGetProperty("room", out var roomList) && roomList.ValueKind == JsonValueKind.Array
+                            ? roomList.EnumerateArray()
+                                .Where(e => e.ValueKind == JsonValueKind.Object)
+                                .Select(e => (
+                                    e.TryGetProperty("id", out var rid) && rid.ValueKind == JsonValueKind.String ? rid.GetString() : null,
+                                    e.TryGetProperty("exe", out var rexe) && rexe.ValueKind == JsonValueKind.String ? rexe.GetString() : null))
+                                .ToList()
+                            : []);
+                    AppLauncher.SetRoom(room);
+                    _ = Task.Run(AppLauncher.Installed).ContinueWith(
+                        found => BeginInvoke(() => PostToPage(new { type = "installed", apps = found.Result })),
+                        TaskContinuationOptions.OnlyOnRanToCompletion);
                     break;
                 case "launch":
                     _ = StartAppAsync(
@@ -865,7 +879,7 @@ internal sealed class StudentForm : Form
     /// </summary>
     private void CloseApps(IReadOnlyList<string>? keep = null)
     {
-        closing = keep is null ? null : AppCatalog.ToClose(keep, AppLauncher.RunningIds());
+        closing = keep is null ? null : AppCatalog.ToClose(keep, AppLauncher.RunningIds(), AppLauncher.Catalog);
         if (closing is { Count: 0 } || !AppLauncher.AnyRunning())
         {
             return;

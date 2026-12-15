@@ -1,4 +1,4 @@
-import type { LessonApp } from '@sinf/shared';
+import type { AppId, RoomAppId } from '@sinf/shared';
 import type { ClickerKey } from './keys.js';
 /**
  * Adapter between the web code and the desktop host (CLAUDE.md §5.5). The desktop app injects
@@ -64,18 +64,21 @@ export type HostCommand =
   | { type: 'thumbs'; on: boolean }
   /** Photograph the screen now and hand the picture back (H5). */
   | { type: 'screenshot'; reason: 'manual' | 'before_end' | 'stage_end' }
-  /** Which programs does this computer have? The app answers with `installed` (H15). */
-  | { type: 'hello' }
+  /**
+   * Which programs does this computer have? The app answers with `installed` (H15). `room` — the
+   * classroom's own programs of this lesson (K8): the app looks for each file under Program Files.
+   */
+  | { type: 'hello'; room?: { id: RoomAppId; exe: string }[] }
   /**
    * Open a lesson program, or bring it back to the front (H6, H15): an id of the app's own list,
    * never a path; a file only by its name in the lesson's working folder.
    */
-  | { type: 'launch'; app: LessonApp; file?: string }
+  | { type: 'launch'; app: AppId; file?: string }
   /**
    * Close the lesson's programs, asking to save first: all of them (the practice is over, H6), or
    * those not in `keep` (the teacher changed the tiles, H15).
    */
-  | { type: 'closeApps'; keep?: LessonApp[] }
+  | { type: 'closeApps'; keep?: AppId[] }
   /** The stage's time left, for the strip over a program (H15); null when paused or untimed. */
   | { type: 'timer'; inMs: number | null }
   /**

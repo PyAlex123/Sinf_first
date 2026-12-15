@@ -5,7 +5,8 @@ using Sinf.Desktop.Core;
 namespace Sinf.Desktop;
 
 /// <summary>
-/// Opens and closes the practice's programs (stage 3, H6). Only what <see cref="AppCatalog"/> lists.
+/// Opens and closes the practice's programs (stage 3, H6). Only what <see cref="AppCatalog"/> lists,
+/// and the classroom's own programs the lesson brought (K8, ADR-029).
 /// Programs are recognised by process name rather than by the process started: on Windows 11 Paint
 /// is a Store app, and the process `mspaint.exe` launches is not the one that stays.
 /// </summary>
@@ -14,12 +15,20 @@ internal static class AppLauncher
     private const int SwRestore = 9;
 
     /// <summary>
+    /// The programs of this lesson: the eight and the classroom's own (K8), as the lesson page sent
+    /// them with <c>hello</c>. Swapped whole, so a timer never sees half a list.
+    /// </summary>
+    public static IReadOnlyList<AppSpec> Catalog { get; private set; } = AppCatalog.All;
+
+    public static void SetRoom(IReadOnlyList<RoomApp> room) => Catalog = AppCatalog.With(room);
+
+    /// <summary>
     /// Opens the program, or brings it to the front when it is already open. With a file — a path in
     /// the lesson's working folder, checked by the caller — the program opens it.
     /// </summary>
     public static bool Launch(string id, string? file = null)
     {
-        var spec = AppCatalog.Find(id);
+        var spec = AppCatalog.Find(id, Catalog);
         var located = spec is null ? null : AppCatalog.Locate(spec, WindowsAppEnvironment.Instance);
         if (spec is null || located is null)
         {
@@ -62,13 +71,13 @@ internal static class AppLauncher
     /// </summary>
     public static bool IsInstalled(AppSpec spec) => AppCatalog.Locate(spec, WindowsAppEnvironment.Instance) is not null;
 
-    /// <summary>The ids of the catalog's programs found on this computer.</summary>
+    /// <summary>The ids of the lesson's programs found on this computer.</summary>
     public static IReadOnlyList<string> Installed() =>
-        AppCatalog.All.Where(IsInstalled).Select(a => a.Id).ToList();
+        Catalog.Where(IsInstalled).Select(a => a.Id).ToList();
 
-    /// <summary>The ids of the catalog's programs that are open now.</summary>
+    /// <summary>The ids of the lesson's programs that are open now.</summary>
     public static IReadOnlyList<string> RunningIds() =>
-        AppCatalog.All.Where(a => Running(a).Any()).Select(a => a.Id).ToList();
+        Catalog.Where(a => Running(a).Any()).Select(a => a.Id).ToList();
 
     public static bool AnyRunning() => Running().Any();
 
@@ -106,7 +115,7 @@ internal static class AppLauncher
 
     /// <summary>Does this window belong to a practice program? Only those may take the focus from the lesson.</summary>
     public static bool OwnsForegroundWindow() =>
-        ForegroundProcessName() is { } name && AppCatalog.IsPracticeProcess(name);
+        ForegroundProcessName() is { } name && AppCatalog.IsPracticeProcess(name, Catalog);
 
     /// <summary>
     /// Windows' own Task Manager is in front (finding 3). Without the agent nothing forbids it, and the
@@ -153,7 +162,7 @@ internal static class AppLauncher
 
     private static IEnumerable<Process> Running(AppSpec? only = null)
     {
-        var names = only?.ProcessNames ?? AppCatalog.ProcessNames;
+        var names = only?.ProcessNames ?? Catalog.SelectMany(a => a.ProcessNames).Distinct(StringComparer.OrdinalIgnoreCase);
         return names.SelectMany(Process.GetProcessesByName);
     }
 

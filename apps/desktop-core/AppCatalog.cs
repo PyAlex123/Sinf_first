@@ -6,16 +6,18 @@ namespace Sinf.Desktop.Core;
 /// <param name="ProcessNames">How its process is recognised, to give it the focus and to close it.</param>
 /// <param name="AlwaysThere">Part of Windows itself; the others are found on the computer first.</param>
 /// <param name="Locations">Where to look when App Paths does not know the program (stage 6, B5).</param>
+/// <param name="UseAppPaths">Trust App Paths: not for a classroom's own program (K8), whose name the user's registry could claim.</param>
 public sealed record AppSpec(
     string Id,
     string Command,
     IReadOnlyList<string> ProcessNames,
     bool AlwaysThere = false,
-    IReadOnlyList<AppLocation>? Locations = null);
+    IReadOnlyList<AppLocation>? Locations = null,
+    bool UseAppPaths = true);
 
 /// <summary>
-/// A place a program is usually installed: environment variables in <c>%…%</c>, at most one folder
-/// name with a <c>*</c> ("Python3*"), and the words that go before the file ("-m idlelib").
+/// A place a program is usually installed: environment variables in <c>%…%</c>, folder names with a
+/// <c>*</c> ("Python3*"; K8: several), and the words that go before the file ("-m idlelib").
 /// </summary>
 public sealed record AppLocation(string Path, IReadOnlyList<string>? Args = null);
 
@@ -78,8 +80,12 @@ public static class AppCatalog
         ]),
     ];
 
-    public static AppSpec? Find(string? id) =>
-        All.FirstOrDefault(a => string.Equals(a.Id, id, StringComparison.Ordinal));
+    /// <summary>The eight and, after them, the classroom's own programs of this lesson (K8).</summary>
+    public static IReadOnlyList<AppSpec> With(IEnumerable<RoomApp> room) =>
+        [.. All, .. room.Select(RoomApps.Spec)];
+
+    public static AppSpec? Find(string? id, IReadOnlyList<AppSpec>? catalog = null) =>
+        (catalog ?? All).FirstOrDefault(a => string.Equals(a.Id, id, StringComparison.Ordinal));
 
     /// <summary>
     /// Where the program is on this computer, or null when it is not installed. Part of Windows: its
@@ -93,7 +99,7 @@ public static class AppCatalog
             return new LocatedApp(spec.Command, []);
         }
 
-        var registered = env.AppPath(spec.Command);
+        var registered = spec.UseAppPaths ? env.AppPath(spec.Command) : null;
         if (registered is not null && env.FileExists(registered.Trim('"')))
         {
             return new LocatedApp(spec.Command, []);
@@ -121,30 +127,48 @@ public static class AppCatalog
             yield break;
         }
 
-        var parts = path.Split('\\');
+        foreach (var candidate in Expand(path.Split('\\'), env))
+        {
+            yield return candidate;
+        }
+    }
+
+    /// <summary>Every folder a <c>*</c> stands for, one level after another (K8: "*\\*\\kumir2.exe").</summary>
+    private static IEnumerable<string> Expand(string[] parts, IAppEnvironment env)
+    {
         var star = Array.FindIndex(parts, p => p.Contains('*'));
         if (star < 0)
         {
-            yield return path;
+            yield return string.Join('\\', parts);
             yield break;
         }
 
         var parent = string.Join('\\', parts.Take(star));
-        var rest = string.Join('\\', parts.Skip(star + 1));
         var found = env.Directories(parent, parts[star])
             .Select(d => d.TrimEnd('\\'))
             .OrderByDescending(d => d.Length)
             .ThenByDescending(d => d, StringComparer.OrdinalIgnoreCase);
         foreach (var dir in found)
         {
-            yield return rest.Length > 0 ? dir + '\\' + rest : dir;
+            // Only the folder's own name replaces the star: nothing found can climb out of the parent.
+            var name = dir[(dir.LastIndexOf('\\') + 1)..];
+            if (name.Length == 0 || name == "." || name == "..")
+            {
+                continue;
+            }
+
+            string[] next = [.. parts.Take(star), name, .. parts.Skip(star + 1)];
+            foreach (var path in Expand(next, env))
+            {
+                yield return path;
+            }
         }
     }
 
     /// <summary>Is a process with this name one of the lesson's programs?</summary>
-    public static bool IsPracticeProcess(string? processName) =>
+    public static bool IsPracticeProcess(string? processName, IReadOnlyList<AppSpec>? catalog = null) =>
         processName is not null
-        && All.Any(a => a.ProcessNames.Contains(processName, StringComparer.OrdinalIgnoreCase));
+        && (catalog ?? All).Any(a => a.ProcessNames.Contains(processName, StringComparer.OrdinalIgnoreCase));
 
     /// <summary>Every process name of the catalog, for finding what is open.</summary>
     public static IEnumerable<string> ProcessNames => All.SelectMany(a => a.ProcessNames);
@@ -153,9 +177,17 @@ public static class AppCatalog
     /// The programs allowed now that are open and must close: everything of the catalog not in
     /// <paramref name="allowed"/>.
     /// </summary>
-    public static IReadOnlyList<AppSpec> ToClose(IEnumerable<string> allowed, IEnumerable<string> runningIds)
+    public static IReadOnlyList<AppSpec> ToClose(
+        IEnumerable<string> allowed,
+        IEnumerable<string> runningIds,
+        IReadOnlyList<AppSpec>? catalog = null)
     {
         var keep = allowed.ToHashSet(StringComparer.Ordinal);
-        return runningIds.Distinct().Where(id => !keep.Contains(id)).Select(Find).OfType<AppSpec>().ToList();
+        return runningIds
+            .Distinct()
+            .Where(id => !keep.Contains(id))
+            .Select(id => Find(id, catalog))
+            .OfType<AppSpec>()
+            .ToList();
     }
 }

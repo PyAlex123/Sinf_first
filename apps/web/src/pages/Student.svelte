@@ -4,6 +4,7 @@
   import { stageScreenRange } from '@sinf/shared';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
+  import { appName } from '../lib/apps.js';
   import { hostSend, onHostEvent, platform } from '../lib/platform.js';
   import { router, type PageProps } from '../lib/router.svelte.js';
   import { readParticipantToken, SessionStore } from '../lib/stores/session.svelte.js';
@@ -11,8 +12,11 @@
     LESSON_APPS,
     PRACTICE_STAGE_KEY,
     QUIZ_OPTION_LETTERS,
+    isRoomAppId,
     realMsUntilStageEnd,
+    type AppId,
     type LessonApp,
+    type RoomAppId,
   } from '@sinf/shared';
   import Brand from '../lib/ui/Brand.svelte';
   import Button from '../lib/ui/Button.svelte';
@@ -80,8 +84,14 @@
     return () => hostSend({ type: 'thumbs', on: false });
   });
   // The classroom app says which programs it has (H15).
+  // The classroom's own programs come with the lesson (K8): asked again only when they change.
+  const roomHello = $derived(
+    JSON.stringify((session?.apps.room ?? []).map(({ id, exe }) => ({ id, exe }))),
+  );
   $effect(() => {
-    if (inClassroomApp) hostSend({ type: 'hello' });
+    if (inClassroomApp) {
+      hostSend({ type: 'hello', room: JSON.parse(roomHello) as { id: RoomAppId; exe: string }[] });
+    }
   });
   // The teacher took a program away: it closes, offering to save first (H15).
   $effect(() => {
@@ -219,19 +229,23 @@
     !inPractice ? [] : paintLesson ? ['paint'] : taskApp ? [taskApp] : [],
   );
   /** The program opens the practice's file from the lesson's working folder (H15). */
-  function launch(app: LessonApp): void {
+  function launch(app: AppId): void {
     hostSend(
       app === taskApp && task
         ? { type: 'launch', app, file: task.fileName }
         : { type: 'launch', app },
     );
   }
-  const allowedApps = $derived<LessonApp[]>(
+  const allowedApps = $derived<AppId[]>(
     (
       (me ? session?.apps.byParticipant[me.id] : undefined) ??
       session?.apps.all ??
       lessonApps
-    ).filter((a) => !session?.apps.allowed || session.apps.allowed.includes(a)),
+    ).filter((a) =>
+      isRoomAppId(a)
+        ? !!session?.apps.room.some((r) => r.id === a)
+        : !session?.apps.allowed || session.apps.allowed.includes(a),
+    ),
   );
   const tiles = $derived(allowedApps.filter((a) => installed.includes(a)));
 
@@ -536,8 +550,8 @@
               <button type="button" class="paint go" data-app={app} onclick={() => launch(app)}>
                 <Icon name="screen" size={20} />
                 {paintRunning
-                  ? t('student.app.back', { app: t(`apps.${app}`) })
-                  : t('student.app.open', { app: t(`apps.${app}`) })}
+                  ? t('student.app.back', { app: appName(app, session?.apps.room) })
+                  : t('student.app.open', { app: appName(app, session?.apps.room) })}
               </button>
             {/each}
             {#if lastSaved}<span class="note saved">{t('student.saved', { name: lastSaved })}</span
