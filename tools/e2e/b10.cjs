@@ -67,13 +67,18 @@ const check = (name, pass, extra = '') => {
   );
   await page.screenshot({ path: `${S}/b10-landing-ru.png` });
 
-  await page.click('.lang-full button:has-text("O‘zbekcha")');
+  // The language is one button that opens the choice (STAGE7 canvas; author's test 2026-12-15).
+  const pickLanguage = async (name) => {
+    await page.click('.lang-full [data-lang] button[aria-haspopup="menu"]');
+    await page.click(`[role="menuitemradio"]:has-text("${name}")`);
+  };
+  await pickLanguage('O‘zbekcha');
   await page.waitForSelector('h1:has-text("Kompyuter sinfida")');
   check('по-узбекски', true);
-  await page.click('.lang-full button:has-text("English")');
+  await pickLanguage('English');
   await page.waitForSelector('h1:has-text("Computer science lessons")');
   check('по-английски', true);
-  await page.click('.lang-full button:has-text("Русский")');
+  await pickLanguage('Русский');
   await page.waitForSelector('h1:has-text("Уроки информатики")');
 
   // The FAQ opens.

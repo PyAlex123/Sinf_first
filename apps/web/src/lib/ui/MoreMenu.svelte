@@ -14,6 +14,7 @@
     label,
     button,
     up = false,
+    narrow = false,
   }: {
     items: MenuItem[];
     /** What the button is for, for screen readers: "Actions: Aliyev Timur". */
@@ -22,6 +23,8 @@
     button?: Snippet;
     /** Opens upwards: for the bottom of the side menu. */
     up?: boolean;
+    /** The list is as wide as its items (three languages), not a full-width action list. */
+    narrow?: boolean;
   } = $props();
 
   let open = $state(false);
@@ -29,12 +32,16 @@
   let trigger = $state<HTMLButtonElement | null>(null);
 
   function entries(): HTMLElement[] {
-    return [...(root?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    return [...(root?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])];
   }
 
   function show(): void {
     open = true;
-    queueMicrotask(() => entries()[0]?.focus());
+    // A choice opens on what is chosen now; a list of actions on its first one.
+    queueMicrotask(() => {
+      const list = entries();
+      (list.find((el) => el.getAttribute('aria-checked') === 'true') ?? list[0])?.focus();
+    });
   }
 
   function hide(focusBack = true): void {
@@ -88,7 +95,7 @@
     {#if button}{@render button()}{:else}<Icon name="more" />{/if}
   </button>
   {#if open}
-    <div class="list" class:up role="menu" aria-label={label}>
+    <div class="list" class:up class:narrow role="menu" aria-label={label}>
       {#each items as item, i (i)}
         {#if item.danger && i > 0}<div class="sep" role="separator"></div>{/if}
         {#if item.href}
@@ -107,11 +114,18 @@
         {:else}
           <button
             type="button"
-            role="menuitem"
+            role={item.selected === undefined ? 'menuitem' : 'menuitemradio'}
+            aria-checked={item.selected === undefined ? undefined : item.selected}
             class="item"
             class:danger={item.danger}
+            class:chosen={item.selected}
             onclick={() => run(item)}
           >
+            {#if item.selected !== undefined}
+              <span class="tick"
+                >{#if item.selected}<Icon name="check" size={18} />{/if}</span
+              >
+            {/if}
             {#if item.icon}<Icon name={item.icon} size={18} />{/if}{item.label}
           </button>
         {/if}
@@ -167,6 +181,19 @@
     bottom: calc(100% + 4px);
     left: 0;
     right: auto;
+  }
+  .list.narrow {
+    min-width: 180px;
+  }
+  .tick {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    flex: none;
+    color: var(--c-accent);
+  }
+  .item.chosen {
+    color: var(--c-accent-ink);
   }
   .item {
     display: flex;

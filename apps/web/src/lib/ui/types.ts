@@ -63,4 +63,9 @@ export interface MenuItem {
   onclick?: () => void;
   /** For what cannot be taken back: red, and below a line. */
   danger?: boolean;
+  /**
+   * One of a choice (the language): the chosen item gets a tick, the others the same room, and the
+   * items are read out as a choice (`menuitemradio`).
+   */
+  selected?: boolean;
 }
