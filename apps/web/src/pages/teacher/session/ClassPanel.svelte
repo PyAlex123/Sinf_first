@@ -32,6 +32,7 @@
     stages,
     classId,
     joinCode,
+    computers,
     participants,
     roster,
     selected = $bindable(),
@@ -48,6 +49,8 @@
     stages: readonly Stage[];
     classId: string;
     joinCode: string;
+    /** The room's computers the teacher's app hears (K6); null in a browser. */
+    computers: { online: number; known: number } | null;
     participants: readonly Participant[];
     /** The class list, for who has not come in yet; null until it loads or when it cannot. */
     roster: readonly RosterEntry[] | null;
@@ -329,7 +332,21 @@
         <a class="link small" href={`/teacher/class/${classId}/seats`}>{t('class.tab.seats')}</a>
       {/if}
     </div>
-    <p class="code">{t('present.code')}: <b>{joinCode}</b></p>
+    {#if canShareMine}
+      <!-- In the room (K6): the computers come in by themselves; the code is for phones and browsers. -->
+      {#if computers && computers.known > 0}
+        <p class="soft" data-room-pcs>
+          {t('session.pcs', { online: computers.online, known: computers.known })}
+        </p>
+      {/if}
+      <details class="other" data-join-other>
+        <summary>{t('session.joinOther')}</summary>
+        <p class="code">{t('present.code')}: <b>{joinCode}</b></p>
+        <p class="soft">{t('session.joinOther.hint')}</p>
+      </details>
+    {:else}
+      <p class="code">{t('present.code')}: <b>{joinCode}</b></p>
+    {/if}
     {#each store.moves as m (m.n)}
       <div class="moved">
         <Notice kind="warn">
@@ -548,6 +565,11 @@
     padding: 0;
     border: 0;
     background: none;
+  }
+  .other summary {
+    cursor: pointer;
+    color: var(--c-link);
+    font-size: var(--text-sm);
   }
   .label {
     margin: 0 0 var(--space-1);

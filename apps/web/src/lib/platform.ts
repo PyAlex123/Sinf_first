@@ -128,6 +128,8 @@ export type HostEvent =
   | { type: 'key'; key: ClickerKey }
   /** "Стоп показ" on the teacher's small panel over programs (K5): "Мой экран" ends. */
   | { type: 'stopShare' }
+  /** The room's student computers the teacher's app hears (K6): on the line, and all it knows. */
+  | { type: 'computers'; online: number; known: number }
   /** A screenshot asked for: base64 JPEG up to 1920 px (H5). */
   | {
       type: 'screenshot';

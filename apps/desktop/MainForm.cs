@@ -252,6 +252,8 @@ internal sealed class MainForm : Form
         {
             var (online, known) = computers.Count(DateTimeOffset.UtcNow);
             text = known == 0 ? "ПК учеников ещё не подключались" : $"ПК на связи: {online} из {known}";
+            // The lesson page shows the same in its class block (K6).
+            PostToPanel(new { type = "computers", online, known });
         }
 
         if (!string.IsNullOrWhiteSpace(platformNote))

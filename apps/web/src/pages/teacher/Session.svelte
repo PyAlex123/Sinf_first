@@ -110,6 +110,8 @@
    * In a browser it is a new tab, as before.
    */
   let projectorOpen = $state(false);
+  /** The room's computers, as the teacher's app hears them (K6); null in a browser. */
+  let computers = $state<{ online: number; known: number } | null>(null);
   function toggleProjector(): void {
     hostSend({ type: 'projector', on: !projectorOpen, sessionId });
   }
@@ -328,6 +330,7 @@
     document.addEventListener('keydown', onKey);
     const stopHost = onHostEvent((event) => {
       if (event.type === 'projector') projectorOpen = event.open;
+      if (event.type === 'computers') computers = { online: event.online, known: event.known };
       if (event.type === 'key') onClicker(event.key);
       if (event.type === 'stopShare' && session?.demo) store?.demoStop();
     });
@@ -597,6 +600,7 @@
           {stages}
           classId={summary.classId}
           joinCode={summary.joinCode}
+          {computers}
           {participants}
           {roster}
           bind:selected
