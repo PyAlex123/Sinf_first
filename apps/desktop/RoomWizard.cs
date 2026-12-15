@@ -52,6 +52,8 @@ internal sealed class RoomWizard : Form
         var codeRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
         codeRow.Controls.Add(code);
         codeRow.Controls.Add(renew);
+        var flash = new Button { Text = "Подготовить флешку…", AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
+        flash.Click += (_, _) => PrepareFlash(currentCode);
 
         var layout = new FlowLayoutPanel
         {
@@ -78,12 +80,14 @@ internal sealed class RoomWizard : Form
         layout.Controls.Add(new Label
         {
             Text = "Этот код вводят при установке Sinf на компьютеры учеников (поле «Код кабинета» "
-                + "или /ROOM=). С ним ПК учеников сами находят этот компьютер, без пароля на каждом, "
+                + "или /ROOM=; проще — «Подготовить флешку»). С ним ПК учеников сами находят этот "
+                + "компьютер, без пароля на каждом, "
                 + "и не путают его с соседним кабинетом. Код всегда можно посмотреть: ⚙ Кабинет → "
                 + "«Кабинет и код».",
             AutoSize = true,
             MaximumSize = new Size(460, 0),
         });
+        layout.Controls.Add(flash);
         layout.Controls.Add(buttons);
         Controls.Add(layout);
     }
@@ -113,6 +117,57 @@ internal sealed class RoomWizard : Form
 
         RoomCode = Core.RoomCode.New();
         code.Text = Core.RoomCode.Format(RoomCode);
+    }
+
+    /// <summary>
+    /// «Установить ученику.cmd» with this room's code on a flash drive (K7, docs/classroom-setup.md):
+    /// next to Sinf-setup-….exe it installs a student computer with one question, its number.
+    /// </summary>
+    private void PrepareFlash(string savedCode)
+    {
+        if (RoomCode != savedCode)
+        {
+            // The new code is not kept until "Готово": a flash drive with it would point nowhere.
+            MessageBox.Show(this, "Новый код ещё не сохранён. Нажмите «Готово», откройте это окно снова "
+                + "(⚙ Кабинет → «Кабинет и код») и подготовьте флешку.", "Sinf",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var pick = new FolderBrowserDialog
+        {
+            Description = "Флешка (или папка), где лежит или будет лежать установщик Sinf-setup-….exe",
+            UseDescriptionForTitle = true,
+            ShowNewFolderButton = true,
+        };
+        if (pick.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        var target = Path.Combine(pick.SelectedPath, StudentInstallScript.FileName);
+        try
+        {
+            File.WriteAllText(target, StudentInstallScript.Build(RoomCode), new System.Text.UTF8Encoding(false));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, $"Не удалось записать файл: {e.Message}", "Sinf", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var hasSetup = Directory.EnumerateFiles(pick.SelectedPath, "Sinf-setup-*.exe").Any();
+        MessageBox.Show(
+            this,
+            $"Записан файл «{StudentInstallScript.FileName}» с кодом кабинета {Core.RoomCode.Format(RoomCode)}.\n\n"
+            + (hasSetup
+                ? "Установщик рядом уже лежит. "
+                : "Положите рядом установщик Sinf-setup-….exe — тот же, которым ставили этот компьютер. ")
+            + "На каждом ПК ученика запустите этот файл и введите номер компьютера: Sinf встанет сам и "
+            + "найдёт этот компьютер.",
+            "Sinf",
+            MessageBoxButtons.OK,
+            hasSetup ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
 
     public static string? Normalize(string? text)
