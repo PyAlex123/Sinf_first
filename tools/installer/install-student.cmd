@@ -4,8 +4,11 @@ rem Put this file next to Sinf-setup-....exe and run it on every student compute
 rem The teacher's Sinf writes it with the room code filled in: Room menu, "Room and code",
 rem "Prepare a flash drive". An exit password may be added to the setup line below as
 rem /EXITPASSWORD=... but then it lies on the flash drive in plain text.
-chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
+for /f "tokens=2 delims=:." %%c in ('chcp') do set /a "CP=%%c" 2>nul
+if not defined CP set "CP=437"
+chcp 65001 >nul
+set "ASKS=0"
 cd /d "%~dp0"
 set "ROOM="
 
@@ -20,7 +23,7 @@ echo Sinf — установка на компьютер ученика
 echo.
 
 :room
-if not defined ROOM set /p "ROOM=Код кабинета — 6 цифр из окна учителя, «Кабинет»: "
+if not defined ROOM call :ask ROOM "Код кабинета — 6 цифр из окна учителя, «Кабинет»: "
 if not defined ROOM goto room
 set "ROOM=!ROOM: =!"
 set "ROOM=!ROOM:-=!"
@@ -35,15 +38,13 @@ if defined BAD (
 )
 
 :pc
-set "PC="
-set /p "PC=Номер этого компьютера, например 07: "
+call :ask PC "Номер этого компьютера, например 07: "
 if not defined PC goto pc
 set "DIGITS=1"
 for /f "delims=0123456789" %%a in ("!PC!") do set "DIGITS="
 if defined DIGITS set "PC=ПК-!PC!"
 
-set "AUTO="
-set /p "AUTO=Запускать Sinf вместе с Windows? 1 — да, 2 — нет, Enter — да: "
+call :ask AUTO "Запускать Sinf вместе с Windows? 1 — да, 2 — нет, Enter — да: "
 set "AUTOARG=/AUTOSTART=1"
 if "!AUTO!"=="2" set "AUTOARG=/AUTOSTART=0"
 
@@ -63,3 +64,19 @@ if "!AUTOARG!"=="/AUTOSTART=1" (
   echo Откройте Sinf из меню «Пуск» — он сам найдёт компьютер учителя.
 )
 pause
+exit /b 0
+
+rem One answer: the question under UTF-8, the answer under the computer's own code page.
+:ask
+set /a ASKS+=1
+if !ASKS! gtr 20 (
+  echo.
+  echo Ответа нет — установка не начата.
+  exit 1
+)
+<nul set /p "=%~2"
+chcp !CP! >nul
+set "%~1="
+set /p "%~1="
+chcp 65001 >nul
+exit /b 0

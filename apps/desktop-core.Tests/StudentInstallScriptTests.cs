@@ -55,6 +55,19 @@ public class StudentInstallScriptTests
     }
 
     [Fact]
+    public void EveryAnswerIsReadOutsideCodePage65001()
+    {
+        // set /p under 65001 reads nothing from a redirected input (CI run of 2026-12-15): the
+        // answers go through :ask, which reads them under the computer's own code page.
+        var reads = StudentInstallScript.Build(null).Split("\r\n")
+            .Where(l => l.Contains("set /p", StringComparison.Ordinal))
+            .Select(l => l.Trim())
+            .ToList();
+        Assert.Equal(new[] { "<nul set /p \"=%~2\"", "set /p \"%~1=\"" }, reads);
+        Assert.Contains("chcp !CP! >nul\r\nset \"%~1=\"\r\nset /p \"%~1=\"\r\nchcp 65001 >nul", StudentInstallScript.Build(null), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void NoClosingBracketInsideABlockButTheBlockEnds()
     {
         // cmd ends an "if ( … )" block at the first ")" — even one inside an echo.

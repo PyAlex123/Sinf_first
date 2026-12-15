@@ -7,9 +7,11 @@ namespace Sinf.Desktop.Core;
 /// file with the code empty (tools/installer/install-student.cmd), and then it asks for the code too.
 /// </summary>
 /// <remarks>
-/// UTF-8 without a byte order mark (a mark would break the first line) and CRLF. No pipes, so the
-/// typed text is checked with delayed expansion; no ")" inside the blocks; answers are digits, since
-/// set /p under code page 65001 does not read Cyrillic on every Windows 10.
+/// UTF-8 without a byte order mark (a mark would break the first line) and CRLF; cmd reads the lines
+/// after "chcp 65001" as UTF-8. But set /p under 65001 reads nothing from a redirected input (and not
+/// every Windows 10 reads Cyrillic with it), so each answer is read under the computer's own code page
+/// (:ask), the question having been printed under 65001. Twenty empty answers end the script, not an
+/// endless loop. No pipes, so the typed text is checked with delayed expansion; no ")" inside blocks.
 /// </remarks>
 public static class StudentInstallScript
 {
@@ -25,8 +27,11 @@ public static class StudentInstallScript
         rem The teacher's Sinf writes it with the room code filled in: Room menu, "Room and code",
         rem "Prepare a flash drive". An exit password may be added to the setup line below as
         rem /EXITPASSWORD=... but then it lies on the flash drive in plain text.
-        chcp 65001 >nul
         setlocal EnableExtensions EnableDelayedExpansion
+        for /f "tokens=2 delims=:." %%c in ('chcp') do set /a "CP=%%c" 2>nul
+        if not defined CP set "CP=437"
+        chcp 65001 >nul
+        set "ASKS=0"
         cd /d "%~dp0"
         set "ROOM="
 
@@ -41,7 +46,7 @@ public static class StudentInstallScript
         echo.
 
         :room
-        if not defined ROOM set /p "ROOM=Код кабинета — 6 цифр из окна учителя, «Кабинет»: "
+        if not defined ROOM call :ask ROOM "Код кабинета — 6 цифр из окна учителя, «Кабинет»: "
         if not defined ROOM goto room
         set "ROOM=!ROOM: =!"
         set "ROOM=!ROOM:-=!"
@@ -56,15 +61,13 @@ public static class StudentInstallScript
         )
 
         :pc
-        set "PC="
-        set /p "PC=Номер этого компьютера, например 07: "
+        call :ask PC "Номер этого компьютера, например 07: "
         if not defined PC goto pc
         set "DIGITS=1"
         for /f "delims=0123456789" %%a in ("!PC!") do set "DIGITS="
         if defined DIGITS set "PC=ПК-!PC!"
 
-        set "AUTO="
-        set /p "AUTO=Запускать Sinf вместе с Windows? 1 — да, 2 — нет, Enter — да: "
+        call :ask AUTO "Запускать Sinf вместе с Windows? 1 — да, 2 — нет, Enter — да: "
         set "AUTOARG=/AUTOSTART=1"
         if "!AUTO!"=="2" set "AUTOARG=/AUTOSTART=0"
 
@@ -84,6 +87,22 @@ public static class StudentInstallScript
           echo Откройте Sinf из меню «Пуск» — он сам найдёт компьютер учителя.
         )
         pause
+        exit /b 0
+
+        rem One answer: the question under UTF-8, the answer under the computer's own code page.
+        :ask
+        set /a ASKS+=1
+        if !ASKS! gtr 20 (
+          echo.
+          echo Ответа нет — установка не начата.
+          exit 1
+        )
+        <nul set /p "=%~2"
+        chcp !CP! >nul
+        set "%~1="
+        set /p "%~1="
+        chcp 65001 >nul
+        exit /b 0
 
         """;
 
