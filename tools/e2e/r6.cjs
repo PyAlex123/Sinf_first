@@ -204,6 +204,10 @@ const TAP = 56;
   await kid.locator('button.hand').click();
   await teacher.waitForSelector('[data-class-panel] .hands', { timeout: 5000 });
   check('рука ученика видна учителю', true);
+  // The child's own label comes with the server's echo, a few ms after the teacher's panel.
+  await kid
+    .waitForSelector('button.hand:has-text("Опустить руку")', { timeout: 5000 })
+    .catch(() => {});
   check(
     'кнопка руки меняется на «Опустить руку»',
     (await kid.locator('button.hand').innerText()).includes('Опустить руку'),
