@@ -57,14 +57,25 @@ public class StudentInstallScriptTests
     [Fact]
     public void EveryAnswerIsReadOutsideCodePage65001()
     {
-        // set /p under 65001 reads nothing from a redirected input (CI run of 2026-12-15): the
-        // answers go through :ask, which reads them under the computer's own code page.
-        var reads = StudentInstallScript.Build(null).Split("\r\n")
-            .Where(l => l.Contains("set /p", StringComparison.Ordinal))
-            .Select(l => l.Trim())
-            .ToList();
-        Assert.Equal(new[] { "<nul set /p \"=%~2\"", "set /p \"%~1=\"" }, reads);
-        Assert.Contains("chcp !CP! >nul\r\nset \"%~1=\"\r\nset /p \"%~1=\"\r\nchcp 65001 >nul", StudentInstallScript.Build(null), StringComparison.Ordinal);
+        // set /p under 65001 reads nothing from a redirected input (CI runs of 2026-12-15): every
+        // answer goes through :ask, which reads it under the computer's own code page.
+        var text = StudentInstallScript.Build(null);
+        var reads = text.Split("\r\n").Where(l => l.Contains("set /p", StringComparison.Ordinal) && !l.StartsWith("rem ", StringComparison.Ordinal)).Select(l => l.Trim());
+        Assert.Equal(new[] { "set /p \"%~1=%~2\"" }, reads);
+        Assert.Contains("chcp !CP! >nul\r\nset \"%~1=\"\r\nset /p \"%~1=%~2\"\r\nchcp 65001 >nul", text, StringComparison.Ordinal);
+        Assert.Contains("if \"!CP!\"==\"65001\" set \"CP=437\"", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void WithArgumentsItAsksNothingAndDoesNotWait()
+    {
+        var text = StudentInstallScript.Build(null);
+        Assert.Contains("set \"PC=%~1\"", text, StringComparison.Ordinal);
+        Assert.Contains("if not defined PC call :ask PC", text, StringComparison.Ordinal);
+        Assert.Contains("if not defined ARGS call :ask AUTO", text, StringComparison.Ordinal);
+        Assert.Contains("if defined ARGS exit /b 2", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("\r\n  pause\r\n", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("\r\npause\r\n", text, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -123,21 +123,18 @@ $setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | Con
 Expect ($setupJson.room -eq '482193') "неверный /ROOM не заменил код: $($setupJson.room)"
 
 Write-Host '1в. С флешки: «Установить ученику.cmd» рядом с установщиком (K7)'
-# The answers come from a file, as if typed: what set /p asks, then Enter for "pause".
-function FromFlash([string]$Script, [string]$Answers, [string]$Name) {
+# The answers as arguments (number, 1 or 2 for "with Windows", the room code when not written in):
+# the questions themselves (set /p) need a console and are checked by hand (pc-test.md 11.6). Should
+# the script ask anyway, set /p finds no input and twenty empty answers end it — no hanging runner.
+function FromFlash([string]$Script, [string]$Arguments, [string]$Name, [int]$Expected = 0) {
     $flash = Join-Path $env:TEMP "sinf-flash-$Name"
     Remove-Item -Recurse -Force $flash -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Path $flash | Out-Null
     Copy-Item $Setup $flash
     $cmd = Join-Path $flash 'Установить ученику.cmd'
     [IO.File]::WriteAllText($cmd, $Script, (New-Object Text.UTF8Encoding($false)))
-    $answerFile = Join-Path $flash 'answers.txt'
-    [IO.File]::WriteAllText($answerFile, $Answers, (New-Object Text.UTF8Encoding($false)))
     $out = Join-Path $logs "flash-$Name.txt"
-    # cmd itself reads the answers from the file: set /p then takes one line at a time. Through
-    # Start-Process -RedirectStandardInput they come down a pipe that set /p drains at once and that
-    # never closes, and the next set /p waits for ever.
-    $line = "/d /c `"`"$cmd`" < `"$answerFile`" > `"$out`" 2>&1`""
+    $line = "/d /c `"`"$cmd`" $Arguments < nul > `"$out`" 2>&1`""
     $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $line -WorkingDirectory $flash -NoNewWindow -PassThru
     if (-not $p.WaitForExit(600000)) {
         $p.Kill($true)
@@ -146,21 +143,24 @@ function FromFlash([string]$Script, [string]$Answers, [string]$Name) {
         throw "«Установить ученику.cmd» не закончил за 10 минут: $Name"
     }
     Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" }
-    if ($p.ExitCode -ne 0) { throw "«Установить ученику.cmd»: код $($p.ExitCode) ($Name)" }
+    if ($p.ExitCode -ne $Expected) { throw "«Установить ученику.cmd»: код $($p.ExitCode), а не $Expected ($Name)" }
 }
 Write-Host "  кодовая страница консоли: $((& cmd.exe /d /c chcp) -join ' ')"
 $template = Get-Content 'tools/installer/install-student.cmd' -Raw -Encoding UTF8
 # The teacher's window fills in the line at the top (StudentInstallScript.Build); the indented one stays.
 $withRoom = [regex]::new('(?m)^set "ROOM="(?=\r?$)').Replace($template, 'set "ROOM=731004"', 1)
 Expect ($withRoom -ne $template) 'окно учителя вписывает код в шаблон'
-FromFlash $withRoom "07`r`n`r`n`r`n" 'room'
+FromFlash $withRoom '07' 'room'
 $setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Expect ($setupJson.pc -eq 'ПК-07' -and $setupJson.room -eq '731004') "с флешки: $($setupJson | ConvertTo-Json -Compress)"
-Expect ((Autostart) -eq "`"$app\Sinf.exe`"") 'Enter на «вместе с Windows» — да'
-# The repository's file asks for the code too; a wrong one is asked again.
-FromFlash $template "12345`r`n482 193`r`n08`r`n2`r`n`r`n" 'ask'
+Expect ((Autostart) -eq "`"$app\Sinf.exe`"") 'без ответа про Windows — запускать вместе с Windows'
+# The repository's file takes the code too; a wrong one installs nothing.
+FromFlash $template '08 2 12345' 'badroom' 2
 $setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-Expect ($setupJson.pc -eq 'ПК-08' -and $setupJson.room -eq '482193') "код спрошен, неверный — ещё раз: $($setupJson | ConvertTo-Json -Compress)"
+Expect ($setupJson.pc -eq 'ПК-07') "неверный код — ничего не поставлено: $($setupJson | ConvertTo-Json -Compress)"
+FromFlash $template '08 2 "482 193"' 'ask'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.pc -eq 'ПК-08' -and $setupJson.room -eq '482193') "код из параметра: $($setupJson | ConvertTo-Json -Compress)"
 Expect (-not (Autostart)) '«2» — без запуска с Windows'
 
 Write-Host '2. Тот же компьютер — учителя'
