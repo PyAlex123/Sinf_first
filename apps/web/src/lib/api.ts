@@ -3,6 +3,7 @@ import type { ApiError as ApiErrorBody } from '@sinf/shared';
 import {
   ApiErrorSchema,
   ClassDetailsResponseSchema,
+  CalendarResponseSchema,
   ClassesOverviewResponseSchema,
   CourseListResponseSchema,
   JoinClassesResponseSchema,
@@ -188,6 +189,13 @@ export const api = {
   me: () => request('GET', '/api/me', MeResponseSchema),
   /** Every class the teacher sees, at a glance (STAGE7 R2). */
   classesOverview: () => request('GET', '/api/classes/overview', ClassesOverviewResponseSchema),
+  /** "Calendar of lessons" (STAGE7 R7): the teacher's lessons from one day to another. */
+  calendar: (from: string, to: string) =>
+    request(
+      'GET',
+      `/api/sessions?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+      CalendarResponseSchema,
+    ),
   courses: () => request('GET', '/api/courses', CourseListResponseSchema),
   lesson: (id: string) => request('GET', `/api/lessons/${encodeURIComponent(id)}`, LessonSchema),
   quiz: (id: string) =>

@@ -1,4 +1,4 @@
-import type { Locale } from '@sinf/shared';
+import { SCHOOL_TIME_ZONE, type Locale } from '@sinf/shared';
 import { localeTag } from './i18n/index.svelte.js';
 
 /**
@@ -23,6 +23,37 @@ export function longDay(date: Date, locale: Locale): string {
 export function shortDay(value: string, locale: Locale): string {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T12:00:00`) : new Date(value);
   return new Intl.DateTimeFormat(localeTag(locale), { day: 'numeric', month: 'long' }).format(date);
+}
+
+/** A `YYYY-MM-DD` as a moment the formatters read as that very day, whatever the computer's clock. */
+const utcDay = (date: string): Date => new Date(`${date}T00:00:00Z`);
+
+/** "Пн" / "Du" / "Mon" for `2026-12-14`. */
+export function weekdayShort(date: string, locale: Locale): string {
+  return capital(
+    new Intl.DateTimeFormat(localeTag(locale), { weekday: 'short', timeZone: 'UTC' }).format(
+      utcDay(date),
+    ),
+  );
+}
+
+/** "14–19 декабря 2026 г." (or across months and years) for a span of days. */
+export function dayRange(from: string, to: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(localeTag(locale), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).formatRange(utcDay(from), utcDay(to));
+}
+
+/** "09:05" of a moment by the school's clock (the calendar's days are the school's too). */
+export function schoolTime(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(localeTag(locale), {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: SCHOOL_TIME_ZONE,
+  }).format(new Date(iso));
 }
 
 /** "4,3" in Russian and Uzbek, "4.3" in English. */

@@ -272,6 +272,10 @@
           <div class="chead">
             <h2>{t('dash.todo')}</h2>
             {#if todo.length > 0}<span class="count">{todo.length}</span>{/if}
+            <!-- The lessons held this week, and the one left open (STAGE7 R7). -->
+            {#if router.knows('/teacher/calendar')}
+              <a class="all" href="/teacher/calendar" data-dash-calendar>{t('dash.calendar')} ›</a>
+            {/if}
           </div>
           {#if todo.length > 0}
             <ul class="todo">

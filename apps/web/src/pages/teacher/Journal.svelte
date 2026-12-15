@@ -1,6 +1,6 @@
 <script lang="ts">
   import { emaktabDue, registerDate, type Journal, type JournalCell } from '@sinf/shared';
-  import { onMount } from 'svelte';
+  import { untrack } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
@@ -10,6 +10,9 @@
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
+  import Chips from '../../lib/ui/Chips.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
+  import { me } from '../../lib/stores/me.svelte.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import ClassHeader from './ClassHeader.svelte';
 
@@ -43,6 +46,16 @@
   let newDate = $state(new Date().toISOString().slice(0, 10));
   let newTitle = $state('');
   const queue = new SaveQueue();
+  /** The teacher's other classes, a press away above the table (STAGE7 R7). */
+  const classes = $derived(me.value?.classes ?? []);
+
+  /**
+   * Takes a journal the server sent — unless the teacher has meanwhile gone to another class's
+   * journal (the page stays the same page), and an answer about the old one would show here.
+   */
+  function show(next: Journal): void {
+    if (next.class.id === classId) journal = next;
+  }
 
   type Change = { value?: number | null; absent?: boolean; comment?: string | null };
   /** A cell changed here and not yet confirmed: shown at once; `failed` — the server said no. */
@@ -75,7 +88,7 @@
 
   async function markEmaktab(l: Lesson, done: boolean): Promise<void> {
     try {
-      journal = await queue.run(() => api.setEmaktab(classId, { column: columnRef(l), done }));
+      show(await queue.run(() => api.setEmaktab(classId, { column: columnRef(l), done })));
       now = new Date();
     } catch (e) {
       actionError = failure(e);
@@ -95,7 +108,7 @@
     const date = newDate;
     const title = newTitle.trim();
     try {
-      journal = await queue.run(() => api.addJournalColumn(classId, date, title));
+      show(await queue.run(() => api.addJournalColumn(classId, date, title)));
       newTitle = '';
       adding = false;
     } catch (e) {
@@ -104,11 +117,16 @@
   }
 
   async function removeColumn(l: Lesson): Promise<void> {
-    if (!l.columnId || !confirm(t('journal.column.deleteConfirm', { title: l.lessonTitle })))
-      return;
+    if (!l.columnId) return;
     const columnId = l.columnId;
+    const sure = await dialogs.confirm({
+      title: t('journal.column.deleteConfirm', { title: l.lessonTitle }),
+      confirm: t('journal.column.delete'),
+      danger: true,
+    });
+    if (!sure) return;
     try {
-      journal = await queue.run(() => api.deleteJournalColumn(classId, columnId));
+      show(await queue.run(() => api.deleteJournalColumn(classId, columnId)));
     } catch (e) {
       actionError = failure(e);
     }
@@ -134,7 +152,7 @@
     queue
       .run(() => api.setJournalCell(classId, { column, studentId, ...send }))
       .then((next) => {
-        journal = next;
+        show(next);
         if (pending[key]?.seq === mine) forget(key);
       })
       .catch((e: unknown) => {
@@ -196,7 +214,7 @@
       );
     } else if (key === 'к' || key === 'c') {
       event.preventDefault();
-      note(student.id, l, student.cells[col]?.comment ?? '');
+      void note(student.id, l, student.cells[col]?.comment ?? '');
     } else if (key === 'arrowdown' || key === 'enter') {
       event.preventDefault();
       focusCell(row + 1, col);
@@ -212,8 +230,14 @@
     }
   }
 
-  function note(studentId: string, l: Lesson, current: string): void {
-    const text = prompt(t('journal.note'), current);
+  async function note(studentId: string, l: Lesson, current: string): Promise<void> {
+    const text = await dialogs.ask({
+      title: t('journal.noteTitle'),
+      label: t('journal.note'),
+      value: current,
+      confirm: t('common.save'),
+      multiline: true,
+    });
     if (text === null) return;
     setCell(studentId, l, { comment: text.trim() || null });
   }
@@ -257,7 +281,7 @@
     const l = journal.lessons[col];
     menu = null;
     if (!student || !l) return;
-    note(student.id, l, shown(student.cells[col] as JournalCell, student.id, l).comment ?? '');
+    void note(student.id, l, shown(student.cells[col] as JournalCell, student.id, l).comment ?? '');
   }
 
   /** Grades still on their way: the browser asks before the page goes. */
@@ -291,7 +315,7 @@
   async function load(): Promise<void> {
     loadError = null;
     try {
-      journal = await api.journal(classId);
+      show(await api.journal(classId));
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         router.navigate('/teacher/login', { replace: true });
@@ -302,8 +326,17 @@
     }
   }
 
-  onMount(() => {
-    void load();
+  // On the first visit, and again when the teacher picks another class above the table.
+  $effect(() => {
+    void classId;
+    untrack(() => {
+      journal = null;
+      pending = {};
+      menu = null;
+      adding = false;
+      actionError = null;
+      void load();
+    });
   });
 </script>
 
@@ -347,6 +380,17 @@
         >
           {t('journal.export')}
         </Button>
+      {/snippet}
+      {#snippet filters()}
+        {#if classes.length > 1}
+          <Chips
+            label={t('journal.classes')}
+            size="sm"
+            selected={classId}
+            onselect={(id: string) => router.navigate(`/teacher/journal/${encodeURIComponent(id)}`)}
+            items={classes.map((c) => ({ id: c.id, label: c.name }))}
+          />
+        {/if}
       {/snippet}
     </ClassHeader>
 
@@ -703,7 +747,7 @@
     background: var(--c-accent-soft);
   }
   .day.manual {
-    background: #f6f2ff;
+    background: var(--c-sun-softer);
   }
   .date {
     display: block;
