@@ -7,6 +7,7 @@ rem /EXITPASSWORD=... but then it lies on the flash drive in plain text.
 setlocal EnableExtensions EnableDelayedExpansion
 for /f "tokens=2 delims=:." %%c in ('chcp') do set /a "CP=%%c" 2>nul
 if not defined CP set "CP=437"
+if "!CP!"=="65001" set "CP=437"
 chcp 65001 >nul
 set "ASKS=0"
 cd /d "%~dp0"

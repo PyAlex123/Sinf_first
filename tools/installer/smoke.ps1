@@ -148,6 +148,7 @@ function FromFlash([string]$Script, [string]$Answers, [string]$Name) {
     Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" }
     if ($p.ExitCode -ne 0) { throw "«Установить ученику.cmd»: код $($p.ExitCode) ($Name)" }
 }
+Write-Host "  кодовая страница консоли: $((& cmd.exe /d /c chcp) -join ' ')"
 $template = Get-Content 'tools/installer/install-student.cmd' -Raw -Encoding UTF8
 # The teacher's window fills in the line at the top (StudentInstallScript.Build); the indented one stays.
 $withRoom = [regex]::new('(?m)^set "ROOM="(?=\r?$)').Replace($template, 'set "ROOM=731004"', 1)

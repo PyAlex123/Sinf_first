@@ -10,7 +10,8 @@ namespace Sinf.Desktop.Core;
 /// UTF-8 without a byte order mark (a mark would break the first line) and CRLF; cmd reads the lines
 /// after "chcp 65001" as UTF-8. But set /p under 65001 reads nothing from a redirected input (and not
 /// every Windows 10 reads Cyrillic with it), so each answer is read under the computer's own code page
-/// (:ask), the question having been printed under 65001. Twenty empty answers end the script, not an
+/// (:ask), the question having been printed under 65001 — and when that page is 65001 already (a
+/// console a PowerShell set to UTF-8), under 437. Twenty empty answers end the script, not an
 /// endless loop. No pipes, so the typed text is checked with delayed expansion; no ")" inside blocks.
 /// </remarks>
 public static class StudentInstallScript
@@ -30,6 +31,7 @@ public static class StudentInstallScript
         setlocal EnableExtensions EnableDelayedExpansion
         for /f "tokens=2 delims=:." %%c in ('chcp') do set /a "CP=%%c" 2>nul
         if not defined CP set "CP=437"
+        if "!CP!"=="65001" set "CP=437"
         chcp 65001 >nul
         set "ASKS=0"
         cd /d "%~dp0"
