@@ -97,6 +97,8 @@ export type HostCommand =
   | { type: 'projector'; on: boolean; sessionId: string }
   /** A key or a button of the projector window, handed to the lesson panel; `close` ends the show. */
   | { type: 'key'; key: ClickerKey | 'close' }
+  /** Whether the class is under "Attention!" — for the teacher's small panel over programs (K5). */
+  | { type: 'attention'; on: boolean }
   /**
    * "Мой экран в окне" while a program is open (H14): the lesson window becomes a small picture in
    * a corner, over the program; off brings it back to full screen.
@@ -124,6 +126,8 @@ export type HostEvent =
   | { type: 'projector'; open: boolean }
   /** A clicker key pressed while the projector window had the focus (K1). */
   | { type: 'key'; key: ClickerKey }
+  /** "Стоп показ" on the teacher's small panel over programs (K5): "Мой экран" ends. */
+  | { type: 'stopShare' }
   /** A screenshot asked for: base64 JPEG up to 1920 px (H5). */
   | {
       type: 'screenshot';
@@ -145,8 +149,16 @@ function channel(): WebViewChannel | null {
   return chrome?.webview ?? null;
 }
 
-/** What the teacher's app takes from its pages: its screen for the class (H14) and the projector (K1). */
-const TEACHER_COMMANDS: ReadonlySet<HostCommand['type']> = new Set(['share', 'projector', 'key']);
+/**
+ * What the teacher's app takes from its pages: its screen for the class (H14), the projector (K1) and
+ * the state of "Attention!" for its small panel over programs (K5).
+ */
+const TEACHER_COMMANDS: ReadonlySet<HostCommand['type']> = new Set([
+  'share',
+  'projector',
+  'key',
+  'attention',
+]);
 
 /** Sends a command to the classroom app; in a browser there is nobody to hear it. */
 export function hostSend(command: HostCommand): void {

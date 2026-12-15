@@ -80,6 +80,12 @@ internal sealed class MainForm : Form
     private CoreWebView2Environment? webEnvironment;
     /// <summary>The projector window while it is open (K1).</summary>
     private ProjectorForm? projector;
+    /// <summary>The small panel over other programs while the class sees this screen (K5).</summary>
+    private TeacherPanel? teacherPanel;
+    /// <summary>Looks twice a second, only while the screen is shown, whether Sinf is behind another program.</summary>
+    private readonly System.Windows.Forms.Timer panelWatch = new() { Interval = 500 };
+    /// <summary>The class is under "Attention!", as the lesson page last said (K5).</summary>
+    private bool attentionOn;
     /// <summary>For the beacon's question to the lesson server; short, the student asks again in 5 s.</summary>
     private readonly HttpClient lockClient = new() { Timeout = TimeSpan.FromMilliseconds(700) };
     private FormWindowState beforeFullScreen = FormWindowState.Maximized;
@@ -178,6 +184,7 @@ internal sealed class MainForm : Form
         ]);
 
         statusTimer.Tick += (_, _) => ShowStatus();
+        panelWatch.Tick += (_, _) => PlaceTeacherPanel();
         bar.Controls.Add(left);
         bar.Controls.Add(right);
     }
@@ -718,6 +725,10 @@ internal sealed class MainForm : Form
                 case "projector":
                     projector?.Close();
                     break;
+                case "attention":
+                    attentionOn = on;
+                    teacherPanel?.ShowAttention(on);
+                    break;
             }
         }
         catch (JsonException)
@@ -741,6 +752,8 @@ internal sealed class MainForm : Form
 
         if (sessionId is null || server is null)
         {
+            panelWatch.Stop();
+            teacherPanel?.Hide();
             return;
         }
 
@@ -751,6 +764,7 @@ internal sealed class MainForm : Form
         {
             await next.StartAsync().ConfigureAwait(true);
             share = next;
+            panelWatch.Start();
         }
         catch (Exception error) when (error is System.Net.WebSockets.WebSocketException or OperationCanceledException)
         {
@@ -801,6 +815,45 @@ internal sealed class MainForm : Form
             // The focus stays on the panel, where the clicker already turns the lesson.
             Activate();
         }
+    }
+
+    /// <summary>
+    /// The small panel (K5) stands over the program the teacher shows, and goes when Sinf itself is
+    /// in front: its own page has all of it.
+    /// </summary>
+    private void PlaceTeacherPanel()
+    {
+        if (share is null)
+        {
+            panelWatch.Stop();
+            teacherPanel?.Hide();
+            return;
+        }
+
+        if (AppLauncher.OurWindowInFront() && WindowState != FormWindowState.Minimized)
+        {
+            teacherPanel?.Hide();
+            return;
+        }
+
+        teacherPanel ??= new TeacherPanel(
+            attentionToggle: () => PostToPanel(new { type = "key", key = "attention" }),
+            next: () => PostToPanel(new { type = "key", key = "next" }),
+            stopShow: () => PostToPanel(new { type = "stopShare" }),
+            backToLesson: BackToLesson);
+        teacherPanel.ShowAttention(attentionOn);
+        teacherPanel.ShowOn(Screen.FromControl(this));
+    }
+
+    private void BackToLesson()
+    {
+        if (WindowState == FormWindowState.Minimized)
+        {
+            WindowState = FormWindowState.Maximized;
+        }
+
+        Activate();
+        teacherPanel?.Hide();
     }
 
     private static ScreenArea ToArea(Screen screen) =>
@@ -919,6 +972,9 @@ internal sealed class MainForm : Form
         e.Cancel = true;
         projector?.Close();
         projector = null;
+        panelWatch.Stop();
+        teacherPanel?.Close();
+        teacherPanel = null;
         var stopping = server;
         server = null;
         view.Visible = false;

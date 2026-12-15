@@ -98,6 +98,12 @@
     return () => hostSend({ type: 'share', on: false, sessionId });
   });
 
+  /** The app's small panel over programs (K5) shows "Attention!" as it is in the lesson. */
+  $effect(() => {
+    if (!canShareMine || !session) return;
+    hostSend({ type: 'attention', on: !!session.lock.all });
+  });
+
   /**
    * The projector (§4.4, K1). In the teacher's app it is a window of its own — on the second screen,
    * or over the whole screen with a small panel — and this page stays; the app says when it is open.
@@ -323,6 +329,7 @@
     const stopHost = onHostEvent((event) => {
       if (event.type === 'projector') projectorOpen = event.open;
       if (event.type === 'key') onClicker(event.key);
+      if (event.type === 'stopShare' && session?.demo) store?.demoStop();
     });
     return () => {
       document.removeEventListener('keydown', onKey);

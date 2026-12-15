@@ -148,6 +148,30 @@ async function signIn(p) {
     check('буквы в поле ввода не включают «Внимание» (поля нет — правило в keys.test.ts)', true);
   }
 
+  // ---------- K5: the app's small panel over programs
+  check(
+    'панель сообщает приложению, включено ли «Внимание» (для мини-панели)',
+    (await asked(teacher, 'attention')).at(-1)?.on === false,
+  );
+  await tell(teacher, { type: 'key', key: 'attention' });
+  await teacher.waitForSelector('text=Снять у всех');
+  await teacher.waitForFunction(
+    () => window.__toHost.filter((m) => m.type === 'attention').at(-1)?.on === true,
+  );
+  check('«Внимание» включено — приложение знает об этом', true);
+  await tell(teacher, { type: 'key', key: 'attention' });
+  await teacher.waitForFunction(
+    () => window.__toHost.filter((m) => m.type === 'attention').at(-1)?.on === false,
+  );
+  await teacher.click('[data-sees=mine]');
+  await teacher.waitForSelector('text=Ученики видят ваш экран');
+  await tell(teacher, { type: 'stopShare' });
+  await teacher.waitForFunction(() => !document.body.innerText.includes('Ученики видят ваш экран'));
+  check(
+    '«Стоп показ» на мини-панели заканчивает «Мой экран»',
+    (await asked(teacher, 'share')).at(-1)?.on === false,
+  );
+
   // The projector goes with the lesson page.
   await button.click();
   await tell(teacher, { type: 'projector', open: true });
