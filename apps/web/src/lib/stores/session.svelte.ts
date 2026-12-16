@@ -42,6 +42,8 @@ export class SessionStore {
   lastError = $state<{ code: string; message: string } | null>(null);
   /** The same student logged in from another device (S1.7). */
   kicked = $state(false);
+  /** The teacher put the lesson aside to go on later (stage 9, L1). */
+  postponed = $state(false);
   /** Teacher: the latest screen thumbnail of each classroom computer, as data URLs (H5). */
   thumbs = $state<Record<string, string>>({});
   /** Student: a teacher's panel is open, so thumbnails are wanted (H5, CLAUDE.md §3.1). */
@@ -146,6 +148,11 @@ export class SessionStore {
 
   backStage(): void {
     this.socket?.send({ type: 'teacher.stage.back' });
+  }
+
+  /** "Начать урок" in the waiting room (stage 9, L7). */
+  startLesson(): void {
+    this.socket?.send({ type: 'teacher.lobby.start' });
   }
 
   pauseStage(): void {
@@ -289,6 +296,9 @@ export class SessionStore {
       case 'stage.changed':
         if (this.state) this.state = { ...this.state, stage: m.stage };
         return;
+      case 'lobby.changed':
+        if (this.state) this.state = { ...this.state, lobby: m.lobby };
+        return;
       case 'demoSpeed.changed':
         if (this.state) this.state = { ...this.state, demoSpeed: m.speed };
         return;
@@ -308,6 +318,9 @@ export class SessionStore {
         return;
       case 'session.ended':
         if (this.state) this.state = { ...this.state, status: 'ended' };
+        return;
+      case 'session.postponed':
+        this.postponed = true;
         return;
       case 'session.kicked':
         this.kicked = true;

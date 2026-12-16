@@ -20,6 +20,7 @@
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import Table from '../../lib/ui/Table.svelte';
+  import FeedbackCard from './FeedbackCard.svelte';
   import KtpSessionBox from './KtpSessionBox.svelte';
   import PracticeWorks from './PracticeWorks.svelte';
 
@@ -137,6 +138,8 @@
         t('results.present', { present: results.presentCount, total: results.rows.length }),
       );
     }
+    // Kept with the lesson (stage 9, L2); nothing is said about lessons held before that.
+    if (results.prepared === false) parts.push(t('prep.unprepared'));
     return parts.join(' · ');
   });
 
@@ -205,6 +208,10 @@
     {:else}
       <!-- The KTP topic of this lesson, marked done with one click (PLAN.md 5.3, W11). -->
       <KtpSessionBox sessionId={results.sessionId} lessonId={results.lessonId} />
+      {#if results.status === 'ended'}
+        <!-- How the children answered, and the teacher's own word (stage 9, L5). -->
+        <FeedbackCard sessionId={results.sessionId} />
+      {/if}
     {/if}
     {#if error}<Notice kind="error">{error}</Notice>{/if}
     {#if canGrade && toConfirm.length > 0}

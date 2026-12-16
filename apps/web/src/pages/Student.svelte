@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
-  import { stageScreenRange } from '@sinf/shared';
+  import { boardTasks, stageScreenRange } from '@sinf/shared';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import { appName } from '../lib/apps.js';
@@ -31,6 +31,8 @@
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
   import LessonBar from './student/LessonBar.svelte';
+  import MoodAsk from './student/MoodAsk.svelte';
+  import TaskProgress from './student/TaskProgress.svelte';
 
   let { params }: PageProps = $props();
   const sessionId = $derived(params['id'] ?? '');
@@ -160,7 +162,12 @@
       }
     }),
   );
-  const ended = $derived(endedBefore || session?.status === 'ended' || store?.status === 'ended');
+  /** The teacher put the lesson aside (stage 9, L1): for this page it is over, with other words. */
+  let postponedBefore = $state(false);
+  const postponed = $derived(postponedBefore || store?.postponed === true);
+  const ended = $derived(
+    endedBefore || postponed || session?.status === 'ended' || store?.status === 'ended',
+  );
 
   /**
    * A screen broadcast (H14): the teacher's screen, or a classmate's. This child watches it — unless
@@ -176,9 +183,18 @@
    * back to waiting for the next one. In a browser the child sees "the lesson is over" and stays.
    */
   const BACK_TO_WAITING_MS = 5000;
+  /**
+   * "Как тебе урок?" (stage 9, L5) is asked on the last screen: the classroom computer waits a
+   * little longer for the child's answer, and goes on as soon as it is given.
+   */
+  const MOOD_WAIT_MS = 25_000;
+  let moodGiven = $state(false);
+  /** The child's lesson token, read once the lesson is over; a lesson put aside asks nothing. */
+  const moodToken = $derived(ended && me ? readParticipantToken(sessionId) : null);
   $effect(() => {
     if (!ended || platform.role !== 'student') return;
-    const timer = setTimeout(() => router.navigate('/join', { replace: true }), BACK_TO_WAITING_MS);
+    const wait = !postponed && moodToken && !moodGiven ? MOOD_WAIT_MS : BACK_TO_WAITING_MS;
+    const timer = setTimeout(() => router.navigate('/join', { replace: true }), wait);
     return () => clearTimeout(timer);
   });
   const kicked = $derived(store?.kicked === true);
@@ -299,6 +315,16 @@
   $effect(() => {
     if (session && session.mode === 'presentation') index = session.screenIndex;
   });
+  /**
+   * Coming back into a lesson in free mode — the page was opened again, or the lesson was put aside
+   * and goes on (stage 9, L1) — the child is where they were, not on the first screen.
+   */
+  let placed = false;
+  $effect(() => {
+    if (placed || !session || !me) return;
+    placed = true;
+    if (session.mode === 'free') index = me.screenIndex;
+  });
 
   /** The child's strip under the lesson (ADR-027): the name, the stage, the practice task beside. */
   const myName = $derived(me ? me.name || t('student.numberShort', { number: me.number }) : '');
@@ -307,6 +333,33 @@
     return title ? capitalize(title) : null;
   });
   const taskShown = $derived(inPractice && !!task && !lock && !resting && !quiz && !fullscreenDemo);
+  /**
+   * The tasks of the stage and which of them this child did (stage 9, L4): steps they marked, typing
+   * tasks and trainer levels the lesson checked. Null on a stage without tasks.
+   */
+  const myTasks = $derived.by(() => {
+    if (!session || !bundle || !me) return null;
+    const screens = bundle.lesson.screens;
+    const tasks = boardTasks(
+      screens,
+      stageScreenRange(
+        screens.map((screen) => screen.stage),
+        bundle.lesson.stages[session.stage.index]?.key,
+      ),
+    );
+    if (tasks.length === 0) return null;
+    const piece = (task: (typeof tasks)[number]) => ({
+      screen: task.screen,
+      done:
+        task.kind === 'step'
+          ? me.steps.includes(task.screen)
+          : me.doneScreens.includes(task.screen),
+    });
+    return {
+      required: tasks.filter((task) => !task.extra).map(piece),
+      extra: tasks.filter((task) => task.extra).map(piece),
+    };
+  });
 
   /** The classroom app's window already covers the screen (stage 3): nothing to press there. */
   const inClassroomApp = platform.role === 'student';
@@ -341,6 +394,10 @@
         const info = await api.joinSession(id);
         if (info.status === 'ended') {
           endedBefore = true;
+          return;
+        }
+        if (info.status === 'postponed') {
+          postponedBefore = true;
           return;
         }
         if (!readParticipantToken(id)) {
@@ -385,9 +442,16 @@
     <main class="center">
       <section class="endcard">
         <span class="ico sun" aria-hidden="true"><Icon name="star" size={40} /></span>
-        <h1>{t('student.ended')}</h1>
+        <h1 data-ended={postponed ? 'postponed' : 'ended'}>
+          {postponed ? t('student.postponed') : t('student.ended')}
+        </h1>
+        {#if postponed}<p class="muted">{t('student.postponed.text')}</p>{/if}
         {#if me && me.stars > 0}
           <p class="muted">{t('student.endedStars', { count: me.stars })}</p>
+        {/if}
+        {#if !postponed && moodToken}
+          <!-- "Как тебе урок?" (stage 9, L5): one press, while the lesson's token still lives. -->
+          <MoodAsk {sessionId} token={moodToken} onAnswer={() => (moodGiven = true)} />
         {/if}
         <Button href="/join" size="xl">{t('common.home')}</Button>
       </section>
@@ -404,6 +468,23 @@
           <Icon name="play" />
           {t('student.start')}
         </Button>
+      </section>
+    </main>
+  {:else if session?.lobby && !lock}
+    <!-- The waiting room (stage 9, L7): the child is in; the lesson opens when the teacher starts it. -->
+    <main class="center" data-lobby-wait>
+      <section class="endcard">
+        <Brand />
+        <h1>{t('lobby.child.title')}</h1>
+        <p class="muted">
+          {myName ? t('lobby.child.name', { name: myName }) : ''}
+          {t('lobby.child.text')}
+        </p>
+        <p class="muted" data-lobby-here>
+          {t('lobby.child.here', {
+            n: (store?.participants ?? []).filter((p) => p.online).length,
+          })}
+        </p>
       </section>
     </main>
   {:else}
@@ -523,6 +604,10 @@
         {/if}
       </div>
 
+      {#if myTasks && !lock && !resting && !quiz && !fullscreenDemo}
+        <!-- The child's own progress through the stage's tasks (stage 9, L4). -->
+        <TaskProgress required={myTasks.required} extra={myTasks.extra} here={index} />
+      {/if}
       <LessonBar
         name={myName}
         stage={stageName}

@@ -91,7 +91,12 @@ export type SessionEvent =
   /** The server timer fired: the engine decides whether to start a countdown or switch the stage. */
   | { kind: 'tick'; now: number }
   /** The lesson server checked a child's saved practice file (H16). */
-  | { kind: 'practice.checked'; participantId: string; check: PracticeCheckState; now: number };
+  | { kind: 'practice.checked'; participantId: string; check: PracticeCheckState; now: number }
+  /**
+   * The teacher puts the lesson aside to go on later (stage 9, L1). Only the server makes this
+   * event, after its own checks: no socket can send it.
+   */
+  | { kind: 'session.postpone'; now: number };
 
 /** Something worth writing to `activity_events`. */
 export interface ActivityRecord {
@@ -112,7 +117,8 @@ export interface ActivityRecord {
     | 'stage_change'
     | 'demo_start'
     | 'message'
-    | 'session_end';
+    | 'session_end'
+    | 'session_postpone';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -138,6 +144,11 @@ export interface NewSessionInput {
   allowedApps?: readonly LessonApp[] | null;
   /** The classroom's own programs (K8), from the teacher's computer; absent — none. */
   roomApps?: readonly RoomApp[];
+  /**
+   * Start in the waiting room (stage 9, L7): the children come in and wait, the clock stands until
+   * the teacher starts the lesson. Absent — the lesson goes at once, as before.
+   */
+  lobby?: boolean;
 }
 
 export function createSessionState(input: NewSessionInput): SessionState {
@@ -151,7 +162,11 @@ export function createSessionState(input: NewSessionInput): SessionState {
     mode: modeForStage(first),
     screenIndex: 0,
     screenCount: input.screenCount,
-    stage: startStage(0, input.now, partAt(first, 0)),
+    stage: {
+      ...startStage(0, input.now, partAt(first, 0)),
+      // In the waiting room the clock stands at zero until the teacher starts the lesson.
+      pausedAt: input.lobby ? input.now : null,
+    },
     demoSpeed: input.demoSpeed ?? 1,
     lock: { all: null, byParticipant: {} },
     quiz: null,
@@ -162,6 +177,7 @@ export function createSessionState(input: NewSessionInput): SessionState {
       allowed: input.allowedApps ? [...input.allowedApps] : null,
       room: (input.roomApps ?? []).map((a) => ({ ...a })),
     },
+    lobby: input.lobby ?? false,
     participants: {},
   };
 }
@@ -193,7 +209,48 @@ export function reduce(
       const p = state.participants[event.participantId];
       return p ? updateParticipant(result, { ...p, check: event.check }) : result;
     }
+    case 'session.postpone':
+      return postpone(result, event.now);
   }
+}
+
+/**
+ * "Начать урок" in the waiting room (stage 9, L7): the children see the lesson and the clock goes on
+ * from where it stood — zero for a new lesson, the moment it was put aside for one taken up again.
+ */
+function startLesson(r: ReduceResult, now: number): ReduceResult {
+  const stage = r.state.stage;
+  r.state = { ...r.state, lobby: false };
+  r.broadcast.push({ v, type: 'lobby.changed', lobby: false });
+  if (stage.pausedAt === null) return r;
+  return setStage(
+    r,
+    { ...stage, startedAt: stage.startedAt + (now - stage.pausedAt), pausedAt: null },
+    now,
+  );
+}
+
+/**
+ * The lesson is put aside (stage 9, L1): the clock stops where it is, a broadcast and "Attention!"
+ * end — nobody will be there to lift them — and everybody is out. The screen, the stage, the
+ * children's steps, stars and answers stay: the lesson goes on from them.
+ */
+function postpone(r: ReduceResult, now: number): ReduceResult {
+  const s = r.state;
+  r.state = {
+    ...s,
+    stage: { ...s.stage, pausedAt: s.stage.pausedAt ?? now, countdownUntil: null },
+    demo: null,
+    lock: { all: null, byParticipant: {} },
+    // Taken up again, the lesson waits for the children to come back in (L7).
+    lobby: true,
+    participants: Object.fromEntries(
+      Object.entries(s.participants).map(([key, p]) => [key, { ...p, online: false, hand: false }]),
+    ),
+  };
+  r.broadcast.push({ v, type: 'session.postponed' });
+  r.activity.push({ type: 'session_postpone', participantId: null });
+  return r;
 }
 
 // ---------- stages and the lesson timer (S1.8)
@@ -615,10 +672,14 @@ function command(
         e.now,
         plan,
       );
+    case 'teacher.lobby.start':
+      return r.state.lobby ? startLesson(r, e.now) : r;
     case 'teacher.stage.pause':
       if (r.state.stage.pausedAt !== null) return r;
       return setStage(r, { ...r.state.stage, pausedAt: e.now, countdownUntil: null }, e.now);
     case 'teacher.stage.resume': {
+      // "Продолжить" at the clock is "Начать урок" too while the class waits (L7).
+      if (r.state.lobby) return startLesson(r, e.now);
       const pausedAt = r.state.stage.pausedAt;
       if (pausedAt === null) return r;
       // Shift the start by the pause, so the elapsed lesson time stays the same.

@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import {
+  ClassesOverviewResponseSchema,
   JoinClassesResponseSchema,
   JoinResponseSchema,
   parseServerMessage,
@@ -388,5 +389,101 @@ describe('websocket room', () => {
       url: `/api/sessions/${sessionId}/end`,
       headers: { cookie },
     });
+  });
+
+  it('puts a lesson aside and takes it up again from the same place (stage 9, L1)', async () => {
+    const post = (url: string, as = cookie) =>
+      t.app.inject({ method: 'POST', url, headers: { cookie: as } });
+    const sessionId = await startSession('k10');
+    const teacher = new Client(wsUrl(sessionId, 'teacher'), { cookie });
+    await teacher.until('state.snapshot');
+    const token = await joinStudent(sessionId, 'student-01');
+    const student = new Client(wsUrl(sessionId, 'student', token));
+    await student.until('state.snapshot');
+    await teacher.untilParticipant('student-01');
+    teacher.send({ v: 1, type: 'teacher.screen.set', index: 12 });
+    await student.until('screen.changed');
+    student.send({ v: 1, type: 'student.step.done', index: 12, done: true });
+    let tile = (await teacher.untilParticipant('student-01')).participant;
+    while (tile.steps.length < 1) tile = (await teacher.untilParticipant('student-01')).participant;
+    teacher.send({ v: 1, type: 'teacher.lock', targets: 'all', text: 'Смотрите' });
+    await student.until('lock.changed');
+
+    // Not another teacher's to put aside.
+    const stranger = await registerTeacher(t.app, 'later@example.com');
+    expect((await post(`/api/sessions/${sessionId}/postpone`, stranger)).statusCode).toBe(404);
+
+    const postponed = await post(`/api/sessions/${sessionId}/postpone`);
+    expect(SessionResponseSchema.parse(postponed.json()).session).toMatchObject({
+      status: 'postponed',
+      endedAt: null,
+    });
+    expect((await student.until('session.postponed')).type).toBe('session.postponed');
+    await student.closed;
+    await teacher.closed;
+
+    // Nobody is marked absent yet, and nobody gets in: by the code, by the class, by a socket.
+    const attendance = () =>
+      t.database.db
+        .select()
+        .from(schemaRef.attendance)
+        .all()
+        .filter((a) => a.sessionId === sessionId);
+    expect(attendance().every((a) => a.status === 'present')).toBe(true);
+    const classes = JoinClassesResponseSchema.parse(
+      (await t.app.inject({ method: 'GET', url: '/api/join/classes' })).json(),
+    ).classes;
+    // The public list holds only classes with a lesson going on: the class dropped out of it.
+    expect(classes.find((c) => c.id === 'class-1a')).toBeUndefined();
+    expect(
+      (await t.app.inject({ method: 'GET', url: `/api/join/session/${sessionId}` })).json(),
+    ).toMatchObject({ status: 'postponed' });
+    const late = new Client(wsUrl(sessionId, 'student', token));
+    expect((await late.until('error')).code).toBe('not_found');
+
+    // The home page knows where it stopped.
+    const overview = ClassesOverviewResponseSchema.parse(
+      (
+        await t.app.inject({ method: 'GET', url: '/api/classes/overview', headers: { cookie } })
+      ).json(),
+    );
+    expect(overview.classes.find((c) => c.id === 'class-1a')?.postponed).toEqual([
+      expect.objectContaining({ sessionId, lessonId: 'k10', screen: 13 }),
+    ]);
+
+    // While another lesson of the class is on, the postponed one waits.
+    const other = await startSession('g10');
+    const busy = await post(`/api/sessions/${sessionId}/resume`);
+    expect(busy.statusCode).toBe(409);
+    await post(`/api/sessions/${other}/end`);
+    expect((await post(`/api/sessions/${sessionId}/resume`, stranger)).statusCode).toBe(404);
+
+    const resumed = await post(`/api/sessions/${sessionId}/resume`);
+    expect(SessionResponseSchema.parse(resumed.json()).session.status).toBe('active');
+    const again = new Client(wsUrl(sessionId, 'teacher'), { cookie });
+    const state = (await again.until('state.snapshot')).state;
+    // The same screen, the clock paused, "Attention!" gone, the child's step kept.
+    expect(state.screenIndex).toBe(12);
+    expect(state.stage.pausedAt).not.toBeNull();
+    expect(state.lock.all).toBeNull();
+    // Taken up again, it waits in the waiting room for the children (L7).
+    expect(state.lobby).toBe(true);
+    expect(state.participants['student-01']).toMatchObject({ steps: [12], online: false });
+    const back = new Client(wsUrl(sessionId, 'student', token));
+    expect((await back.until('state.snapshot')).you.participantId).toBe('student-01');
+    // The child cannot start it; the teacher can, and everybody hears.
+    back.send({ v: 1, type: 'teacher.lobby.start' });
+    expect((await back.until('error')).code).toBe('forbidden');
+    again.send({ v: 1, type: 'teacher.lobby.start' });
+    expect((await back.until('lobby.changed')).lobby).toBe(false);
+
+    // Put aside once more and ended from the list: now the journal gets it.
+    await post(`/api/sessions/${sessionId}/postpone`);
+    await back.closed;
+    await again.closed;
+    const ended = await post(`/api/sessions/${sessionId}/end`);
+    expect(SessionResponseSchema.parse(ended.json()).session.status).toBe('ended');
+    expect(attendance().some((a) => a.status === 'absent')).toBe(true);
+    expect((await post(`/api/sessions/${sessionId}/resume`)).statusCode).toBe(410);
   });
 });

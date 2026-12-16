@@ -1,8 +1,11 @@
 <script lang="ts">
   import {
+    boardTasks,
     comparePcNames,
     DEMO_CLASS_ID,
     LESSON_APPS,
+    practiceBoard,
+    stageScreenRange,
     type LessonApp,
     type LessonPrep,
     type SessionSummary,
@@ -22,11 +25,16 @@
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
+  import { resumeError } from '../../lib/start-lesson.js';
+  import { LessonNotes } from '../../lib/stores/notes.svelte.js';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
+  import ScreenNote from '../../lib/ui/ScreenNote.svelte';
   import type { MenuItem } from '../../lib/ui/types.js';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import ClassPanel from './session/ClassPanel.svelte';
   import { capitalize } from './session/names.js';
+  import LobbyBoard from './session/LobbyBoard.svelte';
+  import PracticeBoard from './session/PracticeBoard.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
   import TopBar from './session/TopBar.svelte';
@@ -51,6 +59,8 @@
   let index = $state(0);
   let zoomed = $state<string | null>(null);
   let scenarioOpen = $state(false);
+  /** The teacher's own notes to this lesson's screens (stage 9, L3). */
+  let notes = $state<LessonNotes | null>(null);
 
   const session = $derived(store?.state ?? null);
   const participants = $derived(store?.participants ?? []);
@@ -188,7 +198,7 @@
    * or plays the quiz; the screens, while each child works alone. A choice of the teacher holds
    * until the class changes what it does.
    */
-  type View = 'lesson' | 'screens';
+  type View = 'lesson' | 'screens' | 'tasks';
   let choice = $state<{ view: View; mode: string; quiz: boolean } | null>(null);
   const usual = $derived<View>(!quiz && session?.mode === 'free' ? 'screens' : 'lesson');
   const view = $derived<View>(
@@ -199,6 +209,21 @@
   function setView(value: View): void {
     if (session) choice = { view: value, mode: session.mode, quiz: !!quiz };
   }
+  /**
+   * The tasks of the stage the class is on, and where each child is among them (stage 9, L4): the
+   * third view, there only while the stage has tasks.
+   */
+  const board = $derived.by(() => {
+    if (!bundle || !session) return null;
+    const screens = bundle.lesson.screens;
+    const range = stageScreenRange(
+      screens.map((screen) => screen.stage),
+      stages[session.stage.index]?.key,
+    );
+    if (boardTasks(screens, range).length === 0) return null;
+    return practiceBoard(screens, range, participants);
+  });
+  const shown = $derived<View>(view === 'tasks' && !board ? usual : view);
 
   // The teacher's slide follows the shared screen index.
   $effect(() => {
@@ -248,14 +273,30 @@
     return items;
   });
 
+  /**
+   * "Завершить урок" asks which way (stage 9, L1): end it for good, or put it aside — the lesson
+   * stops where it is, everybody leaves, and it goes on later from the same screen.
+   */
   async function endSession(): Promise<void> {
-    const sure = await dialogs.confirm({
+    const way = await dialogs.choose({
       title: t('teacher.session.confirmEnd'),
-      text: t('session.end.text'),
-      confirm: t('teacher.session.end'),
-      danger: true,
+      text: t('session.end.choice'),
+      options: [
+        { id: 'later', label: t('session.later') },
+        { id: 'end', label: t('teacher.session.end'), variant: 'danger' },
+      ],
     });
-    if (!sure) return;
+    if (way === 'later') {
+      try {
+        await api.postponeSession(sessionId);
+        dialogs.toast(t('session.later.done'));
+        router.navigate('/teacher');
+      } catch (e) {
+        dialogs.toast(e instanceof Error ? e.message : t('common.error'), 'error');
+      }
+      return;
+    }
+    if (way !== 'end') return;
     store?.end();
     try {
       await api.endSession(sessionId);
@@ -264,6 +305,16 @@
     }
     // Right after the lesson the teacher sees how it went (S1.13).
     router.navigate(`/teacher/session/${sessionId}/results`);
+  }
+
+  /** A postponed lesson opened by its address goes on from here (L1). */
+  async function resumeHere(): Promise<void> {
+    try {
+      await api.resumeSession(sessionId);
+      location.reload();
+    } catch (e) {
+      dialogs.toast(resumeError(e), 'error');
+    }
   }
 
   /** The arrows turn the class's slide, but never while the teacher types a message (review). */
@@ -282,6 +333,8 @@
       toggleAttention();
       return;
     }
+    // In the waiting room the children see no slides: there is nothing to turn yet (L7).
+    if (session?.lobby) return;
     if (!quiz) go(key === 'next' ? 1 : -1);
   }
 
@@ -303,6 +356,9 @@
         bundle = await loadLessonBundle(res.session.lessonId);
         if (res.session.status === 'ended') return;
         s.connect();
+        // The teacher's own notes to the screens (stage 9, L3).
+        notes = new LessonNotes(res.session.lessonId);
+        void notes.load();
         if (bundle.lesson.teacherPrep) {
           void api
             .lessonPrep(bundle.lesson.teacherPrep)
@@ -337,6 +393,8 @@
     return () => {
       document.removeEventListener('keydown', onKey);
       stopHost();
+      // A note typed a moment ago is saved before the page goes.
+      notes?.flush();
       // The projector shows this lesson; it goes with the page.
       if (projectorOpen) hostSend({ type: 'projector', on: false, sessionId: id });
       s.disconnect();
@@ -362,6 +420,19 @@
 <div class="screen">
   {#if error}
     <main class="page"><Notice kind="error">{error}</Notice></main>
+  {:else if summary?.status === 'postponed' || store?.postponed}
+    <!-- Put aside (stage 9, L1): it goes on from here, or ends for good. -->
+    <main class="page" data-postponed>
+      <EmptyState
+        icon="clock"
+        level={1}
+        title={t('session.postponed.title')}
+        text={summary?.lessonTitle ?? ''}
+      >
+        <Button onclick={() => void resumeHere()} data-resume>{t('session.resume')}</Button>
+        <Button variant="ghost" href="/teacher">{t('common.back')}</Button>
+      </EmptyState>
+    </main>
   {:else if ended || summary?.status === 'ended'}
     <main class="page">
       <EmptyState
@@ -402,7 +473,7 @@
             <button
               type="button"
               role="tab"
-              aria-selected={view === 'lesson'}
+              aria-selected={shown === 'lesson'}
               data-view="lesson"
               onclick={() => setView('lesson')}
             >
@@ -411,15 +482,27 @@
             <button
               type="button"
               role="tab"
-              aria-selected={view === 'screens'}
+              aria-selected={shown === 'screens'}
               data-view="screens"
               onclick={() => setView('screens')}
             >
               <Icon name="classes" size={16} />{t('session.view.screens')}
               <span class="count">{onlineCount}</span>
             </button>
+            {#if board}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={shown === 'tasks'}
+                data-view="tasks"
+                onclick={() => setView('tasks')}
+              >
+                <Icon name="check" size={16} />{t('session.view.tasks')}
+                <span class="count">{board.finished.length}/{board.total}</span>
+              </button>
+            {/if}
           </div>
-          {#if view === 'screens' && participants.length > 0}
+          {#if shown === 'screens' && participants.length > 0}
             <div class="selbar">
               <button
                 type="button"
@@ -450,7 +533,21 @@
           {/if}
         </div>
 
-        {#if view === 'screens'}
+        {#if session.lobby}
+          <!-- The waiting room (stage 9, L7): who is in, and "Начать урок". -->
+          <div class="scroll" role="tabpanel" aria-label={t('lobby.title')}>
+            <LobbyBoard
+              {participants}
+              {roster}
+              resumed={session.stage.startedAt !== session.stage.pausedAt}
+              onStart={() => store?.startLesson()}
+            />
+          </div>
+        {:else if shown === 'tasks' && board}
+          <div class="scroll" role="tabpanel" aria-label={t('session.view.tasks')}>
+            <PracticeBoard {board} {participants} onOpen={zoom} />
+          </div>
+        {:else if shown === 'screens'}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.screens')}>
             {#if quiz}
               <!-- The quiz goes on while the teacher watches the screens: its buttons stay at hand. -->
@@ -567,6 +664,10 @@
               {/if}
             {/if}
 
+            {#if notes && !(quiz && question)}
+              <!-- The teacher's own note to this screen (stage 9, L3); never sent to the class. -->
+              <ScreenNote {notes} screen={session.screenIndex} />
+            {/if}
             {#if scenario}
               <!-- The stage's part of the teacher's scenario (R4): the author's lines, at hand. -->
               <section class="card scenario">

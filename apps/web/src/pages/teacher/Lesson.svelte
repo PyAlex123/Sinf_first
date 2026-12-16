@@ -1,9 +1,11 @@
 <script lang="ts">
+  import type { FeedbackBrief } from '@sinf/shared';
   import { api } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
-  import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { startLesson } from '../../lib/start-lesson.js';
+  import type { PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import FocusBar from '../../lib/ui/FocusBar.svelte';
@@ -43,13 +45,26 @@
     );
   });
 
+  /** What was said of this lesson: only its author and the platform get an answer (L5). */
+  let feedback = $state<FeedbackBrief | null>(null);
+  $effect(() => {
+    const id = lessonId;
+    feedback = null;
+    api.lessonFeedbackBrief(id).then(
+      (got) => {
+        if (id === lessonId) feedback = got;
+      },
+      () => undefined,
+    );
+  });
+
   async function start(): Promise<void> {
     if (!cls) return;
     starting = true;
     startError = null;
     try {
-      const { session } = await api.createSession({ classId: cls.id, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      if (!(await startLesson(cls.id, lessonId))) starting = false;
     } catch (e) {
       startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       starting = false;
@@ -73,6 +88,15 @@
     sub={bundle ? t('teacher.lesson.screens', { count: bundle.lesson.screens.length }) : undefined}
   >
     {#if bundle}
+      {#if feedback?.visible && feedback.count > 0}
+        <!-- For the lesson's author and the platform: what teachers said of it (stage 9, L5). -->
+        <Button variant="ghost" href={`/teacher/lesson/${lessonId}/feedback`} data-feedback-link>
+          {t('feedback.link', {
+            rating: (feedback.rating ?? 0).toFixed(1).replace('.', ','),
+            n: feedback.count,
+          })}
+        </Button>
+      {/if}
       <Button
         variant="secondary"
         href={`/teacher/lesson/${lessonId}/prep${cls ? `?class=${cls.id}` : ''}`}

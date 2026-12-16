@@ -1,5 +1,6 @@
 <script lang="ts">
   import AdminLicense from './AdminLicense.svelte';
+  import AdminFeedback from './AdminFeedback.svelte';
   import AdminReports from './AdminReports.svelte';
   import AdminUpdates from './AdminUpdates.svelte';
   import AdminPilots from './AdminPilots.svelte';
@@ -203,8 +204,9 @@
       <!-- New versions of the Windows app for every school's computers (B6). -->
       <AdminUpdates />
     {:else}
-      <!-- Reports about the library (W8). -->
+      <!-- Reports about the library (W8), and what teachers said of the lessons held (L5). -->
       <AdminReports />
+      <AdminFeedback />
     {/if}
   {/if}
 </AppShell>

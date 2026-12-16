@@ -26,6 +26,7 @@ const check = (name, pass, extra = '') => {
   teacher.on('dialog', (d) => void d.accept());
 
   await teacher.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(teacher);
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
