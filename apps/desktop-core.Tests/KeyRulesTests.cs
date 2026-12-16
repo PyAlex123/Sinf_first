@@ -41,6 +41,29 @@ public class KeyRulesTests
         Assert.Equal(KeyDecision.Swallow, Press(KeyRules.F11));
     }
 
+    [Theory]
+    [InlineData(KeyRules.PrintScreen)]
+    [InlineData(0xA6)] // browser back
+    [InlineData(0xAC)] // browser home
+    [InlineData(0xB4)] // mail
+    [InlineData(0xB6)] // "My computer"
+    [InlineData(0xB7)] // calculator
+    public void Keys_that_start_programs_are_swallowed(int key)
+    {
+        Assert.Equal(KeyDecision.Swallow, Press(key));
+        Assert.Equal(KeyDecision.Swallow, Press(key, shift: true));
+    }
+
+    [Theory]
+    [InlineData(0xAD)] // mute
+    [InlineData(0xAE)] // volume down
+    [InlineData(0xAF)] // volume up
+    [InlineData(0xB3)] // play / pause
+    public void Volume_and_media_keys_still_work(int key)
+    {
+        Assert.Equal(KeyDecision.Pass, Press(key));
+    }
+
     [Fact]
     public void Only_the_full_combination_asks_for_the_password()
     {
