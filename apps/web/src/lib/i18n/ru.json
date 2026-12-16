@@ -1620,5 +1620,16 @@
   "feedback.link": "Отзывы: {rating} · {n}",
   "feedback.admin": "Отзывы об уроках",
   "feedback.admin.none": "Отзывов пока нет.",
-  "feedback.admin.row": "{rating} · уроков: {n} · последний {date}"
+  "feedback.admin.row": "{rating} · уроков: {n} · последний {date}",
+  "lobby.title": "Зал ожидания",
+  "lobby.count": "Вошли {n} из {total}",
+  "lobby.count.only": "Вошли: {n}",
+  "lobby.start": "Начать урок",
+  "lobby.resume": "Продолжить урок",
+  "lobby.hint": "Ученики входят и ждут. Таймер стоит, слайды им не видны, пока вы не начнёте урок. Ждать всех не обязательно: опоздавшие войдут в идущий урок.",
+  "lobby.child.title": "Ты в уроке!",
+  "lobby.child.name": "{name},",
+  "lobby.child.text": "ждём начала урока. Смотри на учителя.",
+  "lobby.child.here": "Уже вошли: {n}",
+  "lobby.present": "Уже вошли: {n}"
 }

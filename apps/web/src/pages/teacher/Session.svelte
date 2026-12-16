@@ -33,6 +33,7 @@
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import ClassPanel from './session/ClassPanel.svelte';
   import { capitalize } from './session/names.js';
+  import LobbyBoard from './session/LobbyBoard.svelte';
   import PracticeBoard from './session/PracticeBoard.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
@@ -332,6 +333,8 @@
       toggleAttention();
       return;
     }
+    // In the waiting room the children see no slides: there is nothing to turn yet (L7).
+    if (session?.lobby) return;
     if (!quiz) go(key === 'next' ? 1 : -1);
   }
 
@@ -530,7 +533,17 @@
           {/if}
         </div>
 
-        {#if shown === 'tasks' && board}
+        {#if session.lobby}
+          <!-- The waiting room (stage 9, L7): who is in, and "Начать урок". -->
+          <div class="scroll" role="tabpanel" aria-label={t('lobby.title')}>
+            <LobbyBoard
+              {participants}
+              {roster}
+              resumed={session.stage.startedAt !== session.stage.pausedAt}
+              onStart={() => store?.startLesson()}
+            />
+          </div>
+        {:else if shown === 'tasks' && board}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.tasks')}>
             <PracticeBoard {board} {participants} onOpen={zoom} />
           </div>

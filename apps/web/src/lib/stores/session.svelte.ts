@@ -150,6 +150,11 @@ export class SessionStore {
     this.socket?.send({ type: 'teacher.stage.back' });
   }
 
+  /** "Начать урок" in the waiting room (stage 9, L7). */
+  startLesson(): void {
+    this.socket?.send({ type: 'teacher.lobby.start' });
+  }
+
   pauseStage(): void {
     this.socket?.send({ type: 'teacher.stage.pause' });
   }
@@ -290,6 +295,9 @@ export class SessionStore {
         return;
       case 'stage.changed':
         if (this.state) this.state = { ...this.state, stage: m.stage };
+        return;
+      case 'lobby.changed':
+        if (this.state) this.state = { ...this.state, lobby: m.lobby };
         return;
       case 'demoSpeed.changed':
         if (this.state) this.state = { ...this.state, demoSpeed: m.speed };

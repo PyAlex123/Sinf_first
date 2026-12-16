@@ -129,6 +129,8 @@ export class SessionStore {
     demoSpeed?: number | undefined;
     /** Had the teacher read the lesson's preparation (stage 9, L2)? Kept with the lesson. */
     prepared?: boolean | undefined;
+    /** Start in the waiting room (stage 9, L7). */
+    lobby?: boolean | undefined;
   }): SessionSummary {
     const lesson = this.content.getLesson(input.lessonId);
     if (!lesson) throw notFound(`Lesson "${input.lessonId}" not found`);
@@ -158,6 +160,7 @@ export class SessionStore {
       // The school's programs (A3): fixed for this lesson.
       allowedApps: settingsForClass(this.db, input.classId).apps,
       roomApps: this.roomApps(),
+      lobby: input.lobby ?? false,
     });
     const joinCode = this.freeJoinCode();
     this.db

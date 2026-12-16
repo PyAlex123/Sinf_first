@@ -307,6 +307,11 @@ export const SessionStateSchema = z.strictObject({
   demo: DemoStateSchema.nullable().default(null),
   /** Program tiles set by the teacher (H15); by default the lesson's own. */
   apps: AppsStateSchema.default({ all: null, byParticipant: {}, allowed: null, room: [] }),
+  /**
+   * The waiting room (stage 9, L7): the children come in and wait, the clock stands, until the
+   * teacher starts the lesson. A lesson saved before this, or started without it, has none.
+   */
+  lobby: z.boolean().default(false),
   participants: z.record(id, ParticipantSchema),
 });
 export type SessionState = z.infer<typeof SessionStateSchema>;
@@ -324,6 +329,8 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
   }),
   z.strictObject({ v, type: z.literal('teacher.stage.skip') }),
   z.strictObject({ v, type: z.literal('teacher.stage.back') }),
+  /** "Начать урок" in the waiting room (L7): the children see the lesson, the clock goes. */
+  z.strictObject({ v, type: z.literal('teacher.lobby.start') }),
   z.strictObject({ v, type: z.literal('teacher.stage.pause') }),
   z.strictObject({ v, type: z.literal('teacher.stage.resume') }),
   z.strictObject({
@@ -474,6 +481,8 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
   z.strictObject({ v, type: z.literal('session.ended') }),
   /** The teacher put the lesson aside (stage 9, L1): everybody leaves, it goes on later. */
   z.strictObject({ v, type: z.literal('session.postponed') }),
+  /** The waiting room opened or the lesson started (stage 9, L7). */
+  z.strictObject({ v, type: z.literal('lobby.changed'), lobby: z.boolean() }),
   /** To teachers only: the latest thumbnail of one child's screen (H5). */
   z.strictObject({ v, type: z.literal('thumb'), participantId: id, jpeg: z.string().min(1) }),
   /** To students: send thumbnails or stop — only while a teacher's panel is open (CLAUDE.md §3.1). */

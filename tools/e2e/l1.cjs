@@ -200,11 +200,18 @@ const asked = (page, type) =>
     'таймер на паузе, «Внимание» снято',
     after.stage.pausedAt !== null &&
       after.lock.all === null &&
-      (await teacher.locator('[data-topbar]').innerText()).includes('Продолжить') &&
+      after.lobby === true &&
       (await teacher.locator('button:has-text("Снять у всех")').count()) === 0,
   );
-  // The child comes in again: the step is still marked.
+  // Taken up again, the lesson waits in its waiting room (L7) for the children to come back.
+  check(
+    'продолженный урок ждёт в зале ожидания: «Продолжить урок»',
+    (await teacher.locator('[data-lobby-start]').innerText()).includes('Продолжить урок'),
+  );
+  // The child comes in again and waits; the teacher goes on: the step is still marked.
   await pc.goto(`${BASE}/s/${sessionId}`);
+  await pc.waitForSelector('[data-lobby-wait]');
+  await teacher.locator('[data-lobby-start]').click();
   await pc.waitForSelector('button.did');
   check(
     'ученик вошёл снова — он на своём экране, его шаг отмечен',

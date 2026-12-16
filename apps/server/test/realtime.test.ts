@@ -466,9 +466,16 @@ describe('websocket room', () => {
     expect(state.screenIndex).toBe(12);
     expect(state.stage.pausedAt).not.toBeNull();
     expect(state.lock.all).toBeNull();
+    // Taken up again, it waits in the waiting room for the children (L7).
+    expect(state.lobby).toBe(true);
     expect(state.participants['student-01']).toMatchObject({ steps: [12], online: false });
     const back = new Client(wsUrl(sessionId, 'student', token));
     expect((await back.until('state.snapshot')).you.participantId).toBe('student-01');
+    // The child cannot start it; the teacher can, and everybody hears.
+    back.send({ v: 1, type: 'teacher.lobby.start' });
+    expect((await back.until('error')).code).toBe('forbidden');
+    again.send({ v: 1, type: 'teacher.lobby.start' });
+    expect((await back.until('lobby.changed')).lobby).toBe(false);
 
     // Put aside once more and ended from the list: now the journal gets it.
     await post(`/api/sessions/${sessionId}/postpone`);

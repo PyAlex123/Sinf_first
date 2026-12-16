@@ -1566,5 +1566,16 @@
   "feedback.link": "Feedback: {rating} · {n}",
   "feedback.admin": "Lesson feedback",
   "feedback.admin.none": "No feedback yet.",
-  "feedback.admin.row": "{rating} · lessons: {n} · last on {date}"
+  "feedback.admin.row": "{rating} · lessons: {n} · last on {date}",
+  "lobby.title": "Waiting room",
+  "lobby.count": "{n} of {total} are in",
+  "lobby.count.only": "In: {n}",
+  "lobby.start": "Start the lesson",
+  "lobby.resume": "Continue the lesson",
+  "lobby.hint": "The students come in and wait. The timer stands and they see no slides until you start the lesson. You need not wait for everybody: latecomers join the running lesson.",
+  "lobby.child.title": "You are in the lesson!",
+  "lobby.child.name": "{name},",
+  "lobby.child.text": "we are waiting for the lesson to start. Look at the teacher.",
+  "lobby.child.here": "Already in: {n}",
+  "lobby.present": "Already in: {n}"
 }

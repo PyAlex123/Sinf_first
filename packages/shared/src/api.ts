@@ -350,6 +350,8 @@ export const CreateSessionSchema = z.strictObject({
   lessonId: id,
   /** 1 = real time; 10 = demo speed, one lesson minute in six seconds (STAGE1 S1.8). */
   demoSpeed: z.number().int().positive().max(60).optional(),
+  /** Start in the waiting room (stage 9, L7); absent — the lesson goes at once. */
+  lobby: z.boolean().optional(),
 });
 export type CreateSession = z.infer<typeof CreateSessionSchema>;
 

@@ -43,7 +43,7 @@
       : `${platform.lanUrl ?? location.origin}/join?code=${joinCode}`,
   );
   /** Before anybody joined the projector shows the code and the QR; then the lesson screen. */
-  const showCode = $derived(participants.length === 0);
+  const showCode = $derived(participants.length === 0 || !!session?.lobby);
 
   /**
    * The live quiz (S1.12). On the projector it is the whole screen: question, time, four colours —
@@ -187,6 +187,18 @@
           <div class="url">{joinUrl.replace(/^https?:\/\//, '')}</div>
         </div>
       </div>
+      {#if session.lobby && online > 0}
+        <!-- The waiting room (stage 9, L7): who is in already, for the class to see. -->
+        <p class="herecount" data-present-here>
+          {t('lobby.present', { n: online })}
+          <span class="herenames">
+            {participants
+              .filter((p) => p.online && p.name)
+              .map((p) => p.name)
+              .join(' · ')}
+          </span>
+        </p>
+      {/if}
     </main>
   {:else}
     {#if session.demo && store}
@@ -385,6 +397,20 @@
     border-radius: var(--radius-xl);
     background: var(--c-surface);
     box-shadow: var(--shadow-card);
+  }
+  .herecount {
+    margin: 0;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--c-dark);
+  }
+  .herenames {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: var(--text-md);
+    font-weight: 400;
+    color: var(--c-muted);
   }
   .col {
     display: flex;

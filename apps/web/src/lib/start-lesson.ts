@@ -43,7 +43,8 @@ export async function startLesson(
     }
     if (way !== 'start') return false;
   }
-  const { session } = await api.createSession({ classId, lessonId });
+  // The lesson opens in its waiting room (L7): the children come in, the teacher starts it.
+  const { session } = await api.createSession({ classId, lessonId, lobby: true });
   router.navigate(`/teacher/session/${session.id}`);
   return true;
 }

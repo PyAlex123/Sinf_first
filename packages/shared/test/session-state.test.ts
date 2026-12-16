@@ -433,3 +433,58 @@ describe('a lesson put aside to go on later (stage 9, L1)', () => {
     expect(reduce(paused, { kind: 'session.postpone', now: 9000 }).state.stage.pausedAt).toBe(at);
   });
 });
+
+describe('the waiting room (stage 9, L7)', () => {
+  const waiting = (): SessionState =>
+    createSessionState({
+      id: 's1',
+      lessonId: 'g10',
+      classId: 'class-1a',
+      screenCount: 5,
+      now: 1000,
+      lobby: true,
+    });
+
+  it('holds the clock until the teacher starts the lesson', () => {
+    const state = waiting();
+    expect(state.lobby).toBe(true);
+    expect(state.stage.pausedAt).toBe(1000);
+    // A lesson started without it goes at once, as before; an old snapshot has no room either.
+    expect(base().lobby).toBe(false);
+    expect(base().stage.pausedAt).toBeNull();
+    const old = JSON.parse(JSON.stringify(base())) as Record<string, unknown>;
+    delete old['lobby'];
+    expect(SessionStateSchema.parse(old).lobby).toBe(false);
+
+    // The children come in while it waits.
+    let r = joined(state, 'a', 1);
+    expect(r.state.lobby).toBe(true);
+    // Not a child's to start.
+    expect(student(r.state, 'a', { v: 1, type: 'teacher.lobby.start' }).state.lobby).toBe(true);
+
+    r = teacher(r.state, { v: 1, type: 'teacher.lobby.start' }, 61_000);
+    expect(r.state.lobby).toBe(false);
+    // A minute in the waiting room is not a minute of the lesson: the stage starts now.
+    expect(r.state.stage).toMatchObject({ pausedAt: null, startedAt: 61_000 });
+    expect(r.broadcast.map((m) => m.type)).toEqual(['lobby.changed', 'stage.changed']);
+    // Pressed again: nothing.
+    expect(teacher(r.state, { v: 1, type: 'teacher.lobby.start' }, 70_000).broadcast).toEqual([]);
+  });
+
+  it('takes "Продолжить" at the clock for "Начать урок"', () => {
+    const r = teacher(waiting(), { v: 1, type: 'teacher.stage.resume' }, 5000);
+    expect(r.state.lobby).toBe(false);
+    expect(r.state.stage).toMatchObject({ pausedAt: null, startedAt: 5000 });
+  });
+
+  it('opens again for a lesson put aside, and goes on from where its clock stood', () => {
+    // Ten seconds of the lesson, then put aside; taken up an hour later.
+    const put = reduce(base(), { kind: 'session.postpone', now: 11_000 });
+    expect(put.state.lobby).toBe(true);
+    const r = teacher(put.state, { v: 1, type: 'teacher.lobby.start' }, 3_611_000);
+    expect(r.state.lobby).toBe(false);
+    // Still ten seconds in.
+    expect(r.state.stage.pausedAt).toBeNull();
+    expect(3_611_000 - r.state.stage.startedAt).toBe(10_000);
+  });
+});

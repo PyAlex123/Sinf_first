@@ -470,6 +470,23 @@
         </Button>
       </section>
     </main>
+  {:else if session?.lobby && !lock}
+    <!-- The waiting room (stage 9, L7): the child is in; the lesson opens when the teacher starts it. -->
+    <main class="center" data-lobby-wait>
+      <section class="endcard">
+        <Brand />
+        <h1>{t('lobby.child.title')}</h1>
+        <p class="muted">
+          {myName ? t('lobby.child.name', { name: myName }) : ''}
+          {t('lobby.child.text')}
+        </p>
+        <p class="muted" data-lobby-here>
+          {t('lobby.child.here', {
+            n: (store?.participants ?? []).filter((p) => p.online).length,
+          })}
+        </p>
+      </section>
+    </main>
   {:else}
     <div class="play">
       {#if store?.message && !lock}
