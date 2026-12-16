@@ -127,6 +127,8 @@ export class SessionStore {
     lessonId: string;
     teacherId: string;
     demoSpeed?: number | undefined;
+    /** Had the teacher read the lesson's preparation (stage 9, L2)? Kept with the lesson. */
+    prepared?: boolean | undefined;
   }): SessionSummary {
     const lesson = this.content.getLesson(input.lessonId);
     if (!lesson) throw notFound(`Lesson "${input.lessonId}" not found`);
@@ -169,6 +171,7 @@ export class SessionStore {
         status: 'active',
         startedAt,
         demoSpeed,
+        prepared: input.prepared ?? null,
         stateJson: { state, tokens: {} } satisfies PersistedState,
       })
       .run();

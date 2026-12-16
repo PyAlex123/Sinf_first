@@ -137,6 +137,8 @@
         t('results.present', { present: results.presentCount, total: results.rows.length }),
       );
     }
+    // Kept with the lesson (stage 9, L2); nothing is said about lessons held before that.
+    if (results.prepared === false) parts.push(t('prep.unprepared'));
     return parts.join(' · ');
   });
 

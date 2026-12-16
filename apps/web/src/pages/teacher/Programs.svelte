@@ -4,6 +4,7 @@
   import { api, ApiError } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
+  import { startLesson } from '../../lib/start-lesson.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
@@ -60,8 +61,8 @@
     starting = lessonId;
     startError = null;
     try {
-      const { session } = await api.createSession({ classId: cls.id, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      if (!(await startLesson(cls.id, lessonId))) starting = null;
     } catch (e) {
       startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       starting = null;

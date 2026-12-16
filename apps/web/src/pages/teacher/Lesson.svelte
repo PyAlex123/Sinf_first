@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { api } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
-  import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { startLesson } from '../../lib/start-lesson.js';
+  import type { PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import FocusBar from '../../lib/ui/FocusBar.svelte';
@@ -48,8 +48,8 @@
     starting = true;
     startError = null;
     try {
-      const { session } = await api.createSession({ classId: cls.id, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      if (!(await startLesson(cls.id, lessonId))) starting = false;
     } catch (e) {
       startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       starting = false;

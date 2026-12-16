@@ -12,6 +12,7 @@ import { requireClass, requireSessionClass } from '../auth/access.js';
 import { requireTeacher } from '../auth/teacher.js';
 import { teacherCalendar } from '../services/calendar.js';
 import { requireClassroomLesson } from '../services/licenses.js';
+import { isPrepared } from '../services/teaching.js';
 import type { SessionStore } from '../realtime/session-store.js';
 
 const Params = z.object({ id: z.string().min(1) });
@@ -30,7 +31,12 @@ export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (ap
     if (app.ctx.config.classroom || app.sync?.link() != null) {
       requireClassroomLesson(db, body.classId);
     }
-    const session = store.create({ ...body, teacherId: teacher.id });
+    const session = store.create({
+      ...body,
+      teacherId: teacher.id,
+      // Kept with the lesson: was its preparation read when it started (stage 9, L2).
+      prepared: isPrepared(db, teacher.id, body.lessonId),
+    });
     return { session };
   });
 

@@ -33,6 +33,7 @@ import { joinRoutes } from './routes/join.js';
 import { resultRoutes } from './routes/results.js';
 import { screenshotRoutes } from './routes/screenshots.js';
 import { sessionRoutes } from './routes/sessions.js';
+import { teachingRoutes } from './routes/teaching.js';
 import { syncRoutes } from './routes/sync.js';
 import { DemoRelay } from './realtime/demo-relay.js';
 import { PracticeService } from './services/practice.js';
@@ -211,6 +212,7 @@ export async function buildApp(
   });
   await app.register(syncRoutes, { prefix: '/api', worker });
   await app.register(sessionRoutes, { prefix: '/api', store });
+  await app.register(teachingRoutes, { prefix: '/api' });
   await app.register(resultRoutes, { prefix: '/api' });
   await app.register(screenshotRoutes, { prefix: '/api', store });
   await app.register(joinRoutes, { prefix: '/api', store });

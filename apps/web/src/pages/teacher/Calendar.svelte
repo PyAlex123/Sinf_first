@@ -167,6 +167,9 @@
                     {:else if state === 'later'}
                       <span class="tag later">{t('calendar.postponed')}</span>
                     {/if}
+                    {#if l.prepared === false}
+                      <span class="tag later" data-unprepared>{t('prep.unprepared')}</span>
+                    {/if}
                   </a>
                 </li>
               {/each}

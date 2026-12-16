@@ -30,6 +30,7 @@ import {
   SiteInfoSchema,
   PilotRequestListResponseSchema,
   type PilotRequestInput,
+  type PrepStep,
   StoredUpdateSchema,
   type UpdateManifest,
   ClassReportSchema,
@@ -48,6 +49,8 @@ import {
   LibraryResponseSchema,
   LibraryReportsResponseSchema,
   PracticeResponseSchema,
+  PrepListResponseSchema,
+  PrepStateSchema,
   SessionResponseSchema,
   SessionStateSchema,
   StudentCodeResponseSchema,
@@ -300,6 +303,14 @@ export const api = {
     request('GET', `/api/sessions/${encodeURIComponent(id)}`, SessionWithStateSchema),
   endSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/end`, SessionResponseSchema),
+  /** How far this teacher has read a lesson's preparation (stage 9, L2). */
+  prepState: (lessonId: string) =>
+    request('GET', `/api/lessons/${encodeURIComponent(lessonId)}/prep-state`, PrepStateSchema),
+  visitPrep: (lessonId: string, step: PrepStep) =>
+    request('PUT', `/api/lessons/${encodeURIComponent(lessonId)}/prep-state`, PrepStateSchema, {
+      step,
+    }),
+  prepStates: () => request('GET', '/api/prep-states', PrepListResponseSchema),
   /** "Продолжить позже" (stage 9, L1), and going on with a postponed lesson. */
   postponeSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/postpone`, SessionResponseSchema),

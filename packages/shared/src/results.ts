@@ -204,6 +204,8 @@ export const SessionResultsSchema = z.strictObject({
   lessonId: id,
   lessonTitle: z.string().min(1),
   status: z.enum(['active', 'postponed', 'ended']),
+  /** Had the teacher read the preparation when the lesson started (stage 9, L2)? Null — not kept. */
+  prepared: z.boolean().nullable().default(null),
   /** `YYYY-MM-DD` in school time. */
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   startedAt: z.string().min(1),

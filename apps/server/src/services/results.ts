@@ -261,6 +261,7 @@ function computeSession(
     lessonId: session.lessonId,
     lessonTitle: lesson?.title ?? session.lessonId,
     status: session.status,
+    prepared: session.prepared,
     date: lessonDate(session.startedAt),
     startedAt: session.startedAt,
     endedAt: session.endedAt,

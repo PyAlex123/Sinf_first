@@ -21,6 +21,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   teacher.on('dialog', (d) => void d.accept());
   teacher.on('console', (m) => m.type() === 'error' && errors.push(`teacher: ${m.text()}`));
   await teacher.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(teacher);
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');

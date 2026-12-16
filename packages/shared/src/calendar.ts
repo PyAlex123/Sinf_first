@@ -30,6 +30,8 @@ export const CalendarLessonSchema = z.strictObject({
   startedAt: z.string().min(1),
   endedAt: z.string().min(1).nullable(),
   status: z.enum(['active', 'postponed', 'ended']),
+  /** Had the teacher read the preparation when the lesson started (stage 9, L2)? Null — not kept. */
+  prepared: z.boolean().nullable().default(null),
 });
 export type CalendarLesson = z.infer<typeof CalendarLessonSchema>;
 

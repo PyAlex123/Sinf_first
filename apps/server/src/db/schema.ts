@@ -227,6 +227,11 @@ export const sessions = sqliteTable(
     syncedAt: timestamp('synced_at'),
     /** Snapshot of the in-memory session state (ADR-006). */
     stateJson: text('state_json', { mode: 'json' }).$type<Record<string, unknown>>(),
+    /**
+     * Had the teacher read the whole preparation when the lesson started (stage 9, L2)? Null for
+     * lessons held before this was kept, and for those received from a school computer without it.
+     */
+    prepared: integer('prepared', { mode: 'boolean' }),
   },
   (t) => [
     index('sessions_class_idx').on(t.classId),
@@ -801,3 +806,22 @@ export const TABLES_FOR_RESET = [
   users,
   schools,
 ] as const;
+
+/**
+ * How far a teacher has read "Подготовка к уроку" of a lesson (stage 9, L2): the steps they opened.
+ * The lesson is one of `content/` or a teacher's own, so there is no foreign key to it.
+ */
+export const lessonPrep = sqliteTable(
+  'lesson_prep',
+  {
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    steps: text('steps', { mode: 'json' }).$type<string[]>().notNull(),
+    /** When the last of the steps was opened; null until then. */
+    doneAt: timestamp('done_at'),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.teacherId, t.lessonId] })],
+);
