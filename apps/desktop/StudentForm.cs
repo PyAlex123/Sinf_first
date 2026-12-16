@@ -34,9 +34,9 @@ internal sealed class StudentForm : Form
     private readonly System.Windows.Forms.Timer watch = new();
 
     private readonly bool dev;
-    private readonly KeyboardGuard? keyboard;
-    /// <summary>Exists only while the teacher's "Attention!" is on (H4).</summary>
-    private MouseGuard? mouse;
+    /// <summary>The key and mouse hooks, on a thread of their own (test 2026-12-16).</summary>
+    private readonly InputGuard? input;
+    private readonly KioskLog kioskLog;
     /// <summary>What the teacher asked for, so the lock comes back after the administrator's dialog.</summary>
     private bool lockedByTeacher;
     /// <summary>Teacher computers an administrator said no to since Sinf started (review 2026-11-25).</summary>
@@ -67,8 +67,6 @@ internal sealed class StudentForm : Form
     private readonly System.Windows.Forms.Timer closeDeadline = new();
     private readonly AccessibilityGuard? accessibility;
     private readonly System.Windows.Forms.Timer focusBack = new();
-    /// <summary>The kiosk stepped behind Task Manager (finding 3) and goes on top again once it closes.</summary>
-    private bool behindTaskManager;
 
     private string? teacherUrl;
     private readonly ActivityBeat beat;
@@ -95,6 +93,7 @@ internal sealed class StudentForm : Form
             ServerUrl: teacherUrl ?? this.config.TeacherUrl,
             PlatformUrl: this.config.IsPaired ? this.config.PlatformUrl : null));
 
+        kioskLog = new KioskLog(paths.KioskLogFile);
         Text = $"Sinf — {config.PcName ?? "ученик"}" + (dev ? " — РЕЖИМ РАЗРАБОТКИ" : string.Empty);
         if (dev)
         {
@@ -108,7 +107,8 @@ internal sealed class StudentForm : Form
             FormBorderStyle = FormBorderStyle.None;
             WindowState = FormWindowState.Maximized;
             TopMost = true;
-            keyboard = new KeyboardGuard(() => BeginInvoke(AskPassword));
+            // The hook only posts: the dialog and the log line are the window's business.
+            input = new InputGuard(() => PostExit("hook"), kioskLog.Write);
             accessibility = new AccessibilityGuard();
             focusBack.Interval = (int)TakeFocusBack.TotalMilliseconds;
             focusBack.Tick += (_, _) =>
@@ -119,26 +119,9 @@ internal sealed class StudentForm : Form
                     return;
                 }
 
-                // Task Manager from Ctrl+Alt+Del (finding 3): the kiosk steps behind it and keeps
-                // looking until it is gone. With the agent a policy does not let it open at all.
-                if (AppLauncher.TaskManagerInFront())
-                {
-                    if (TopMost)
-                    {
-                        TopMost = false;
-                        behindTaskManager = true;
-                    }
-
-                    focusBack.Start();
-                    return;
-                }
-
-                if (behindTaskManager)
-                {
-                    behindTaskManager = false;
-                    TopMost = true;
-                }
-
+                // Task Manager no longer gets the screen (finding 3 undone, test 2026-12-16): the
+                // lesson takes the focus back from it like from anything else; with the agent it is
+                // forbidden by a policy and closed by the agent.
                 // Paint of the practice may keep the focus (H6); nothing else may.
                 if (!(appMode && AppLauncher.OwnsForegroundWindow()))
                 {
@@ -651,22 +634,24 @@ internal sealed class StudentForm : Form
             return;
         }
 
-        if (keyboard is not null)
+        if (input is not null)
         {
-            keyboard.LockAll = on;
+            if (input.LockAll != on)
+            {
+                // A frozen mouse and keyboard is either "Attention!" or a fault (test 2026-12-16): the
+                // log tells them apart.
+                kioskLog.Write(on ? "attention: keys and mouse locked" : "attention: unlocked");
+            }
+
+            input.LockAll = on;
+            input.LockMouse = on;
         }
 
         if (on)
         {
-            mouse ??= new MouseGuard();
             panel?.Hide();
             TopMost = true;
             Activate();
-        }
-        else
-        {
-            mouse?.Dispose();
-            mouse = null;
         }
     }
 
@@ -1082,8 +1067,73 @@ internal sealed class StudentForm : Form
         LeaveKiosk();
     }
 
+    /// <summary>
+    /// Ctrl+Alt+Shift+F12 arrived — from the key hook, or from the reserve hot key. Posted, never run
+    /// inside the hook: the hook must answer Windows at once.
+    /// </summary>
+    private void PostExit(string how)
+    {
+        if (!IsHandleCreated || IsDisposed)
+        {
+            return;
+        }
+
+        BeginInvoke(() =>
+        {
+            kioskLog.Write($"exit combination ({how})");
+            AskPassword();
+        });
+    }
+
+    private const int WmHotKey = 0x0312;
+    private const int ExitHotKey = 0x5146;
+    private const uint ModAlt = 0x1;
+    private const uint ModControl = 0x2;
+    private const uint ModShift = 0x4;
+    private const uint ModNoRepeat = 0x4000;
+
+    /// <summary>
+    /// The reserve way out (test 2026-12-16): Ctrl+Alt+Shift+F12 as a hot key of the window. While the
+    /// hook lives it swallows the combination itself and this never fires; if Windows took the hook
+    /// away, Windows still delivers the hot key.
+    /// </summary>
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        if (!dev && !RegisterHotKey(Handle, ExitHotKey, ModControl | ModAlt | ModShift | ModNoRepeat, (uint)Core.KeyRules.F12))
+        {
+            kioskLog.Write($"reserve hot key NOT registered (error {Marshal.GetLastWin32Error()})");
+        }
+    }
+
+    protected override void OnHandleDestroyed(EventArgs e)
+    {
+        UnregisterHotKey(Handle, ExitHotKey);
+        base.OnHandleDestroyed(e);
+    }
+
+    protected override void WndProc(ref Message m)
+    {
+        if (m.Msg == WmHotKey && (int)m.WParam == ExitHotKey)
+        {
+            PostExit("reserve hot key: the hook was not catching keys");
+            return;
+        }
+
+        base.WndProc(ref m);
+    }
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool RegisterHotKey(IntPtr window, int id, uint modifiers, uint key);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool UnregisterHotKey(IntPtr window, int id);
+
     private void LeaveKiosk()
     {
+        kioskLog.Write("kiosk closed by the administrator's password");
         closeAllowed = true;
         Close();
     }
@@ -1109,9 +1159,8 @@ internal sealed class StudentForm : Form
         appWatch.Dispose();
         closeDeadline.Dispose();
         panel?.Dispose();
-        keyboard?.Dispose();
+        input?.Dispose();
         accessibility?.Dispose();
-        mouse?.Dispose();
         http.Dispose();
         _ = share?.DisposeAsync();
         _ = folder?.DisposeAsync();

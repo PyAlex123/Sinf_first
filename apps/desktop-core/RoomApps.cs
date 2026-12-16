@@ -29,6 +29,11 @@ public static partial class RoomApps
         "rundll32", "sc", "schtasks", "taskkill", "taskmgr", "wscript", "wsl", "wt",
         "sh", "git-bash", "git-cmd", "mintty", "wmic", "certutil", "bitsadmin", "cmstp", "forfiles",
         "hh", "at",
+        // What the agent's process watcher closes in the student's session (AgentPlan.ShouldClose):
+        // a tile that opens a program only for the watcher to close it would be a lie.
+        "browser", "calc", "calculator", "calculatorapp", "chrome", "firefox", "iexplore", "magnify",
+        "msconfig", "msedge", "msinfo32", "narrator", "opera", "osk", "perfmon", "resmon",
+        "screensketch", "snippingtool", "systemsettings", "windowsterminal", "wordpad", "write",
     ];
 
     /// <summary>Where a classroom's program may be: one or two folders deep under Program Files.</summary>
@@ -51,7 +56,10 @@ public static partial class RoomApps
         }
 
         var name = exe[..^4].ToLowerInvariant();
-        return !Denied.Contains(name) && !name.StartsWith("sinf", StringComparison.Ordinal);
+        // The watcher's own list decides too, whatever is added to it later.
+        return !Denied.Contains(name)
+            && !name.StartsWith("sinf", StringComparison.Ordinal)
+            && !AgentPlan.ShouldClose(name);
     }
 
     /// <summary>Why the teacher's entry cannot be taken, in the window's words; null — it can.</summary>

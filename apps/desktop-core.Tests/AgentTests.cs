@@ -22,6 +22,39 @@ public class AgentTests
     }
 
     [Fact]
+    public void The_ctrl_alt_del_screen_keeps_only_cancel()
+    {
+        // Switch user is a machine policy; the rest of the screen's items are the student's own.
+        Assert.Contains(AgentPlan.Machine("Ученик", "PC-05"), v => v is { Name: "HideFastUserSwitching", Data: 1 });
+        var user = AgentPlan.StudentUser(@"C:\Program Files\Sinf\Sinf.exe");
+        foreach (var item in new[] { "DisableTaskMgr", "DisableLockWorkstation", "DisableChangePassword", "NoLogoff", "NoClose" })
+        {
+            Assert.Contains(user, v => v.Name == item && Equals(v.Data, 1));
+        }
+    }
+
+    [Fact]
+    public void Switch_user_is_given_back_only_for_maintenance()
+    {
+        var memory = new AgentMemory();
+        Assert.True(memory.HidesSwitchUser(Now));
+        // The exit password: the administrator goes to their own account through "Switch user".
+        memory.BeginMaintenance(Now);
+        Assert.False(memory.HidesSwitchUser(Now.AddMinutes(10)));
+        Assert.True(memory.HidesSwitchUser(Now.AddMinutes(31)));
+        Assert.Contains(AgentPlan.Machine("Ученик", "PC-05"), v => v == AgentPlan.HideSwitchUser);
+    }
+
+    [Fact]
+    public void Switch_user_comes_back_as_it_was()
+    {
+        var applied = AgentPlan.Machine("Ученик", "PC-05");
+        var hide = applied.Single(v => v.Name == "HideFastUserSwitching");
+        var back = AgentPlan.Rollback(applied, new Dictionary<string, SavedValue> { [hide.Id] = new(hide.Id, null) });
+        Assert.Null(back.Single().Data);
+    }
+
+    [Fact]
     public void Changes_only_the_student_account_for_the_shell_and_the_policies()
     {
         var user = AgentPlan.StudentUser(@"C:\Program Files\Sinf\Sinf.exe");
@@ -114,6 +147,60 @@ public class AgentTests
         Assert.Equal(WatchdogStep.Paused, memory.Decide(Now, "Ученик", "Ученик", false, updatingSince: Now.AddMinutes(-5)));
         // An installer stuck for an hour does not leave the child without a shell.
         Assert.Equal(WatchdogStep.StartShell, memory.Decide(Now, "Ученик", "Ученик", false, updatingSince: Now.AddHours(-1)));
+    }
+
+    [Theory]
+    [InlineData("Taskmgr")]
+    [InlineData("taskmgr.exe")]
+    [InlineData("explorer")]
+    [InlineData("cmd")]
+    [InlineData("powershell")]
+    [InlineData("regedit")]
+    [InlineData("SystemSettings")]
+    [InlineData("Narrator")]
+    [InlineData("osk")]
+    [InlineData("SnippingTool")]
+    [InlineData("CalculatorApp")]
+    [InlineData("msedge")]
+    [InlineData("chrome")]
+    public void The_watcher_closes_what_leads_out_of_the_lesson(string name)
+    {
+        Assert.True(AgentPlan.ShouldClose(name));
+    }
+
+    [Theory]
+    [InlineData("Sinf")]
+    [InlineData("msedgewebview2")]
+    [InlineData("mspaint")]
+    [InlineData("notepad")]
+    [InlineData("WINWORD")]
+    [InlineData("EXCEL")]
+    [InlineData("Scratch 3")]
+    [InlineData("svchost")]
+    [InlineData("sihost")]
+    [InlineData("ctfmon")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void The_watcher_leaves_the_lesson_its_programs_and_windows_own_helpers(string? name)
+    {
+        Assert.False(AgentPlan.ShouldClose(name));
+    }
+
+    [Fact]
+    public void The_watcher_guards_only_the_student_and_never_during_maintenance_or_an_update()
+    {
+        var memory = new AgentMemory();
+        Assert.True(memory.Guards(Now, "Ученик", "Ученик", null));
+        Assert.True(memory.Guards(Now, "ученик", "Ученик", null));
+        // The administrator's own account is not watched.
+        Assert.False(memory.Guards(Now, "Admin", "Ученик", null));
+        Assert.False(memory.Guards(Now, null, "Ученик", null));
+        // The exit password: Explorer for the administrator, nothing closed.
+        memory.BeginMaintenance(Now);
+        Assert.False(memory.Guards(Now.AddMinutes(10), "Ученик", "Ученик", null));
+        Assert.True(memory.Guards(Now.AddMinutes(31), "Ученик", "Ученик", null));
+        memory.EndMaintenance();
+        Assert.False(memory.Guards(Now, "Ученик", "Ученик", updatingSince: Now.AddMinutes(-5)));
     }
 
     [Fact]

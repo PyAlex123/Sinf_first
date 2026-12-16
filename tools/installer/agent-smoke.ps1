@@ -29,6 +29,8 @@ function Expect([bool]$Ok, [string]$What) {
 }
 
 function Winlogon([string]$Name) { return (Get-ItemProperty -Path $winlogon -ErrorAction SilentlyContinue).$Name }
+$policies = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System'
+function SwitchUser { return (Get-ItemProperty -Path $policies -ErrorAction SilentlyContinue).HideFastUserSwitching }
 
 function Pipe([string]$Line) {
     $pipe = New-Object System.IO.Pipes.NamedPipeClientStream('.', 'Sinf.Agent', [System.IO.Pipes.PipeDirection]::InOut)
@@ -43,7 +45,7 @@ function Pipe([string]$Line) {
 }
 
 Write-Host '1. Как было до агента'
-$before = @{ AutoAdminLogon = (Winlogon 'AutoAdminLogon'); DefaultUserName = (Winlogon 'DefaultUserName') }
+$before = @{ AutoAdminLogon = (Winlogon 'AutoAdminLogon'); DefaultUserName = (Winlogon 'DefaultUserName'); HideFastUserSwitching = (SwitchUser) }
 Write-Host "  автовход до: $($before | ConvertTo-Json -Compress)"
 Expect (-not (Get-LocalUser -Name $student -ErrorAction SilentlyContinue)) 'учётки «Ученик» нет'
 Expect (-not (Get-Service SinfAgent -ErrorAction SilentlyContinue)) 'службы SinfAgent нет'
@@ -65,6 +67,7 @@ Expect ($null -eq (Winlogon 'DefaultPassword')) 'пароля открытым �
 Expect ($status -match 'secret: True') 'пароль — в секрете LSA'
 Expect ($status -match [regex]::Escape("shell: $app\Sinf.exe")) 'оболочка «Ученика» — Sinf.exe'
 Expect ($status -match 'taskManager: off') 'диспетчер задач для «Ученика» выключен'
+Expect ($status -match 'switchUser: hidden') '«Сменить пользователя» убрано с экрана Ctrl+Alt+Del'
 
 $hello = Pipe '{"type":"hello"}'
 Expect ($hello.ok -and -not $hello.lock) 'канал агента отвечает'
@@ -85,6 +88,7 @@ Expect (-not (Test-Path (Join-Path $app 'Sinf.exe'))) 'программа уда
 Expect (-not (Get-Service SinfAgent -ErrorAction SilentlyContinue)) 'службы SinfAgent нет'
 Expect ((Winlogon 'AutoAdminLogon') -eq $before.AutoAdminLogon) "автовход как был: $(Winlogon 'AutoAdminLogon')"
 Expect ((Winlogon 'DefaultUserName') -eq $before.DefaultUserName) "пользователь автовхода как был: $(Winlogon 'DefaultUserName')"
+Expect ((SwitchUser) -eq $before.HideFastUserSwitching) "«Сменить пользователя» как было: $(SwitchUser)"
 Expect (-not (Get-LocalUser -Name $student -ErrorAction SilentlyContinue)) 'учётка «Ученик» удалена'
 Write-Host 'Агент в порядке.'
 exit 0

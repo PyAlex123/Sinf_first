@@ -31,6 +31,15 @@ public static class KeyRules
     public const int F4 = 0x73;
     public const int F11 = 0x7A;
     public const int F12 = 0x7B;
+    public const int PrintScreen = 0x2C;
+
+    // Keys of multimedia keyboards that start programs (test 2026-12-16): the browser's back, forward,
+    // refresh, stop, search, favourites and home; mail, media player, "My computer", calculator.
+    // Volume and play/pause stay: they open nothing.
+    public const int BrowserFirst = 0xA6;
+    public const int BrowserLast = 0xAC;
+    public const int LaunchFirst = 0xB4;
+    public const int LaunchLast = 0xB7;
 
     /// <summary>The way out for the administrator (author's choice): Ctrl+Alt+Shift+F12.</summary>
     public static bool IsExitCombination(int key, bool ctrl, bool alt, bool shift) =>
@@ -68,6 +77,17 @@ public static class KeyRules
 
         // The context-menu key and full-screen toggling do nothing useful in a lesson.
         if (key is Apps or F11)
+        {
+            return KeyDecision.Swallow;
+        }
+
+        // Print Screen opens the Snipping Tool on Windows 11, and it saves anywhere.
+        if (key == PrintScreen)
+        {
+            return KeyDecision.Swallow;
+        }
+
+        if (key is >= BrowserFirst and <= BrowserLast or >= LaunchFirst and <= LaunchLast)
         {
             return KeyDecision.Swallow;
         }
