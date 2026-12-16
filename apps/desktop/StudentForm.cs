@@ -634,6 +634,13 @@ internal sealed class StudentForm : Form
 
         if (input is not null)
         {
+            if (input.LockAll != on)
+            {
+                // A frozen mouse and keyboard is either "Attention!" or a fault (test 2026-12-16): the
+                // log tells them apart.
+                kioskLog.Write(on ? "attention: keys and mouse locked" : "attention: unlocked");
+            }
+
             input.LockAll = on;
             input.LockMouse = on;
         }
