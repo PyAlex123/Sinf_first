@@ -64,13 +64,32 @@ internal sealed class AgentService : ServiceBase
                 return;
             }
 
-            var running = Process.GetProcessesByName("Sinf").Any(p => p.SessionId == session);
-            DateTimeOffset? updating = File.Exists(UpdatingMarker) ? File.GetLastWriteTimeUtc(UpdatingMarker) : null;
-            var step = memory.Decide(now, Native.SessionUser(session), user, running, updating);
-            if (step == WatchdogStep.StartShell && now - lastStart > StartGap)
+            // One look at the processes a second serves both the watchdog and the process watcher.
+            var processes = Process.GetProcesses();
+            try
             {
-                lastStart = now;
-                UserSession.Start(Setup.SinfExe, session);
+                var here = processes.Where(p => SessionOf(p) == session).ToList();
+                var running = here.Any(p => string.Equals(p.ProcessName, "Sinf", StringComparison.OrdinalIgnoreCase));
+                DateTimeOffset? updating = File.Exists(UpdatingMarker) ? File.GetLastWriteTimeUtc(UpdatingMarker) : null;
+                var sessionUser = Native.SessionUser(session);
+                var step = memory.Decide(now, sessionUser, user, running, updating);
+                if (step == WatchdogStep.StartShell && now - lastStart > StartGap)
+                {
+                    lastStart = now;
+                    UserSession.Start(Setup.SinfExe, session);
+                }
+
+                if (memory.Guards(now, sessionUser, user, updating))
+                {
+                    CloseForbidden(here);
+                }
+            }
+            finally
+            {
+                foreach (var process in processes)
+                {
+                    process.Dispose();
+                }
             }
         }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
@@ -80,6 +99,42 @@ internal sealed class AgentService : ServiceBase
         finally
         {
             Monitor.Exit(gate);
+        }
+    }
+
+    private static int SessionOf(Process process)
+    {
+        try
+        {
+            return process.SessionId;
+        }
+        catch (InvalidOperationException)
+        {
+            // Gone between the list and the question.
+            return -1;
+        }
+    }
+
+    /// <summary>
+    /// The process watcher (CLAUDE.md §8, 6.4; test 2026-12-16): what leads out of the lesson is closed
+    /// within a second — Task Manager, a browser from Paint's "Help", the accessibility tools of the
+    /// Ctrl+Alt+Del screen. The list is <see cref="AgentPlan.ShouldClose"/>.
+    /// </summary>
+    private static void CloseForbidden(IEnumerable<Process> processes)
+    {
+        foreach (var process in processes)
+        {
+            try
+            {
+                if (AgentPlan.ShouldClose(process.ProcessName))
+                {
+                    process.Kill();
+                }
+            }
+            catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+            {
+                // Gone already, or protected; the next second tries again.
+            }
         }
     }
 

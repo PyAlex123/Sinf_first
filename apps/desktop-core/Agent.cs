@@ -80,6 +80,44 @@ public static class AgentPlan
     ];
 
     /// <summary>
+    /// The process watcher (CLAUDE.md §8, 6.4; test 2026-12-16): programs that lead out of the lesson
+    /// and are closed in the student's session — Task Manager, Explorer, consoles, the registry and
+    /// system tools, Settings, the tools of the Ctrl+Alt+Del screen's accessibility button, the
+    /// Snipping Tool, the calculator and browsers (Paint's "Help" opens one). A deny list, not an allow
+    /// list: Windows runs many helpers of its own in every session, and killing those breaks the PC.
+    /// </summary>
+    private static readonly HashSet<string> Forbidden = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Taskmgr", "explorer", "cmd", "powershell", "pwsh", "powershell_ise", "WindowsTerminal", "wt",
+        "regedit", "regedt32", "mmc", "control", "SystemSettings", "msconfig", "msinfo32", "resmon",
+        "perfmon", "mshta", "wscript", "cscript", "Narrator", "Magnify", "osk", "SnippingTool",
+        "ScreenSketch", "CalculatorApp", "Calculator", "calc", "wordpad", "write", "msedge", "chrome",
+        "firefox", "opera", "browser", "iexplore",
+    };
+
+    /// <summary>
+    /// Close this process in the student's session? Never a program of the lesson (Word, Paint,
+    /// Notepad… — they are opened by the lesson itself), WebView2 or Sinf.
+    /// </summary>
+    public static bool ShouldClose(string? processName)
+    {
+        if (string.IsNullOrWhiteSpace(processName))
+        {
+            return false;
+        }
+
+        var name = processName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? processName[..^4] : processName;
+        if (AppCatalog.IsPracticeProcess(name)
+            || name.Equals("msedgewebview2", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("Sinf", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return Forbidden.Contains(name);
+    }
+
+    /// <summary>
     /// What to write back on <c>disable</c>: every value the agent set gets its old data again, or is
     /// removed when there was none. Values never saved (a hive that could not be read) are left.
     /// </summary>
@@ -242,13 +280,23 @@ public sealed class AgentMemory
             return WatchdogStep.Wait;
         }
 
-        if (InMaintenance(now) || (updatingSince is { } since && now - since < UpdateLimit))
+        if (Paused(now, updatingSince))
         {
             return WatchdogStep.Paused;
         }
 
         return WatchdogStep.StartShell;
     }
+
+    /// <summary>
+    /// Does the process watcher close forbidden programs now? Only for the student account at the
+    /// console, and not during the administrator's maintenance (they need Explorer) or an update.
+    /// </summary>
+    public bool Guards(DateTimeOffset now, string? sessionUser, string studentUser, DateTimeOffset? updatingSince) =>
+        string.Equals(sessionUser, studentUser, StringComparison.OrdinalIgnoreCase) && !Paused(now, updatingSince);
+
+    private bool Paused(DateTimeOffset now, DateTimeOffset? updatingSince) =>
+        InMaintenance(now) || (updatingSince is { } since && now - since < UpdateLimit);
 }
 
 /// <summary>A message from Sinf to the agent over the pipe, one JSON object per line.</summary>

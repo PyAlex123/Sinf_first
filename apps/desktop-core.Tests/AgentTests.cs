@@ -137,6 +137,60 @@ public class AgentTests
         Assert.Equal(WatchdogStep.StartShell, memory.Decide(Now, "Ученик", "Ученик", false, updatingSince: Now.AddHours(-1)));
     }
 
+    [Theory]
+    [InlineData("Taskmgr")]
+    [InlineData("taskmgr.exe")]
+    [InlineData("explorer")]
+    [InlineData("cmd")]
+    [InlineData("powershell")]
+    [InlineData("regedit")]
+    [InlineData("SystemSettings")]
+    [InlineData("Narrator")]
+    [InlineData("osk")]
+    [InlineData("SnippingTool")]
+    [InlineData("CalculatorApp")]
+    [InlineData("msedge")]
+    [InlineData("chrome")]
+    public void The_watcher_closes_what_leads_out_of_the_lesson(string name)
+    {
+        Assert.True(AgentPlan.ShouldClose(name));
+    }
+
+    [Theory]
+    [InlineData("Sinf")]
+    [InlineData("msedgewebview2")]
+    [InlineData("mspaint")]
+    [InlineData("notepad")]
+    [InlineData("WINWORD")]
+    [InlineData("EXCEL")]
+    [InlineData("Scratch 3")]
+    [InlineData("svchost")]
+    [InlineData("sihost")]
+    [InlineData("ctfmon")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void The_watcher_leaves_the_lesson_its_programs_and_windows_own_helpers(string? name)
+    {
+        Assert.False(AgentPlan.ShouldClose(name));
+    }
+
+    [Fact]
+    public void The_watcher_guards_only_the_student_and_never_during_maintenance_or_an_update()
+    {
+        var memory = new AgentMemory();
+        Assert.True(memory.Guards(Now, "Ученик", "Ученик", null));
+        Assert.True(memory.Guards(Now, "ученик", "Ученик", null));
+        // The administrator's own account is not watched.
+        Assert.False(memory.Guards(Now, "Admin", "Ученик", null));
+        Assert.False(memory.Guards(Now, null, "Ученик", null));
+        // The exit password: Explorer for the administrator, nothing closed.
+        memory.BeginMaintenance(Now);
+        Assert.False(memory.Guards(Now.AddMinutes(10), "Ученик", "Ученик", null));
+        Assert.True(memory.Guards(Now.AddMinutes(31), "Ученик", "Ученик", null));
+        memory.EndMaintenance();
+        Assert.False(memory.Guards(Now, "Ученик", "Ученик", updatingSince: Now.AddMinutes(-5)));
+    }
+
     [Fact]
     public void Keeps_the_teachers_lock_for_a_restarted_shell()
     {
