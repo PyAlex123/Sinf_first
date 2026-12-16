@@ -99,10 +99,13 @@ internal sealed class InputGuard : IDisposable
         threadId = GetCurrentThreadId();
         // The thread's message queue exists from the first peek: messages posted to it are kept.
         PeekMessage(out _, IntPtr.Zero, 0, 0, 0);
+        // A failure is logged by SetKeyboard itself.
         SetKeyboard();
-        log(keyboardHook == IntPtr.Zero
-            ? $"input guard: keyboard hook NOT set (error {Marshal.GetLastWin32Error()})"
-            : "input guard: keyboard hook set");
+        if (keyboardHook != IntPtr.Zero)
+        {
+            log("input guard: keyboard hook set");
+        }
+
         var timer = SetTimer(IntPtr.Zero, IntPtr.Zero, (uint)Rearm.TotalMilliseconds, IntPtr.Zero);
         started.Set();
 
