@@ -133,26 +133,9 @@ internal sealed class StudentForm : Form
                     return;
                 }
 
-                // Task Manager from Ctrl+Alt+Del (finding 3): the kiosk steps behind it and keeps
-                // looking until it is gone. With the agent a policy does not let it open at all.
-                if (AppLauncher.TaskManagerInFront())
-                {
-                    if (TopMost)
-                    {
-                        TopMost = false;
-                        behindTaskManager = true;
-                    }
-
-                    focusBack.Start();
-                    return;
-                }
-
-                if (behindTaskManager)
-                {
-                    behindTaskManager = false;
-                    TopMost = true;
-                }
-
+                // Task Manager no longer gets the screen (finding 3 undone, test 2026-12-16): the
+                // lesson takes the focus back from it like from anything else; with the agent it is
+                // forbidden by a policy and closed by the agent.
                 // Paint of the practice may keep the focus (H6); nothing else may.
                 if (!(appMode && AppLauncher.OwnsForegroundWindow()))
                 {

@@ -108,13 +108,6 @@ internal static class AppLauncher
     public static bool OwnsForegroundWindow() =>
         ForegroundProcessName() is { } name && AppCatalog.IsPracticeProcess(name);
 
-    /// <summary>
-    /// Windows' own Task Manager is in front (finding 3). Without the agent nothing forbids it, and the
-    /// kiosk must not take the focus from it; with the agent a policy does not let it open at all.
-    /// </summary>
-    public static bool TaskManagerInFront() =>
-        string.Equals(ForegroundProcessName(), "Taskmgr", StringComparison.OrdinalIgnoreCase);
-
     private static string? ForegroundProcessName()
     {
         var window = GetForegroundWindow();
