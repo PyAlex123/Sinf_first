@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   CalendarResponseSchema,
+  FeedbackListSchema,
+  JoinResponseSchema,
+  LessonFeedbackSummarySchema,
+  SessionFeedbackSchema,
   LessonNotesSchema,
   NOTE_MAX,
   PREP_STEPS,
@@ -11,6 +15,8 @@ import {
   lessonDate,
   type PrepState,
 } from '@sinf/shared';
+import { schema } from '../src/db/index.js';
+import { ensureSuperadmin } from '../src/db/seed.js';
 import { loginTeacher, registerTeacher, testApp, type TestApp } from './helpers.js';
 
 /** Stage 9: what a teacher keeps for themself about a lesson. */
@@ -153,5 +159,141 @@ describe("a teacher's notes to the screens (L3)", () => {
     expect((await write(demo, 0, 'x', 'no-such-lesson')).statusCode).toBe(404);
     expect((await write(demo, 0, 'я'.repeat(NOTE_MAX + 1))).statusCode).toBe(400);
     expect((await write(demo, 0, 'я'.repeat(NOTE_MAX))).statusCode).toBe(200);
+  });
+});
+
+describe('what was thought of a lesson (L5)', () => {
+  /** A lesson of 1А with two children in it; returns the lesson and their tokens. */
+  async function held(lessonId = 'g10') {
+    const res = await call('POST', '/api/sessions', demo, { classId: 'class-1a', lessonId });
+    const sessionId = SessionResponseSchema.parse(res.json()).session.id;
+    const tokens: string[] = [];
+    for (const studentId of ['student-01', 'student-02']) {
+      const row = t.database.db
+        .select()
+        .from(schema.students)
+        .all()
+        .find((s) => s.id === studentId);
+      const join = await call('POST', '/api/join', undefined, {
+        sessionId,
+        studentId,
+        code: row?.codePublic.split('+'),
+      });
+      tokens.push(JoinResponseSchema.parse(join.json()).token);
+    }
+    return { sessionId, tokens };
+  }
+  const end = (sessionId: string) => call('POST', `/api/sessions/${sessionId}/end`, demo);
+  const feedback = async (sessionId: string, cookie = demo) =>
+    SessionFeedbackSchema.parse(
+      (await call('GET', `/api/sessions/${sessionId}/feedback`, cookie)).json(),
+    );
+  const word = { rating: 4, tags: ['time', 'tech'], comment: '  Не успели итог  ' };
+
+  it("takes the children's answers once the lesson is over, by their lesson token", async () => {
+    const { sessionId, tokens } = await held();
+    const mood = (token: string, value: string) =>
+      call('POST', `/api/sessions/${sessionId}/mood`, undefined, { token, mood: value });
+    // Asked at the end: not while the lesson runs.
+    expect((await mood(tokens[0] ?? '', 'liked')).statusCode).toBe(409);
+    await end(sessionId);
+    expect((await mood(tokens[0] ?? '', 'liked')).statusCode).toBe(200);
+    expect((await mood(tokens[1] ?? '', 'ok')).statusCode).toBe(200);
+    // Another button changes the answer; it stays one answer.
+    expect((await mood(tokens[1] ?? '', 'hard')).statusCode).toBe(200);
+    expect((await mood('not-a-token-at-all', 'liked')).statusCode).toBe(401);
+    expect((await mood(tokens[0] ?? '', 'boring')).statusCode).toBe(400);
+
+    const got = await feedback(sessionId);
+    expect(got.moods).toEqual({ liked: 1, ok: 0, hard: 1, silent: 0, hardBy: ['Каримова Мадина'] });
+    expect(got.feedback).toBeNull();
+
+    // The token of another lesson does not open this one.
+    const other = await held('g11');
+    await end(other.sessionId);
+    expect(
+      (
+        await call('POST', `/api/sessions/${sessionId}/mood`, undefined, {
+          token: other.tokens[0],
+          mood: 'liked',
+        })
+      ).statusCode,
+    ).toBe(401);
+  });
+
+  it("takes the teacher's word after the lesson, from the teacher who held it", async () => {
+    const { sessionId } = await held();
+    const put = (cookie: string | undefined, body: object) =>
+      call('PUT', `/api/sessions/${sessionId}/feedback`, cookie, body);
+    expect((await put(demo, word)).statusCode).toBe(409);
+    await end(sessionId);
+    expect((await put(undefined, word)).statusCode).toBe(401);
+    // A teacher who cannot see the class does not learn the lesson exists.
+    const stranger = await registerTeacher(t.app, 'word@example.com');
+    expect((await put(stranger, word)).statusCode).toBe(404);
+    expect((await call('GET', `/api/sessions/${sessionId}/feedback`, stranger)).statusCode).toBe(
+      404,
+    );
+    expect((await put(demo, { ...word, rating: 6 })).statusCode).toBe(400);
+    expect((await put(demo, { ...word, tags: ['weather'] })).statusCode).toBe(400);
+
+    expect((await put(demo, word)).statusCode).toBe(200);
+    expect(await feedback(sessionId)).toMatchObject({
+      feedback: { rating: 4, tags: ['time', 'tech'], comment: 'Не успели итог' },
+      canWrite: true,
+      moods: { liked: 0, ok: 0, hard: 0, silent: 2 },
+    });
+    // Said again: the second word replaces the first.
+    await put(demo, { rating: 5, tags: [], comment: '' });
+    expect((await feedback(sessionId)).feedback).toEqual({ rating: 5, tags: [], comment: '' });
+  });
+
+  it('gathers everything said about a lesson for the platform, not for other teachers', async () => {
+    const first = await held();
+    await end(first.sessionId);
+    await call('PUT', `/api/sessions/${first.sessionId}/feedback`, demo, word);
+    await call('POST', `/api/sessions/${first.sessionId}/mood`, undefined, {
+      token: first.tokens[0],
+      mood: 'hard',
+    });
+    const second = await held();
+    await end(second.sessionId);
+    await call('PUT', `/api/sessions/${second.sessionId}/feedback`, demo, {
+      rating: 5,
+      tags: [],
+      comment: '',
+    });
+
+    // A teacher is not the author of a platform lesson: nothing for them.
+    expect((await call('GET', '/api/lessons/g10/feedback', demo)).statusCode).toBe(404);
+    expect((await call('GET', '/api/admin/feedback', demo)).statusCode).toBe(404);
+    expect((await call('GET', '/api/lessons/g10/feedback')).statusCode).toBe(401);
+
+    ensureSuperadmin(t.database.db, { email: 'root@sinf.local', password: 'superparol123' });
+    const login = await call('POST', '/api/auth/teacher', undefined, {
+      email: 'root@sinf.local',
+      password: 'superparol123',
+    });
+    const jar = login.cookies.find((c) => c.name === 'sinf_teacher');
+    const root = `${jar?.name}=${jar?.value}`;
+    const summary = LessonFeedbackSummarySchema.parse(
+      (await call('GET', '/api/lessons/g10/feedback', root)).json(),
+    );
+    expect(summary).toMatchObject({
+      lessonId: 'g10',
+      count: 2,
+      rating: 4.5,
+      tags: { time: 1, hard: 0, easy: 0, tech: 1, material: 0 },
+      moods: { liked: 0, ok: 0, hard: 1 },
+    });
+    // A mark alone, without ticks or words, is counted but is not a comment.
+    expect(summary.comments).toEqual([
+      expect.objectContaining({ rating: 4, comment: 'Не успели итог', tags: ['time', 'tech'] }),
+    ]);
+    const list = FeedbackListSchema.parse((await call('GET', '/api/admin/feedback', root)).json());
+    expect(list.lessons).toEqual([
+      expect.objectContaining({ lessonId: 'g10', count: 2, rating: 4.5 }),
+    ]);
+    expect((await call('GET', '/api/lessons/no-such/feedback', root)).statusCode).toBe(404);
   });
 });

@@ -88,10 +88,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
   await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
+  // The last screen asks «Как тебе урок?» (stage 9, L5): an answer sends the computer back to
+  // waiting at once; a computer nobody answers at goes back by itself a little later.
+  await pc5.waitForSelector('[data-mood-ask]');
+  await pc5.locator('[data-mood="liked"]').click();
   await pc5.waitForSelector('.waiting', { timeout: 10000 });
   check(
-    'после «Завершить урок» ПК снова ждут',
-    (await pc6.waitForSelector('.waiting', { timeout: 10000 })) !== null,
+    'после «Завершить урок» ПК спрашивает «Как тебе урок?» и снова ждёт; без ответа — тоже',
+    (await pc6.waitForSelector('.waiting', { timeout: 35000 })) !== null,
   );
 
   // ---------- lesson 2: everyone is named straight away

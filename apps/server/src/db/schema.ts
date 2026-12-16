@@ -843,3 +843,45 @@ export const screenNotes = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.teacherId, t.lessonId, t.screen] })],
 );
+
+/**
+ * The teacher's word about a lesson they held (stage 9, L5): a mark, ticks, a few lines. One per
+ * lesson held; `lesson_id` is repeated here so everything said about a lesson is one lookup.
+ */
+export const lessonFeedback = sqliteTable(
+  'lesson_feedback',
+  {
+    sessionId: text('session_id')
+      .primaryKey()
+      .references(() => sessions.id),
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    rating: integer('rating').notNull(),
+    tags: text('tags', { mode: 'json' }).$type<string[]>().notNull(),
+    comment: text('comment').notNull().default(''),
+    createdAt: timestamp('created_at').notNull(),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [index('lesson_feedback_lesson_idx').on(t.lessonId)],
+);
+
+/**
+ * A child's answer to "Как тебе урок?" when it ended (stage 9, L5): one of three buttons. Study
+ * data like the stars: it goes with the lesson and is deleted with it.
+ */
+export const lessonMoods = sqliteTable(
+  'lesson_moods',
+  {
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => sessions.id),
+    studentId: text('student_id')
+      .notNull()
+      .references(() => students.id),
+    mood: text('mood', { enum: ['liked', 'ok', 'hard'] }).notNull(),
+    at: timestamp('at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
+);

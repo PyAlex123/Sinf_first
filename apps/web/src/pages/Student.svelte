@@ -31,6 +31,7 @@
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
   import LessonBar from './student/LessonBar.svelte';
+  import MoodAsk from './student/MoodAsk.svelte';
   import TaskProgress from './student/TaskProgress.svelte';
 
   let { params }: PageProps = $props();
@@ -182,9 +183,18 @@
    * back to waiting for the next one. In a browser the child sees "the lesson is over" and stays.
    */
   const BACK_TO_WAITING_MS = 5000;
+  /**
+   * "Как тебе урок?" (stage 9, L5) is asked on the last screen: the classroom computer waits a
+   * little longer for the child's answer, and goes on as soon as it is given.
+   */
+  const MOOD_WAIT_MS = 25_000;
+  let moodGiven = $state(false);
+  /** The child's lesson token, read once the lesson is over; a lesson put aside asks nothing. */
+  const moodToken = $derived(ended && me ? readParticipantToken(sessionId) : null);
   $effect(() => {
     if (!ended || platform.role !== 'student') return;
-    const timer = setTimeout(() => router.navigate('/join', { replace: true }), BACK_TO_WAITING_MS);
+    const wait = !postponed && moodToken && !moodGiven ? MOOD_WAIT_MS : BACK_TO_WAITING_MS;
+    const timer = setTimeout(() => router.navigate('/join', { replace: true }), wait);
     return () => clearTimeout(timer);
   });
   const kicked = $derived(store?.kicked === true);
@@ -438,6 +448,10 @@
         {#if postponed}<p class="muted">{t('student.postponed.text')}</p>{/if}
         {#if me && me.stars > 0}
           <p class="muted">{t('student.endedStars', { count: me.stars })}</p>
+        {/if}
+        {#if !postponed && moodToken}
+          <!-- "Как тебе урок?" (stage 9, L5): one press, while the lesson's token still lives. -->
+          <MoodAsk {sessionId} token={moodToken} onAnswer={() => (moodGiven = true)} />
         {/if}
         <Button href="/join" size="xl">{t('common.home')}</Button>
       </section>

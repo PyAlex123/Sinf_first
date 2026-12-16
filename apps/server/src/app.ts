@@ -212,7 +212,7 @@ export async function buildApp(
   });
   await app.register(syncRoutes, { prefix: '/api', worker });
   await app.register(sessionRoutes, { prefix: '/api', store });
-  await app.register(teachingRoutes, { prefix: '/api' });
+  await app.register(teachingRoutes, { prefix: '/api', store });
   await app.register(resultRoutes, { prefix: '/api' });
   await app.register(screenshotRoutes, { prefix: '/api', store });
   await app.register(joinRoutes, { prefix: '/api', store });

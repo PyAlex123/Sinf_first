@@ -29,6 +29,8 @@ import {
   AdminUpdatesResponseSchema,
   SiteInfoSchema,
   PilotRequestListResponseSchema,
+  type LessonFeedback,
+  type LessonMood,
   type PilotRequestInput,
   type PrepStep,
   StoredUpdateSchema,
@@ -48,7 +50,11 @@ import {
   ProgramListResponseSchema,
   LibraryResponseSchema,
   LibraryReportsResponseSchema,
+  FeedbackBriefSchema,
+  FeedbackListSchema,
+  LessonFeedbackSummarySchema,
   LessonNotesSchema,
+  SessionFeedbackSchema,
   PracticeResponseSchema,
   PrepListResponseSchema,
   PrepStateSchema,
@@ -322,6 +328,28 @@ export const api = {
       LessonNotesSchema,
       { text },
     ),
+  /** What was thought of a lesson held (stage 9, L5). */
+  sessionFeedback: (id: string) =>
+    request('GET', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema),
+  setSessionFeedback: (id: string, body: LessonFeedback) =>
+    request('PUT', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema, body),
+  /** A child's answer to "Как тебе урок?", by their lesson token. */
+  setMood: (id: string, token: string, mood: LessonMood) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/mood`, OkSchema, { token, mood }),
+  lessonFeedback: (lessonId: string) =>
+    request(
+      'GET',
+      `/api/lessons/${encodeURIComponent(lessonId)}/feedback`,
+      LessonFeedbackSummarySchema,
+    ),
+  /** For the link on a lesson's page; "not yours" is an answer, not an error. */
+  lessonFeedbackBrief: (lessonId: string) =>
+    request(
+      'GET',
+      `/api/lessons/${encodeURIComponent(lessonId)}/feedback-brief`,
+      FeedbackBriefSchema,
+    ),
+  adminFeedback: () => request('GET', '/api/admin/feedback', FeedbackListSchema),
   /** "Продолжить позже" (stage 9, L1), and going on with a postponed lesson. */
   postponeSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/postpone`, SessionResponseSchema),
