@@ -1,8 +1,11 @@
 <script lang="ts">
   import {
+    boardTasks,
     comparePcNames,
     DEMO_CLASS_ID,
     LESSON_APPS,
+    practiceBoard,
+    stageScreenRange,
     type LessonApp,
     type LessonPrep,
     type SessionSummary,
@@ -30,6 +33,7 @@
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import ClassPanel from './session/ClassPanel.svelte';
   import { capitalize } from './session/names.js';
+  import PracticeBoard from './session/PracticeBoard.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
   import TopBar from './session/TopBar.svelte';
@@ -193,7 +197,7 @@
    * or plays the quiz; the screens, while each child works alone. A choice of the teacher holds
    * until the class changes what it does.
    */
-  type View = 'lesson' | 'screens';
+  type View = 'lesson' | 'screens' | 'tasks';
   let choice = $state<{ view: View; mode: string; quiz: boolean } | null>(null);
   const usual = $derived<View>(!quiz && session?.mode === 'free' ? 'screens' : 'lesson');
   const view = $derived<View>(
@@ -204,6 +208,21 @@
   function setView(value: View): void {
     if (session) choice = { view: value, mode: session.mode, quiz: !!quiz };
   }
+  /**
+   * The tasks of the stage the class is on, and where each child is among them (stage 9, L4): the
+   * third view, there only while the stage has tasks.
+   */
+  const board = $derived.by(() => {
+    if (!bundle || !session) return null;
+    const screens = bundle.lesson.screens;
+    const range = stageScreenRange(
+      screens.map((screen) => screen.stage),
+      stages[session.stage.index]?.key,
+    );
+    if (boardTasks(screens, range).length === 0) return null;
+    return practiceBoard(screens, range, participants);
+  });
+  const shown = $derived<View>(view === 'tasks' && !board ? usual : view);
 
   // The teacher's slide follows the shared screen index.
   $effect(() => {
@@ -451,7 +470,7 @@
             <button
               type="button"
               role="tab"
-              aria-selected={view === 'lesson'}
+              aria-selected={shown === 'lesson'}
               data-view="lesson"
               onclick={() => setView('lesson')}
             >
@@ -460,15 +479,27 @@
             <button
               type="button"
               role="tab"
-              aria-selected={view === 'screens'}
+              aria-selected={shown === 'screens'}
               data-view="screens"
               onclick={() => setView('screens')}
             >
               <Icon name="classes" size={16} />{t('session.view.screens')}
               <span class="count">{onlineCount}</span>
             </button>
+            {#if board}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={shown === 'tasks'}
+                data-view="tasks"
+                onclick={() => setView('tasks')}
+              >
+                <Icon name="check" size={16} />{t('session.view.tasks')}
+                <span class="count">{board.finished.length}/{board.total}</span>
+              </button>
+            {/if}
           </div>
-          {#if view === 'screens' && participants.length > 0}
+          {#if shown === 'screens' && participants.length > 0}
             <div class="selbar">
               <button
                 type="button"
@@ -499,7 +530,11 @@
           {/if}
         </div>
 
-        {#if view === 'screens'}
+        {#if shown === 'tasks' && board}
+          <div class="scroll" role="tabpanel" aria-label={t('session.view.tasks')}>
+            <PracticeBoard {board} {participants} onOpen={zoom} />
+          </div>
+        {:else if shown === 'screens'}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.screens')}>
             {#if quiz}
               <!-- The quiz goes on while the teacher watches the screens: its buttons stay at hand. -->

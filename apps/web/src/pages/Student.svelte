@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
-  import { stageScreenRange } from '@sinf/shared';
+  import { boardTasks, stageScreenRange } from '@sinf/shared';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import { appName } from '../lib/apps.js';
@@ -31,6 +31,7 @@
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
   import LessonBar from './student/LessonBar.svelte';
+  import TaskProgress from './student/TaskProgress.svelte';
 
   let { params }: PageProps = $props();
   const sessionId = $derived(params['id'] ?? '');
@@ -322,6 +323,33 @@
     return title ? capitalize(title) : null;
   });
   const taskShown = $derived(inPractice && !!task && !lock && !resting && !quiz && !fullscreenDemo);
+  /**
+   * The tasks of the stage and which of them this child did (stage 9, L4): steps they marked, typing
+   * tasks and trainer levels the lesson checked. Null on a stage without tasks.
+   */
+  const myTasks = $derived.by(() => {
+    if (!session || !bundle || !me) return null;
+    const screens = bundle.lesson.screens;
+    const tasks = boardTasks(
+      screens,
+      stageScreenRange(
+        screens.map((screen) => screen.stage),
+        bundle.lesson.stages[session.stage.index]?.key,
+      ),
+    );
+    if (tasks.length === 0) return null;
+    const piece = (task: (typeof tasks)[number]) => ({
+      screen: task.screen,
+      done:
+        task.kind === 'step'
+          ? me.steps.includes(task.screen)
+          : me.doneScreens.includes(task.screen),
+    });
+    return {
+      required: tasks.filter((task) => !task.extra).map(piece),
+      extra: tasks.filter((task) => task.extra).map(piece),
+    };
+  });
 
   /** The classroom app's window already covers the screen (stage 3): nothing to press there. */
   const inClassroomApp = platform.role === 'student';
@@ -545,6 +573,10 @@
         {/if}
       </div>
 
+      {#if myTasks && !lock && !resting && !quiz && !fullscreenDemo}
+        <!-- The child's own progress through the stage's tasks (stage 9, L4). -->
+        <TaskProgress required={myTasks.required} extra={myTasks.extra} here={index} />
+      {/if}
       <LessonBar
         name={myName}
         stage={stageName}
