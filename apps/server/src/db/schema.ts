@@ -825,3 +825,21 @@ export const lessonPrep = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.teacherId, t.lessonId] })],
 );
+
+/**
+ * A teacher's own note to a screen of a lesson (stage 9, L3), by the screen's number. Theirs alone:
+ * no query reads it for anybody else.
+ */
+export const screenNotes = sqliteTable(
+  'screen_notes',
+  {
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    screen: integer('screen').notNull(),
+    text: text('text').notNull(),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.teacherId, t.lessonId, t.screen] })],
+);

@@ -8,6 +8,7 @@
   import { startLesson } from '../../lib/start-lesson.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
+  import { LessonNotes } from '../../lib/stores/notes.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import FocusBar from '../../lib/ui/FocusBar.svelte';
@@ -15,6 +16,7 @@
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
+  import ScreenNote from '../../lib/ui/ScreenNote.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
 
   /**
@@ -59,6 +61,16 @@
       },
       () => undefined,
     );
+  });
+  /** The teacher's own notes to the screens (stage 9, L3): written here, read during the lesson. */
+  let notes = $state<LessonNotes | null>(null);
+  $effect(() => {
+    const id = lessonId;
+    if (!id || !lesson) return;
+    const mine = new LessonNotes(id);
+    notes = mine;
+    void mine.load();
+    return () => mine.flush();
   });
   /** Ticks of "Перед уроком", kept by this browser for this lesson. */
   let ready = $state<number[]>([]);
@@ -339,6 +351,10 @@
               bind:index={screen}
             />
           </div>
+          {#if notes}
+            <!-- Written now, at hand during the lesson (stage 9, L3). -->
+            <ScreenNote {notes} {screen} />
+          {/if}
         {:else if step === 'quiz'}
           {#if bundle?.quiz}
             <ol class="quiz">

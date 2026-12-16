@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import {
   PREP_STEPS,
   prepDone,
+  type LessonNotes,
   type PrepListResponse,
   type PrepState,
   type PrepStep,
@@ -10,7 +11,8 @@ import { schema, type Db } from '../db/index.js';
 
 /**
  * What a teacher keeps for themself about a lesson (stage 9): how far they read its preparation
- * (L2). Everything here belongs to one teacher and is never shown to another.
+ * (L2), their notes to its screens (L3). Everything here belongs to one teacher and is never
+ * shown to another.
  */
 
 const known = (steps: readonly string[]): PrepStep[] =>
@@ -76,4 +78,50 @@ export function prepList(db: Db, teacherId: string): PrepListResponse {
       return { lessonId: row.lessonId, opened: steps.length, done: prepDone(steps) };
     }),
   };
+}
+
+// ---------- notes to the screens (L3)
+
+export function lessonNotes(db: Db, teacherId: string, lessonId: string): LessonNotes {
+  const rows = db
+    .select({ screen: schema.screenNotes.screen, text: schema.screenNotes.text })
+    .from(schema.screenNotes)
+    .where(
+      and(eq(schema.screenNotes.teacherId, teacherId), eq(schema.screenNotes.lessonId, lessonId)),
+    )
+    .all();
+  return { lessonId, notes: Object.fromEntries(rows.map((r) => [String(r.screen), r.text])) };
+}
+
+/** Writes the note of one screen; a text of spaces alone takes it away. */
+export function setNote(
+  db: Db,
+  teacherId: string,
+  lessonId: string,
+  screen: number,
+  text: string,
+  now = new Date(),
+): LessonNotes {
+  const own = and(
+    eq(schema.screenNotes.teacherId, teacherId),
+    eq(schema.screenNotes.lessonId, lessonId),
+    eq(schema.screenNotes.screen, screen),
+  );
+  if (text.trim().length === 0) {
+    db.delete(schema.screenNotes).where(own).run();
+  } else {
+    const updatedAt = now.toISOString();
+    db.insert(schema.screenNotes)
+      .values({ teacherId, lessonId, screen, text, updatedAt })
+      .onConflictDoUpdate({
+        target: [
+          schema.screenNotes.teacherId,
+          schema.screenNotes.lessonId,
+          schema.screenNotes.screen,
+        ],
+        set: { text, updatedAt },
+      })
+      .run();
+  }
+  return lessonNotes(db, teacherId, lessonId);
 }

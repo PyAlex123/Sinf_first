@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   CalendarResponseSchema,
+  LessonNotesSchema,
+  NOTE_MAX,
   PREP_STEPS,
   PrepListResponseSchema,
   PrepStateSchema,
@@ -102,5 +104,54 @@ describe('the preparation a teacher has read (L2)', () => {
     ).lessons;
     expect(calendar.find((l) => l.sessionId === without)?.prepared).toBe(false);
     expect(calendar.find((l) => l.sessionId === withIt)?.prepared).toBe(true);
+  });
+});
+
+describe("a teacher's notes to the screens (L3)", () => {
+  const notes = async (cookie: string, lessonId = 'g10') =>
+    LessonNotesSchema.parse((await call('GET', `/api/lessons/${lessonId}/notes`, cookie)).json())
+      .notes;
+  const write = (
+    cookie: string | undefined,
+    screen: number | string,
+    text: string,
+    lesson = 'g10',
+  ) => call('PUT', `/api/lessons/${lesson}/notes/${screen}`, cookie, { text });
+
+  it('are kept by screen, changed in place and taken away by an empty text', async () => {
+    expect(await notes(demo)).toEqual({});
+    expect((await write(demo, 0, 'Спросить, кто дежурный')).statusCode).toBe(200);
+    await write(demo, 3, 'Показать на проекторе');
+    await write(demo, 0, 'Спросить, кто дежурный. Раздать карточки');
+    expect(await notes(demo)).toEqual({
+      '0': 'Спросить, кто дежурный. Раздать карточки',
+      '3': 'Показать на проекторе',
+    });
+    // Another lesson has its own.
+    expect(await notes(demo, 'g11')).toEqual({});
+    await write(demo, 3, '   ');
+    expect(await notes(demo)).toEqual({ '0': 'Спросить, кто дежурный. Раздать карточки' });
+  });
+
+  it("are the author's alone", async () => {
+    await write(demo, 0, 'Только для меня');
+    const other = await registerTeacher(t.app, 'notes@example.com');
+    expect(await notes(other)).toEqual({});
+    await write(other, 0, 'Чужая заметка');
+    expect(await notes(demo)).toEqual({ '0': 'Только для меня' });
+    expect((await call('GET', '/api/lessons/g10/notes')).statusCode).toBe(401);
+    expect((await write(undefined, 0, 'x')).statusCode).toBe(401);
+    // Nothing a child or the projector reads carries them.
+    const lesson = (await call('GET', '/api/lessons/g10')).body;
+    expect(lesson).not.toContain('Только для меня');
+  });
+
+  it('refuse a screen the lesson does not have, a missing lesson and a text too long', async () => {
+    expect((await write(demo, 9999, 'x')).statusCode).toBe(404);
+    expect((await write(demo, -1, 'x')).statusCode).toBe(400);
+    expect((await write(demo, 'two', 'x')).statusCode).toBe(400);
+    expect((await write(demo, 0, 'x', 'no-such-lesson')).statusCode).toBe(404);
+    expect((await write(demo, 0, 'я'.repeat(NOTE_MAX + 1))).statusCode).toBe(400);
+    expect((await write(demo, 0, 'я'.repeat(NOTE_MAX))).statusCode).toBe(200);
   });
 });

@@ -23,7 +23,9 @@
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import { resumeError } from '../../lib/start-lesson.js';
+  import { LessonNotes } from '../../lib/stores/notes.svelte.js';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
+  import ScreenNote from '../../lib/ui/ScreenNote.svelte';
   import type { MenuItem } from '../../lib/ui/types.js';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import ClassPanel from './session/ClassPanel.svelte';
@@ -52,6 +54,8 @@
   let index = $state(0);
   let zoomed = $state<string | null>(null);
   let scenarioOpen = $state(false);
+  /** The teacher's own notes to this lesson's screens (stage 9, L3). */
+  let notes = $state<LessonNotes | null>(null);
 
   const session = $derived(store?.state ?? null);
   const participants = $derived(store?.participants ?? []);
@@ -330,6 +334,9 @@
         bundle = await loadLessonBundle(res.session.lessonId);
         if (res.session.status === 'ended') return;
         s.connect();
+        // The teacher's own notes to the screens (stage 9, L3).
+        notes = new LessonNotes(res.session.lessonId);
+        void notes.load();
         if (bundle.lesson.teacherPrep) {
           void api
             .lessonPrep(bundle.lesson.teacherPrep)
@@ -364,6 +371,8 @@
     return () => {
       document.removeEventListener('keydown', onKey);
       stopHost();
+      // A note typed a moment ago is saved before the page goes.
+      notes?.flush();
       // The projector shows this lesson; it goes with the page.
       if (projectorOpen) hostSend({ type: 'projector', on: false, sessionId: id });
       s.disconnect();
@@ -607,6 +616,10 @@
               {/if}
             {/if}
 
+            {#if notes && !(quiz && question)}
+              <!-- The teacher's own note to this screen (stage 9, L3); never sent to the class. -->
+              <ScreenNote {notes} screen={session.screenIndex} />
+            {/if}
             {#if scenario}
               <!-- The stage's part of the teacher's scenario (R4): the author's lines, at hand. -->
               <section class="card scenario">

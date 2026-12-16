@@ -39,3 +39,22 @@ export type PrepListResponse = z.infer<typeof PrepListResponseSchema>;
 export function prepDone(steps: readonly string[]): boolean {
   return PREP_STEPS.every((step) => steps.includes(step));
 }
+
+// ---------- a teacher's notes to the screens of a lesson (L3)
+
+export const NOTE_MAX = 2000;
+
+/**
+ * The notes of one teacher to one lesson: screen number (from 0) → text. Only screens with a note
+ * are there. Nobody but their author ever gets them: not the children, not the projector, not
+ * another teacher.
+ */
+export const LessonNotesSchema = z.strictObject({
+  lessonId,
+  notes: z.record(z.string().regex(/^\d{1,4}$/), z.string().min(1).max(NOTE_MAX)),
+});
+export type LessonNotes = z.infer<typeof LessonNotesSchema>;
+
+/** An empty text takes the note away. */
+export const SetNoteSchema = z.strictObject({ text: z.string().max(NOTE_MAX) });
+export type SetNote = z.infer<typeof SetNoteSchema>;

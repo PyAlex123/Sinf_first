@@ -48,6 +48,7 @@ import {
   ProgramListResponseSchema,
   LibraryResponseSchema,
   LibraryReportsResponseSchema,
+  LessonNotesSchema,
   PracticeResponseSchema,
   PrepListResponseSchema,
   PrepStateSchema,
@@ -311,6 +312,16 @@ export const api = {
       step,
     }),
   prepStates: () => request('GET', '/api/prep-states', PrepListResponseSchema),
+  /** This teacher's notes to a lesson's screens (stage 9, L3). */
+  lessonNotes: (lessonId: string) =>
+    request('GET', `/api/lessons/${encodeURIComponent(lessonId)}/notes`, LessonNotesSchema),
+  setLessonNote: (lessonId: string, screen: number, text: string) =>
+    request(
+      'PUT',
+      `/api/lessons/${encodeURIComponent(lessonId)}/notes/${screen}`,
+      LessonNotesSchema,
+      { text },
+    ),
   /** "Продолжить позже" (stage 9, L1), and going on with a postponed lesson. */
   postponeSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/postpone`, SessionResponseSchema),
