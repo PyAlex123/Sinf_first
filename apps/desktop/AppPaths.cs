@@ -41,6 +41,9 @@ internal sealed class AppPaths
 
     public string LogFile => Path.Combine(Data, "logs", "server.log");
 
+    /// <summary>The student kiosk's own few lines: the key hook and the way out (test 2026-12-16).</summary>
+    public string KioskLogFile => Path.Combine(Data, "logs", "kiosk.log");
+
     public string ConfigFile => Path.Combine(Data, "config.json");
 
     /// <summary>
