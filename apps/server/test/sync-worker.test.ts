@@ -6,6 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
   JournalSchema,
+  LessonNotesSchema,
+  PREP_STEPS,
+  PrepStateSchema,
+  SessionFeedbackSchema,
   ClassProgramSchema,
   AssetUploadResponseSchema,
   AuthoredLessonListResponseSchema,
@@ -946,5 +950,134 @@ describe('"Мои работы" between the school and the platform (H12)', () =
       headers: { authorization: 'Device not-a-token' },
     });
     expect(res.statusCode).toBe(401);
+  });
+});
+
+describe('what a teacher keeps for themself, both ways (stage 9, ADR-030)', () => {
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+  const at = (app: FastifyInstance, cookie: string) => ({
+    get: (url: string) => app.inject({ method: 'GET', url, headers: { cookie } }),
+    put: (url: string, payload: object) =>
+      app.inject({ method: 'PUT', url, headers: { cookie }, payload }),
+    post: (url: string, payload?: object) =>
+      app.inject({ method: 'POST', url, headers: { cookie }, ...(payload ? { payload } : {}) }),
+  });
+
+  it('brings the preparation and the notes made at home to the classroom, and takes its own back', async () => {
+    const home = at(cloud.app, cloudCookie);
+    for (const step of PREP_STEPS) await home.put('/api/lessons/g10/prep-state', { step });
+    await home.put('/api/lessons/g10/notes/0', { text: 'Спросить, кто дежурный' });
+    await home.put('/api/lessons/g10/notes/3', { text: 'Эту заметку дома сотрут' });
+
+    await worker.pull();
+    const room = at(school, await teacherCookie());
+    // At school the lesson is prepared and the notes are at hand.
+    expect(
+      PrepStateSchema.parse((await room.get('/api/lessons/g10/prep-state')).json()),
+    ).toMatchObject({
+      done: true,
+      steps: [...PREP_STEPS],
+    });
+    const notes = async (side: ReturnType<typeof at>) =>
+      LessonNotesSchema.parse((await side.get('/api/lessons/g10/notes')).json()).notes;
+    expect(await notes(room)).toEqual({
+      '0': 'Спросить, кто дежурный',
+      '3': 'Эту заметку дома сотрут',
+    });
+
+    // A note written during the lesson, and a step read at school, go up.
+    await tick();
+    await room.put('/api/lessons/g10/notes/5', { text: 'На этом слайде класс путается' });
+    await room.put('/api/lessons/g11/prep-state', { step: 'overview' });
+    // Meanwhile at home: one note changed, one taken away.
+    await home.put('/api/lessons/g10/notes/0', {
+      text: 'Спросить, кто дежурный. Раздать карточки',
+    });
+    await home.put('/api/lessons/g10/notes/3', { text: '' });
+    await worker.syncTeaching();
+
+    const everywhere = {
+      '0': 'Спросить, кто дежурный. Раздать карточки',
+      '5': 'На этом слайде класс путается',
+    };
+    expect(await notes(home)).toEqual(everywhere);
+    expect(await notes(room)).toEqual(everywhere);
+    expect(
+      PrepStateSchema.parse((await home.get('/api/lessons/g11/prep-state')).json()).steps,
+    ).toEqual(['overview']);
+
+    // Nothing new: another exchange changes nothing and sends nothing back and forth.
+    const before = JSON.stringify(schoolDb.db.select().from(schema.screenNotes).all());
+    await worker.syncTeaching();
+    await worker.syncTeaching();
+    expect(JSON.stringify(schoolDb.db.select().from(schema.screenNotes).all())).toBe(before);
+  });
+
+  it('keeps what was written at school through a day without internet', async () => {
+    await worker.pull();
+    const room = at(school, await teacherCookie());
+    online = false;
+    await room.put('/api/lessons/g10/notes/1', { text: 'Написано без интернета' });
+    await worker.syncTeaching();
+    online = true;
+    await worker.syncTeaching();
+    expect(
+      LessonNotesSchema.parse(
+        (await at(cloud.app, cloudCookie).get('/api/lessons/g10/notes')).json(),
+      ).notes,
+    ).toEqual({ '1': 'Написано без интернета' });
+  });
+
+  it('carries what was thought of a lesson held at school to the platform', async () => {
+    await worker.pull();
+    const cookie = await teacherCookie();
+    const room = at(school, cookie);
+    for (const step of PREP_STEPS) await room.put('/api/lessons/g10/prep-state', { step });
+    const created = await room.post('/api/sessions', { classId: DEMO.classId, lessonId: 'g10' });
+    const { session } = SessionResponseSchema.parse(created.json());
+    const student = schoolStudents().find((s) => s.id === 'student-01');
+    const joined = await school.inject({
+      method: 'POST',
+      url: '/api/join',
+      payload: {
+        sessionId: session.id,
+        studentId: 'student-01',
+        code: student?.codePublic.split('+'),
+      },
+    });
+    const { token } = JoinResponseSchema.parse(joined.json());
+    // The lesson ends while the classroom is offline, so the send that follows the end by itself
+    // is over before this test sends on its own.
+    online = false;
+    await room.post(`/api/sessions/${session.id}/end`);
+    await tick();
+    online = true;
+    // The lesson is on the platform already when the child and the teacher answer.
+    expect(await worker.push()).toBe(1);
+    await school.inject({
+      method: 'POST',
+      url: `/api/sessions/${session.id}/mood`,
+      payload: { token, mood: 'hard' },
+    });
+    await room.put(`/api/sessions/${session.id}/feedback`, {
+      rating: 3,
+      tags: ['hard'],
+      comment: 'Практика трудна для первого класса',
+    });
+    expect(await worker.push()).toBe(1);
+
+    const home = at(cloud.app, cloudCookie);
+    expect(
+      SessionFeedbackSchema.parse((await home.get(`/api/sessions/${session.id}/feedback`)).json()),
+    ).toMatchObject({
+      feedback: { rating: 3, tags: ['hard'], comment: 'Практика трудна для первого класса' },
+      moods: { liked: 0, ok: 0, hard: 1, hardBy: ['Алиев Тимур'] },
+    });
+    expect(
+      SessionResultsSchema.parse((await home.get(`/api/sessions/${session.id}/results`)).json())
+        .prepared,
+    ).toBe(true);
+    // Sent, and nothing waits.
+    expect(await worker.push()).toBe(0);
   });
 });

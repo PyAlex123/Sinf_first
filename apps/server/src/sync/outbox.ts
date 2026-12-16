@@ -1,5 +1,5 @@
 import { and, eq, isNotNull, isNull, lt, or } from 'drizzle-orm';
-import type { LessonSyncBundle } from '@sinf/shared';
+import { FEEDBACK_TAGS, type LessonSyncBundle } from '@sinf/shared';
 import { schema, type Db } from '../db/index.js';
 
 /**
@@ -70,7 +70,28 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
     .where(eq(schema.practiceChecks.sessionId, sessionId))
     .all();
 
+  const feedback = db
+    .select()
+    .from(schema.lessonFeedback)
+    .where(eq(schema.lessonFeedback.sessionId, sessionId))
+    .get();
+  const moods = db
+    .select()
+    .from(schema.lessonMoods)
+    .where(eq(schema.lessonMoods.sessionId, sessionId))
+    .all();
+
   return {
+    // What was thought of the lesson (stage 9, L5; ADR-030), as it stands now.
+    feedback: feedback
+      ? {
+          rating: feedback.rating,
+          tags: FEEDBACK_TAGS.filter((tag) => feedback.tags.includes(tag)),
+          comment: feedback.comment,
+          at: feedback.updatedAt,
+        }
+      : null,
+    moods: moods.map((m) => ({ studentId: m.studentId, mood: m.mood, at: m.at })),
     session: {
       id: session.id,
       classId: session.classId,
@@ -81,6 +102,7 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
       // A postponed lesson (stage 9, L1) is still going on as far as the platform is concerned: it
       // lives on this computer, and only this computer can take it up again.
       status: session.status === 'ended' ? 'ended' : 'active',
+      prepared: session.prepared,
     },
     attendance: attendance.map((a) => ({
       studentId: a.studentId,

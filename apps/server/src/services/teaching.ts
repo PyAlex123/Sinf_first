@@ -98,7 +98,13 @@ export function lessonNotes(db: Db, teacherId: string, lessonId: string): Lesson
       and(eq(schema.screenNotes.teacherId, teacherId), eq(schema.screenNotes.lessonId, lessonId)),
     )
     .all();
-  return { lessonId, notes: Object.fromEntries(rows.map((r) => [String(r.screen), r.text])) };
+  return {
+    lessonId,
+    // A note taken away stays as an empty row, so the other side of ADR-030 hears of it.
+    notes: Object.fromEntries(
+      rows.filter((r) => r.text.trim().length > 0).map((r) => [String(r.screen), r.text]),
+    ),
+  };
 }
 
 /** Writes the note of one screen; a text of spaces alone takes it away. */
@@ -110,27 +116,21 @@ export function setNote(
   text: string,
   now = new Date(),
 ): LessonNotes {
-  const own = and(
-    eq(schema.screenNotes.teacherId, teacherId),
-    eq(schema.screenNotes.lessonId, lessonId),
-    eq(schema.screenNotes.screen, screen),
-  );
-  if (text.trim().length === 0) {
-    db.delete(schema.screenNotes).where(own).run();
-  } else {
-    const updatedAt = now.toISOString();
-    db.insert(schema.screenNotes)
-      .values({ teacherId, lessonId, screen, text, updatedAt })
-      .onConflictDoUpdate({
-        target: [
-          schema.screenNotes.teacherId,
-          schema.screenNotes.lessonId,
-          schema.screenNotes.screen,
-        ],
-        set: { text, updatedAt },
-      })
-      .run();
-  }
+  // A text of spaces alone is "no note": kept as an empty row with its time, so a school computer
+  // and the platform both learn the note is gone (ADR-030).
+  const kept = text.trim().length === 0 ? '' : text;
+  const updatedAt = now.toISOString();
+  db.insert(schema.screenNotes)
+    .values({ teacherId, lessonId, screen, text: kept, updatedAt })
+    .onConflictDoUpdate({
+      target: [
+        schema.screenNotes.teacherId,
+        schema.screenNotes.lessonId,
+        schema.screenNotes.screen,
+      ],
+      set: { text: kept, updatedAt },
+    })
+    .run();
   return lessonNotes(db, teacherId, lessonId);
 }
 
@@ -166,6 +166,12 @@ export function setFeedback(
       set: { rating: input.rating, tags, comment, updatedAt: at },
     })
     .run();
+  resend(db, session.id);
+}
+
+/** On a school computer the lesson goes to the platform again, with what was just said (ADR-030). */
+function resend(db: Db, sessionId: string): void {
+  db.update(schema.sessions).set({ syncedAt: null }).where(eq(schema.sessions.id, sessionId)).run();
 }
 
 /** A child's answer when the lesson ended; pressing another button changes it. */
@@ -184,6 +190,7 @@ export function setMood(
       set: { mood, at },
     })
     .run();
+  resend(db, sessionId);
 }
 
 /** A lesson's feedback for its results page: the teacher's word and how the class answered. */

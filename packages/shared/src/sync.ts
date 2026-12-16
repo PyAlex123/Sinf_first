@@ -5,6 +5,7 @@ import { ClassSettingsSchema, SchoolRoleSchema } from './api.js';
 import { LocaleSchema } from './locale.js';
 import { CheckReportSchema, PracticeMarksSchema } from './practice.js';
 import { SyncProgramSchema } from './programs.js';
+import { LessonFeedbackSchema, LessonMoodSchema, NOTE_MAX, PrepStepSchema } from './teaching.js';
 
 /**
  * What a school computer and the platform say to each other (S2.6, ADR-011).
@@ -90,7 +91,13 @@ export const LessonSyncSessionSchema = z.strictObject({
   startedAt: at,
   endedAt: at.nullable(),
   status: z.enum(['active', 'ended']),
+  /** Had the teacher read the preparation when the lesson started (stage 9, L2; ADR-030)? */
+  prepared: z.boolean().nullable().optional(),
 });
+
+/** The teacher's word about the lesson and the children's answers when it ended (L5; ADR-030). */
+export const LessonSyncFeedbackSchema = LessonFeedbackSchema.extend({ at });
+export const LessonSyncMoodSchema = z.strictObject({ studentId: id, mood: LessonMoodSchema, at });
 
 export const LessonSyncAttendanceSchema = z.strictObject({
   studentId: id,
@@ -175,6 +182,12 @@ export const LessonSyncBundleSchema = z.strictObject({
   grades: z.array(LessonSyncGradeSchema).optional(),
   /** Practice files and their criteria (H16), replaced as a whole like the grades. */
   checks: z.array(LessonSyncCheckSchema).optional(),
+  /**
+   * What was thought of the lesson (stage 9, L5; ADR-030), as it stands now: absent from a school
+   * computer that does not keep it yet; `null` — the teacher has said nothing.
+   */
+  feedback: LessonSyncFeedbackSchema.nullable().optional(),
+  moods: z.array(LessonSyncMoodSchema).optional(),
 });
 export type LessonSyncBundle = z.infer<typeof LessonSyncBundleSchema>;
 
@@ -261,3 +274,57 @@ export const JournalSyncSchema = z.strictObject({
   grades: z.array(JournalSyncGradeSchema).max(20000),
 });
 export type JournalSync = z.infer<typeof JournalSyncSchema>;
+
+// ---------- both ways: what a teacher keeps for themself (stage 9; ADR-030)
+
+/**
+ * The preparation a teacher has read and their notes to the screens (L2, L3) are written wherever
+ * the teacher is — at home on the site, at school on the classroom computer — and are needed in
+ * both places. They travel apart from the roster and from the lessons: a school computer asks for
+ * what changed since it last asked, and sends what changed on it.
+ *
+ * Merging is the same on both sides. Preparation only grows: the steps of both are joined. A note
+ * is the newer of the two by its time; a note taken away travels as an empty text.
+ */
+export const TEACHING_SYNC_MAX = 1000;
+
+const syncLessonId = z.string().regex(/^[a-z0-9-]+$/);
+
+export const TeachingPrepRowSchema = z.strictObject({
+  teacherId: id,
+  lessonId: syncLessonId,
+  steps: z.array(PrepStepSchema),
+  doneAt: at.nullable(),
+  updatedAt: at,
+});
+export type TeachingPrepRow = z.infer<typeof TeachingPrepRowSchema>;
+
+export const TeachingNoteRowSchema = z.strictObject({
+  teacherId: id,
+  lessonId: syncLessonId,
+  screen: z.number().int().min(0).max(9999),
+  text: z.string().max(NOTE_MAX),
+  updatedAt: at,
+});
+export type TeachingNoteRow = z.infer<typeof TeachingNoteRowSchema>;
+
+export const TeachingSyncSchema = z.strictObject({
+  prep: z.array(TeachingPrepRowSchema).max(TEACHING_SYNC_MAX),
+  notes: z.array(TeachingNoteRowSchema).max(TEACHING_SYNC_MAX),
+});
+export type TeachingSync = z.infer<typeof TeachingSyncSchema>;
+
+/** The platform's answer: what changed since `since`, and the moment to ask from next time. */
+export const TeachingPullSchema = TeachingSyncSchema.extend({
+  until: at,
+  /** More than one answer holds: ask again from `until`. */
+  more: z.boolean(),
+});
+export type TeachingPull = z.infer<typeof TeachingPullSchema>;
+
+export const TeachingSyncResponseSchema = z.strictObject({
+  ok: z.literal(true),
+  prep: z.number().int().nonnegative(),
+  notes: z.number().int().nonnegative(),
+});
+export type TeachingSyncResponse = z.infer<typeof TeachingSyncResponseSchema>;

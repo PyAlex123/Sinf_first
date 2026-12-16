@@ -6,6 +6,7 @@ import {
   JournalSyncSchema,
   LessonSyncResponseSchema,
   SchoolSnapshotSchema,
+  TeachingPullSchema,
   type SchoolSnapshot,
   type SyncStatus,
 } from '@sinf/shared';
@@ -23,6 +24,7 @@ import {
 } from './outbox.js';
 import { countDirtyFiles, pullFiles, pushFiles } from './files.js';
 import { pullLessons } from './lessons.js';
+import { mergeTeaching, teachingChanges } from './teaching.js';
 import { applyJournal, markJournalSynced, pendingJournal } from '../services/journal.js';
 import { UpdateMirror } from '../services/updates.js';
 
@@ -39,6 +41,10 @@ const ROSTER_KEY = 'roster_version';
 const ROSTER_AT_KEY = 'roster_at';
 const LAST_SYNC_KEY = 'last_sync_at';
 const LAST_ERROR_KEY = 'last_error';
+/** Up to when this computer's preparation and notes were sent, and the platform's were fetched. */
+const TEACHING_PUSHED_KEY = 'teaching_pushed_at';
+const TEACHING_PULLED_KEY = 'teaching_pulled_at';
+const TEACHING_PAGES_PER_TICK = 10;
 /**
  * The one "error" that is not a fault: the classroom has no internet right now. The teacher's panel
  * knows this word and says nothing about it — "waiting for a connection" already says enough.
@@ -126,6 +132,7 @@ export class SyncWorker {
       if (this.read(ROSTER_KEY) === snapshot.version) {
         await this.pullLessons(link);
         await this.syncJournal();
+        await this.syncTeaching();
         this.note(LAST_SYNC_KEY, new Date().toISOString());
         this.note(LAST_ERROR_KEY, null);
         return snapshot;
@@ -139,6 +146,7 @@ export class SyncWorker {
       // After the roster: a lesson's owner must be a known teacher here.
       await this.pullLessons(link);
       await this.syncJournal();
+      await this.syncTeaching();
       return snapshot;
     } catch (error) {
       // No internet in the classroom is the normal case, not a fault worth shouting about.
@@ -180,6 +188,58 @@ export class SyncWorker {
       applyJournal(this.db, theirs, mine, true);
     } catch (error) {
       this.log.debug({ err: error }, 'journal not exchanged');
+    }
+  }
+
+  /**
+   * What the teachers keep for themselves — the preparation read, the notes to the screens — both
+   * ways (stage 9; ADR-030): what changed here since the last send goes, what changed there since
+   * the last question comes. A platform that does not know this yet answers 404: nothing is lost,
+   * the rows wait here.
+   */
+  async syncTeaching(): Promise<void> {
+    const link = this.link();
+    if (!link || this.stopped) return;
+    const headers = { authorization: `Device ${link.deviceToken}` };
+    try {
+      const mine = teachingChanges(this.db, null, this.read(TEACHING_PUSHED_KEY) ?? '');
+      if (mine.prep.length + mine.notes.length > 0) {
+        const sent = await this.fetchImpl(`${link.url}/api/sync/teaching`, {
+          method: 'POST',
+          headers: { ...headers, 'content-type': 'application/json' },
+          body: JSON.stringify({ prep: mine.prep, notes: mine.notes }),
+        });
+        if (!sent.ok) return;
+      }
+      this.note(TEACHING_PUSHED_KEY, mine.until);
+      const known = new Set(
+        this.db
+          .select({ id: schema.users.id })
+          .from(schema.users)
+          .all()
+          .map((u) => u.id),
+      );
+      // A new computer has a school's worth to fetch; a tick takes a few pages of it.
+      for (let page = 0; page < TEACHING_PAGES_PER_TICK; page++) {
+        const since = this.read(TEACHING_PULLED_KEY) ?? '';
+        const response = await this.fetchImpl(
+          `${link.url}/api/sync/teaching?since=${encodeURIComponent(since)}`,
+          { headers },
+        );
+        if (!response.ok || this.stopped) return;
+        const theirs = TeachingPullSchema.parse(await response.json());
+        mergeTeaching(this.db, theirs, known);
+        // A full page of rows all written in one instant would ask the same question again: such a
+        // page is stepped over by a millisecond rather than asked for ever.
+        const stuck = theirs.more && theirs.until <= since;
+        this.note(
+          TEACHING_PULLED_KEY,
+          stuck ? new Date(Date.parse(since) + 1).toISOString() : theirs.until,
+        );
+        if (!theirs.more) break;
+      }
+    } catch (error) {
+      this.log.debug({ err: error }, 'teaching data not exchanged');
     }
   }
 
