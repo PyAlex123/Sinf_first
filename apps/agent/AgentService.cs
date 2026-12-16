@@ -26,6 +26,8 @@ internal sealed class AgentService : ServiceBase
     private string user = AgentPlan.DefaultUser;
     private System.Threading.Timer? watchdog;
     private DateTimeOffset lastStart = DateTimeOffset.MinValue;
+    /// <summary>What the service last wrote for "Switch user"; null — nothing yet since it started.</summary>
+    private bool? switchUserHidden;
 
     public AgentService()
     {
@@ -58,6 +60,7 @@ internal sealed class AgentService : ServiceBase
         try
         {
             var now = DateTimeOffset.UtcNow;
+            KeepSwitchUser(now);
             var session = UserSession.ConsoleSession();
             if (session <= 0)
             {
@@ -99,6 +102,33 @@ internal sealed class AgentService : ServiceBase
         finally
         {
             Monitor.Exit(gate);
+        }
+    }
+
+    /// <summary>
+    /// "Switch user" hidden for the lesson, given back (as it was before the agent) for the
+    /// administrator's maintenance — the way to their own account. Written only when it changes.
+    /// </summary>
+    private void KeepSwitchUser(DateTimeOffset now)
+    {
+        var hide = memory.HidesSwitchUser(now);
+        if (switchUserHidden == hide)
+        {
+            return;
+        }
+
+        var value = hide
+            ? AgentPlan.HideSwitchUser
+            : AgentPlan.Rollback([AgentPlan.HideSwitchUser], Setup.LoadState()?.Saved ?? new Dictionary<string, SavedValue>())
+                .SingleOrDefault() ?? AgentPlan.HideSwitchUser with { Data = null };
+        try
+        {
+            Setup.Write(Registry.LocalMachine, value);
+            switchUserHidden = hide;
+        }
+        catch (Exception error) when (error is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+        {
+            // The next second tries again.
         }
     }
 

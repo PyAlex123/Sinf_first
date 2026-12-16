@@ -178,7 +178,7 @@ internal static class Setup
         Write(root, value);
     }
 
-    private static void Write(RegistryKey root, RegistryValue value)
+    internal static void Write(RegistryKey root, RegistryValue value)
     {
         if (value.Data is null)
         {

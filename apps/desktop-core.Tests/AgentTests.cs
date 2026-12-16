@@ -34,6 +34,18 @@ public class AgentTests
     }
 
     [Fact]
+    public void Switch_user_is_given_back_only_for_maintenance()
+    {
+        var memory = new AgentMemory();
+        Assert.True(memory.HidesSwitchUser(Now));
+        // The exit password: the administrator goes to their own account through "Switch user".
+        memory.BeginMaintenance(Now);
+        Assert.False(memory.HidesSwitchUser(Now.AddMinutes(10)));
+        Assert.True(memory.HidesSwitchUser(Now.AddMinutes(31)));
+        Assert.Contains(AgentPlan.Machine("Ученик", "PC-05"), v => v == AgentPlan.HideSwitchUser);
+    }
+
+    [Fact]
     public void Switch_user_comes_back_as_it_was()
     {
         var applied = AgentPlan.Machine("Ученик", "PC-05");

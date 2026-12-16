@@ -54,11 +54,17 @@ public static class AgentPlan
         new(RegistryHive.LocalMachine, Winlogon, "DefaultPassword", null),
         // Winlogon brings the shell back too; the watchdog is the second line.
         new(RegistryHive.LocalMachine, Winlogon, "AutoRestartShell", 1),
-        // "Switch user" leaves the Ctrl+Alt+Del screen and Start (test 2026-12-16): through it a
-        // child reached the sign-in screen and could not come back — the student's password is
-        // nobody's. A machine policy only: Windows has no per-user one; disable gives it back.
-        new(RegistryHive.LocalMachine, MachineSystem, "HideFastUserSwitching", 1),
+        HideSwitchUser,
     ];
+
+    /// <summary>
+    /// "Switch user" leaves the Ctrl+Alt+Del screen and Start (test 2026-12-16): through it a child
+    /// reached the sign-in screen and could not come back — the student's password is nobody's. A
+    /// machine policy only, Windows has no per-user one, so the service gives it back for the
+    /// administrator's maintenance time (<see cref="AgentMemory.HidesSwitchUser"/>); disable as well.
+    /// </summary>
+    public static readonly RegistryValue HideSwitchUser =
+        new(RegistryHive.LocalMachine, MachineSystem, "HideFastUserSwitching", 1);
 
     /// <summary>
     /// The student account only: Sinf instead of Explorer, and the policies of CLAUDE.md §8 — no Task
@@ -294,6 +300,12 @@ public sealed class AgentMemory
     /// </summary>
     public bool Guards(DateTimeOffset now, string? sessionUser, string studentUser, DateTimeOffset? updatingSince) =>
         string.Equals(sessionUser, studentUser, StringComparison.OrdinalIgnoreCase) && !Paused(now, updatingSince);
+
+    /// <summary>
+    /// "Switch user" is hidden but for the administrator's maintenance: the exit password is how the
+    /// administrator reaches their own account (docs/pc-test.md, section 7).
+    /// </summary>
+    public bool HidesSwitchUser(DateTimeOffset now) => !InMaintenance(now);
 
     private bool Paused(DateTimeOffset now, DateTimeOffset? updatingSince) =>
         InMaintenance(now) || (updatingSince is { } since && now - since < UpdateLimit);
