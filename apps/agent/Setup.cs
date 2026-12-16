@@ -136,6 +136,11 @@ internal static class Setup
         }
 
         Line("secret", Native.SecretExists("DefaultPassword"));
+        using (var system = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
+        {
+            Line("switchUser", system?.GetValue("HideFastUserSwitching") is 1 ? "hidden" : "shown");
+        }
+
         if (state?.UserSid is { } sid && Native.UserExists(user))
         {
             WithStudentHive(sid, user, root =>

@@ -32,6 +32,7 @@ public static class AgentPlan
     public const string PipeName = "Sinf.Agent";
 
     private const string Winlogon = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon";
+    private const string MachineSystem = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";
     private const string UserWinlogon = @"Software\Microsoft\Windows NT\CurrentVersion\Winlogon";
     private const string UserSystem = @"Software\Microsoft\Windows\CurrentVersion\Policies\System";
     private const string UserExplorer = @"Software\Microsoft\Windows\CurrentVersion\Policies\Explorer";
@@ -53,6 +54,10 @@ public static class AgentPlan
         new(RegistryHive.LocalMachine, Winlogon, "DefaultPassword", null),
         // Winlogon brings the shell back too; the watchdog is the second line.
         new(RegistryHive.LocalMachine, Winlogon, "AutoRestartShell", 1),
+        // "Switch user" leaves the Ctrl+Alt+Del screen and Start (test 2026-12-16): through it a
+        // child reached the sign-in screen and could not come back — the student's password is
+        // nobody's. A machine policy only: Windows has no per-user one; disable gives it back.
+        new(RegistryHive.LocalMachine, MachineSystem, "HideFastUserSwitching", 1),
     ];
 
     /// <summary>

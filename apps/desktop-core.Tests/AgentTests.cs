@@ -22,6 +22,27 @@ public class AgentTests
     }
 
     [Fact]
+    public void The_ctrl_alt_del_screen_keeps_only_cancel()
+    {
+        // Switch user is a machine policy; the rest of the screen's items are the student's own.
+        Assert.Contains(AgentPlan.Machine("Ученик", "PC-05"), v => v is { Name: "HideFastUserSwitching", Data: 1 });
+        var user = AgentPlan.StudentUser(@"C:\Program Files\Sinf\Sinf.exe");
+        foreach (var item in new[] { "DisableTaskMgr", "DisableLockWorkstation", "DisableChangePassword", "NoLogoff", "NoClose" })
+        {
+            Assert.Contains(user, v => v.Name == item && Equals(v.Data, 1));
+        }
+    }
+
+    [Fact]
+    public void Switch_user_comes_back_as_it_was()
+    {
+        var applied = AgentPlan.Machine("Ученик", "PC-05");
+        var hide = applied.Single(v => v.Name == "HideFastUserSwitching");
+        var back = AgentPlan.Rollback(applied, new Dictionary<string, SavedValue> { [hide.Id] = new(hide.Id, null) });
+        Assert.Null(back.Single().Data);
+    }
+
+    [Fact]
     public void Changes_only_the_student_account_for_the_shell_and_the_policies()
     {
         var user = AgentPlan.StudentUser(@"C:\Program Files\Sinf\Sinf.exe");
