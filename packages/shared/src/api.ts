@@ -353,13 +353,17 @@ export const CreateSessionSchema = z.strictObject({
 });
 export type CreateSession = z.infer<typeof CreateSessionSchema>;
 
+export const SessionStatusSchema = z.enum(['active', 'postponed', 'ended']);
+export type SessionStatus = z.infer<typeof SessionStatusSchema>;
+
 export const SessionSummarySchema = z.strictObject({
   id,
   classId: id,
   lessonId: id,
   lessonTitle: z.string().min(1),
   joinCode: z.string().regex(/^\d{4}$/),
-  status: z.enum(['active', 'ended']),
+  /** `postponed` (stage 9, L1): put aside by the teacher, to go on from the same place later. */
+  status: SessionStatusSchema,
   startedAt: z.string().min(1),
   endedAt: z.string().nullable(),
 });
@@ -383,7 +387,7 @@ export type JoinClassesResponse = z.infer<typeof JoinClassesResponseSchema>;
 export const JoinSessionResponseSchema = z.strictObject({
   id,
   lessonId: id,
-  status: z.enum(['active', 'ended']),
+  status: SessionStatusSchema,
   /** Lesson code, so a student without a token can be sent back to /join. */
   joinCode: z.string(),
 });

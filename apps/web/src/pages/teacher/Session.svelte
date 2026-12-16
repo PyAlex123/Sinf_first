@@ -22,6 +22,7 @@
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
+  import { resumeError } from '../../lib/start-lesson.js';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
   import type { MenuItem } from '../../lib/ui/types.js';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
@@ -248,14 +249,30 @@
     return items;
   });
 
+  /**
+   * "Завершить урок" asks which way (stage 9, L1): end it for good, or put it aside — the lesson
+   * stops where it is, everybody leaves, and it goes on later from the same screen.
+   */
   async function endSession(): Promise<void> {
-    const sure = await dialogs.confirm({
+    const way = await dialogs.choose({
       title: t('teacher.session.confirmEnd'),
-      text: t('session.end.text'),
-      confirm: t('teacher.session.end'),
-      danger: true,
+      text: t('session.end.choice'),
+      options: [
+        { id: 'later', label: t('session.later') },
+        { id: 'end', label: t('teacher.session.end'), variant: 'danger' },
+      ],
     });
-    if (!sure) return;
+    if (way === 'later') {
+      try {
+        await api.postponeSession(sessionId);
+        dialogs.toast(t('session.later.done'));
+        router.navigate('/teacher');
+      } catch (e) {
+        dialogs.toast(e instanceof Error ? e.message : t('common.error'), 'error');
+      }
+      return;
+    }
+    if (way !== 'end') return;
     store?.end();
     try {
       await api.endSession(sessionId);
@@ -264,6 +281,16 @@
     }
     // Right after the lesson the teacher sees how it went (S1.13).
     router.navigate(`/teacher/session/${sessionId}/results`);
+  }
+
+  /** A postponed lesson opened by its address goes on from here (L1). */
+  async function resumeHere(): Promise<void> {
+    try {
+      await api.resumeSession(sessionId);
+      location.reload();
+    } catch (e) {
+      dialogs.toast(resumeError(e), 'error');
+    }
   }
 
   /** The arrows turn the class's slide, but never while the teacher types a message (review). */
@@ -362,6 +389,19 @@
 <div class="screen">
   {#if error}
     <main class="page"><Notice kind="error">{error}</Notice></main>
+  {:else if summary?.status === 'postponed' || store?.postponed}
+    <!-- Put aside (stage 9, L1): it goes on from here, or ends for good. -->
+    <main class="page" data-postponed>
+      <EmptyState
+        icon="clock"
+        level={1}
+        title={t('session.postponed.title')}
+        text={summary?.lessonTitle ?? ''}
+      >
+        <Button onclick={() => void resumeHere()} data-resume>{t('session.resume')}</Button>
+        <Button variant="ghost" href="/teacher">{t('common.back')}</Button>
+      </EmptyState>
+    </main>
   {:else if ended || summary?.status === 'ended'}
     <main class="page">
       <EmptyState

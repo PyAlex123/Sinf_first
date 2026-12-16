@@ -78,7 +78,9 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
       teacherId: session.teacherId,
       startedAt: session.startedAt,
       endedAt: session.endedAt,
-      status: session.status,
+      // A postponed lesson (stage 9, L1) is still going on as far as the platform is concerned: it
+      // lives on this computer, and only this computer can take it up again.
+      status: session.status === 'ended' ? 'ended' : 'active',
     },
     attendance: attendance.map((a) => ({
       studentId: a.studentId,

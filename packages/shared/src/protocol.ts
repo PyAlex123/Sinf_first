@@ -472,6 +472,8 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
   z.strictObject({ v, type: z.literal('demo.changed'), demo: DemoStateSchema.nullable() }),
   z.strictObject({ v, type: z.literal('apps.changed'), apps: AppsStateSchema }),
   z.strictObject({ v, type: z.literal('session.ended') }),
+  /** The teacher put the lesson aside (stage 9, L1): everybody leaves, it goes on later. */
+  z.strictObject({ v, type: z.literal('session.postponed') }),
   /** To teachers only: the latest thumbnail of one child's screen (H5). */
   z.strictObject({ v, type: z.literal('thumb'), participantId: id, jpeg: z.string().min(1) }),
   /** To students: send thumbnails or stop — only while a teacher's panel is open (CLAUDE.md §3.1). */

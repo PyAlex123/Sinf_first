@@ -160,7 +160,12 @@
       }
     }),
   );
-  const ended = $derived(endedBefore || session?.status === 'ended' || store?.status === 'ended');
+  /** The teacher put the lesson aside (stage 9, L1): for this page it is over, with other words. */
+  let postponedBefore = $state(false);
+  const postponed = $derived(postponedBefore || store?.postponed === true);
+  const ended = $derived(
+    endedBefore || postponed || session?.status === 'ended' || store?.status === 'ended',
+  );
 
   /**
    * A screen broadcast (H14): the teacher's screen, or a classmate's. This child watches it — unless
@@ -299,6 +304,16 @@
   $effect(() => {
     if (session && session.mode === 'presentation') index = session.screenIndex;
   });
+  /**
+   * Coming back into a lesson in free mode — the page was opened again, or the lesson was put aside
+   * and goes on (stage 9, L1) — the child is where they were, not on the first screen.
+   */
+  let placed = false;
+  $effect(() => {
+    if (placed || !session || !me) return;
+    placed = true;
+    if (session.mode === 'free') index = me.screenIndex;
+  });
 
   /** The child's strip under the lesson (ADR-027): the name, the stage, the practice task beside. */
   const myName = $derived(me ? me.name || t('student.numberShort', { number: me.number }) : '');
@@ -343,6 +358,10 @@
           endedBefore = true;
           return;
         }
+        if (info.status === 'postponed') {
+          postponedBefore = true;
+          return;
+        }
         if (!readParticipantToken(id)) {
           // No token in this tab: the student has not entered the personal code yet (S1.7).
           router.navigate(`/join?code=${encodeURIComponent(info.joinCode ?? '')}`, {
@@ -385,7 +404,10 @@
     <main class="center">
       <section class="endcard">
         <span class="ico sun" aria-hidden="true"><Icon name="star" size={40} /></span>
-        <h1>{t('student.ended')}</h1>
+        <h1 data-ended={postponed ? 'postponed' : 'ended'}>
+          {postponed ? t('student.postponed') : t('student.ended')}
+        </h1>
+        {#if postponed}<p class="muted">{t('student.postponed.text')}</p>{/if}
         {#if me && me.stars > 0}
           <p class="muted">{t('student.endedStars', { count: me.stars })}</p>
         {/if}

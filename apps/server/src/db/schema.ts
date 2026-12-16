@@ -214,7 +214,8 @@ export const sessions = sqliteTable(
       .notNull()
       .references(() => users.id),
     joinCode: text('join_code').notNull(),
-    status: text('status', { enum: ['active', 'ended'] }).notNull(),
+    /** `postponed` (stage 9, L1): put aside by the teacher; `state_json` holds where it stopped. */
+    status: text('status', { enum: ['active', 'postponed', 'ended'] }).notNull(),
     startedAt: timestamp('started_at').notNull(),
     endedAt: timestamp('ended_at'),
     demoSpeed: integer('demo_speed').notNull().default(1),

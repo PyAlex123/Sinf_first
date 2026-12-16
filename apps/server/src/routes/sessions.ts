@@ -62,5 +62,25 @@ export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (ap
     return { session: store.summary(id) as SessionResponse['session'] };
   });
 
+  /** "Продолжить позже" (stage 9, L1): the lesson is put aside where it stopped. */
+  app.post('/sessions/:id/postpone', { preHandler: requireTeacher }, (request): SessionResponse => {
+    const { id } = Params.parse(request.params);
+    requireSessionClass(db, request.teacher as Teacher, id);
+    store.postpone(id);
+    return { session: store.summary(id) as SessionResponse['session'] };
+  });
+
+  /** A postponed lesson goes on from the same screen, its clock paused (L1). */
+  app.post('/sessions/:id/resume', { preHandler: requireTeacher }, (request): SessionResponse => {
+    const { id } = Params.parse(request.params);
+    const cls = requireSessionClass(db, request.teacher as Teacher, id);
+    // The same licence rule as for starting a lesson on a classroom computer (B2).
+    if (app.ctx.config.classroom || app.sync?.link() != null) {
+      requireClassroomLesson(db, cls.id);
+    }
+    store.resume(id);
+    return { session: store.summary(id) as SessionResponse['session'] };
+  });
+
   done();
 };

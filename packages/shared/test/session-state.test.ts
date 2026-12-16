@@ -401,3 +401,35 @@ describe('a classroom computer kept locked (review 2026-11-25)', () => {
     expect(lockedForPc(r.state, 'ПК-02')).toBe(false);
   });
 });
+
+describe('a lesson put aside to go on later (stage 9, L1)', () => {
+  it('stops the clock, ends the broadcast and "Attention!", and keeps what the children did', () => {
+    let r = joined(base(), 'a', 1);
+    r = teacher(r.state, { v: 1, type: 'teacher.lock', targets: 'all', text: 'Смотрите' });
+    r = teacher(r.state, { v: 1, type: 'teacher.screen.set', index: 3 });
+    r = teacher(r.state, {
+      v: 1,
+      type: 'teacher.demo.start',
+      mode: 'fullscreen',
+      source: 'teacher',
+    });
+    expect(r.state.lock.all).not.toBeNull();
+    const before = r.state;
+
+    r = reduce(before, { kind: 'session.postpone', now: 5000 });
+    expect(r.broadcast).toEqual([{ v: 1, type: 'session.postponed' }]);
+    expect(r.activity).toEqual([{ type: 'session_postpone', participantId: null }]);
+    expect(r.state.status).toBe('active');
+    expect(r.state.stage.pausedAt).toBe(5000);
+    expect(r.state.demo).toBeNull();
+    expect(r.state.lock).toEqual({ all: null, byParticipant: {} });
+    expect(r.state.screenIndex).toBe(3);
+    expect(r.state.participants['a']).toMatchObject({ online: false, hand: false });
+    expect(SessionStateSchema.safeParse(r.state).success).toBe(true);
+
+    // A clock that was paused already keeps its own moment.
+    const paused = teacher(before, { v: 1, type: 'teacher.stage.pause' }).state;
+    const at = paused.stage.pausedAt;
+    expect(reduce(paused, { kind: 'session.postpone', now: 9000 }).state.stage.pausedAt).toBe(at);
+  });
+});

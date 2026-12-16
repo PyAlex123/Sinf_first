@@ -25,7 +25,7 @@
 
   function submit(event: SubmitEvent): void {
     event.preventDefault();
-    if (!request) return;
+    if (!request || request.kind === 'choose') return;
     dialogs.settle(request.kind === 'ask' ? answer.trim() : true);
   }
 </script>
@@ -39,7 +39,7 @@
   {#if request}
     <form method="dialog" onsubmit={submit}>
       <h2 id="dialog-title">{request.title}</h2>
-      {#if request.kind === 'confirm'}
+      {#if request.kind === 'confirm' || request.kind === 'choose'}
         {#if request.text}<p class="text">{request.text}</p>{/if}
       {:else}
         <label class="field">
@@ -53,11 +53,21 @@
       {/if}
       <div class="actions">
         <Button variant="ghost" onclick={() => dialogs.settle(null)}>{t('common.cancel')}</Button>
-        <Button
-          type="submit"
-          variant={request.kind === 'confirm' && request.danger ? 'danger' : 'primary'}
-          >{request.confirm}</Button
-        >
+        {#if request.kind === 'choose'}
+          {#each request.options as option (option.id)}
+            <Button
+              variant={option.variant ?? 'secondary'}
+              data-choice={option.id}
+              onclick={() => dialogs.settle(option.id)}>{option.label}</Button
+            >
+          {/each}
+        {:else}
+          <Button
+            type="submit"
+            variant={request.kind === 'confirm' && request.danger ? 'danger' : 'primary'}
+            >{request.confirm}</Button
+          >
+        {/if}
       </div>
     </form>
   {/if}
@@ -81,7 +91,7 @@
 
 <style>
   .dialog {
-    width: min(460px, calc(100vw - 2 * var(--space-4)));
+    width: min(540px, calc(100vw - 2 * var(--space-4)));
     padding: var(--space-5);
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);

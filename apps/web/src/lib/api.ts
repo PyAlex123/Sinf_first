@@ -300,6 +300,11 @@ export const api = {
     request('GET', `/api/sessions/${encodeURIComponent(id)}`, SessionWithStateSchema),
   endSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/end`, SessionResponseSchema),
+  /** "Продолжить позже" (stage 9, L1), and going on with a postponed lesson. */
+  postponeSession: (id: string) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/postpone`, SessionResponseSchema),
+  resumeSession: (id: string) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/resume`, SessionResponseSchema),
   demoStatus: () => request('GET', '/api/demo', DemoStatusSchema),
   addVirtual: (body: AddVirtual) => request('POST', '/api/demo/virtual', DemoStatusSchema, body),
   resetDemo: () => request('POST', '/api/demo/reset', DemoResetResponseSchema),

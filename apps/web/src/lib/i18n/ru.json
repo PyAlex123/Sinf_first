@@ -1538,5 +1538,19 @@
   "admin.tab.schools": "Школы",
   "admin.tab.pilots": "Заявки",
   "admin.tab.updates": "Обновления",
-  "admin.tab.reports": "Жалобы"
+  "admin.tab.reports": "Жалобы",
+  "session.end.choice": "«Завершить урок» — ученики выйдут, посещаемость и результаты уйдут в журнал. «Продолжить позже» — урок остановится на этом месте: ученики выйдут, а в следующий раз вы начнёте с этого же экрана.",
+  "session.later": "Продолжить позже",
+  "session.later.done": "Урок отложен. Он ждёт на главной — «Отложенные уроки».",
+  "session.postponed.title": "Урок отложен",
+  "session.resume": "Продолжить урок",
+  "session.resume.busy": "У этого класса сейчас идёт другой урок. Завершите его, потом продолжите этот.",
+  "student.postponed": "Урок продолжится позже",
+  "student.postponed.text": "Учитель остановил урок. Всё, что ты сделал, сохранено.",
+  "dash.postponed": "Отложенные уроки",
+  "dash.postponed.where": "этап {stage} из {stages}, экран {screen} из {screens}",
+  "dash.postponed.end": "Завершить",
+  "dash.postponed.endTitle": "Завершить отложенный урок?",
+  "dash.postponed.endText": "Продолжить его уже будет нельзя. Посещаемость и результаты уйдут в журнал.",
+  "calendar.postponed": "отложен"
 }

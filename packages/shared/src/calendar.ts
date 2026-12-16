@@ -29,7 +29,7 @@ export const CalendarLessonSchema = z.strictObject({
   date: day,
   startedAt: z.string().min(1),
   endedAt: z.string().min(1).nullable(),
-  status: z.enum(['active', 'ended']),
+  status: z.enum(['active', 'postponed', 'ended']),
 });
 export type CalendarLesson = z.infer<typeof CalendarLessonSchema>;
 

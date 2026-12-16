@@ -91,7 +91,12 @@ export type SessionEvent =
   /** The server timer fired: the engine decides whether to start a countdown or switch the stage. */
   | { kind: 'tick'; now: number }
   /** The lesson server checked a child's saved practice file (H16). */
-  | { kind: 'practice.checked'; participantId: string; check: PracticeCheckState; now: number };
+  | { kind: 'practice.checked'; participantId: string; check: PracticeCheckState; now: number }
+  /**
+   * The teacher puts the lesson aside to go on later (stage 9, L1). Only the server makes this
+   * event, after its own checks: no socket can send it.
+   */
+  | { kind: 'session.postpone'; now: number };
 
 /** Something worth writing to `activity_events`. */
 export interface ActivityRecord {
@@ -112,7 +117,8 @@ export interface ActivityRecord {
     | 'stage_change'
     | 'demo_start'
     | 'message'
-    | 'session_end';
+    | 'session_end'
+    | 'session_postpone';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -193,7 +199,30 @@ export function reduce(
       const p = state.participants[event.participantId];
       return p ? updateParticipant(result, { ...p, check: event.check }) : result;
     }
+    case 'session.postpone':
+      return postpone(result, event.now);
   }
+}
+
+/**
+ * The lesson is put aside (stage 9, L1): the clock stops where it is, a broadcast and "Attention!"
+ * end — nobody will be there to lift them — and everybody is out. The screen, the stage, the
+ * children's steps, stars and answers stay: the lesson goes on from them.
+ */
+function postpone(r: ReduceResult, now: number): ReduceResult {
+  const s = r.state;
+  r.state = {
+    ...s,
+    stage: { ...s.stage, pausedAt: s.stage.pausedAt ?? now, countdownUntil: null },
+    demo: null,
+    lock: { all: null, byParticipant: {} },
+    participants: Object.fromEntries(
+      Object.entries(s.participants).map(([key, p]) => [key, { ...p, online: false, hand: false }]),
+    ),
+  };
+  r.broadcast.push({ v, type: 'session.postponed' });
+  r.activity.push({ type: 'session_postpone', participantId: null });
+  return r;
 }
 
 // ---------- stages and the lesson timer (S1.8)

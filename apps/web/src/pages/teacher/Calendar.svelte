@@ -74,9 +74,16 @@
   );
   const byDay = (day: string): CalendarLesson[] => shown.filter((l) => l.date === day);
 
-  type State = 'done' | 'live' | 'open';
+  type State = 'done' | 'live' | 'open' | 'later';
   const stateOf = (l: CalendarLesson): State =>
-    l.status === 'ended' ? 'done' : l.date === today ? 'live' : 'open';
+    l.status === 'ended'
+      ? 'done'
+      : // Put aside to go on later (stage 9, L1): the lesson's own page offers to continue.
+        l.status === 'postponed'
+        ? 'later'
+        : l.date === today
+          ? 'live'
+          : 'open';
   const hrefOf = (l: CalendarLesson): string =>
     l.status === 'ended'
       ? `/teacher/session/${encodeURIComponent(l.sessionId)}/results`
@@ -157,6 +164,8 @@
                       <span class="tag live">{t('calendar.live')}</span>
                     {:else if state === 'open'}
                       <span class="tag open">{t('calendar.open')}</span>
+                    {:else if state === 'later'}
+                      <span class="tag later">{t('calendar.postponed')}</span>
                     {/if}
                   </a>
                 </li>
@@ -295,6 +304,9 @@
   }
   .tag.open {
     color: var(--c-danger);
+  }
+  .tag.later {
+    color: var(--c-sun-ink);
   }
   .legend {
     margin: 0;

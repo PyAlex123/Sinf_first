@@ -7,6 +7,7 @@
   import { licenseError } from '../../lib/license.js';
   import { hostSend, platform } from '../../lib/platform.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { endPostponed, resumeLesson } from '../../lib/start-lesson.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Button from '../../lib/ui/Button.svelte';
@@ -49,6 +50,10 @@
   });
   const cls = $derived(overview?.find((c) => c.id === chosenId) ?? lastTaught);
   const running = $derived((overview ?? []).filter((c) => c.open && sameDay(c.open.startedAt)));
+  /** Lessons put aside to go on later (stage 9, L1), of every class. */
+  const postponed = $derived(
+    (overview ?? []).flatMap((c) => c.postponed.map((p) => ({ ...p, className: c.name }))),
+  );
 
   interface Todo {
     key: string;
@@ -198,6 +203,38 @@
           {/if}
         </div>
       {/each}
+
+      {#if postponed.length > 0}
+        <!-- Lessons put aside to go on later (stage 9, L1). -->
+        <section class="later" data-postponed-list aria-label={t('dash.postponed')}>
+          <h2 class="later-title">{t('dash.postponed')}</h2>
+          {#each postponed as p (p.sessionId)}
+            <div class="later-row" data-postponed={p.sessionId}>
+              <span class="live-text">
+                <b>{p.lessonTitle}</b> · {p.className} ·
+                {shortDay(p.startedAt, i18n.locale)} ·
+                {t('dash.postponed.where', {
+                  stage: p.stage,
+                  stages: p.stages,
+                  screen: p.screen,
+                  screens: p.screens,
+                })}
+              </span>
+              <Button size="sm" data-resume onclick={() => void resumeLesson(p.sessionId)}
+                >{t('teacher.session.continue')}</Button
+              >
+              <Button
+                size="sm"
+                variant="ghost"
+                data-end-postponed
+                onclick={async () => {
+                  if (await endPostponed(p.sessionId)) await load();
+                }}>{t('dash.postponed.end')}</Button
+              >
+            </div>
+          {/each}
+        </section>
+      {/if}
 
       <div class="top">
         {#if cls}
@@ -379,6 +416,26 @@
     border-radius: var(--radius-lg);
     background: var(--c-accent-soft);
     color: var(--c-accent-ink);
+  }
+  .later {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-sun-softer);
+  }
+  .later-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--c-sun-ink);
+  }
+  .later-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
   .live-text {
     flex: 1 1 auto;

@@ -1,5 +1,11 @@
 import { and, avg, count, desc, eq, isNotNull, isNull, max } from 'drizzle-orm';
-import { courseGrade, type ClassOverview, type OverviewNext, type ProgramItem } from '@sinf/shared';
+import {
+  courseGrade,
+  SessionStateSchema,
+  type ClassOverview,
+  type OverviewNext,
+  type ProgramItem,
+} from '@sinf/shared';
 import { visibleClassWhere } from '../auth/access.js';
 import type { ContentStore } from '../content/index.js';
 import { schema, type Db } from '../db/index.js';
@@ -154,6 +160,34 @@ export function classesOverview(
       .where(and(eq(schema.sessions.classId, cls.id), eq(schema.sessions.status, 'active')))
       .orderBy(desc(schema.sessions.startedAt))
       .get();
+    const postponed = db
+      .select({
+        id: schema.sessions.id,
+        lessonId: schema.sessions.lessonId,
+        startedAt: schema.sessions.startedAt,
+        stateJson: schema.sessions.stateJson,
+      })
+      .from(schema.sessions)
+      .where(and(eq(schema.sessions.classId, cls.id), eq(schema.sessions.status, 'postponed')))
+      .orderBy(desc(schema.sessions.startedAt))
+      .limit(5)
+      .all()
+      .map((row) => {
+        const lesson = content.getLesson(row.lessonId);
+        const state = SessionStateSchema.safeParse(
+          (row.stateJson as { state?: unknown } | null)?.state,
+        );
+        return {
+          sessionId: row.id,
+          lessonId: row.lessonId,
+          lessonTitle: lesson?.title ?? row.lessonId,
+          startedAt: row.startedAt,
+          stage: (state.success ? state.data.stage.index : 0) + 1,
+          stages: lesson?.stages.length ?? 0,
+          screen: (state.success ? state.data.screenIndex : 0) + 1,
+          screens: state.success ? state.data.screenCount : (lesson?.screens.length ?? 1),
+        };
+      });
     const last = db
       .select({ at: max(schema.sessions.startedAt) })
       .from(schema.sessions)
@@ -178,6 +212,7 @@ export function classesOverview(
             startedAt: open.startedAt,
           }
         : null,
+      postponed,
       lastLessonAt: last ?? null,
     };
   });
