@@ -1,3 +1,5 @@
+// First of all: inside a frame of the simulator the page finds the pretend Windows app (S2).
+import './lib/sim-host.js';
 import { mount } from 'svelte';
 import App from './App.svelte';
 import { i18n } from './lib/i18n/index.svelte.js';

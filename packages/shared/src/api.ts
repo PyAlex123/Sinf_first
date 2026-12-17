@@ -523,3 +523,13 @@ export const JoinResponseSchema = z.strictObject({
   session: z.strictObject({ id, lessonId: id }),
 });
 export type JoinResponse = z.infer<typeof JoinResponseSchema>;
+
+/**
+ * The simulator (stage 10, S2): the teacher of the class lets a child of it into their own lesson
+ * on a pretend classroom computer, without the child's code — the teacher sees the codes anyway.
+ */
+export const SimJoinSchema = z.strictObject({
+  studentId: id,
+  pc: z.string().trim().min(1).max(20),
+});
+export type SimJoin = z.infer<typeof SimJoinSchema>;

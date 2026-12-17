@@ -165,6 +165,51 @@ describe('sessions API', () => {
     );
     expect(after.classes).toEqual([]);
   });
+
+  it("lets the simulator in as a student only for the teacher of the lesson's class (S2)", async () => {
+    const sessionId = await startSession('g10');
+    const simJoin = (payload: unknown, as = cookie) =>
+      t.app.inject({
+        method: 'POST',
+        url: `/api/sessions/${sessionId}/sim-join`,
+        headers: as ? { cookie: as } : {},
+        payload: payload as Record<string, unknown>,
+      });
+    expect((await simJoin({ studentId: 'student-02', pc: 'ПК-05' }, '')).statusCode).toBe(401);
+    const stranger = await registerTeacher(t.app, 'sim-stranger@example.com');
+    expect((await simJoin({ studentId: 'student-02', pc: 'ПК-05' }, stranger)).statusCode).toBe(
+      404,
+    );
+    expect((await simJoin({ studentId: 'nobody', pc: 'ПК-05' })).statusCode).toBe(404);
+    expect((await simJoin({ studentId: 'student-02' })).statusCode).toBe(400);
+
+    const ok = await simJoin({ studentId: 'student-02', pc: 'ПК-05' });
+    expect(ok.statusCode).toBe(200);
+    const body = JoinResponseSchema.parse(ok.json());
+    expect(body.session.id).toBe(sessionId);
+    // The token opens the lesson as that child, from that computer.
+    const student = new Client(wsUrl(sessionId, 'student', body.token));
+    const snapshot = await student.until('state.snapshot');
+    expect(snapshot.state.participants[body.participantId]).toMatchObject({
+      studentId: 'student-02',
+      pc: 'ПК-05',
+    });
+    student.socket.close();
+    // Not the seating plan: the simulator's computer is nobody's real seat.
+    const seats = t.database.db
+      .select()
+      .from(schemaRef.seats)
+      .all()
+      .filter((s) => s.studentId === 'student-02');
+    expect(seats).toEqual([]);
+
+    await t.app.inject({
+      method: 'POST',
+      url: `/api/sessions/${sessionId}/end`,
+      headers: { cookie },
+    });
+    expect((await simJoin({ studentId: 'student-02', pc: 'ПК-05' })).statusCode).toBe(404);
+  });
 });
 
 describe('websocket room', () => {
