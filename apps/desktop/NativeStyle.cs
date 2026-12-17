@@ -83,6 +83,9 @@ internal sealed class NativeButton : Button
         FitText();
     }
 
+    /// <summary>With AutoSize on, a layout asks this: the same size the button gives itself.</summary>
+    public override Size GetPreferredSize(Size proposedSize) => Size;
+
     /// <summary>As wide as the words and the padding, as high as the size says.</summary>
     private void FitText()
     {

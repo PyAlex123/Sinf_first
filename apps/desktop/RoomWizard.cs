@@ -12,26 +12,26 @@ internal sealed class RoomWizard : Form
     public const int MaxNameLength = 40;
 
     private readonly TextBox name = new() { Width = 320, MaxLength = MaxNameLength };
-    private readonly Label code = new() { AutoSize = true, Font = new Font("Segoe UI", 28f, FontStyle.Bold), ForeColor = Palette.Forest };
+    private readonly Label code = new() { AutoSize = true, Font = new Font("Segoe UI", 28f, FontStyle.Bold), ForeColor = Palette.AccentInk };
 
     public RoomWizard(string? currentName, string currentCode, bool firstRun)
     {
         RoomCode = currentCode;
         Text = firstRun ? "Sinf — кабинет" : "Кабинет";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = false;
         MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 11f);
         Padding = new Padding(24);
         BackColor = Palette.Surface;
         ForeColor = Palette.Text;
         name.Text = currentName ?? string.Empty;
         code.Text = Core.RoomCode.Format(currentCode);
 
-        var ok = new Button { Text = "Готово", AutoSize = true };
+        var ok = new NativeButton("Готово", ButtonVariant.Accent) { AutoSize = true };
         ok.Click += (_, _) =>
         {
             RoomName = Normalize(name.Text);
@@ -42,17 +42,17 @@ internal sealed class RoomWizard : Form
         buttons.Controls.Add(ok);
         if (!firstRun)
         {
-            var cancel = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
+            var cancel = new NativeButton("Отмена", ButtonVariant.Ghost) { AutoSize = true, DialogResult = DialogResult.Cancel };
             CancelButton = cancel;
             buttons.Controls.Add(cancel);
         }
 
-        var renew = new Button { Text = "Новый код…", AutoSize = true, Margin = new Padding(16, 16, 0, 0) };
+        var renew = new NativeButton("Новый код…", ButtonVariant.Plain) { AutoSize = true, Margin = new Padding(16, 16, 0, 0) };
         renew.Click += (_, _) => Renew();
         var codeRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
         codeRow.Controls.Add(code);
         codeRow.Controls.Add(renew);
-        var flash = new Button { Text = "Подготовить флешку…", AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
+        var flash = new NativeButton("Подготовить флешку…", ButtonVariant.Plain) { AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
         flash.Click += (_, _) => PrepareFlash(currentCode);
 
         var layout = new FlowLayoutPanel
