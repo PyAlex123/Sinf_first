@@ -344,3 +344,26 @@ internal sealed class NativeMenuRenderer : ToolStripProfessionalRenderer
         public override Color SeparatorLight => Palette.Surface;
     }
 }
+
+/// <summary>A small round dot: "ПК на связи" on the teacher's bar.</summary>
+internal sealed class RoundDot : Control
+{
+    public RoundDot()
+    {
+        SetStyle(
+            ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor,
+            true);
+        BackColor = Color.Transparent;
+        Size = new Size(8, 8);
+    }
+
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public Color Color { get; set; } = Palette.LineStrong;
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+        using var brush = new SolidBrush(Color);
+        e.Graphics.FillEllipse(brush, 0, 0, Width - 1, Height - 1);
+    }
+}

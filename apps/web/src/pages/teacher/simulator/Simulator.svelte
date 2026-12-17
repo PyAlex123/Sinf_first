@@ -253,10 +253,20 @@
     })),
   );
 
+  const DIALOGS: readonly RoomDialogKind[] = [
+    'room',
+    'computers',
+    'apps',
+    'password',
+    'school',
+    'update',
+  ];
+
   function menu(id: string): void {
     if (id === 'reload') teacherFrame?.contentWindow?.location.reload();
     else if (id === 'address') void navigator.clipboard?.writeText(origin).catch(() => undefined);
-    else dialog = id as RoomDialogKind;
+    else if (DIALOGS.includes(id as RoomDialogKind)) dialog = id as RoomDialogKind;
+    // The rest («Во весь экран», «Журнал работы», …) changes nothing a page would see.
   }
 
   function time(at: number): string {

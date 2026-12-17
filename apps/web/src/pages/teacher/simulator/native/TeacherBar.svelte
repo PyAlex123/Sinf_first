@@ -21,15 +21,20 @@
   let { room, online, known, lanUrl, code, onpick }: Props = $props();
   let open = $state(false);
 
+  // The same groups and lines as `MainForm.BuildBar` (stage 10, S4).
   const items = $derived<NativeMenuItem[]>([
     { id: 'address', label: t('sim.menu.address', { url: lanUrl }) },
-    { id: 'room', label: t('sim.menu.room', { code }), divider: true },
-    { id: 'computers', label: t('sim.menu.computers') },
+    { id: 'room', label: t('sim.menu.room', { code }) },
+    { id: 'computers', label: t('sim.menu.computers'), divider: true },
     { id: 'password', label: t('sim.menu.password') },
     { id: 'apps', label: t('sim.menu.apps') },
     { id: 'school', label: t('sim.menu.school'), divider: true },
     { id: 'update', label: t('sim.menu.update') },
-    { id: 'reload', label: t('sim.menu.reload'), divider: true },
+    { id: 'demo', label: t('sim.menu.demo') },
+    { id: 'key', label: t('sim.menu.key') },
+    { id: 'full', label: t('sim.menu.full'), divider: true },
+    { id: 'reload', label: t('sim.menu.reload') },
+    { id: 'log', label: t('sim.menu.log') },
   ]);
 
   function pick(id: string): void {
