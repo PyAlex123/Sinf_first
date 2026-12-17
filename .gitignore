@@ -37,3 +37,6 @@ tools/installer/redist/
 # Снимки и временные базы сквозных сценариев (tools/e2e/README.md)
 tools/e2e/out/
 tools/load/out/
+
+# The branch a server was last updated to (deploy/update.sh)
+.deploy-branch
