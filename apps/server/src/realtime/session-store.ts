@@ -12,6 +12,7 @@ import {
   realMsUntilStageEnd,
   reduce,
   SessionStateSchema,
+  boardTasks,
   screenMaxStars,
   type ActivityRecord,
   type LessonPlan,
@@ -810,6 +811,10 @@ export class SessionStore {
       stepScreens: lesson.screens.flatMap((screen, i) => (screen.kind === 'step' ? [i] : [])),
       quiz: this.content.getQuiz(lessonId) ?? null,
       screenMaxStars: lesson.screens.map(screenMaxStars),
+      // The practice's required tasks go one by one (STAGE10 S5).
+      requiredTasks: boardTasks(lesson.screens, null)
+        .filter((task) => !task.extra)
+        .map((task) => task.screen),
     };
   }
 

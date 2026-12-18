@@ -559,7 +559,12 @@
           </div>
         {:else if shown === 'tasks' && board}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.tasks')}>
-            <PracticeBoard {board} {participants} onOpen={zoom} />
+            <PracticeBoard
+              {board}
+              {participants}
+              onOpen={zoom}
+              onReleaseAll={() => store?.release('all')}
+            />
           </div>
         {:else if shown === 'screens'}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.screens')}>
@@ -743,6 +748,7 @@
       lockText={lockWords}
       {stepScreens}
       {questionScreens}
+      stageKey={bundle.lesson.stages[session.stage.index]?.key}
     />
   {/if}
 </div>

@@ -49,6 +49,35 @@ export interface LessonPlan {
    * Absent in older callers: then any 0–3 is taken, as before.
    */
   screenMaxStars?: readonly number[];
+  /**
+   * Screens of the required tasks, in lesson order (STAGE10 S5): in free mode a child does them one
+   * by one. Absent in older callers: then the child walks the stage freely, as before.
+   */
+  requiredTasks?: readonly number[];
+}
+
+/** Wrong tries after which a required task no longer holds the child back (S5, author's choice). */
+export const MISSES_TO_PASS = 3;
+
+/**
+ * How far this child may go in the current stage (STAGE10 S5): up to the first required task they
+ * have not done yet — nor tried three times — inclusive. The whole stage once the teacher let them
+ * through ("Пустить дальше"), or when the lesson has no required tasks there.
+ */
+export function practiceReach(state: SessionState, plan: LessonPlan, p: Participant): number {
+  const stageKey = plan.stages[state.stage.index]?.key;
+  const range = stageScreenRange(plan.screenStages, stageKey);
+  if (!range) return state.screenCount - 1;
+  if (!plan.requiredTasks || (stageKey !== undefined && p.released === stageKey)) return range.to;
+  for (const screen of plan.requiredTasks) {
+    if (screen < range.from || screen > range.to) continue;
+    const passed =
+      p.doneScreens.includes(screen) ||
+      p.steps.includes(screen) ||
+      (p.misses[String(screen)] ?? 0) >= MISSES_TO_PASS;
+    if (!passed) return screen;
+  }
+  return range.to;
 }
 
 export const EMPTY_PLAN: LessonPlan = {
@@ -118,7 +147,8 @@ export interface ActivityRecord {
     | 'demo_start'
     | 'message'
     | 'session_end'
-    | 'session_postpone';
+    | 'session_postpone'
+    | 'release';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -477,6 +507,8 @@ function join(
         virtual: e.virtual ?? false,
         pc: e.pc ?? null,
         check: null,
+        misses: {},
+        released: null,
         lastSeenAt: e.now,
       };
   return updateParticipant(r, participant, { type: 'join', participantId: participant.id });
@@ -631,6 +663,17 @@ function command(
     }
     case 'teacher.unlock':
       return setLock(r, m.targets, null);
+    case 'teacher.release': {
+      const stageKey = plan.stages[r.state.stage.index]?.key;
+      if (!stageKey) return r;
+      const ids = m.targets === 'all' ? Object.keys(r.state.participants) : m.targets;
+      for (const id of ids) {
+        const p = r.state.participants[id];
+        if (p && p.released !== stageKey) updateParticipant(r, { ...p, released: stageKey });
+      }
+      r.activity.push({ type: 'release', participantId: null, data: { targets: m.targets } });
+      return r;
+    }
     case 'teacher.hand.clear': {
       const target = r.state.participants[m.participantId];
       if (!target || !target.hand) return r;
@@ -734,6 +777,7 @@ function command(
       r.activity.push({ type: 'session_end', participantId: null });
       return r;
     case 'student.screen.set':
+    case 'student.screen.miss':
     case 'student.screen.done':
     case 'student.step.done':
     case 'student.quiz.answer':
@@ -765,9 +809,18 @@ function studentCommand(
       // In presentation mode the teacher drives every screen; in free mode a student walks
       // through the screens of the current stage only (STAGE1 S1.9).
       if (r.state.mode === 'presentation') return r;
-      const index = clampToStage(r.state, plan, m.index);
+      // Required tasks one by one (S5): not past the first one left, unless the teacher's
+      // "everybody here" already took the child further.
+      const reach = Math.max(practiceReach(r.state, plan, p), p.screenIndex);
+      const index = Math.min(clampToStage(r.state, plan, m.index), reach);
       if (index === p.screenIndex) return r;
       return updateParticipant(r, { ...p, screenIndex: index, lastSeenAt: e.now });
+    }
+    case 'student.screen.miss': {
+      const key = String(m.index);
+      const misses = p.misses[key] ?? 0;
+      if (clampToStage(r.state, plan, m.index) !== m.index || misses >= MISSES_TO_PASS) return r;
+      return updateParticipant(r, { ...p, misses: { ...p.misses, [key]: misses + 1 } });
     }
     case 'student.screen.done': {
       const index = clampScreen(r.state, m.index);

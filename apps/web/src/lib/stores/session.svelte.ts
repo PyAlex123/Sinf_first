@@ -194,6 +194,11 @@ export class SessionStore {
     this.socket?.send({ type: 'teacher.screen.everyone', index });
   }
 
+  /** "Пустить дальше" (STAGE10 S5): chosen children, or everybody, skip the order of the tasks. */
+  release(targets: LockTargets): void {
+    this.socket?.send({ type: 'teacher.release', targets });
+  }
+
   // ---------- screens of classroom computers (H5)
 
   /** Teacher: photograph these children's screens now, or everybody's. */
@@ -235,6 +240,11 @@ export class SessionStore {
 
   screenDone(index: number, stars: number): void {
     this.socket?.send({ type: 'student.screen.done', index, stars });
+  }
+
+  /** A wrong try on a task of the practice (STAGE10 S5): three of them open the way on. */
+  screenMiss(index: number): void {
+    this.socket?.send({ type: 'student.screen.miss', index });
   }
 
   /** "Я сделал этот шаг" on a step of the Paint practice, and the same button pressed again (S1.11). */
