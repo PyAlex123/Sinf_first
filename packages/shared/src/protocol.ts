@@ -104,6 +104,17 @@ export const ParticipantSchema = z.strictObject({
    * check-list. Null until the first save of a lesson with a practice task.
    */
   check: PracticeCheckStateSchema.nullable().default(null),
+  /**
+   * Wrong tries on a required task of the practice, by screen number (STAGE10 S5): after three the
+   * child may go on without it. Only screens that know a mistake count (a question, a typed word, a
+   * trainer). `default` keeps older snapshots readable.
+   */
+  misses: z.record(z.string(), z.number().int().nonnegative()).default({}),
+  /**
+   * The stage the teacher let this child go through freely (S5, "Пустить дальше"); null — the
+   * required tasks go in order. A key of a stage, so it ends with that stage by itself.
+   */
+  released: z.string().nullable().default(null),
   lastSeenAt: serverTime,
 });
 export type Participant = z.infer<typeof ParticipantSchema>;
@@ -409,6 +420,8 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
       .nullable(),
   }),
   z.strictObject({ v, type: z.literal('student.screen.set'), index: screenIndex }),
+  /** A wrong try on a task of the practice (S5): three of them open the way on. */
+  z.strictObject({ v, type: z.literal('student.screen.miss'), index: screenIndex }),
   z.strictObject({
     v,
     type: z.literal('student.screen.done'),
@@ -446,6 +459,8 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
     text: z.string().trim().min(1).max(300),
     url: LinkSchema.optional(),
   }),
+  /** "Пустить дальше" (S5): these children, or everybody, go through this practice freely. */
+  z.strictObject({ v, type: z.literal('teacher.release'), targets: LockTargetsSchema }),
   /** "Open this screen for everybody" in free mode: each child's lesson jumps there (W6). */
   z.strictObject({ v, type: z.literal('teacher.screen.everyone'), index: screenIndex }),
   /** "Take a screenshot" of chosen children or everybody (H5, CLAUDE.md §4.8). */

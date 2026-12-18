@@ -1,15 +1,20 @@
+import { eq } from 'drizzle-orm';
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import {
   CalendarQuerySchema,
   CreateSessionSchema,
+  SimJoinSchema,
   type CalendarResponse,
+  type JoinResponse,
   type SessionResponse,
   type SessionState,
   type Teacher,
 } from '@sinf/shared';
 import { requireClass, requireSessionClass } from '../auth/access.js';
 import { requireTeacher } from '../auth/teacher.js';
+import { schema } from '../db/index.js';
+import { notFound } from '../errors.js';
 import { teacherCalendar } from '../services/calendar.js';
 import { requireClassroomLesson } from '../services/licenses.js';
 import { isPrepared } from '../services/teaching.js';
@@ -66,6 +71,45 @@ export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (ap
     requireSessionClass(db, request.teacher as Teacher, id);
     store.end(id);
     return { session: store.summary(id) as SessionResponse['session'] };
+  });
+
+  /**
+   * The simulator (stage 10, S2): a child of the class comes into the teacher's lesson on a pretend
+   * classroom computer. Only the class's teacher; no seat is remembered, the computer is not counted
+   * as one of the room's — nothing of a real classroom changes.
+   */
+  app.post('/sessions/:id/sim-join', { preHandler: requireTeacher }, (request): JoinResponse => {
+    const { id } = Params.parse(request.params);
+    const cls = requireSessionClass(db, request.teacher as Teacher, id);
+    const body = SimJoinSchema.parse(request.body);
+    const summary = store.summary(id);
+    if (!summary || summary.status !== 'active') throw notFound('Session not found or ended');
+    const student = db
+      .select()
+      .from(schema.students)
+      .where(eq(schema.students.id, body.studentId))
+      .get();
+    if (!student || student.classId !== cls.id || !student.isActive || student.isVirtual) {
+      throw notFound('Student not found in this class');
+    }
+    const login = store.loginStudent(id, {
+      id: student.id,
+      firstName: student.firstName,
+      lastName: student.lastName,
+      sortOrder: student.sortOrder,
+      pc: body.pc,
+    });
+    return {
+      token: login.token,
+      participantId: login.participantId,
+      student: {
+        id: student.id,
+        firstName: student.firstName,
+        lastName: student.lastName,
+        sortOrder: student.sortOrder,
+      },
+      session: { id: summary.id, lessonId: summary.lessonId },
+    };
   });
 
   /** "Продолжить позже" (stage 9, L1): the lesson is put aside where it stopped. */

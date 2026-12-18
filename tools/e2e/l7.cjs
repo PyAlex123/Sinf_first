@@ -40,6 +40,34 @@ const flat = (text) => text.replace(/\s+/g, ' ').trim();
       (await lobby.locator('[data-lobby-out]').count()) === 20,
     flat(await lobby.locator('[data-lobby-count]').innerText()),
   );
+
+  // ---------- A forgotten code is found in the lesson (author, 2026-12-18)
+  check(
+    'в зале у каждого имени — кружок с инициалами',
+    (await lobby.locator('[data-lobby-out] .avatar').count()) === 20,
+  );
+  await lobby.locator('[data-lobby-out] button', { hasText: 'Каримова' }).click();
+  const codeBox = teacher.locator('dialog[open] [data-student-code]');
+  await codeBox.waitFor();
+  check(
+    'имя в зале открывает код ученика: «МК», полное имя и картинки кода',
+    /МК/.test(await codeBox.innerText()) &&
+      /Каримова Мадина/.test(await codeBox.innerText()) &&
+      (await codeBox.locator('svg').count()) >= 2,
+    flat(await codeBox.innerText()),
+  );
+  await teacher.screenshot({ path: `${S}/l7-code.png` });
+  await teacher.keyboard.press('Escape');
+  await teacher.locator('dialog[open] [data-student-code]').waitFor({ state: 'detached' });
+  await teacher.locator('[data-class-panel] button[data-absent]', { hasText: 'Алиев' }).click();
+  await codeBox.waitFor();
+  check(
+    'пунктир «ещё не вошёл» справа тоже открывает код',
+    /Алиев Тимур/.test(await codeBox.innerText()),
+  );
+  await teacher.keyboard.press('Escape');
+  await teacher.locator('dialog[open] [data-student-code]').waitFor({ state: 'detached' });
+
   const state = () =>
     teacher.evaluate(
       (id) =>

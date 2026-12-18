@@ -1,20 +1,23 @@
 <script lang="ts">
   import type { Participant } from '@sinf/shared';
   import { t } from '../../../lib/i18n/index.svelte.js';
+  import Avatar from '../../../lib/ui/Avatar.svelte';
   import Button from '../../../lib/ui/Button.svelte';
   import Icon from '../../../lib/ui/Icon.svelte';
-  import { shortName } from './names.js';
+  import { faceName, shortName } from './names.js';
 
   /**
    * The waiting room, the teacher's side (stage 9, L7): who has come in and who has not, large
    * enough to read from the middle of the classroom, and one button — "Начать урок". The clock
-   * stands until it is pressed; nobody has to be waited for.
+   * stands until it is pressed; nobody has to be waited for. A name opens the child's code
+   * (author, 2026-12-18): a forgotten code is found without leaving the lesson.
    */
   let {
     participants,
     roster,
     resumed,
     onStart,
+    onCode,
   }: {
     participants: Participant[];
     /** The class list; null until it is read. */
@@ -22,6 +25,8 @@
     /** The lesson was put aside and is taken up again: the words say "go on", not "start". */
     resumed: boolean;
     onStart: () => void;
+    /** A child of the class was pressed: show their code. */
+    onCode: (studentId: string) => void;
   } = $props();
 
   const here = $derived(participants.filter((p) => p.online));
@@ -49,18 +54,35 @@
       <Icon name="play" />{resumed ? t('lobby.resume') : t('lobby.start')}
     </Button>
   </header>
-  <p class="soft">{t('lobby.hint')}</p>
+  <p class="soft">{t('lobby.hint')} {t('lobby.codeHint')}</p>
 
   <ul class="names">
     {#each here as p (p.id)}
+      {@const name = p.name ?? t('session.participant', { number: p.number })}
       <li class="in" data-lobby-in={p.id}>
-        <Icon name="check" size={16} />
-        <span>{p.name ? shortName(p.name) : t('session.participant', { number: p.number })}</span>
-        {#if p.pc}<small>{p.pc}</small>{/if}
+        <button
+          type="button"
+          disabled={!p.studentId}
+          aria-label={t('studentCode.show', { name })}
+          onclick={() => p.studentId && onCode(p.studentId)}
+        >
+          <Avatar name={p.name ? faceName(p.name) : name} size={28} />
+          <span>{p.name ? shortName(p.name) : name}</span>
+          {#if p.pc}<small>{p.pc}</small>{:else}<Icon name="check" size={16} />{/if}
+        </button>
       </li>
     {/each}
     {#each missing as s (s.id)}
-      <li class="out" data-lobby-out={s.id}><span>{shortName(s.name)}</span></li>
+      <li class="out" data-lobby-out={s.id}>
+        <button
+          type="button"
+          aria-label={t('studentCode.show', { name: s.name })}
+          onclick={() => onCode(s.id)}
+        >
+          <Avatar name={faceName(s.name)} size={28} />
+          <span>{shortName(s.name)}</span>
+        </button>
+      </li>
     {/each}
   </ul>
 </section>
@@ -106,12 +128,32 @@
     list-style: none;
   }
   li {
+    border-radius: var(--radius);
+    font-weight: 600;
+  }
+  button {
     display: flex;
     align-items: center;
     gap: var(--space-2);
+    width: 100%;
     padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius);
-    font-weight: 600;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  button:not(:disabled):hover {
+    background: var(--c-accent-soft);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
   }
   li span {
     flex: 1;
@@ -129,6 +171,10 @@
     border: 1px dashed var(--c-line-strong);
     color: var(--c-muted);
     font-weight: 400;
+  }
+  /* Not in yet: the face is paler, like the name. */
+  li.out :global(.avatar) {
+    opacity: 0.6;
   }
   small {
     font-size: var(--text-xs);

@@ -37,6 +37,8 @@
   import PracticeBoard from './session/PracticeBoard.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
+  import StudentCode from './session/StudentCode.svelte';
+  import type { CodedStudent } from './session/coded-student.js';
   import TopBar from './session/TopBar.svelte';
 
   /**
@@ -51,7 +53,13 @@
   let summary = $state<SessionSummary | null>(null);
   let bundle = $state<LessonBundle | null>(null);
   let prep = $state<LessonPrep | null>(null);
-  let roster = $state<{ id: string; name: string }[] | null>(null);
+  /** The class list with each child's code (the code window, author 2026-12-18). */
+  let roster = $state<CodedStudent[] | null>(null);
+  /** Whose code is open over the lesson; null — none. */
+  let codeOf = $state<CodedStudent | null>(null);
+  const showCode = (studentId: string) => {
+    codeOf = roster?.find((r) => r.id === studentId) ?? null;
+  };
   let error = $state<string | null>(null);
   let store = $state<SessionStore | null>(null);
   let selected = $state<string[]>([]);
@@ -372,7 +380,12 @@
             roster = d.students
               .filter((st) => st.isActive)
               .sort((a, b) => a.sortOrder - b.sortOrder)
-              .map((st) => ({ id: st.id, name: `${st.lastName} ${st.firstName}` }));
+              .map((st) => ({
+                id: st.id,
+                name: `${st.lastName} ${st.firstName}`,
+                codeKind: st.codeKind,
+                code: st.code,
+              }));
           })
           .catch(() => undefined);
       } catch (e) {
@@ -541,11 +554,17 @@
               {roster}
               resumed={session.stage.startedAt !== session.stage.pausedAt}
               onStart={() => store?.startLesson()}
+              onCode={showCode}
             />
           </div>
         {:else if shown === 'tasks' && board}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.tasks')}>
-            <PracticeBoard {board} {participants} onOpen={zoom} />
+            <PracticeBoard
+              {board}
+              {participants}
+              onOpen={zoom}
+              onReleaseAll={() => store?.release('all')}
+            />
           </div>
         {:else if shown === 'screens'}
           <div class="scroll" role="tabpanel" aria-label={t('session.view.screens')}>
@@ -709,6 +728,7 @@
           {computers}
           {participants}
           {roster}
+          onCode={showCode}
           bind:selected
           bind:lockText
           {canShareMine}
@@ -720,6 +740,7 @@
         />
       </aside>
     </div>
+    <StudentCode bind:student={codeOf} pics={bundle.pics} />
     <StudentDialog
       {store}
       {session}
@@ -727,6 +748,7 @@
       lockText={lockWords}
       {stepScreens}
       {questionScreens}
+      stageKey={bundle.lesson.stages[session.stage.index]?.key}
     />
   {/if}
 </div>

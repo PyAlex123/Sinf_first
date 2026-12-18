@@ -18,6 +18,7 @@
     abcColors,
     done = false,
     onWin,
+    onMiss,
   }: {
     screen: Extract<Screen, { kind: 'game' }>;
     pics: Pics;
@@ -25,6 +26,8 @@
     abcColors: readonly string[];
     done?: boolean;
     onWin: (info: WinInfo) => void;
+    /** A wrong try, where the trainer knows one (STAGE10 S5). */
+    onMiss?: () => void;
   } = $props();
 
   const level = $derived(screen.level);
@@ -75,7 +78,7 @@
     {:else if level.type === 'groups'}
       <Groups {level} {pics} onDone={finish} />
     {:else if level.type === 'pick'}
-      <Pick {level} {pics} {abc} {abcColors} onDone={finish} />
+      <Pick {level} {pics} {abc} {abcColors} onDone={finish} {onMiss} />
     {:else if level.type === 'train'}
       <Train {level} {abc} {abcColors} onDone={finish} />
     {:else if level.type === 'nbr'}

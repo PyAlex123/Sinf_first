@@ -29,19 +29,18 @@ internal sealed class RoomComputersDialog : Form
         this.computers = computers;
         Text = "Компьютеры кабинета";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = false;
         MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 10.5f);
-        Padding = new Padding(20);
         list.Columns.Add("Компьютер", 160);
         list.Columns.Add("Состояние", 380);
 
-        var forget = new Button { Text = "Забыть выбранные", AutoSize = true };
+        var forget = new NativeButton("Забыть выбранные", ButtonVariant.Plain) { AutoSize = true };
         forget.Click += (_, _) => Forget();
-        var close = new Button { Text = "Закрыть", AutoSize = true, DialogResult = DialogResult.Cancel };
+        var close = new NativeButton("Закрыть", ButtonVariant.Ghost) { AutoSize = true, DialogResult = DialogResult.Cancel };
         CancelButton = close;
         var buttons = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
         buttons.Controls.Add(forget);

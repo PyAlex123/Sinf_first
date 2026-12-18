@@ -54,63 +54,128 @@ netsh advfirewall firewall add rule name="Sinf" dir=in action=allow protocol=TCP
 
 ## 2. Облачный сервер (Docker + Caddy)
 
-Нужен сервер Linux с Docker и Docker Compose. Порты 80 и 443 должны быть открыты. Caddy сам получает и продлевает сертификат Let's Encrypt — для этого нужно имя, которое указывает на IP сервера:
+Свой сервер в интернете: сайт открывается с любого устройства по `https://ваш-домен`, ученики входят
+из дома, учителя пробуют уроки до покупки. Caddy сам получает и продлевает сертификат HTTPS. Разовая
+настройка — около 15 минут; дальше сервер обновляется кнопкой в GitHub (2.4).
 
-- **свой домен** — A-запись на IP сервера, например `lesson.example.uz`;
-- **без домена** — бесплатное имя **sslip.io**: IP `203.0.113.7` превращается в `203-0-113-7.sslip.io`, оно само указывает на этот IP, ничего регистрировать не нужно. Сертификат Let's Encrypt для него Caddy получит так же.
+> **Какие данные можно класть.** Тестовый сервер где угодно — только с демо-данными и вашими учётками.
+> Сервер, где будут настоящие дети школ, — **в Узбекистане** (CLAUDE.md §3.4), перед запуском —
+> консультация юриста.
 
-На сервере:
+### 2.1. Что нужно
+
+- **VPS с Linux** (Ubuntu 22.04/24.04): 2 ГБ памяти, 20 ГБ диска. Порты **80 и 443** открыты.
+- **Домен** с A-записью на IP сервера, например `lesson.example.uz` → `203.0.113.7`. Проверка с
+  любого компьютера: `ping lesson.example.uz` показывает IP сервера. Без домена подойдёт бесплатное
+  имя `203-0-113-7.sslip.io` (это ваш IP через дефисы) — всё остальное так же.
+
+### 2.2. Разовая настройка сервера
+
+Под пользователем с `sudo`:
 
 ```bash
-git clone <адрес репозитория> sinf && cd sinf
+curl -fsSL https://get.docker.com | sh
+```
+```bash
+sudo usermod -aG docker $USER
+```
+
+Выйдите и зайдите снова (группа `docker` начинает действовать после нового входа).
+
+Репозиторий закрытый — серверу нужен ключ только для чтения:
+
+```bash
+ssh-keygen -t ed25519 -N "" -f ~/.ssh/github_sinf
+```
+```bash
+cat ~/.ssh/github_sinf.pub
+```
+
+Эту строку — в GitHub: репозиторий → **Settings → Deploy keys → Add deploy key**, галочку записи **не**
+ставить. Затем:
+
+```bash
+printf 'Host github.com\n  IdentityFile ~/.ssh/github_sinf\n' >> ~/.ssh/config
+```
+```bash
+git clone git@github.com:PyAlex123/Sinf_first.git ~/sinf && cd ~/sinf
 ```
 ```bash
 cp .env.example .env
 ```
 
-В `.env` задайте `DEMO_TEACHER_PASSWORD` и случайный `SESSION_SECRET`:
+В `.env` (`nano .env`) задайте:
 
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
+- `SINF_DOMAIN` — ваш домен, например `lesson.example.uz`;
+- `DEMO_TEACHER_PASSWORD` — пароль демо-учителя;
+- `SESSION_SECRET` — случайная строка, её даст `openssl rand -hex 32`.
 
-Что ещё задать в `.env` для сайта:
+И остальное по таблице:
 
 | Переменная | Зачем | Пример |
 |---|---|---|
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD` | ваша учётка суперадмина: школы, лицензии, заявки, обновления (`/admin`) | `you@example.com`, длинный пароль |
-| `PUBLIC_URL` | адрес сайта в письмах и ссылках сброса пароля | `https://203-0-113-7.sslip.io` |
+| `PUBLIC_URL` | адрес сайта в письмах и ссылках сброса пароля | `https://lesson.example.uz` |
 | `SMTP_URL`, `MAIL_FROM` | почта для «Забыли пароль?» и заявок; пусто — письмо в журнал сервера | `smtps://user:pass@smtp.example.com:465` |
 | `UPDATE_PUBLIC_KEY` | открытый ключ подписи обновлений: сайт не примет неподписанное обновление | из `node tools/update-key.mjs` |
-| `COOKIE_SECURE` | `auto` (по умолчанию): вход работает и по `http://IP`, и по HTTPS | `auto` |
+| `COOKIE_SECURE` | `1`: куки входа только по HTTPS (с доменом так и надо); `auto` — и по `http://IP` | `1` |
 | `TRUST_PROXY` | верить заголовкам Caddy; в `docker-compose.yml` уже `1` | — |
 
-Запуск:
+Запуск нужной ветки:
 
 ```bash
-export SINF_DOMAIN=lesson.example.uz        # или без домена: 203-0-113-7.sslip.io
-```
-```bash
-docker compose -f deploy/docker-compose.yml up -d --build
+./deploy/update.sh claude/stage10-sim
 ```
 
-Через минуту откройте `https://lesson.example.uz/health` — должно быть `{"status":"ok"}`. Логи: `docker compose -f deploy/docker-compose.yml logs -f app`.
+Скрипт берёт свежую версию ветки, собирает и запускает сайт и ждёт, пока он ответит. Первый раз сборка
+идёт 5–10 минут.
 
-Совсем без имени (временно, по IP): не задавайте `SINF_DOMAIN` — Caddy отдаст сайт по HTTP на порту 80, `http://203.0.113.7`. Вход работает (`COOKIE_SECURE=auto`), но пароли идут по сети открыто, а функции экрана браузера без HTTPS не работают — лучше sslip.io.
+### 2.3. Проверка
 
-**Обновление:**
+- `https://lesson.example.uz/health` — `{"status":"ok"}`.
+- `https://lesson.example.uz/teacher/login` — вход `demo@sinf.local` и ваш пароль из `.env`.
+- Суперадмин — ваш `SUPERADMIN_EMAIL`, раздел `/admin`.
+- Журнал сайта: `docker compose -f deploy/docker-compose.yml logs -f app`.
 
-```bash
-git pull && docker compose -f deploy/docker-compose.yml up -d --build
-```
+### 2.4. Обновление одной кнопкой
 
-База и файлы живут в томе `sinf-data` и при обновлении сохраняются. Сброс демо: демо-учитель → «Демо» → «Сбросить демо» (возвращает только класс 1А, остальное не трогает). Полный сброс всего — `docker compose -f deploy/docker-compose.yml down -v`.
-
-**Резервная копия базы:**
+Один раз — ключ, которым GitHub заходит на сервер. **На своём компьютере** (не на сервере):
 
 ```bash
-docker compose -f deploy/docker-compose.yml exec app sh -c 'cat /data/sinf.db' > sinf-backup.db
+ssh-keygen -t ed25519 -N "" -C github-deploy -f sinf_deploy
 ```
+
+- Строку из `sinf_deploy.pub` допишите на сервере в `~/.ssh/authorized_keys`.
+- В GitHub: **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Секрет | Что вписать |
+|---|---|
+| `DEPLOY_HOST` | `lesson.example.uz` |
+| `DEPLOY_USER` | пользователь на сервере, у которого лежит `~/sinf` |
+| `DEPLOY_SSH_KEY` | всё содержимое файла `sinf_deploy` (закрытая половина) |
+| `DEPLOY_KNOWN_HOSTS` | вывод `ssh-keyscan -t ed25519 lesson.example.uz` — по нему GitHub узнаёт ваш сервер |
+| `DEPLOY_PATH` | не обязательно: папка относительно домашней, по умолчанию `sinf` |
+
+Файл `sinf_deploy` после этого удалите с компьютера: он нужен только GitHub.
+
+Дальше обновление: **Actions → Deploy → Run workflow**, ветка (например `claude/stage10-sim`) → **Run
+workflow**. Через 3–10 минут на сервере новая версия. То же руками на сервере:
+`cd ~/sinf && ./deploy/update.sh` (та же ветка) или `./deploy/update.sh <другая ветка>`.
+
+### 2.5. База, копия, сброс
+
+База и файлы — в томе Docker `sinf-data`, обновление их не трогает.
+
+- **Копия базы:**
+
+```bash
+docker compose -f deploy/docker-compose.yml exec -T app sh -c 'cat /data/sinf.db' > sinf-$(date +%F).db
+```
+
+- **Сброс демо:** демо-учитель → «Демо» → «Сбросить демо» (только класс 1А).
+- **Стереть всё** (база, файлы, сертификаты): `docker compose -f deploy/docker-compose.yml down -v`.
+- **Совсем без имени**, временно: пустой `SINF_DOMAIN` — сайт по `http://IP` на порту 80, без HTTPS;
+  `COOKIE_SECURE=auto`. Пароли тогда идут по сети открыто, лучше sslip.io.
 
 ### Без Docker (systemd + Caddy)
 

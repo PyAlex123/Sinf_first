@@ -12,19 +12,18 @@ internal sealed class ManualAddressDialog : Form
     {
         Text = "Адрес компьютера учителя";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = false;
         MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 11f);
-        Padding = new Padding(20);
         // Opened from the student's window, which stays on top of everything.
         TopMost = true;
         address.Text = current ?? string.Empty;
 
-        var ok = new Button { Text = "Подключиться", AutoSize = true };
-        var cancel = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
+        var ok = new NativeButton("Подключиться", ButtonVariant.Accent) { AutoSize = true };
+        var cancel = new NativeButton("Отмена", ButtonVariant.Ghost) { AutoSize = true, DialogResult = DialogResult.Cancel };
         ok.Click += (_, _) => Confirm();
         AcceptButton = ok;
         CancelButton = cancel;

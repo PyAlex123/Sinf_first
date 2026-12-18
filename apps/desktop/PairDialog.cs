@@ -1,3 +1,5 @@
+using Sinf.Desktop.Core;
+
 namespace Sinf.Desktop;
 
 /// <summary>
@@ -9,7 +11,7 @@ internal sealed class PairDialog : Form
     private readonly TextBox urlBox = new() { Width = 360 };
     private readonly TextBox codeBox = new() { Width = 360, CharacterCasing = CharacterCasing.Upper };
     private readonly Label status = new() { AutoSize = false, Width = 360, Height = 44 };
-    private readonly Button pairButton = new() { Text = "Привязать", AutoSize = true };
+    private readonly NativeButton pairButton = new("Привязать", ButtonVariant.Accent) { AutoSize = true };
     private readonly Platform platform;
 
     public PairDialog(Platform platform, string? platformUrl)
@@ -19,11 +21,14 @@ internal sealed class PairDialog : Form
 
         Text = "Привязать компьютер к школе";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = false;
         MinimizeBox = false;
         ClientSize = new Size(400, 260);
+        // Laid out at a fixed size: the colours of the new look, the old font and edges.
         Font = new Font("Segoe UI", 9.75f);
+        Padding = Padding.Empty;
 
         var layout = new FlowLayoutPanel
         {
