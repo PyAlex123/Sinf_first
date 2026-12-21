@@ -27,6 +27,7 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/library', load: () => import('./pages/teacher/Library.svelte') },
   { pattern: '/teacher/ktp', load: () => import('./pages/teacher/Ktp.svelte') },
   { pattern: '/teacher/ktp/import', load: () => import('./pages/teacher/KtpImport.svelte') },
+  { pattern: '/teacher/ktp/new', load: () => import('./pages/teacher/KtpNew.svelte') },
   { pattern: '/teacher/ktp/:id', load: () => import('./pages/teacher/KtpPlan.svelte') },
   { pattern: '/teacher/programs/all', load: () => import('./pages/teacher/ProgramList.svelte') },
   { pattern: '/teacher/programs/:id', load: () => import('./pages/teacher/ProgramEditor.svelte') },

@@ -7,6 +7,7 @@ import {
   CreateKtpSchema,
   LinkKtpRowsSchema,
   LocaleSchema,
+  MoveKtpRowSchema,
   UpdateKtpRowSchema,
   type KtpLessonsResponse,
   type KtpListResponse,
@@ -31,7 +32,10 @@ import {
   lessonCatalog,
   linkKtpRows,
   listKtp,
+  moveKtpRow,
   ownPlan,
+  renumberKtp,
+  requireLesson,
   sessionKtp,
   updateKtpRow,
 } from '../services/ktp.js';
@@ -109,6 +113,8 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const teacher = request.teacher as Teacher;
     const input = CreateKtpSchema.parse(request.body);
     requireClass(db, teacher, input.classId);
+    // A KTP made from a programme comes with its lessons (fix_bug F4).
+    for (const row of input.rows) requireLesson(content, row.lessonId);
     const id = createKtp(db, teacher.id, input);
     request.log.info({ ktpId: id, rows: input.rows.length }, 'ktp imported');
     return ktpPlan(db, content, ownPlan(db, teacher.id, id));
@@ -146,6 +152,21 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     platformOnly();
     const own = plan(request);
     addKtpRow(db, own.id, AddKtpRowSchema.parse(request.body));
+    return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
+  });
+
+  app.post('/ktp/:id/rows/:rowId/move', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const { rowId } = RowParams.parse(request.params);
+    const own = plan(request);
+    moveKtpRow(db, own.id, rowId, MoveKtpRowSchema.parse(request.body));
+    return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
+  });
+
+  app.post('/ktp/:id/renumber', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const own = plan(request);
+    renumberKtp(db, own.id);
     return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
   });
 

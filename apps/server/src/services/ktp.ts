@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, or } from 'drizzle-orm';
 import {
   ktpPlanned,
+  MAX_KTP_ROWS,
   suggestLesson,
   type AddKtpRow,
   type CreateKtp,
@@ -11,6 +12,7 @@ import {
   type KtpPlanSummary,
   type KtpRow,
   type Locale,
+  type MoveKtpRow,
   type SessionKtpResponse,
   type UpdateKtpRow,
 } from '@sinf/shared';
@@ -221,7 +223,7 @@ function ownTopic(db: Db, planId: string, rowId: string): TopicRow {
   return row;
 }
 
-function requireLesson(content: ContentStore, lessonId: string | null | undefined): void {
+export function requireLesson(content: ContentStore, lessonId: string | null | undefined): void {
   if (lessonId && !content.getLesson(lessonId)) {
     throw new ApiHttpError(400, 'unknown_lesson', 'No such lesson');
   }
@@ -272,9 +274,13 @@ export function linkKtpRows(
   touch(db, planId, now.toISOString());
 }
 
-/** A topic added by hand, after another one; the ones below move down. */
+/** Topics added by hand, after another one; the ones below move down. */
 export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Date()): void {
+  const rows = input.rows ?? (input.row ? [input.row] : []);
   const after = input.afterId ? ownTopic(db, planId, input.afterId).position : -1;
+  if (topicsOf(db, planId).length + rows.length > MAX_KTP_ROWS) {
+    throw new ApiHttpError(400, 'too_many_rows', `A KTP holds at most ${MAX_KTP_ROWS} topics`);
+  }
   db.transaction((tx) => {
     const below = tx
       .select()
@@ -284,13 +290,58 @@ export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Da
       .filter((r) => r.position > after);
     for (const r of below) {
       tx.update(schema.ktpRows)
-        .set({ position: r.position + 1 })
+        .set({ position: r.position + rows.length })
         .where(eq(schema.ktpRows.id, r.id))
         .run();
     }
-    tx.insert(schema.ktpRows)
-      .values({ id: randomUUID(), planId, position: after + 1, ...input.row })
+    rows.forEach((row, i) => {
+      tx.insert(schema.ktpRows)
+        .values({ id: randomUUID(), planId, position: after + 1 + i, ...row })
+        .run();
+    });
+  });
+  touch(db, planId, now.toISOString());
+}
+
+/**
+ * A topic one place up or down (fix_bug F3): it swaps places with its live neighbour. The first
+ * topic going up, or the last going down, stays where it is.
+ */
+export function moveKtpRow(
+  db: Db,
+  planId: string,
+  rowId: string,
+  { direction }: MoveKtpRow,
+  now = new Date(),
+): void {
+  const row = ownTopic(db, planId, rowId);
+  const live = topicsOf(db, planId);
+  const at = live.findIndex((r) => r.id === row.id);
+  const other = live[direction === 'up' ? at - 1 : at + 1];
+  if (!other) return;
+  db.transaction((tx) => {
+    tx.update(schema.ktpRows)
+      .set({ position: other.position })
+      .where(eq(schema.ktpRows.id, row.id))
       .run();
+    tx.update(schema.ktpRows)
+      .set({ position: row.position })
+      .where(eq(schema.ktpRows.id, other.id))
+      .run();
+  });
+  touch(db, planId, now.toISOString());
+}
+
+/** «№» as the topics stand now: 1, 2, 3… after topics were added or moved (fix_bug F3). */
+export function renumberKtp(db: Db, planId: string, now = new Date()): void {
+  const live = topicsOf(db, planId);
+  db.transaction((tx) => {
+    live.forEach((r, i) => {
+      tx.update(schema.ktpRows)
+        .set({ number: String(i + 1) })
+        .where(eq(schema.ktpRows.id, r.id))
+        .run();
+    });
   });
   touch(db, planId, now.toISOString());
 }

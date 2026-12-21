@@ -131,7 +131,7 @@
         classId,
         title: title.trim() || t('ktp.defaultTitle'),
         sourceFile: fileName,
-        rows: kept.slice(0, MAX_KTP_ROWS),
+        rows: kept.slice(0, MAX_KTP_ROWS).map((row) => ({ ...row, lessonId: null })),
       });
       router.navigate(`/teacher/ktp/${plan.id}`, { replace: true });
     } catch (e) {

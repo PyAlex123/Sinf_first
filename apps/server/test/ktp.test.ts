@@ -310,3 +310,75 @@ describe('the KTP and the lessons (W11)', () => {
     expect(plan.changes.allowedPercent).toBe(80);
   });
 });
+
+describe('a KTP made here and changed by hand (fix_bug F3, F4)', () => {
+  const call = (method: 'GET' | 'POST' | 'PATCH' | 'DELETE', url: string, payload?: object) =>
+    t.app.inject({ method, url, headers: { cookie }, ...(payload ? { payload } : {}) });
+  const planOf = async (res: Promise<{ json: () => unknown }>) =>
+    KtpPlanSchema.parse((await res).json());
+
+  it('comes from a programme with its lessons linked; an unknown lesson is refused', async () => {
+    const plan = await planOf(
+      call('POST', '/api/ktp', {
+        classId: 'class-1a',
+        title: 'По программе',
+        rows: [
+          { number: '1', topic: 'Предыдущий — последующий', lessonId: 'g10' },
+          { number: '2', topic: 'Своя тема' },
+        ],
+      }),
+    );
+    expect(plan.items.map((i) => i.lessonId)).toEqual(['g10', null]);
+    const bad = await call('POST', '/api/ktp', {
+      classId: 'class-1a',
+      title: 'Плохой',
+      rows: [{ topic: 'Тема', lessonId: 'nope' }],
+    });
+    expect(bad.statusCode).toBe(400);
+  });
+
+  it('takes several topics at once, moves a topic, and numbers them again', async () => {
+    let plan = await planOf(
+      call('POST', '/api/ktp', {
+        classId: 'class-1a',
+        title: 'С нуля',
+        rows: [
+          { number: '1', topic: 'А' },
+          { number: '2', topic: 'Г' },
+        ],
+      }),
+    );
+    const [a, g] = plan.items;
+    plan = await planOf(
+      call('POST', `/api/ktp/${plan.id}/rows`, {
+        afterId: a?.id,
+        rows: [{ topic: 'Б' }, { topic: 'В' }],
+      }),
+    );
+    expect(plan.items.map((i) => i.topic)).toEqual(['А', 'Б', 'В', 'Г']);
+    expect(
+      (await call('POST', `/api/ktp/${plan.id}/rows`, { afterId: null })).statusCode,
+      'neither row nor rows',
+    ).toBe(400);
+
+    plan = await planOf(
+      call('POST', `/api/ktp/${plan.id}/rows/${g?.id}/move`, { direction: 'up' }),
+    );
+    expect(plan.items.map((i) => i.topic)).toEqual(['А', 'Б', 'Г', 'В']);
+    // The first one up stays first.
+    plan = await planOf(
+      call('POST', `/api/ktp/${plan.id}/rows/${a?.id}/move`, { direction: 'up' }),
+    );
+    expect(plan.items[0]?.topic).toBe('А');
+    // A removed topic is jumped over.
+    const b = plan.items[1];
+    await call('DELETE', `/api/ktp/${plan.id}/rows/${b?.id}`);
+    plan = await planOf(
+      call('POST', `/api/ktp/${plan.id}/rows/${a?.id}/move`, { direction: 'down' }),
+    );
+    expect(plan.items.map((i) => i.topic)).toEqual(['Г', 'А', 'В']);
+
+    plan = await planOf(call('POST', `/api/ktp/${plan.id}/renumber`));
+    expect(plan.items.map((i) => i.number)).toEqual(['1', '2', '3']);
+  });
+});

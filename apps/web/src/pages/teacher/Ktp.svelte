@@ -56,7 +56,8 @@
       <Button variant="ghost" download href={api.ktpTemplateUrl(i18n.locale)} data-ktp-template
         >{t('ktp.template')}</Button
       >
-      <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
+      <Button variant="secondary" href="/teacher/ktp/import">{t('ktp.import')}</Button>
+      <Button href="/teacher/ktp/new" data-ktp-new>{t('ktp.new')}</Button>
     {/snippet}
   </PageHeader>
   {#if error}<Notice kind="error">{error}</Notice>{/if}
@@ -64,10 +65,23 @@
   {#if loaded && plans.length === 0}
     <Card>
       <EmptyState icon="ktp" title={t('ktp.none')} text={t('ktp.noneHint')}>
-        <Button variant="secondary" download href={api.ktpTemplateUrl(i18n.locale)}
+        <div class="ways">
+          <a class="way" href="/teacher/ktp/import" data-way="import">
+            <b>{t('ktp.way.import')}</b>
+            <span>{t('ktp.way.importText')}</span>
+          </a>
+          <a class="way" href="/teacher/ktp/new" data-way="new">
+            <b>{t('ktp.way.new')}</b>
+            <span>{t('ktp.way.newText')}</span>
+          </a>
+          <a class="way" href="/teacher/ktp/new?from=program" data-way="program">
+            <b>{t('ktp.way.program')}</b>
+            <span>{t('ktp.way.programText')}</span>
+          </a>
+        </div>
+        <Button variant="ghost" download href={api.ktpTemplateUrl(i18n.locale)}
           >{t('ktp.template')}</Button
         >
-        <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
       </EmptyState>
     </Card>
   {/if}
@@ -166,6 +180,35 @@
     font-weight: 600;
   }
   .small {
+    font-size: var(--text-sm);
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-3);
+    width: 100%;
+    margin-bottom: var(--space-2);
+    text-align: left;
+  }
+  .way {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-surface);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .way:hover {
+    border-color: var(--c-accent);
+    background: var(--c-accent-softer);
+  }
+  .way b {
+    color: var(--c-dark);
+  }
+  .way span {
+    color: var(--c-muted);
     font-size: var(--text-sm);
   }
 </style>

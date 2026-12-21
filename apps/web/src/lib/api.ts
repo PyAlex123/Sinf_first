@@ -301,6 +301,15 @@ export const api = {
       `/api/ktp/${encodeURIComponent(id)}/rows/${encodeURIComponent(rowId)}`,
       KtpPlanSchema,
     ),
+  moveKtpRow: (id: string, rowId: string, direction: 'up' | 'down') =>
+    request(
+      'POST',
+      `/api/ktp/${encodeURIComponent(id)}/rows/${encodeURIComponent(rowId)}/move`,
+      KtpPlanSchema,
+      { direction },
+    ),
+  renumberKtp: (id: string) =>
+    request('POST', `/api/ktp/${encodeURIComponent(id)}/renumber`, KtpPlanSchema),
   linkKtp: (id: string, body: LinkKtpRows) =>
     request('POST', `/api/ktp/${encodeURIComponent(id)}/links`, KtpPlanSchema, body),
   ktpLessons: (id: string) =>
