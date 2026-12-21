@@ -3,12 +3,6 @@
     authoredToLesson,
     defaultStage,
     newBlockId,
-    questionProblem,
-    quizQuestionProblem,
-    PRACTICE_FILE_EXTENSIONS,
-    type AuthoredQuizQuestion,
-    type AssetExtension,
-    type PracticeTask,
     STAGE_KEYS,
     type AuthoredBlock,
     type AuthoredLesson,
@@ -22,20 +16,28 @@
   import { api, ApiError } from '../../lib/api.js';
   import { ensureStylesheet, forgetLesson } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
-  import { pictureFromFile } from '../../lib/images.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
+  import Tabs from '../../lib/ui/Tabs.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
-  import PracticeTaskEditor from '../../lib/ui/PracticeTaskEditor.svelte';
+  import LiveQuizEditor from './editor/LiveQuizEditor.svelte';
+  import PracticePanel from './editor/PracticePanel.svelte';
+  import QuestionForm from './editor/QuestionForm.svelte';
+  import SlideForm from './editor/SlideForm.svelte';
+  import Timeline from './editor/Timeline.svelte';
 
   /**
    * The lesson constructor (PLAN.md 3.3; stage 4, W2; ADR-019): the stages on the lesson's 45
    * minutes, the slides of each, and the lesson as the class will see it. Everything is saved by
    * itself a moment after the last change, over the version it was made from.
+   *
+   * fix_bug F5: stages are added from the timeline («+ Этап») and taken away with their «×»; each
+   * stage says what it does and where the children look; the practice task and the live quiz are
+   * tabs of their own stages, beside the screen being edited. The forms live in `./editor/`.
    */
   let { params }: PageProps = $props();
   const lessonId = $derived(params['id'] ?? '');
@@ -54,11 +56,11 @@
   let blockId = $state<string | null>(null);
   let preview = $state(false);
   let previewIndex = $state(0);
-  let uploading = $state(false);
+  /** The right-hand side: the screen being edited, or the stage's practice task or live quiz. */
+  let panel = $state<'screen' | 'practice' | 'quiz'>('screen');
 
   const stage = $derived(doc?.stages.find((s) => s.key === stageKey) ?? doc?.stages[0] ?? null);
   const block = $derived(stage?.blocks.find((b) => b.id === blockId) ?? null);
-  const total = $derived(doc?.stages.reduce((sum, s) => sum + s.minutes, 0) ?? 0);
 
   // ---------- loading and saving
 
@@ -165,99 +167,63 @@
 
   // ---------- stages
 
-  function hasStage(key: StageKey): boolean {
-    return !!doc?.stages.some((s) => s.key === key);
-  }
-
-  function toggleStage(key: StageKey): void {
-    if (!doc) return;
-    if (hasStage(key)) {
-      if (doc.stages.length === 1) return;
-      doc.stages = doc.stages.filter((s) => s.key !== key);
-      if (stageKey === key) stageKey = doc.stages[0]?.key ?? 'theory';
-      return;
-    }
+  function addStage(key: StageKey): void {
+    if (!doc || doc.stages.some((s) => s.key === key)) return;
     const fresh: AuthoredStage = defaultStage(key, 5);
     doc.stages = [...doc.stages, fresh].sort(
       (a, b) => STAGE_KEYS.indexOf(a.key) - STAGE_KEYS.indexOf(b.key),
     );
-    stageKey = key;
-    blockId = null;
+    pickStage(key);
+  }
+
+  async function removeStage(key: StageKey): Promise<void> {
+    const target = doc?.stages.find((s) => s.key === key);
+    if (!doc || !target || doc.stages.length === 1) return;
+    // A stage with something in it is asked about; an empty one simply goes.
+    if (target.blocks.length > 0) {
+      const sure = await dialogs.confirm({
+        title: t('editor.stage.removeConfirm', { title: target.title }),
+        text: t('editor.stage.removeText', { count: target.blocks.length }),
+        confirm: t('own.delete'),
+        danger: true,
+      });
+      if (!sure || !doc) return;
+    }
+    doc.stages = doc.stages.filter((s) => s.key !== key);
+    if (stageKey === key) pickStage(doc.stages[0]?.key ?? 'theory');
   }
 
   function pickStage(key: StageKey): void {
     stageKey = key;
-    special = null;
+    panel = 'screen';
     blockId = doc?.stages.find((s) => s.key === key)?.blocks[0]?.id ?? null;
   }
 
-  // ---------- the practice task and the live quiz (W5)
-
-  /** The right-hand side shows a block, the practice task or the quiz. */
-  let special = $state<'practice' | 'quiz' | null>(null);
-  let templateBusy = $state(false);
-
-  /** The editor's task, kept with this lesson's template and check-list switch. */
-  function practiceChanged(task: PracticeTask | null): void {
-    if (!doc || !task) return;
-    const next: PracticeTask = {
-      ...task,
-      template: doc.practice?.template ?? null,
-      showChecklist: doc.practice?.showChecklist ?? true,
-    };
-    // The editor reports the same task when it opens: that is not a change to save.
-    if (JSON.stringify(next) !== JSON.stringify($state.snapshot(doc.practice))) doc.practice = next;
+  function pickBlock(id: string): void {
+    blockId = id;
+    panel = 'screen';
   }
 
-  async function removePractice(): Promise<void> {
-    if (!doc) return;
-    const sure = await dialogs.confirm({
-      title: t('editor.practice.removeConfirm'),
-      confirm: t('own.delete'),
-      danger: true,
-    });
-    if (!sure || !doc) return;
-    doc.practice = null;
-    special = null;
-  }
-
-  async function pickTemplate(file: File | undefined): Promise<void> {
-    if (!file || !doc?.practice) return;
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    if (!PRACTICE_FILE_EXTENSIONS[doc.practice.app].includes(ext)) {
-      error = t('editor.practice.wrongTemplate', {
-        kinds: PRACTICE_FILE_EXTENSIONS[doc.practice.app].map((e) => `.${e}`).join(', '),
-      });
-      return;
-    }
-    templateBusy = true;
-    error = null;
-    try {
-      const asset = await api.uploadAsset(file, ext as AssetExtension);
-      doc.practice.template = `${asset.sha}.${asset.ext}`;
-    } catch (e) {
-      error = e instanceof ApiError ? e.message : t('common.error');
-    } finally {
-      templateBusy = false;
-    }
-  }
-
-  function addQuizQuestion(): void {
-    if (!doc) return;
-    const fresh: AuthoredQuizQuestion = {
-      text: '',
-      options: ['', '', '', ''],
-      correct: 0,
-      limitSec: 20,
-    };
-    doc.quiz = { questions: [...(doc.quiz?.questions ?? []), fresh].slice(0, 20) };
-  }
-
-  function removeQuizQuestion(i: number): void {
-    if (!doc?.quiz) return;
-    const questions = doc.quiz.questions.filter((_, j) => j !== i);
-    doc.quiz = questions.length > 0 ? { questions } : null;
-  }
+  /** The tabs of the right-hand side: the practice stage has its task, the quiz stage its quiz. */
+  const panelTabs = $derived(
+    stage?.key === 'practice'
+      ? [
+          { id: 'screen', label: t('editor.tab.screen') },
+          {
+            id: 'practice',
+            label: doc?.practice ? `${t('editor.practice.title')} ✓` : t('editor.practice.title'),
+          },
+        ]
+      : stage?.key === 'reflection'
+        ? [
+            { id: 'screen', label: t('editor.tab.screen') },
+            {
+              id: 'quiz',
+              label: t('editor.quiz.open', { count: doc?.quiz?.questions.length ?? 0 }),
+            },
+          ]
+        : [],
+  );
 
   // ---------- blocks
 
@@ -272,7 +238,7 @@
       image: null,
     };
     stage.blocks = [...stage.blocks, fresh];
-    blockId = fresh.id;
+    pickBlock(fresh.id);
   }
 
   function addQuestion(): void {
@@ -290,37 +256,8 @@
       answers: [],
     };
     stage.blocks = [...stage.blocks, fresh];
-    blockId = fresh.id;
+    pickBlock(fresh.id);
   }
-
-  /** One right choice in a "single" question: picking one takes the mark from the others. */
-  function markCorrect(i: number, on: boolean): void {
-    if (block?.kind !== 'question') return;
-    const single = block.mode === 'single';
-    block.options = block.options.map((o, j) =>
-      j === i ? { ...o, correct: on } : single && on ? { ...o, correct: false } : o,
-    );
-  }
-
-  function addOption(): void {
-    if (block?.kind !== 'question' || block.options.length >= 6) return;
-    block.options = [...block.options, { text: '', correct: false }];
-  }
-
-  function removeOption(i: number): void {
-    if (block?.kind !== 'question') return;
-    block.options = block.options.filter((_, j) => j !== i);
-  }
-
-  const answersText = $derived(block?.kind === 'question' ? block.answers.join('\n') : '');
-  function setAnswers(value: string): void {
-    if (block?.kind !== 'question') return;
-    block.answers = value
-      .split('\n')
-      .slice(0, 10)
-      .map((l) => l.slice(0, 60));
-  }
-  const problem = $derived(block?.kind === 'question' ? questionProblem(block) : null);
 
   function removeBlock(id: string): void {
     if (!stage) return;
@@ -362,31 +299,6 @@
     if (item) list.splice(to, 0, item);
     stage.blocks = list;
     dragging = null;
-  }
-
-  const bulletsText = $derived(block?.kind === 'slide' ? block.bullets.join('\n') : '');
-  function setBullets(value: string): void {
-    if (block?.kind !== 'slide') return;
-    block.bullets = value
-      .split('\n')
-      .slice(0, 12)
-      .map((l) => l.slice(0, 200));
-  }
-
-  async function pickImage(file: File | undefined): Promise<void> {
-    if (!file || block?.kind !== 'slide') return;
-    const target = block;
-    uploading = true;
-    error = null;
-    try {
-      const picture = await pictureFromFile(file);
-      const asset = await api.uploadAsset(picture.blob, 'webp');
-      target.image = { sha: asset.sha, ext: 'webp', width: picture.width, height: picture.height };
-    } catch {
-      error = t('editor.imageFailed');
-    } finally {
-      uploading = false;
-    }
   }
 
   onDestroy(flush);
@@ -469,6 +381,10 @@
       pptxProgress = null;
     }
   }
+
+  const setError = (message: string | null): void => {
+    error = message;
+  };
 
   // ---------- preview
 
@@ -565,90 +481,60 @@
         </label>
       </section>
 
-      <!-- The lesson's minutes as a bar: each stage as wide as it is long. -->
-      <section class="timeline" aria-label={t('editor.timeline')}>
-        <div class="bar">
-          {#each doc.stages as s (s.key)}
-            <button
-              type="button"
-              class="seg"
-              class:on={s.key === stage?.key}
-              class:pc={s.place === 'computer'}
-              style="flex: {s.minutes}"
-              data-stage={s.key}
-              onclick={() => pickStage(s.key)}
-            >
-              <b>{s.title}</b>
-              <span>{t('editor.minutes', { count: s.minutes })}</span>
-            </button>
-          {/each}
-        </div>
-        <p class="total" class:over={total > 45}>
-          {t('editor.total', { minutes: total })}
-          {#if total > 90}· {t('editor.total90')}{:else if total !== 45}· {t('editor.total45')}{/if}
-        </p>
-        <div class="keys">
-          {#each STAGE_KEYS as key (key)}
-            <label class="key">
-              <input
-                type="checkbox"
-                checked={hasStage(key)}
-                onchange={() => toggleStage(key)}
-                data-toggle={key}
-              />
-              {t(`editor.stage.${key}`)}
-            </label>
-          {/each}
-        </div>
-      </section>
+      <Timeline
+        stages={doc.stages}
+        selected={stage?.key ?? null}
+        onpick={pickStage}
+        onadd={addStage}
+        onremove={(key: StageKey) => void removeStage(key)}
+      />
 
       {#if stage}
         <div class="work">
           <section class="stagebox">
             <h2>{t('editor.stageSettings')}</h2>
-            <label>
-              <span>{t('editor.stageTitle')}</span>
-              <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
-            </label>
-            <label>
-              <span>{t('editor.stageMinutes')}</span>
-              <input
-                type="number"
-                min="1"
-                max="90"
-                bind:value={stage.minutes}
-                data-field="stage-minutes"
-              />
-            </label>
-            <label>
-              <span>{t('editor.place')}</span>
-              <select bind:value={stage.place}>
-                <option value="projector">{t('editor.place.projector')}</option>
-                <option value="computer">{t('editor.place.computer')}</option>
-              </select>
-            </label>
-            {#if stage.key === 'practice'}<p class="muted small">{t('editor.practiceHint')}</p>{/if}
-            {#if stage.key === 'reflection'}<p class="muted small">{t('editor.quizHint')}</p>{/if}
+            <p class="about" data-stage-about>{t(`editor.stageAbout.${stage.key}`)}</p>
+            <div class="pair">
+              <label>
+                <span>{t('editor.stageTitle')}</span>
+                <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
+              </label>
+              <label>
+                <span>{t('editor.stageMinutes')}</span>
+                <input
+                  type="number"
+                  min="1"
+                  max="90"
+                  bind:value={stage.minutes}
+                  data-field="stage-minutes"
+                />
+              </label>
+            </div>
+            <fieldset class="place">
+              <legend>{t('editor.place')}</legend>
+              {#each ['projector', 'computer'] as const as where (where)}
+                <label class="choice" class:on={stage.place === where}>
+                  <input type="radio" value={where} bind:group={stage.place} data-place={where} />
+                  <span class="text">
+                    <b>{t(`editor.place.${where}`)}</b>
+                    <small>{t(`editor.placeAbout.${where}`)}</small>
+                  </span>
+                </label>
+              {/each}
+            </fieldset>
 
             <h2>{t('editor.slides')}</h2>
             <ol class="blocks">
               {#each stage.blocks as b, i (b.id)}
                 <li
-                  class:on={b.id === blockId}
+                  class:on={b.id === blockId && panel === 'screen'}
                   draggable="true"
                   ondragstart={() => (dragging = b.id)}
                   ondragover={(e) => e.preventDefault()}
                   ondrop={() => drop(b.id)}
                   data-block={b.id}
                 >
-                  <button
-                    type="button"
-                    class="pick"
-                    onclick={() => {
-                      blockId = b.id;
-                      special = null;
-                    }}
-                  >
+                  <button type="button" class="pick" onclick={() => pickBlock(b.id)}>
                     {i + 1}. {blockLabel(b, i)}
                   </button>
                   <span class="tools">
@@ -678,21 +564,8 @@
               <Button size="sm" variant="secondary" onclick={addQuestion}
                 >+ {t('editor.addQuestion')}</Button
               >
-              <label class="file ghost">
-                {pdfProgress
-                  ? t('editor.pdf.progress', {
-                      done: pdfProgress.done,
-                      total: pdfProgress.total || '…',
-                    })
-                  : t('editor.pdf.import')}
-                <input
-                  type="file"
-                  accept="application/pdf"
-                  disabled={!!pdfProgress}
-                  onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
-                  data-field="pdf"
-                />
-              </label>
+            </div>
+            <div class="row">
               <label class="file ghost">
                 {pptxProgress
                   ? t('editor.pptx.progress', {
@@ -708,248 +581,79 @@
                   data-field="pptx"
                 />
               </label>
+              <label class="file ghost">
+                {pdfProgress
+                  ? t('editor.pdf.progress', {
+                      done: pdfProgress.done,
+                      total: pdfProgress.total || '…',
+                    })
+                  : t('editor.pdf.import')}
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  disabled={!!pdfProgress}
+                  onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
+                  data-field="pdf"
+                />
+              </label>
             </div>
             <p class="muted small">{t('editor.pdf.hint')}</p>
-            {#if stage.key === 'practice'}
-              <Button
-                size="sm"
-                variant={special === 'practice' ? 'primary' : 'secondary'}
-                onclick={() => (special = 'practice')}
-              >
-                {doc.practice ? t('editor.practice.open') : t('editor.practice.add')}
-              </Button>
-            {/if}
-            {#if stage.key === 'reflection'}
-              <Button
-                size="sm"
-                variant={special === 'quiz' ? 'primary' : 'secondary'}
-                onclick={() => (special = 'quiz')}
-              >
-                {t('editor.quiz.open', { count: doc.quiz?.questions.length ?? 0 })}
-              </Button>
-            {/if}
           </section>
 
           <section class="blockbox">
-            {#if special === 'practice'}
-              <h2>{t('editor.practice.title')}</h2>
-              <p class="muted small">{t('editor.practice.hint')}</p>
-              <PracticeTaskEditor initial={doc.practice} onChange={practiceChanged} />
-              {#if doc.practice}
-                <div class="template">
-                  <span class="muted small">
-                    {doc.practice.template
-                      ? t('editor.practice.templateSet', { name: doc.practice.fileName })
-                      : t('editor.practice.noTemplate')}
-                  </span>
-                  <label class="file ghost">
-                    {templateBusy ? t('files.uploading') : t('editor.practice.uploadTemplate')}
-                    <input
-                      type="file"
-                      disabled={templateBusy}
-                      onchange={(e) => void pickTemplate(e.currentTarget.files?.[0])}
-                      data-field="template"
+            {#if panelTabs.length > 0}
+              <Tabs
+                variant="segment"
+                label={t('editor.panel')}
+                tabs={panelTabs}
+                selected={panel}
+                onselect={(id) => (panel = id as typeof panel)}
+              />
+            {/if}
+            {#if panel === 'practice' && stage.key === 'practice'}
+              <PracticePanel bind:practice={doc.practice} onerror={setError} />
+            {:else if panel === 'quiz' && stage.key === 'reflection'}
+              <LiveQuizEditor bind:quiz={doc.quiz} />
+            {:else if block}
+              {#each stage.blocks as b, i (b.id)}
+                {#if b.id === block.id}
+                  {#if b.kind === 'slide'}
+                    <SlideForm
+                      bind:block={
+                        () => b,
+                        (v: AuthoredBlock) => {
+                          if (stage) stage.blocks[i] = v;
+                        }
+                      }
+                      onduplicate={() => duplicate(b.id)}
+                      onremove={() => removeBlock(b.id)}
+                      onerror={setError}
                     />
-                  </label>
-                </div>
-                <label class="check">
-                  <input type="checkbox" bind:checked={doc.practice.showChecklist} />
-                  {t('editor.practice.checklist')}
-                </label>
-                <Button size="sm" variant="ghost" onclick={() => void removePractice()}
-                  >{t('editor.practice.remove')}</Button
-                >
-              {/if}
-            {:else if special === 'quiz'}
-              <h2>{t('editor.quiz.title')}</h2>
-              <p class="muted small">{t('editor.quiz.hint')}</p>
-              {#each doc.quiz?.questions ?? [] as q, i (i)}
-                {@const qp = quizQuestionProblem(q)}
-                <div class="quizq" data-quiz={i}>
-                  <div class="qhead">
-                    <b>{t('editor.quiz.n', { n: i + 1 })}</b>
-                    <label class="inline">
-                      {t('editor.quiz.seconds')}
-                      <input type="number" min="5" max="120" bind:value={q.limitSec} />
-                    </label>
-                    <button
-                      type="button"
-                      class="x"
-                      aria-label={t('editor.quiz.remove')}
-                      onclick={() => removeQuizQuestion(i)}>×</button
-                    >
-                  </div>
-                  <input
-                    bind:value={q.text}
-                    maxlength="200"
-                    placeholder={t('editor.quiz.question')}
-                    data-field="quiz-text"
-                  />
-                  {#each [0, 1, 2, 3] as o (o)}
-                    <div class="option">
-                      <input
-                        type="radio"
-                        name={`quiz-${i}`}
-                        checked={q.correct === o}
-                        onchange={() => (q.correct = o)}
-                        aria-label={t('editor.correct')}
-                        data-quiz-correct={o}
-                      />
-                      <input
-                        value={q.options[o] ?? ''}
-                        oninput={(e) => {
-                          const opts = [...q.options];
-                          while (opts.length <= o) opts.push('');
-                          opts[o] = e.currentTarget.value;
-                          q.options = opts.slice(0, 4);
-                        }}
-                        maxlength="60"
-                        placeholder={t('editor.quiz.option', { n: o + 1 })}
-                        data-quiz-option={o}
-                      />
-                      <span></span>
-                    </div>
-                  {/each}
-                  {#if qp}<p class="warn">{t(`editor.quiz.problem.${qp}`)}</p>{/if}
-                </div>
-              {/each}
-              {#if (doc.quiz?.questions.length ?? 0) < 20}
-                <Button size="sm" variant="secondary" onclick={addQuizQuestion}
-                  >+ {t('editor.quiz.add')}</Button
-                >
-              {/if}
-            {:else if block?.kind === 'slide'}
-              <h2>{t('editor.slide')}</h2>
-              <label>
-                <span>{t('editor.slideTitle')}</span>
-                <input bind:value={block.title} maxlength="120" data-field="slide-title" />
-              </label>
-              <label>
-                <span>{t('editor.slideText')}</span>
-                <textarea bind:value={block.text} maxlength="1500" rows="5" data-field="slide-text"
-                ></textarea>
-              </label>
-              <label>
-                <span>{t('editor.slideBullets')}</span>
-                <textarea
-                  value={bulletsText}
-                  oninput={(e) => setBullets(e.currentTarget.value)}
-                  rows="4"
-                  data-field="slide-bullets"
-                ></textarea>
-              </label>
-              <div class="image">
-                {#if block.image}
-                  <img
-                    src={`/content/_assets/${block.image.sha}.${block.image.ext}`}
-                    alt={t('editor.picture')}
-                    width={block.image.width}
-                    height={block.image.height}
-                  />
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onclick={() => block?.kind === 'slide' && (block.image = null)}
-                  >
-                    {t('editor.removePicture')}
-                  </Button>
-                {/if}
-                <label class="file">
-                  {uploading
-                    ? t('files.uploading')
-                    : block.image
-                      ? t('editor.changePicture')
-                      : t('editor.addPicture')}
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    disabled={uploading}
-                    onchange={(e) => void pickImage(e.currentTarget.files?.[0])}
-                    data-field="slide-image"
-                  />
-                </label>
-              </div>
-              <div class="row">
-                <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
-                  >{t('editor.duplicate')}</Button
-                >
-                <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
-                  >{t('editor.removeSlide')}</Button
-                >
-              </div>
-            {:else if block?.kind === 'question'}
-              <h2>{t('editor.question')}</h2>
-              <label>
-                <span>{t('editor.questionText')}</span>
-                <textarea
-                  bind:value={block.text}
-                  maxlength="300"
-                  rows="3"
-                  data-field="question-text"
-                ></textarea>
-              </label>
-              <label>
-                <span>{t('editor.questionMode')}</span>
-                <select bind:value={block.mode} data-field="question-mode">
-                  <option value="single">{t('editor.mode.single')}</option>
-                  <option value="multi">{t('editor.mode.multi')}</option>
-                  <option value="input">{t('editor.mode.input')}</option>
-                </select>
-              </label>
-              {#if block.mode === 'input'}
-                <label>
-                  <span>{t('editor.answers')}</span>
-                  <textarea
-                    value={answersText}
-                    oninput={(e) => setAnswers(e.currentTarget.value)}
-                    rows="3"
-                    data-field="question-answers"
-                  ></textarea>
-                </label>
-                <p class="muted small">{t('editor.answersHint')}</p>
-              {:else}
-                <div class="options">
-                  <span class="muted small">{t('editor.options')}</span>
-                  {#each block.options as option, i (i)}
-                    <div class="option">
-                      <input
-                        type={block.mode === 'single' ? 'radio' : 'checkbox'}
-                        name="correct"
-                        checked={option.correct}
-                        onchange={(e) => markCorrect(i, e.currentTarget.checked)}
-                        aria-label={t('editor.correct')}
-                        title={t('editor.correct')}
-                        data-correct={i}
-                      />
-                      <input bind:value={option.text} maxlength="120" data-option={i} />
-                      <button
-                        type="button"
-                        class="x"
-                        aria-label={t('editor.removeOption')}
-                        onclick={() => removeOption(i)}>×</button
-                      >
-                    </div>
-                  {/each}
-                  {#if block.options.length < 6}
-                    <Button size="sm" variant="ghost" onclick={addOption}
-                      >+ {t('editor.addOption')}</Button
-                    >
+                  {:else}
+                    <QuestionForm
+                      bind:block={
+                        () => b,
+                        (v: AuthoredBlock) => {
+                          if (stage) stage.blocks[i] = v;
+                        }
+                      }
+                      onduplicate={() => duplicate(b.id)}
+                      onremove={() => removeBlock(b.id)}
+                    />
                   {/if}
-                </div>
-              {/if}
-              {#if problem}<p class="warn" data-problem={problem}>
-                  {t(`editor.problem.${problem}`)}
-                </p>{/if}
-              <div class="row">
-                <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
-                  >{t('editor.duplicate')}</Button
-                >
-                <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
-                  >{t('editor.removeQuestion')}</Button
-                >
-              </div>
+                {/if}
+              {/each}
             {:else}
-              <p class="muted">{t('editor.pickSlide')}</p>
+              <div class="empty" data-empty-screen>
+                <p>{t('editor.pickSlide')}</p>
+                <div class="row">
+                  <Button size="sm" onclick={addSlide}>+ {t('editor.addSlide')}</Button>
+                  <Button size="sm" variant="secondary" onclick={addQuestion}
+                    >+ {t('editor.addQuestion')}</Button
+                  >
+                </div>
+                <p class="muted small">{t('editor.questionVsQuiz')}</p>
+              </div>
             {/if}
           </section>
         </div>
@@ -987,85 +691,82 @@
   .status[data-status='failed'] {
     color: var(--c-danger);
   }
-  label {
+  /* The forms of ./editor/ share these, so the whole constructor looks one. */
+  .editor :global(label) {
     display: grid;
     gap: var(--space-1);
   }
-  label > span {
+  .editor :global(label > span) {
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--c-muted);
   }
-  input,
-  select,
-  textarea {
+  .editor :global(:is(input, select, textarea)) {
     font: inherit;
     padding: var(--space-2);
     border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-sm, 6px);
+    border-radius: var(--radius-sm);
     background: var(--c-surface);
+  }
+  .editor :global(h2) {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  .editor :global(.row) {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .editor :global(.file) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-sm);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .editor :global(.file input) {
+    display: none;
+  }
+  .editor :global(.file.ghost) {
+    background: var(--c-surface);
+    color: var(--c-dark);
+    border: 1px solid var(--c-field-line);
+  }
+  .editor :global(.option) {
+    display: grid;
+    grid-template-columns: 24px 1fr 32px;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .editor :global(.x) {
+    border: 0;
+    background: none;
+    font-size: var(--text-lg);
+    cursor: pointer;
+  }
+  .editor :global(.warn) {
+    margin: 0;
+    color: var(--c-danger);
+    font-size: var(--text-sm);
+  }
+  .editor :global(.muted) {
+    color: var(--c-muted);
+  }
+  .editor :global(.small) {
+    font-size: var(--text-sm);
   }
   .meta {
     display: grid;
     grid-template-columns: 2fr 90px 2fr 160px;
     gap: var(--space-3);
   }
-  .timeline .bar {
-    display: flex;
-    gap: 2px;
-    min-height: 56px;
-  }
-  .seg {
-    min-width: 60px;
-    display: grid;
-    align-content: center;
-    padding: var(--space-1) var(--space-2);
-    border: 2px solid transparent;
-    border-radius: var(--radius-sm, 6px);
-    background: var(--c-accent-soft);
-    text-align: left;
-    overflow: hidden;
-    font: inherit;
-    cursor: pointer;
-  }
-  .seg.pc {
-    background: var(--c-accent-softer);
-  }
-  .seg.on {
-    border-color: var(--c-accent);
-  }
-  .seg b,
-  .seg span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .seg span {
-    font-size: var(--text-sm);
-    color: var(--c-muted);
-  }
-  .total {
-    margin: var(--space-1) 0;
-    font-size: var(--text-sm);
-    color: var(--c-muted);
-  }
-  .total.over {
-    color: var(--c-danger);
-  }
-  .keys {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-  .key {
-    display: inline-flex;
-    gap: var(--space-1);
-    align-items: center;
-    font-weight: 600;
-  }
   .work {
     display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: 360px minmax(0, 1fr);
     gap: var(--space-4);
     align-items: start;
   }
@@ -1079,9 +780,51 @@
     background: var(--c-surface);
     box-shadow: var(--shadow-card);
   }
-  h2 {
+  .about {
     margin: 0;
-    font-size: var(--text-lg);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--c-accent-softer);
+    color: var(--c-accent-ink);
+    font-size: var(--text-sm);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: var(--space-2);
+  }
+  .place {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .place legend {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--c-muted);
+  }
+  .editor .choice {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .editor .choice.on {
+    border-color: var(--c-accent);
+    background: var(--c-accent-softer);
+  }
+  .choice .text {
+    display: grid;
+    gap: 2px;
+  }
+  .choice small {
+    color: var(--c-muted);
   }
   .blocks {
     list-style: none;
@@ -1095,7 +838,7 @@
     align-items: center;
     gap: var(--space-1);
     border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-sm, 6px);
+    border-radius: var(--radius-sm);
     background: var(--c-bg);
   }
   .blocks li.on {
@@ -1122,96 +865,16 @@
     padding: 0 var(--space-1);
     cursor: pointer;
   }
-  .image {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .image img {
-    max-width: 240px;
-    max-height: 140px;
-    width: auto;
-    height: auto;
-    border-radius: var(--radius-sm, 6px);
-    border: 1px solid var(--c-field-line);
-  }
-  .file {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--control-sm);
-    padding: 0 var(--space-3);
-    border-radius: var(--radius-pill);
-    background: var(--c-accent);
-    color: var(--c-on-accent);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .file input {
-    display: none;
-  }
-  .file.ghost {
-    background: var(--c-surface);
-    color: var(--c-dark);
-    border: 1px solid var(--c-field-line);
-  }
-  .row {
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-  .options {
+  .empty {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-4);
+    border: 1px dashed var(--c-line-strong);
+    border-radius: var(--radius);
   }
-  .option {
-    display: grid;
-    grid-template-columns: 24px 1fr 32px;
-    gap: var(--space-2);
-    align-items: center;
-  }
-  .x {
-    border: 0;
-    background: none;
-    font-size: var(--text-lg);
-    cursor: pointer;
-  }
-  .template,
-  .qhead {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .check,
-  .inline {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-  }
-  .inline input {
-    width: 5em;
-  }
-  .quizq {
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-sm, 6px);
-  }
-  .qhead .x {
-    margin-left: auto;
-  }
-  .warn {
+  .empty p {
     margin: 0;
-    color: var(--c-danger);
-    font-size: var(--text-sm);
-  }
-  .muted {
-    color: var(--c-muted);
-  }
-  .small {
-    font-size: var(--text-sm);
   }
   .previewer {
     position: fixed;

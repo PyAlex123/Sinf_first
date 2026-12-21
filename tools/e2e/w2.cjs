@@ -90,7 +90,9 @@ function png(w, h) {
   });
   await page.waitForSelector('.image img', { timeout: 8000 });
   check('картинка уменьшена в браузере и загружена', true);
-  await page.locator('input[data-toggle=greeting]').check();
+  // A stage is added from the timeline (fix_bug F5): «+ Этап» → «Приветствие».
+  await page.locator('[data-add-stage]').click();
+  await page.locator('[role=menuitem]:has-text("Приветствие")').click();
   await page.waitForSelector('.status[data-status=saved]', { timeout: 10000 });
   check(
     'этап «Приветствие» встал первым',
