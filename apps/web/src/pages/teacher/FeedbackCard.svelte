@@ -9,33 +9,64 @@
   import { api } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Icon from '../../lib/ui/Icon.svelte';
+  import Modal from '../../lib/ui/Modal.svelte';
 
   /**
    * "Как прошёл урок?" on the results page (stage 9, L5): how the children answered when the lesson
    * ended, and the teacher's own word — a mark from 1 to 5, what got in the way, a few lines. The
    * word is optional; it goes to the lesson's author and to the platform, without the teacher's name.
+   *
+   * The page keeps one line: the children's answers and the teacher's mark. The form itself is a
+   * window (fix_bug F1): it opens by itself once, for the teacher who held the lesson and has not
+   * rated it yet, closes when the word is saved, and opens again only from "Оценить урок".
    */
   let { sessionId }: { sessionId: string } = $props();
 
   let data = $state<SessionFeedback | null>(null);
+  let open = $state(false);
   let rating = $state(0);
   let tags = $state<FeedbackTag[]>([]);
   let comment = $state('');
-  let saving = $state<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  let saving = $state<'idle' | 'saving' | 'error'>('idle');
 
-  function take(got: SessionFeedback): void {
-    data = got;
-    if (got.feedback && saving !== 'saving') {
-      rating = got.feedback.rating;
-      tags = [...got.feedback.tags];
-      comment = got.feedback.comment;
+  /** The window asks by itself once per lesson in this browser; "Позже" is an answer too. */
+  const askedKey = $derived(`sinf.feedback.asked.${sessionId}`);
+
+  function asked(): boolean {
+    try {
+      return localStorage.getItem(askedKey) !== null;
+    } catch {
+      return false;
     }
   }
 
-  async function load(): Promise<void> {
+  function markAsked(): void {
     try {
-      take(await api.sessionFeedback(sessionId));
+      localStorage.setItem(askedKey, '1');
+    } catch {
+      // Private mode: the window may ask again next time, nothing worse.
+    }
+  }
+
+  function openForm(): void {
+    const mine = data?.feedback;
+    rating = mine?.rating ?? 0;
+    tags = mine ? [...mine.tags] : [];
+    comment = mine?.comment ?? '';
+    saving = 'idle';
+    open = true;
+  }
+
+  async function load(first: boolean): Promise<void> {
+    try {
+      // Only the counts change while the window is open: what the teacher types is not touched.
+      data = await api.sessionFeedback(sessionId);
+      if (first && data.canWrite && !data.feedback && !asked()) {
+        markAsked();
+        openForm();
+      }
     } catch {
       // The results are there without it.
     }
@@ -45,9 +76,10 @@
     if (rating < 1) return;
     saving = 'saving';
     try {
-      const got = await api.setSessionFeedback(sessionId, { rating, tags, comment });
-      saving = 'saved';
-      take(got);
+      data = await api.setSessionFeedback(sessionId, { rating, tags, comment });
+      saving = 'idle';
+      open = false;
+      dialogs.toast(t('feedback.saved'), 'ok');
     } catch {
       saving = 'error';
     }
@@ -59,9 +91,9 @@
   }
 
   onMount(() => {
-    void load();
+    void load(true);
     // The children answer in the minute after the lesson: the counts catch up by themselves.
-    const timer = setInterval(() => void load(), 10_000);
+    const timer = setInterval(() => void load(false), 10_000);
     const stop = setTimeout(() => clearInterval(timer), 3 * 60_000);
     return () => {
       clearInterval(timer);
@@ -73,9 +105,7 @@
 </script>
 
 {#if data}
-  <section class="card" data-feedback-card>
-    <h2>{t('feedback.title')}</h2>
-
+  <section class="strip" data-feedback-card>
     <div class="moods" data-feedback-moods>
       <span class="label">{t('feedback.children')}</span>
       {#if answered === 0}
@@ -91,68 +121,28 @@
         {/if}
       {/if}
     </div>
-    {#if data.moods.hardBy.length > 0}
-      <p class="soft" data-feedback-hard>
-        {t('feedback.hardBy', { names: data.moods.hardBy.join(', ') })}
-      </p>
-    {/if}
 
     {#if data.canWrite}
       <div class="mine">
-        <span class="label">{t('feedback.yours')}</span>
-        <div class="stars" role="radiogroup" aria-label={t('feedback.rating')}>
-          {#each [1, 2, 3, 4, 5] as n (n)}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={rating === n}
-              aria-label={t('feedback.rating.n', { n })}
-              class:on={n <= rating}
-              data-rating={n}
-              onclick={() => {
-                rating = n;
-                saving = 'idle';
-              }}
-            >
-              <Icon name="star" size={26} />
-            </button>
-          {/each}
-        </div>
-      </div>
-      <div class="tags">
-        {#each FEEDBACK_TAGS as tag (tag)}
-          <button
-            type="button"
-            class="tag"
-            class:on={tags.includes(tag)}
-            aria-pressed={tags.includes(tag)}
-            data-tag={tag}
-            onclick={() => toggle(tag)}>{t(`feedback.tag.${tag}`)}</button
+        {#if data.feedback}
+          <span class="label">{t('feedback.yours')}</span>
+          <span
+            class="given"
+            data-feedback-mine={data.feedback.rating}
+            aria-label={t('feedback.rating.n', { n: data.feedback.rating })}
           >
-        {/each}
-      </div>
-      <textarea
-        rows="2"
-        maxlength={FEEDBACK_COMMENT_MAX}
-        placeholder={t('feedback.comment')}
-        aria-label={t('feedback.comment')}
-        bind:value={comment}
-        oninput={() => (saving = 'idle')}
-      ></textarea>
-      <div class="actions">
-        <Button disabled={rating < 1 || saving === 'saving'} onclick={() => void save()}
-          >{t('feedback.save')}</Button
-        >
-        <span
-          class="soft"
-          class:bad={saving === 'error'}
-          role="status"
-          data-feedback-state={saving}
-        >
-          {#if saving === 'saved'}{t('feedback.saved')}{:else if saving === 'error'}{t(
-              'common.error',
-            )}{:else if rating < 1}{t('feedback.hint')}{/if}
-        </span>
+            {#each [1, 2, 3, 4, 5] as n (n)}
+              <span class:on={n <= data.feedback.rating}><Icon name="star" size={18} /></span>
+            {/each}
+          </span>
+          <Button variant="ghost" size="sm" data-feedback-open onclick={openForm}
+            >{t('feedback.change')}</Button
+          >
+        {:else}
+          <Button variant="secondary" size="sm" data-feedback-open onclick={openForm}
+            >{t('feedback.rate')}</Button
+          >
+        {/if}
       </div>
     {:else if data.feedback}
       <p class="soft">
@@ -161,26 +151,85 @@
       </p>
     {/if}
   </section>
+  {#if data.moods.hardBy.length > 0}
+    <p class="soft hard" data-feedback-hard>
+      {t('feedback.hardBy', { names: data.moods.hardBy.join(', ') })}
+    </p>
+  {/if}
+
+  {#if data.canWrite}
+    <Modal bind:open title={t('feedback.title')} width={560} class="feedback-window">
+      <div class="form" data-feedback-form>
+        <div class="row">
+          <span class="label">{t('feedback.yours')}</span>
+          <div class="stars" role="radiogroup" aria-label={t('feedback.rating')}>
+            {#each [1, 2, 3, 4, 5] as n (n)}
+              <button
+                type="button"
+                role="radio"
+                aria-checked={rating === n}
+                aria-label={t('feedback.rating.n', { n })}
+                class:on={n <= rating}
+                data-rating={n}
+                onclick={() => {
+                  rating = n;
+                  saving = 'idle';
+                }}
+              >
+                <Icon name="star" size={30} />
+              </button>
+            {/each}
+          </div>
+        </div>
+        <div class="row">
+          {#each FEEDBACK_TAGS as tag (tag)}
+            <button
+              type="button"
+              class="tag"
+              class:on={tags.includes(tag)}
+              aria-pressed={tags.includes(tag)}
+              data-tag={tag}
+              onclick={() => toggle(tag)}>{t(`feedback.tag.${tag}`)}</button
+            >
+          {/each}
+        </div>
+        <textarea
+          rows="3"
+          maxlength={FEEDBACK_COMMENT_MAX}
+          placeholder={t('feedback.comment')}
+          aria-label={t('feedback.comment')}
+          bind:value={comment}
+          oninput={() => (saving = 'idle')}
+        ></textarea>
+        <p class="soft" class:bad={saving === 'error'} role="status" data-feedback-state={saving}>
+          {saving === 'error' ? t('common.error') : t('feedback.hint')}
+        </p>
+        <div class="actions">
+          <Button variant="ghost" onclick={() => (open = false)}>{t('feedback.later')}</Button>
+          <Button disabled={rating < 1 || saving === 'saving'} onclick={() => void save()}
+            >{t('feedback.save')}</Button
+          >
+        </div>
+      </div>
+    </Modal>
+  {/if}
 {/if}
 
 <style>
-  .card {
+  .strip {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-4) var(--space-5);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
     background: var(--c-surface);
   }
-  h2 {
-    margin: 0;
-    font-size: var(--text-md);
-  }
   .moods,
   .mine,
-  .tags,
-  .actions {
+  .row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -206,6 +255,21 @@
   }
   .soft.bad {
     color: var(--c-danger);
+  }
+  .hard {
+    padding: 0 var(--space-4);
+  }
+  .given {
+    display: inline-flex;
+    color: var(--c-line-strong);
+  }
+  .given .on {
+    color: var(--c-sun-strong);
+  }
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
   .stars {
     display: flex;
@@ -245,5 +309,10 @@
     color: var(--c-text);
     font: inherit;
     resize: vertical;
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
   }
 </style>
