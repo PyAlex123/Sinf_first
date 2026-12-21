@@ -2,6 +2,7 @@
   import {
     authoredToLesson,
     defaultStage,
+    emptyAuthoredPlan,
     newBlockId,
     STAGE_KEYS,
     type AuthoredBlock,
@@ -15,7 +16,7 @@
   import { onDestroy, onMount, untrack } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { ensureStylesheet, forgetLesson } from '../../lib/content.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import AppShell from '../../lib/ui/AppShell.svelte';
@@ -25,6 +26,7 @@
   import Tabs from '../../lib/ui/Tabs.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import LiveQuizEditor from './editor/LiveQuizEditor.svelte';
+  import PlanForm from './editor/PlanForm.svelte';
   import PracticePanel from './editor/PracticePanel.svelte';
   import QuestionForm from './editor/QuestionForm.svelte';
   import SlideForm from './editor/SlideForm.svelte';
@@ -38,6 +40,9 @@
    * fix_bug F5: stages are added from the timeline («+ Этап») and taken away with their «×»; each
    * stage says what it does and where the children look; the practice task and the live quiz are
    * tabs of their own stages, beside the screen being edited. The forms live in `./editor/`.
+   *
+   * F6 (ADR-031): «Поурочный план» beside the lesson — goals, kind, equipment and "Ход урока" —
+   * and each stage's «Ход этапа»; the plan downloads as a Word file and feeds "Подготовка к уроку".
    */
   let { params }: PageProps = $props();
   const lessonId = $derived(params['id'] ?? '');
@@ -56,8 +61,10 @@
   let blockId = $state<string | null>(null);
   let preview = $state(false);
   let previewIndex = $state(0);
-  /** The right-hand side: the screen being edited, or the stage's practice task or live quiz. */
-  let panel = $state<'screen' | 'practice' | 'quiz'>('screen');
+  /** The right-hand side: the screen being edited, the stage's practice task or live quiz, its course. */
+  let panel = $state<'screen' | 'practice' | 'quiz' | 'course'>('screen');
+  /** The lesson as the class sees it, or its lesson plan. */
+  let view = $state<'lesson' | 'plan'>('lesson');
 
   const stage = $derived(doc?.stages.find((s) => s.key === stageKey) ?? doc?.stages[0] ?? null);
   const block = $derived(stage?.blocks.find((b) => b.id === blockId) ?? null);
@@ -73,7 +80,8 @@
           return;
         }
         lesson = loaded;
-        doc = loaded.doc;
+        // A lesson made before the plan existed gets an empty one; it is saved with the next change.
+        doc = { ...loaded.doc, plan: loaded.doc.plan ?? emptyAuthoredPlan() };
         title = loaded.title;
         grade = loaded.grade;
         topic = loaded.topic;
@@ -165,6 +173,20 @@
     }
   }
 
+  /** The Word file of the plan, with what was typed a moment ago: the change is saved first. */
+  async function downloadPlan(): Promise<void> {
+    if (!lesson) return;
+    if (timer && status === 'dirty') {
+      clearTimeout(timer);
+      await save();
+    }
+    while (inFlight) await new Promise((resolve) => setTimeout(resolve, 100));
+    const link = document.createElement('a');
+    link.href = api.lessonPlanUrl(lesson.id, i18n.locale);
+    link.download = '';
+    link.click();
+  }
+
   // ---------- stages
 
   function addStage(key: StageKey): void {
@@ -204,11 +226,14 @@
     panel = 'screen';
   }
 
-  /** The tabs of the right-hand side: the practice stage has its task, the quiz stage its quiz. */
-  const panelTabs = $derived(
-    stage?.key === 'practice'
+  /**
+   * The tabs of the right-hand side: the practice stage has its task, the quiz stage its quiz, and
+   * every stage its course for the lesson plan.
+   */
+  const panelTabs = $derived([
+    { id: 'screen', label: t('editor.tab.screen') },
+    ...(stage?.key === 'practice'
       ? [
-          { id: 'screen', label: t('editor.tab.screen') },
           {
             id: 'practice',
             label: doc?.practice ? `${t('editor.practice.title')} ✓` : t('editor.practice.title'),
@@ -216,14 +241,20 @@
         ]
       : stage?.key === 'reflection'
         ? [
-            { id: 'screen', label: t('editor.tab.screen') },
             {
               id: 'quiz',
               label: t('editor.quiz.open', { count: doc?.quiz?.questions.length ?? 0 }),
             },
           ]
-        : [],
-  );
+        : []),
+    {
+      id: 'course',
+      label:
+        stage?.teacher?.trim() || stage?.students?.trim()
+          ? `${t('editor.tab.course')} ✓`
+          : t('editor.tab.course'),
+    },
+  ]);
 
   // ---------- blocks
 
@@ -440,7 +471,10 @@
       <span class="status" data-status={status} role="status">
         {t(`editor.status.${status}`)}
       </span>
-      {#if doc}
+      {#if doc && lesson}
+        <Button variant="ghost" onclick={() => void downloadPlan()} data-plan-download>
+          {t('plan.download')}
+        </Button>
         <Button variant="secondary" onclick={openPreview}>{t('editor.preview')}</Button>
       {/if}
     {/snippet}
@@ -481,127 +515,139 @@
         </label>
       </section>
 
-      <Timeline
-        stages={doc.stages}
-        selected={stage?.key ?? null}
-        onpick={pickStage}
-        onadd={addStage}
-        onremove={(key: StageKey) => void removeStage(key)}
+      <Tabs
+        label={t('editor.view')}
+        tabs={[
+          { id: 'lesson', label: t('editor.view.lesson') },
+          { id: 'plan', label: t('editor.view.plan') },
+        ]}
+        selected={view}
+        onselect={(id: string) => (view = id === 'plan' ? 'plan' : 'lesson')}
       />
 
-      {#if stage}
-        <div class="work">
-          <section class="stagebox">
-            <h2>{t('editor.stageSettings')}</h2>
-            <p class="about" data-stage-about>{t(`editor.stageAbout.${stage.key}`)}</p>
-            <div class="pair">
-              <label>
-                <span>{t('editor.stageTitle')}</span>
-                <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
-              </label>
-              <label>
-                <span>{t('editor.stageMinutes')}</span>
-                <input
-                  type="number"
-                  min="1"
-                  max="90"
-                  bind:value={stage.minutes}
-                  data-field="stage-minutes"
-                />
-              </label>
-            </div>
-            <fieldset class="place">
-              <legend>{t('editor.place')}</legend>
-              {#each ['projector', 'computer'] as const as where (where)}
-                <label class="choice" class:on={stage.place === where}>
-                  <input type="radio" value={where} bind:group={stage.place} data-place={where} />
-                  <span class="text">
-                    <b>{t(`editor.place.${where}`)}</b>
-                    <small>{t(`editor.placeAbout.${where}`)}</small>
-                  </span>
+      {#if view === 'plan' && doc.plan}
+        <PlanForm bind:plan={doc.plan} bind:stages={doc.stages} />
+      {:else}
+        <Timeline
+          stages={doc.stages}
+          selected={stage?.key ?? null}
+          onpick={pickStage}
+          onadd={addStage}
+          onremove={(key: StageKey) => void removeStage(key)}
+        />
+
+        {#if stage}
+          <div class="work">
+            <section class="stagebox">
+              <h2>{t('editor.stageSettings')}</h2>
+              <p class="about" data-stage-about>{t(`editor.stageAbout.${stage.key}`)}</p>
+              <div class="pair">
+                <label>
+                  <span>{t('editor.stageTitle')}</span>
+                  <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
                 </label>
-              {/each}
-            </fieldset>
+                <label>
+                  <span>{t('editor.stageMinutes')}</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="90"
+                    bind:value={stage.minutes}
+                    data-field="stage-minutes"
+                  />
+                </label>
+              </div>
+              <fieldset class="place">
+                <legend>{t('editor.place')}</legend>
+                {#each ['projector', 'computer'] as const as where (where)}
+                  <label class="choice" class:on={stage.place === where}>
+                    <input type="radio" value={where} bind:group={stage.place} data-place={where} />
+                    <span class="text">
+                      <b>{t(`editor.place.${where}`)}</b>
+                      <small>{t(`editor.placeAbout.${where}`)}</small>
+                    </span>
+                  </label>
+                {/each}
+              </fieldset>
 
-            <h2>{t('editor.slides')}</h2>
-            <ol class="blocks">
-              {#each stage.blocks as b, i (b.id)}
-                <li
-                  class:on={b.id === blockId && panel === 'screen'}
-                  draggable="true"
-                  ondragstart={() => (dragging = b.id)}
-                  ondragover={(e) => e.preventDefault()}
-                  ondrop={() => drop(b.id)}
-                  data-block={b.id}
+              <h2>{t('editor.slides')}</h2>
+              <ol class="blocks">
+                {#each stage.blocks as b, i (b.id)}
+                  <li
+                    class:on={b.id === blockId && panel === 'screen'}
+                    draggable="true"
+                    ondragstart={() => (dragging = b.id)}
+                    ondragover={(e) => e.preventDefault()}
+                    ondrop={() => drop(b.id)}
+                    data-block={b.id}
+                  >
+                    <button type="button" class="pick" onclick={() => pickBlock(b.id)}>
+                      {i + 1}. {blockLabel(b, i)}
+                    </button>
+                    <span class="tools">
+                      <button
+                        type="button"
+                        aria-label={t('editor.up')}
+                        title={t('editor.up')}
+                        onclick={() => move(b.id, -1)}
+                        disabled={i === 0}>↑</button
+                      >
+                      <button
+                        type="button"
+                        aria-label={t('editor.down')}
+                        title={t('editor.down')}
+                        onclick={() => move(b.id, 1)}
+                        disabled={i === stage.blocks.length - 1}>↓</button
+                      >
+                    </span>
+                  </li>
+                {/each}
+              </ol>
+              {#if stage.blocks.length === 0}<p class="muted small">{t('editor.noSlides')}</p>{/if}
+              <div class="row">
+                <Button size="sm" variant="secondary" onclick={addSlide}
+                  >+ {t('editor.addSlide')}</Button
                 >
-                  <button type="button" class="pick" onclick={() => pickBlock(b.id)}>
-                    {i + 1}. {blockLabel(b, i)}
-                  </button>
-                  <span class="tools">
-                    <button
-                      type="button"
-                      aria-label={t('editor.up')}
-                      title={t('editor.up')}
-                      onclick={() => move(b.id, -1)}
-                      disabled={i === 0}>↑</button
-                    >
-                    <button
-                      type="button"
-                      aria-label={t('editor.down')}
-                      title={t('editor.down')}
-                      onclick={() => move(b.id, 1)}
-                      disabled={i === stage.blocks.length - 1}>↓</button
-                    >
-                  </span>
-                </li>
-              {/each}
-            </ol>
-            {#if stage.blocks.length === 0}<p class="muted small">{t('editor.noSlides')}</p>{/if}
-            <div class="row">
-              <Button size="sm" variant="secondary" onclick={addSlide}
-                >+ {t('editor.addSlide')}</Button
-              >
-              <Button size="sm" variant="secondary" onclick={addQuestion}
-                >+ {t('editor.addQuestion')}</Button
-              >
-            </div>
-            <div class="row">
-              <label class="file ghost">
-                {pptxProgress
-                  ? t('editor.pptx.progress', {
-                      done: pptxProgress.done,
-                      total: pptxProgress.total || '…',
-                    })
-                  : t('editor.pptx.import')}
-                <input
-                  type="file"
-                  accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-                  disabled={!!pptxProgress}
-                  onchange={(e) => void importPptx(e.currentTarget.files?.[0])}
-                  data-field="pptx"
-                />
-              </label>
-              <label class="file ghost">
-                {pdfProgress
-                  ? t('editor.pdf.progress', {
-                      done: pdfProgress.done,
-                      total: pdfProgress.total || '…',
-                    })
-                  : t('editor.pdf.import')}
-                <input
-                  type="file"
-                  accept="application/pdf"
-                  disabled={!!pdfProgress}
-                  onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
-                  data-field="pdf"
-                />
-              </label>
-            </div>
-            <p class="muted small">{t('editor.pdf.hint')}</p>
-          </section>
+                <Button size="sm" variant="secondary" onclick={addQuestion}
+                  >+ {t('editor.addQuestion')}</Button
+                >
+              </div>
+              <div class="row">
+                <label class="file ghost">
+                  {pptxProgress
+                    ? t('editor.pptx.progress', {
+                        done: pptxProgress.done,
+                        total: pptxProgress.total || '…',
+                      })
+                    : t('editor.pptx.import')}
+                  <input
+                    type="file"
+                    accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                    disabled={!!pptxProgress}
+                    onchange={(e) => void importPptx(e.currentTarget.files?.[0])}
+                    data-field="pptx"
+                  />
+                </label>
+                <label class="file ghost">
+                  {pdfProgress
+                    ? t('editor.pdf.progress', {
+                        done: pdfProgress.done,
+                        total: pdfProgress.total || '…',
+                      })
+                    : t('editor.pdf.import')}
+                  <input
+                    type="file"
+                    accept="application/pdf"
+                    disabled={!!pdfProgress}
+                    onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
+                    data-field="pdf"
+                  />
+                </label>
+              </div>
+              <p class="muted small">{t('editor.pdf.hint')}</p>
+            </section>
 
-          <section class="blockbox">
-            {#if panelTabs.length > 0}
+            <section class="blockbox">
               <Tabs
                 variant="segment"
                 label={t('editor.panel')}
@@ -609,54 +655,78 @@
                 selected={panel}
                 onselect={(id) => (panel = id as typeof panel)}
               />
-            {/if}
-            {#if panel === 'practice' && stage.key === 'practice'}
-              <PracticePanel bind:practice={doc.practice} onerror={setError} />
-            {:else if panel === 'quiz' && stage.key === 'reflection'}
-              <LiveQuizEditor bind:quiz={doc.quiz} />
-            {:else if block}
-              {#each stage.blocks as b, i (b.id)}
-                {#if b.id === block.id}
-                  {#if b.kind === 'slide'}
-                    <SlideForm
-                      bind:block={
-                        () => b,
-                        (v: AuthoredBlock) => {
-                          if (stage) stage.blocks[i] = v;
-                        }
-                      }
-                      onduplicate={() => duplicate(b.id)}
-                      onremove={() => removeBlock(b.id)}
-                      onerror={setError}
-                    />
-                  {:else}
-                    <QuestionForm
-                      bind:block={
-                        () => b,
-                        (v: AuthoredBlock) => {
-                          if (stage) stage.blocks[i] = v;
-                        }
-                      }
-                      onduplicate={() => duplicate(b.id)}
-                      onremove={() => removeBlock(b.id)}
-                    />
-                  {/if}
-                {/if}
-              {/each}
-            {:else}
-              <div class="empty" data-empty-screen>
-                <p>{t('editor.pickSlide')}</p>
-                <div class="row">
-                  <Button size="sm" onclick={addSlide}>+ {t('editor.addSlide')}</Button>
-                  <Button size="sm" variant="secondary" onclick={addQuestion}
-                    >+ {t('editor.addQuestion')}</Button
-                  >
+              {#if panel === 'course'}
+                <div class="course" data-stage-course>
+                  <p class="muted small">{t('editor.course.hint')}</p>
+                  <label>
+                    <span>{t('plan.teacher')}</span>
+                    <textarea
+                      rows="5"
+                      maxlength="1500"
+                      bind:value={stage.teacher}
+                      placeholder={t('editor.course.teacherHint')}
+                      data-field="stage-teacher"
+                    ></textarea>
+                  </label>
+                  <label>
+                    <span>{t('plan.students')}</span>
+                    <textarea
+                      rows="5"
+                      maxlength="1500"
+                      bind:value={stage.students}
+                      placeholder={t('editor.course.studentsHint')}
+                      data-field="stage-students"
+                    ></textarea>
+                  </label>
                 </div>
-                <p class="muted small">{t('editor.questionVsQuiz')}</p>
-              </div>
-            {/if}
-          </section>
-        </div>
+              {:else if panel === 'practice' && stage.key === 'practice'}
+                <PracticePanel bind:practice={doc.practice} onerror={setError} />
+              {:else if panel === 'quiz' && stage.key === 'reflection'}
+                <LiveQuizEditor bind:quiz={doc.quiz} />
+              {:else if block}
+                {#each stage.blocks as b, i (b.id)}
+                  {#if b.id === block.id}
+                    {#if b.kind === 'slide'}
+                      <SlideForm
+                        bind:block={
+                          () => b,
+                          (v: AuthoredBlock) => {
+                            if (stage) stage.blocks[i] = v;
+                          }
+                        }
+                        onduplicate={() => duplicate(b.id)}
+                        onremove={() => removeBlock(b.id)}
+                        onerror={setError}
+                      />
+                    {:else}
+                      <QuestionForm
+                        bind:block={
+                          () => b,
+                          (v: AuthoredBlock) => {
+                            if (stage) stage.blocks[i] = v;
+                          }
+                        }
+                        onduplicate={() => duplicate(b.id)}
+                        onremove={() => removeBlock(b.id)}
+                      />
+                    {/if}
+                  {/if}
+                {/each}
+              {:else}
+                <div class="empty" data-empty-screen>
+                  <p>{t('editor.pickSlide')}</p>
+                  <div class="row">
+                    <Button size="sm" onclick={addSlide}>+ {t('editor.addSlide')}</Button>
+                    <Button size="sm" variant="secondary" onclick={addQuestion}
+                      >+ {t('editor.addQuestion')}</Button
+                    >
+                  </div>
+                  <p class="muted small">{t('editor.questionVsQuiz')}</p>
+                </div>
+              {/if}
+            </section>
+          </div>
+        {/if}
       {/if}
     {/if}
   </div>
@@ -864,6 +934,16 @@
     font-size: var(--text-md);
     padding: 0 var(--space-1);
     cursor: pointer;
+  }
+  .course {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .course p {
+    margin: 0;
+  }
+  .course textarea {
+    resize: vertical;
   }
   .empty {
     display: grid;

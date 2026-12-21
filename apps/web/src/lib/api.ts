@@ -280,6 +280,9 @@ export const api = {
     request('POST', `/api/journal/${encodeURIComponent(classId)}/import`, JournalSchema, body),
   /** A plain link: the empty KTP to fill in Excel (fix_bug F2). */
   ktpTemplateUrl: (lang: Locale) => `/api/ktp/template.xlsx?lang=${lang}`,
+  /** The lesson plan of a teacher's lesson as a Word file (fix_bug F6, ADR-031). */
+  lessonPlanUrl: (id: string, lang: Locale) =>
+    `/api/authored-lessons/${encodeURIComponent(id)}/plan.docx?lang=${lang}`,
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),
   ktp: (id: string) => request('GET', `/api/ktp/${encodeURIComponent(id)}`, KtpPlanSchema),
   createKtp: (body: CreateKtp) => request('POST', '/api/ktp', KtpPlanSchema, body),

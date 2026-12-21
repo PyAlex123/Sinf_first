@@ -9,9 +9,11 @@ import {
   authoredCounts,
   AuthoredLessonDocSchema,
   AuthoredLessonIdSchema,
+  authoredPrep,
   CreateAuthoredLessonSchema,
   emptyLessonDoc,
   IMAGE_ASSET_EXTENSIONS,
+  LocaleSchema,
   MAX_FILE_ASSET_BYTES,
   standardLessonDoc,
   UpdateAuthoredLessonSchema,
@@ -20,6 +22,7 @@ import {
   type AuthoredLessonSummary,
   type AssetUploadResponse,
   type Course,
+  type LessonPrep,
   type SyncAuthoredLesson,
   type SyncLessonList,
   type Teacher,
@@ -29,6 +32,9 @@ import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
 import { ApiHttpError, notFound } from '../errors.js';
 import { ASSET_MIME, assetPath, storeAsset } from '../services/assets.js';
+import { DOCX_MIME } from '../services/docx.js';
+import { lessonPlanDocx, lessonPlanFileName, planLabels } from '../services/lesson-plan.js';
+import { attachmentHeader } from './results.js';
 
 /**
  * Teachers' own lessons (stage 4, W1; ADR-019): the list, the constructor's reads and saves, the
@@ -50,6 +56,7 @@ const AssetParams = z.object({
 });
 const UploadQuery = z.object({ ext: AssetExtensionSchema });
 const ListQuery = z.object({ scope: z.enum(['mine', 'school']).default('mine') });
+const LangQuery = z.object({ lang: LocaleSchema.optional() });
 
 export const authoredLessonRoutes: FastifyPluginCallback = (app, _opts, done) => {
   const { db, config, content } = app.ctx;
@@ -250,6 +257,55 @@ export const authoredLessonRoutes: FastifyPluginCallback = (app, _opts, done) =>
         .run();
       request.log.info({ lessonId: id }, 'lesson deleted');
       return { ok: true };
+    },
+  );
+
+  /** The lesson plan as a Word file, to print or hand in (fix_bug F6, ADR-031). */
+  app.get(
+    '/api/authored-lessons/:id/plan.docx',
+    { preHandler: requireTeacher },
+    (request, reply) => {
+      const teacher = request.teacher as Teacher;
+      const { id } = IdParams.parse(request.params);
+      const { lang } = LangQuery.parse(request.query);
+      const locale = lang ?? teacher.locale;
+      const row = visibleRow(teacher, id);
+      const file = lessonPlanDocx(
+        {
+          title: row.title,
+          topic: row.topic,
+          grade: row.grade,
+          ownerName: ownerName(row.ownerId),
+          doc: AuthoredLessonDocSchema.parse(row.doc),
+        },
+        locale,
+      );
+      return reply
+        .header('Content-Type', DOCX_MIME)
+        .header('Content-Disposition', attachmentHeader(lessonPlanFileName(row.title, locale)))
+        .header('Cache-Control', 'no-store')
+        .send(Buffer.from(file));
+    },
+  );
+
+  /**
+   * The lesson plan as "Подготовка к уроку" reads the author's scenario (`lesson.teacherPrep`,
+   * ADR-031). Under /content like the author's scenarios; for teachers only, as the plan is theirs.
+   */
+  app.get(
+    '/content/_own/:id/prep.json',
+    { preHandler: requireTeacher },
+    (request, reply): LessonPrep => {
+      const teacher = request.teacher as Teacher;
+      const { id } = IdParams.parse(request.params);
+      const { lang } = LangQuery.parse(request.query);
+      const row = visibleRow(teacher, id);
+      const doc = AuthoredLessonDocSchema.parse(row.doc);
+      void reply.header('Cache-Control', 'no-store');
+      return authoredPrep(
+        { id: row.id, title: row.title, topic: row.topic, doc },
+        planLabels(lang ?? teacher.locale),
+      );
     },
   );
 

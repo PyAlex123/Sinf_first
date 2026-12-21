@@ -29,6 +29,7 @@ import { FileProblem } from './zip.js';
  */
 
 export { decodeText } from './text.js';
+export { loadDocx, type DocxModel } from './docx.js';
 export { parseCss } from './css.js';
 export { formatKind } from './xlsx.js';
 export { readTables, type ReadTable } from './tables.js';

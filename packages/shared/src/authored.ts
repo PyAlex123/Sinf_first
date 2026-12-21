@@ -3,6 +3,7 @@ import {
   STAGE_KEYS,
   StageKeySchema,
   type Lesson,
+  type LessonPrep,
   type Screen,
   type Stage,
   type StageKey,
@@ -117,8 +118,51 @@ export const AuthoredStageSchema = z.strictObject({
   /** Where the class looks: at the projector (the teacher drives) or at their own computer. */
   place: z.enum(['projector', 'computer']),
   blocks: z.array(AuthoredBlockSchema).max(60).default([]),
+  /** The lesson plan's "Ход урока" (fix_bug F6, ADR-031): what the teacher does, what the children do. */
+  teacher: text(1500).optional(),
+  students: text(1500).optional(),
 });
 export type AuthoredStage = z.infer<typeof AuthoredStageSchema>;
+
+/**
+ * The lesson plan (поурочный план, fix_bug F6, ADR-031): what a school asks a teacher to write for a
+ * lesson, kept in the lesson itself. Every field may stay empty; the stages give the plan its
+ * "Ход урока" with their titles and minutes.
+ */
+export const AuthoredPlanSchema = z.strictObject({
+  goals: z
+    .strictObject({
+      /** Образовательная, развивающая, воспитательная. */
+      edu: text(600).default(''),
+      dev: text(600).default(''),
+      upbr: text(600).default(''),
+    })
+    .default({ edu: '', dev: '', upbr: '' }),
+  lessonType: text(120).default(''),
+  methods: text(600).default(''),
+  /** One thing to get ready per line: "Проектор", "Карточки на каждого". */
+  equipment: text(1000).default(''),
+  outcomes: text(1000).default(''),
+  grading: text(1000).default(''),
+  homework: text(600).default(''),
+});
+export type AuthoredPlan = z.infer<typeof AuthoredPlanSchema>;
+
+export const emptyAuthoredPlan = (): AuthoredPlan => AuthoredPlanSchema.parse({});
+
+/** Whether a plan says anything: an empty one makes no "Подготовка к уроку" and no stage notes. */
+export function authoredPlanFilled(doc: {
+  plan?: AuthoredPlan | undefined;
+  stages: readonly AuthoredStage[];
+}): boolean {
+  const p = doc.plan;
+  const fields = p
+    ? [p.goals.edu, p.goals.dev, p.goals.upbr, p.lessonType, p.methods, p.equipment]
+        .concat([p.outcomes, p.grading, p.homework])
+        .some((v) => v.trim())
+    : false;
+  return fields || doc.stages.some((s) => s.teacher?.trim() || s.students?.trim());
+}
 
 /**
  * A question of a teacher's live quiz (W5): text answers, two to four. Kept as the teacher left it —
@@ -156,6 +200,7 @@ export const AuthoredLessonDocSchema = z
     stages: z.array(AuthoredStageSchema).min(1).max(STAGE_KEYS.length),
     quiz: AuthoredQuizSchema.nullable().default(null),
     practice: PracticeTaskSchema.nullable().default(null),
+    plan: AuthoredPlanSchema.optional(),
   })
   .superRefine((doc, ctx) => {
     const order = doc.stages.map((s) => STAGE_KEYS.indexOf(s.key));
@@ -484,8 +529,76 @@ export function authoredToLesson(source: AuthoredSource): Lesson {
     stages,
     screens,
     teacherScenario: null,
-    teacherPrep: null,
+    teacherPrep: authoredPlanFilled(source.doc) ? ownPrepUrl(source.id) : null,
     media: [...media],
+  };
+}
+
+/** Where "Подготовка к уроку" reads a teacher's lesson plan as `LessonPrep` (ADR-031). */
+export function ownPrepUrl(id: string): string {
+  return `/content/_own/${id}/prep.json`;
+}
+
+/** The words a lesson plan is laid out with, in the teacher's language (the server holds them). */
+export interface AuthoredPlanLabels {
+  goals: { edu: string; dev: string; upbr: string };
+  lessonType: string;
+  methods: string;
+  outcomes: string;
+  teacher: string;
+  students: string;
+  homework: string;
+}
+
+const labelled = (label: string, value: string): string =>
+  value.trim() ? `<p><b>${escapeHtml(label)}:</b></p>${paragraphs(value.trim())}` : '';
+
+const lines = (value: string): string[] =>
+  value
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*[-•*–]\s*/, '').trim())
+    .filter(Boolean);
+
+/**
+ * A teacher's lesson plan as "Подготовка к уроку" reads the author's scenario (ADR-031): the goals,
+ * the things to get ready, the stages with what the teacher and the children do, grading and
+ * homework. Every word the teacher typed is escaped; the plan is text, never markup.
+ */
+export function authoredPrep(source: AuthoredSource, labels: AuthoredPlanLabels): LessonPrep {
+  const plan = source.doc.plan ?? emptyAuthoredPlan();
+  let at = 0;
+  const stages = source.doc.stages.map((s, i) => {
+    const from = at;
+    at += s.minutes;
+    return {
+      n: i + 1,
+      title: s.title,
+      minutes: s.minutes,
+      range: `${from}–${at}`,
+      place: s.place,
+      html: labelled(labels.teacher, s.teacher ?? '') + labelled(labels.students, s.students ?? ''),
+    };
+  });
+  const facts = [
+    { label: labels.lessonType, value: plan.lessonType.trim() },
+    { label: labels.methods, value: plan.methods.trim() },
+  ].filter((f) => f.value);
+  return {
+    lead: source.topic.trim() ? escapeHtml(source.topic.trim()) : '',
+    facts,
+    goal:
+      labelled(labels.goals.edu, plan.goals.edu) +
+      labelled(labels.goals.dev, plan.goals.dev) +
+      labelled(labels.goals.upbr, plan.goals.upbr) +
+      labelled(labels.outcomes, plan.outcomes),
+    words: [],
+    before: lines(plan.equipment).map(escapeHtml),
+    stages,
+    // Homework closes the lesson: it is read with the grading, the last step of the preparation.
+    grading:
+      (plan.grading.trim() ? paragraphs(plan.grading.trim()) : '') +
+      labelled(labels.homework, plan.homework),
+    mistakes: '',
   };
 }
 
