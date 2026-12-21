@@ -369,6 +369,45 @@ export function ktpRows(plan: KtpPlan, locale: Locale): Cell[][] {
   ];
 }
 
+/** Three rows that show how the template is filled; the teacher writes over them. */
+const EXAMPLES: Record<Locale, Cell[][]> = {
+  ru: [
+    [1, 'Компьютер и его части', 1, '05.09', ''],
+    [2, 'Работа с мышью', 1, '12.09', ''],
+    [3, 'Клавиатура. Набор текста', 1, '19.09', 'практика в Блокноте'],
+  ],
+  uz: [
+    [1, 'Kompyuter va uning qismlari', 1, '05.09', ''],
+    [2, 'Sichqoncha bilan ishlash', 1, '12.09', ''],
+    [3, 'Klaviatura. Matn terish', 1, '19.09', 'Bloknotda amaliyot'],
+  ],
+  en: [
+    [1, 'The computer and its parts', 1, '05.09', ''],
+    [2, 'Working with the mouse', 1, '12.09', ''],
+    [3, 'The keyboard. Typing', 1, '19.09', 'practice in Notepad'],
+  ],
+};
+
+/**
+ * An empty KTP to fill in Excel (fix_bug F2): the columns the import wizard knows by name, so a
+ * filled template is read without choosing columns.
+ */
+export function ktpTemplateRows(locale: Locale): Cell[][] {
+  return [
+    LABELS[locale].slice(0, 5).map((value) => ({ value, style: 'boldCenter' as const })),
+    ...EXAMPLES[locale],
+  ];
+}
+
+export function ktpTemplateXlsx(locale: Locale): Uint8Array {
+  return buildXlsx({
+    name: 'КТП',
+    rows: ktpTemplateRows(locale),
+    widths: [6, 60, 7, 14, 30],
+    freeze: { rows: 1, cols: 1 },
+  });
+}
+
 export function ktpXlsx(plan: KtpPlan, locale: Locale): Uint8Array {
   return buildXlsx({
     name: 'КТП',

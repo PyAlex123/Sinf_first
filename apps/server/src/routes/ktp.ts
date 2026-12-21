@@ -11,6 +11,7 @@ import {
   type KtpLessonsResponse,
   type KtpListResponse,
   type KtpPlan,
+  type Locale,
   type ParsedTables,
   type SessionKtpResponse,
   type Teacher,
@@ -25,6 +26,7 @@ import {
   deleteKtp,
   deleteKtpRow,
   ktpPlan,
+  ktpTemplateXlsx,
   ktpXlsx,
   lessonCatalog,
   linkKtpRows,
@@ -49,6 +51,11 @@ const ParseQuery = z.object({ name: z.string().min(1).max(200) });
 const IdParams = z.object({ id: z.string().min(1) });
 const RowParams = z.object({ id: z.string().min(1), rowId: z.string().min(1) });
 const ExportQuery = z.object({ lang: LocaleSchema.optional() });
+const TEMPLATE_NAME: Record<Locale, string> = {
+  ru: 'КТП-шаблон.xlsx',
+  uz: 'KTP-shablon.xlsx',
+  en: 'KTP-template.xlsx',
+};
 
 export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
   const { db, content } = app.ctx;
@@ -171,6 +178,17 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const session = db.select().from(schema.sessions).where(eq(schema.sessions.id, id)).get();
     if (!session) throw notFound('Session');
     return sessionKtp(db, content, teacher.id, session);
+  });
+
+  /** An empty KTP to fill in Excel and load back without choosing columns (fix_bug F2). */
+  app.get('/ktp/template.xlsx', { preHandler: requireTeacher }, (request, reply) => {
+    const { lang } = ExportQuery.parse(request.query);
+    const locale = lang ?? (request.teacher as Teacher).locale;
+    return reply
+      .header('Content-Type', XLSX_MIME)
+      .header('Content-Disposition', attachmentHeader(TEMPLATE_NAME[locale]))
+      .header('Cache-Control', 'no-store')
+      .send(Buffer.from(ktpTemplateXlsx(locale)));
   });
 
   app.get('/ktp/:id/export.xlsx', { preHandler: requireTeacher }, (request, reply) => {

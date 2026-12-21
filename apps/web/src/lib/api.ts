@@ -278,6 +278,8 @@ export const api = {
     sendBytes(`/api/tables/parse?name=${encodeURIComponent(name)}`, bytes, ParsedTablesSchema),
   importGrades: (classId: string, body: ImportGrades) =>
     request('POST', `/api/journal/${encodeURIComponent(classId)}/import`, JournalSchema, body),
+  /** A plain link: the empty KTP to fill in Excel (fix_bug F2). */
+  ktpTemplateUrl: (lang: Locale) => `/api/ktp/template.xlsx?lang=${lang}`,
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),
   ktp: (id: string) => request('GET', `/api/ktp/${encodeURIComponent(id)}`, KtpPlanSchema),
   createKtp: (body: CreateKtp) => request('POST', '/api/ktp', KtpPlanSchema, body),

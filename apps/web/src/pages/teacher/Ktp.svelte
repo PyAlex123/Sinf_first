@@ -2,7 +2,7 @@
   import type { KtpPlanSummary } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
@@ -53,6 +53,9 @@
 <AppShell>
   <PageHeader title={t('ktp.title')} subtitle={t('ktp.subtitle')}>
     {#snippet actions()}
+      <Button variant="ghost" download href={api.ktpTemplateUrl(i18n.locale)} data-ktp-template
+        >{t('ktp.template')}</Button
+      >
       <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
     {/snippet}
   </PageHeader>
@@ -61,6 +64,9 @@
   {#if loaded && plans.length === 0}
     <Card>
       <EmptyState icon="ktp" title={t('ktp.none')} text={t('ktp.noneHint')}>
+        <Button variant="secondary" download href={api.ktpTemplateUrl(i18n.locale)}
+          >{t('ktp.template')}</Button
+        >
         <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
       </EmptyState>
     </Card>

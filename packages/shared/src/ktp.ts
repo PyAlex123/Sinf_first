@@ -142,15 +142,29 @@ const fold = (s: string): string =>
     .replace(/ё/g, 'е')
     .replace(/\u00ad/g, '');
 
-/** What a header says, in Russian and Uzbek, as teachers write it. */
+/** What a header says, in Russian, Uzbek and English (our own template), as teachers write it. */
 const HEADER_HINTS: Record<KtpField, RegExp[]> = {
   number: [/^(n|no|n°|#|номер|т\/р|t\/r)\.?$|№/],
-  topic: [/тем|mavzu|название|раздел/],
-  hours: [/час|soat|кол/],
+  topic: [/тем|mavzu|название|раздел|topic/],
+  hours: [/час|soat|кол|hour/],
   // A date beats a week number when the file has both: the plan is followed by dates.
-  weekOrDate: [/дат|sana|срок/, /недел|hafta/],
-  note: [/примеч|izoh|коммент|изох/],
+  weekOrDate: [/дат|sana|срок|date/, /недел|hafta|week/],
+  note: [/примеч|izoh|коммент|изох|note/],
 };
+
+/**
+ * The guess needs no checking (fix_bug F2): there is a header, the topic is found, and every
+ * column the header names is taken by some field. The wizard then folds its column choices away.
+ */
+export function ktpMappingKnown(
+  rows: readonly string[][],
+  header: number,
+  mapping: KtpMapping,
+): boolean {
+  if (header < 0 || mapping.topic < 0) return false;
+  const taken = new Set(Object.values(mapping));
+  return (rows[header] ?? []).every((cell, c) => cell.trim() === '' || taken.has(c));
+}
 
 /**
  * Where the table's header is and which column is which, guessed from the words in the first rows.

@@ -4,6 +4,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   guessKtpMapping,
+  ktpMappingKnown,
   KtpLessonsResponseSchema,
   KtpListResponseSchema,
   KtpPlanSchema,
@@ -63,6 +64,34 @@ describe('reading a KTP file', () => {
     const rows = await rowsOf('ktp.docx');
     expect(rows.length).toBeGreaterThanOrEqual(6);
     expect(rows.every((r) => !/четверть/i.test(r.topic))).toBe(true);
+  });
+
+  it('gives a template that comes back without choosing columns (fix_bug F2)', async () => {
+    for (const lang of ['ru', 'uz', 'en'] as const) {
+      const file = await t.app.inject({
+        method: 'GET',
+        url: `/api/ktp/template.xlsx?lang=${lang}`,
+        headers: { cookie },
+      });
+      expect(file.statusCode).toBe(200);
+      expect(file.headers['content-disposition']).toMatch(/attachment/);
+      const back = await t.app.inject({
+        method: 'POST',
+        url: '/api/ktp/parse?name=template.xlsx',
+        headers: { cookie, 'content-type': 'application/octet-stream' },
+        payload: file.rawPayload,
+      });
+      const rows = ParsedTablesSchema.parse(back.json()).tables[0]?.rows ?? [];
+      const { header, mapping } = guessKtpMapping(rows);
+      expect(header, lang).toBe(0);
+      expect(mapping, lang).toEqual({ number: 0, topic: 1, hours: 2, weekOrDate: 3, note: 4 });
+      expect(ktpMappingKnown(rows, header, mapping), lang).toBe(true);
+      const kept = mapKtpRows(rows, header, mapping).flatMap((p) => (p.row ? [p.row] : []));
+      expect(kept, lang).toHaveLength(3);
+      expect(kept[0], lang).toMatchObject({ number: '1', hours: 1, weekOrDate: '05.09' });
+    }
+    const anon = await t.app.inject({ method: 'GET', url: '/api/ktp/template.xlsx' });
+    expect(anon.statusCode).toBe(401);
   });
 
   it('refuses a file it cannot read, and an old .doc', async () => {

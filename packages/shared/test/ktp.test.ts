@@ -3,6 +3,7 @@ import {
   guessKtpMapping,
   ktpChangesOver,
   ktpDueDate,
+  ktpMappingKnown,
   ktpPlanned,
   mapKtpRows,
   suggestLesson,
@@ -59,6 +60,26 @@ describe('the column wizard', () => {
     expect(guess.header).toBe(-1);
     expect(guess.mapping.topic).toBe(1);
     expect(mapKtpRows(rows, guess.header, guess.mapping)).toHaveLength(2);
+  });
+});
+
+describe('a file that needs no column choices (fix_bug F2)', () => {
+  it('is known when every named column is taken', () => {
+    const rows = [
+      ['№', 'Тема урока', 'Часы', 'Неделя / дата', 'Примечание'],
+      ['1', 'Компьютер', '1', '05.09', ''],
+    ];
+    const { header, mapping } = guessKtpMapping(rows);
+    expect(ktpMappingKnown(rows, header, mapping)).toBe(true);
+  });
+
+  it('is not known when a column is left over, or there is no header', () => {
+    // «Неделя» stays without a field: the date column won it.
+    const { header, mapping } = guessKtpMapping(excel);
+    expect(ktpMappingKnown(excel, header, mapping)).toBe(false);
+    const bare = [['1', 'Компьютер']];
+    const guess = guessKtpMapping(bare);
+    expect(ktpMappingKnown(bare, guess.header, guess.mapping)).toBe(false);
   });
 });
 
