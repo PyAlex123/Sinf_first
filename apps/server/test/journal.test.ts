@@ -57,6 +57,7 @@ describe('a column without a lesson', () => {
     // Everyone on the list has a cell waiting.
     expect(cellOf(j, 'student-01', 0)).toEqual({
       present: true,
+      mark: null,
       stars: 0,
       grade: null,
       confirmed: true,
@@ -291,5 +292,88 @@ describe('moving grades to eMaktab (W12)', () => {
       (await call('GET', '/api/emaktab/reminders')).json(),
     );
     expect(res.reminders).toEqual([]);
+  });
+});
+
+/** fix_bug F9: Н, О, У in the journal (ADR-032). */
+describe('attendance marks', () => {
+  it('puts О over a lesson’s attendance with the grade kept, and Н or У without it', async () => {
+    const started = await call('POST', '/api/sessions', { classId: 'class-1a', lessonId: 'g10' });
+    const { session } = SessionResponseSchema.parse(started.json());
+    t.app.sessions.loginStudent(session.id, {
+      id: 'student-01',
+      firstName: 'Тимур',
+      lastName: 'Алиев',
+      sortOrder: 1,
+      pc: null,
+    });
+    const column = { kind: 'lesson', sessionId: session.id };
+    const put = (studentId: string, change: object) =>
+      call('PUT', '/api/journal/class-1a/cell', { column, studentId, ...change });
+    // Not while the lesson is on.
+    expect((await put('student-01', { attendance: 'late' })).statusCode).toBe(409);
+    await call('POST', `/api/sessions/${session.id}/end`);
+
+    await put('student-01', { value: 5 });
+    let j = journal(await put('student-01', { attendance: 'late' }));
+    expect(cellOf(j, 'student-01', 0)).toMatchObject({ present: true, mark: 'late', grade: 5 });
+
+    j = journal(await put('student-01', { attendance: 'excused' }));
+    expect(cellOf(j, 'student-01', 0)).toMatchObject({ present: false, mark: 'excused' });
+    expect(cellOf(j, 'student-01', 0)?.grade).toBeNull();
+    expect((await put('student-01', { value: 4 })).statusCode).toBe(400);
+
+    // A child who did not log in is "н" by itself; the teacher says "был" — and grades them.
+    expect(cellOf(j, 'student-02', 0)).toMatchObject({ present: false, mark: 'absent' });
+    j = journal(await put('student-02', { attendance: 'present' }));
+    expect(cellOf(j, 'student-02', 0)).toMatchObject({ present: true, mark: null });
+    j = journal(await put('student-02', { value: 3 }));
+    expect(cellOf(j, 'student-02', 0)?.grade).toBe(3);
+  });
+
+  it('keeps Н, О, У in a column without a lesson, and reads a computer from before them', async () => {
+    await call('POST', '/api/journal/class-1a/columns', { date: '2026-11-20', title: 'Устно' });
+    const first = journal(await call('GET', '/api/journal/class-1a'));
+    const column = { kind: 'manual', columnId: first.lessons[0]?.columnId };
+    const put = (studentId: string, change: object) =>
+      call('PUT', '/api/journal/class-1a/cell', { column, studentId, ...change });
+
+    let j = journal(await put('student-01', { value: 4 }));
+    j = journal(await put('student-01', { attendance: 'late' }));
+    expect(cellOf(j, 'student-01', 0)).toMatchObject({ mark: 'late', grade: 4, present: true });
+    j = journal(await put('student-01', { attendance: 'excused' }));
+    expect(cellOf(j, 'student-01', 0)).toMatchObject({ mark: 'excused', grade: null });
+    // A grade typed over "у" stands: the newer of the two.
+    j = journal(await put('student-01', { value: 5 }));
+    expect(cellOf(j, 'student-01', 0)).toMatchObject({ mark: null, grade: 5 });
+    j = journal(await put('student-02', { absent: true }));
+    expect(cellOf(j, 'student-02', 0)).toMatchObject({ mark: 'absent', present: false });
+
+    const pending = pendingJournal(t.database.db);
+    expect(pending.grades.find((g) => g.studentId === 'student-02')).toMatchObject({
+      absent: true,
+      attendance: 'absent',
+    });
+    // An old computer knows only `absent`.
+    applyJournal(
+      t.database.db,
+      {
+        columns: [],
+        grades: [
+          {
+            columnId: column.columnId ?? '',
+            studentId: 'student-03',
+            value: null,
+            absent: true,
+            comment: null,
+            updatedAt: '2999-01-01T00:00:00.000Z',
+          },
+        ],
+      },
+      new Set(['class-1a']),
+      true,
+    );
+    j = journal(await call('GET', '/api/journal/class-1a'));
+    expect(cellOf(j, 'student-03', 0)).toMatchObject({ mark: 'absent', present: false });
   });
 });

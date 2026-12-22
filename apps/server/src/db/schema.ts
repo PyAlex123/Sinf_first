@@ -253,7 +253,8 @@ export const attendance = sqliteTable(
     studentId: text('student_id')
       .notNull()
       .references(() => students.id),
-    status: text('status', { enum: ['present', 'absent'] }).notNull(),
+    /** Who logged in, and what the teacher put over it: "о" late, "у" excused (fix_bug F9). */
+    status: text('status', { enum: ['present', 'absent', 'late', 'excused'] }).notNull(),
     joinedAt: timestamp('joined_at'),
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
@@ -421,6 +422,11 @@ export const grades = sqliteTable(
     columnId: text('column_id'),
     /** "н" in a column without a lesson: the child was not there (W9). */
     absent: integer('absent', { mode: 'boolean' }).notNull().default(false),
+    /**
+     * Н, О or У in a column without a lesson (fix_bug F9, ADR-032). `absent` stays true for Н and У,
+     * so a computer from before F9 still reads "н".
+     */
+    attendance: text('attendance', { enum: ['absent', 'late', 'excused'] }),
     /** For a grade in a teacher's column: when it last changed, and when the platform took it. */
     updatedAt: timestamp('updated_at'),
     syncedAt: timestamp('synced_at'),
