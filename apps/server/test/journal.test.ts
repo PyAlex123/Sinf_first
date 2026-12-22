@@ -338,8 +338,8 @@ describe('attendance marks', () => {
     const put = (studentId: string, change: object) =>
       call('PUT', '/api/journal/class-1a/cell', { column, studentId, ...change });
 
-    let j = journal(await put('student-01', { value: 4 }));
-    j = journal(await put('student-01', { attendance: 'late' }));
+    await put('student-01', { value: 4 });
+    let j = journal(await put('student-01', { attendance: 'late' }));
     expect(cellOf(j, 'student-01', 0)).toMatchObject({ mark: 'late', grade: 4, present: true });
     j = journal(await put('student-01', { attendance: 'excused' }));
     expect(cellOf(j, 'student-01', 0)).toMatchObject({ mark: 'excused', grade: null });
