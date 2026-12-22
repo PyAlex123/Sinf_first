@@ -3,6 +3,8 @@ import type { ApiError as ApiErrorBody } from '@sinf/shared';
 import {
   ApiErrorSchema,
   ClassDetailsResponseSchema,
+  CreateClassesResponseSchema,
+  ImportStudentsResponseSchema,
   CalendarResponseSchema,
   ClassesOverviewResponseSchema,
   CourseListResponseSchema,
@@ -80,6 +82,9 @@ import {
   type UpdateSchool,
   type AddStudents,
   type CreateClass,
+  type CreateClasses,
+  type ImportStudents,
+  type UpdateClass,
   type TeacherLogin,
   type UpdateStudent,
   type TeacherRegister,
@@ -453,6 +458,17 @@ export const api = {
     request('GET', `/api/classes/${encodeURIComponent(id)}`, ClassDetailsResponseSchema),
   createClass: (body: CreateClass) =>
     request('POST', '/api/classes', z.strictObject({ class: ClassSummarySchema }), body),
+  /** Several classes from the grid; those already there are skipped (fix_bug F7, ADR-032). */
+  createClasses: (body: CreateClasses) =>
+    request('POST', '/api/classes/bulk', CreateClassesResponseSchema, body),
+  updateClass: (id: string, body: UpdateClass) =>
+    request('PATCH', `/api/classes/${encodeURIComponent(id)}`, ClassDetailsResponseSchema, body),
+  /** Students of several classes from one table (fix_bug F8). */
+  importStudents: (body: ImportStudents) =>
+    request('POST', '/api/students/import', ImportStudentsResponseSchema, body),
+  studentsTemplateUrl: (lang: Locale) => `/api/students/template.xlsx?lang=${lang}`,
+  deleteClass: (id: string) =>
+    request('DELETE', `/api/classes/${encodeURIComponent(id)}`, OkSchema),
   addStudents: (classId: string, body: AddStudents) =>
     request(
       'POST',

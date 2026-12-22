@@ -137,11 +137,11 @@ async function register(ctx, name, email) {
   // 6. теперь учитель видит школу; классов в ней ещё нет — заведём класс директором и проверим
   await director.goto(`${BASE}/teacher`);
   await director.waitForSelector('h1');
-  await director.click('button:has-text("Создать класс")');
-  await director.waitForSelector('input[maxlength="20"]');
-  await director.fill('input[maxlength="20"]', '6А');
-  await director.selectOption('dialog select', '6');
-  await director.click('dialog button[type=submit]');
+  await director.click('button:has-text("Добавить классы")');
+  // fix_bug F7: classes come from the grid.
+  await director.waitForSelector('[data-grid-class="6А"]');
+  await director.click('[data-grid-class="6А"]');
+  await director.click('[data-grid-submit]');
   await director.waitForURL('**/teacher/class/**');
   await director.waitForSelector('h1:has-text("6А")');
 

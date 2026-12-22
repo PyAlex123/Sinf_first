@@ -8,6 +8,10 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/forgot', load: () => import('./pages/teacher/Forgot.svelte') },
   { pattern: '/teacher/reset/:token', load: () => import('./pages/teacher/Reset.svelte') },
   { pattern: '/teacher', load: () => import('./pages/teacher/Dashboard.svelte') },
+  {
+    pattern: '/teacher/classes/import',
+    load: () => import('./pages/teacher/StudentsImport.svelte'),
+  },
   { pattern: '/teacher/classes', load: () => import('./pages/teacher/Classes.svelte') },
   { pattern: '/teacher/lessons', load: () => import('./pages/teacher/Lessons.svelte') },
   { pattern: '/teacher/lessons/mine', load: () => import('./pages/teacher/MyLessons.svelte') },

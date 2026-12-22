@@ -36,7 +36,8 @@ export function buildSchoolSnapshot(db: Db, schoolId: string): SchoolSnapshot | 
   const classRows = db
     .select()
     .from(schema.classes)
-    .where(eq(schema.classes.schoolId, schoolId))
+    // A deleted class leaves the school computers too: the mirror deletes what is not sent (ADR-032).
+    .where(and(eq(schema.classes.schoolId, schoolId), isNull(schema.classes.deletedAt)))
     .orderBy(schema.classes.id)
     .all();
   const classIds = classRows.map((c) => c.id);

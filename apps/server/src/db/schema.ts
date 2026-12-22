@@ -155,6 +155,11 @@ export const classes = sqliteTable(
     homeCode: text('home_code'),
     /** The programme the class follows (stage 4, W7); it says which lesson comes next. */
     programId: text('program_id'),
+    /**
+     * A class the teacher deleted (fix_bug F7, ADR-032): out of every list, the license and the
+     * school computers' roster; its lessons, grades and works stay for the school's history.
+     */
+    deletedAt: timestamp('deleted_at'),
   },
   (t) => [
     index('classes_school_idx').on(t.schoolId),
