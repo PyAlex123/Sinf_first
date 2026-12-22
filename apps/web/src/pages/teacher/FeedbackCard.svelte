@@ -205,7 +205,9 @@
           {saving === 'error' ? t('common.error') : t('feedback.hint')}
         </p>
         <div class="actions">
-          <Button variant="ghost" onclick={() => (open = false)}>{t('feedback.later')}</Button>
+          <Button variant="ghost" data-feedback-later onclick={() => (open = false)}
+            >{t('feedback.later')}</Button
+          >
           <Button disabled={rating < 1 || saving === 'saving'} onclick={() => void save()}
             >{t('feedback.save')}</Button
           >

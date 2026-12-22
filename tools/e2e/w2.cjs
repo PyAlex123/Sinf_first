@@ -52,6 +52,7 @@ function png(w, h) {
   const errors = [];
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
   const page = await ctx.newPage();
+  await require('./lib/prep.cjs').startAnyway(page);
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('dialog', (d) => void d.accept());
   await page.goto(`${BASE}/teacher/login`);
