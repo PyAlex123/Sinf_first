@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   builtChanges,
+  CalendarResponseSchema,
+  ClassesOverviewResponseSchema,
   courseQuarter,
   defaultCalendar,
   ktpChangesOver,
@@ -371,5 +373,124 @@ describe('a plan of the year from an imported KTP', () => {
     const classId = own.json<{ class: { id: string } }>().class.id;
     const res = await create({ classId, fromPlanId: file.id }, stranger);
     expect(res.statusCode).toBe(404);
+  });
+});
+
+describe('the plan of the year elsewhere', () => {
+  const overview = async () =>
+    ClassesOverviewResponseSchema.parse((await get('/api/classes/overview')).json()).classes.find(
+      (c) => c.id === DEMO.classId,
+    );
+  const calendar = async (from: string, to: string) =>
+    CalendarResponseSchema.parse((await get(`/api/sessions?from=${from}&to=${to}`)).json());
+
+  it('gives the home page its next lesson, before the programme of the class', async () => {
+    // Without a plan the class goes by the state programme of its grade.
+    expect(await overview()).toMatchObject({ source: 'state', plan: null });
+
+    const plan = KtpPlanSchema.parse((await create()).json());
+    const url = `/api/ktp/${plan.id}/built`;
+    // A plan of topics in words has nothing to start: the state programme stays.
+    const words = KtpPlanSchema.parse(
+      (await put(url, board(plan, [topic('Правила кабинета', 1)]))).json(),
+    );
+    expect((await overview())?.source).toBe('state');
+
+    const full = KtpPlanSchema.parse(
+      (
+        await put(
+          url,
+          board(words, [
+            ...slotsOf(words),
+            lesson('k10', 'Радуга', 1, 'krujok'),
+            lesson('g10', 'Предыдущий — последующий', 2, 'gos'),
+          ]),
+        )
+      ).json(),
+    );
+    expect(await overview()).toMatchObject({
+      source: 'plan',
+      plan: { id: plan.id, title: 'Информатика, 1А' },
+      next: { lessonId: 'k10', number: 2, quarter: 1 },
+      done: 0,
+      total: 3,
+    });
+
+    // The club lesson is marked done: the next one is the lesson after it.
+    const radar = full.items.find((i) => i.lessonId === 'k10')!;
+    await t.app.inject({
+      method: 'PATCH',
+      url: `/api/ktp/${plan.id}/rows/${radar.id}`,
+      headers: { cookie },
+      payload: { isDone: true },
+    });
+    expect(await overview()).toMatchObject({
+      source: 'plan',
+      next: { lessonId: 'g10', number: 3, quarter: 2 },
+      done: 1,
+    });
+  });
+
+  it('shows the lessons ahead in the calendar of lessons, on their days', async () => {
+    const plan = KtpPlanSchema.parse((await create()).json());
+    const saved = KtpPlanSchema.parse(
+      (
+        await put(
+          `/api/ktp/${plan.id}/built`,
+          board(plan, [
+            lesson('g10', 'Предыдущий — последующий', 1, 'gos'),
+            topic('Правила кабинета', 1),
+          ]),
+        )
+      ).json(),
+    );
+    const week = await calendar('2026-09-07', '2026-09-13');
+    expect(week.lessons).toEqual([]);
+    expect(week.planned).toEqual([
+      {
+        planId: plan.id,
+        rowId: saved.items[0]!.id,
+        classId: DEMO.classId,
+        className: '1А',
+        date: '2026-09-08',
+        number: 1,
+        topic: 'Предыдущий — последующий',
+        lessonId: 'g10',
+      },
+    ]);
+    expect((await calendar('2026-09-14', '2026-09-20')).planned).toMatchObject([
+      { date: '2026-09-15', number: 2, topic: 'Правила кабинета', lessonId: null },
+    ]);
+    expect((await calendar('2026-08-31', '2026-09-06')).planned).toEqual([]);
+
+    // Marked done, the lesson is no longer ahead.
+    await t.app.inject({
+      method: 'PATCH',
+      url: `/api/ktp/${plan.id}/rows/${saved.items[0]!.id}`,
+      headers: { cookie },
+      payload: { isDone: true },
+    });
+    expect((await calendar('2026-09-07', '2026-09-13')).planned).toEqual([]);
+    // Another teacher sees nothing of it.
+    const stranger = await registerTeacher(t.app, 'stranger@example.com');
+    const theirs = CalendarResponseSchema.parse(
+      (await get('/api/sessions?from=2026-09-14&to=2026-09-20', stranger)).json(),
+    );
+    expect(theirs.planned).toEqual([]);
+  });
+
+  it('the table of the plan and its Excel file carry the counted dates', async () => {
+    const plan = KtpPlanSchema.parse((await create()).json());
+    await put(
+      `/api/ktp/${plan.id}/built`,
+      board(plan, [topic('Правила кабинета', 1), topic('Мышь', 2)]),
+    );
+    const file = await get(`/api/ktp/${plan.id}/export.xlsx?lang=ru`);
+    expect(file.statusCode).toBe(200);
+    const { strFromU8, unzipSync } = await import('fflate');
+    const sheet = strFromU8(unzipSync(file.rawPayload)['xl/worksheets/sheet1.xml']!);
+    expect(sheet).toContain('Правила кабинета');
+    expect(sheet).toContain('08.09.2026');
+    expect(sheet).toContain('17.11.2026');
   });
 });

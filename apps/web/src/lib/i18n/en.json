@@ -1454,7 +1454,7 @@
   "calendar.noLessons": "No lessons",
   "calendar.live": "On now",
   "calendar.open": "Not finished",
-  "calendar.legend": "A lesson held opens its results. One going on or left unfinished (dashed) opens the lesson itself, to go on with it or finish it.",
+  "calendar.legend": "A lesson held opens its results. One going on or left unfinished (dashed) opens the lesson itself, to continue or end it. Dotted are the lessons ahead — from the year plan.",
   "dash.calendar": "Calendar of lessons",
   "lessons.mineSubtitle": "Lessons you built in the constructor, and lessons by teachers of your school.",
   "library.reportSend": "Send",
@@ -1824,5 +1824,9 @@
   "ktp.kind.built": "built on the board",
   "yearPlan.groupShort.gos": "State",
   "yearPlan.groupShort.krujok": "Club",
-  "yearPlan.groupShort.own": "Own"
+  "yearPlan.groupShort.own": "Own",
+  "calendar.planned": "planned",
+  "ktp.changes.built": "Not the state programme: {changed} of {base} lessons ({percent}%), {allowed}% allowed",
+  "ktp.dateByCalendar": "The date is counted from the school calendar and the class's weekdays",
+  "calendar.ahead": "ahead by the plan: {count}"
 }

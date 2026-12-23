@@ -1427,7 +1427,7 @@
   "calendar.noLessons": "Dars yo‘q",
   "calendar.live": "Hozir ketmoqda",
   "calendar.open": "Yakunlanmagan",
-  "calendar.legend": "O‘tilgan dars uning natijalarini ochadi. Ketayotgan va yakunlanmagan (punktir) dars — darsning o‘zini: uni davom ettirish yoki yakunlash mumkin.",
+  "calendar.legend": "O‘tilgan dars uning natijalarini ochadi. Davom etayotgan va tugallanmagan (punktir) — darsning o‘zi: uni davom ettirish yoki tugatish mumkin. Nuqtalar bilan oldindagi darslar belgilangan — yillik rejadan.",
   "dash.calendar": "Darslar taqvimi",
   "lessons.mineSubtitle": "Konstruktorda o‘zingiz yig‘gan darslar va maktabingiz o‘qituvchilarining darslari.",
   "library.reportSend": "Yuborish",
@@ -1797,5 +1797,9 @@
   "ktp.kind.built": "doskada tuzilgan",
   "yearPlan.groupShort.gos": "Davlat",
   "yearPlan.groupShort.krujok": "To‘garak",
-  "yearPlan.groupShort.own": "O‘zim"
+  "yearPlan.groupShort.own": "O‘zim",
+  "calendar.planned": "reja bo‘yicha",
+  "ktp.changes.built": "Davlat dasturidan tashqari {base} darsdan {changed} tasi ({percent} %), ruxsat etilgani {allowed} %",
+  "ktp.dateByCalendar": "Sana maktab taqvimi va sinfning hafta kunlari bo‘yicha hisoblanadi",
+  "calendar.ahead": "reja bo‘yicha oldinda: {count}"
 }

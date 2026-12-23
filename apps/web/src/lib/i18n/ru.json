@@ -1508,7 +1508,7 @@
   "calendar.noLessons": "Нет уроков",
   "calendar.live": "Идёт сейчас",
   "calendar.open": "Не завершён",
-  "calendar.legend": "Проведённый урок открывает его итоги. Идущий и незавершённый (пунктир) — сам урок: его можно продолжить или завершить.",
+  "calendar.legend": "Проведённый урок открывает его итоги. Идущий и незавершённый (пунктир) — сам урок: его можно продолжить или завершить. Точками обведены уроки впереди — из плана года.",
   "dash.calendar": "Календарь уроков",
   "lessons.mineSubtitle": "Уроки, которые вы собрали в конструкторе, и уроки учителей вашей школы.",
   "library.reportSend": "Отправить",
@@ -1878,5 +1878,9 @@
   "ktp.kind.built": "собран на доске",
   "yearPlan.groupShort.gos": "Гос.",
   "yearPlan.groupShort.krujok": "Кружок",
-  "yearPlan.groupShort.own": "Своё"
+  "yearPlan.groupShort.own": "Своё",
+  "calendar.planned": "по плану",
+  "ktp.changes.built": "Не из госпрограммы {changed} из {base} уроков ({percent} %), допустимо {allowed} %",
+  "ktp.dateByCalendar": "Дата считается по календарю школы и дням недели класса",
+  "calendar.ahead": "по плану впереди: {count}"
 }

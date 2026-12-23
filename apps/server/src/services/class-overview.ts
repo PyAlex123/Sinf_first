@@ -10,6 +10,7 @@ import { visibleClassWhere } from '../auth/access.js';
 import type { ContentStore } from '../content/index.js';
 import { schema, type Db } from '../db/index.js';
 import { emaktabReminders } from './journal.js';
+import { yearPlanOf } from './ktp.js';
 import { classJournal } from './results.js';
 
 /**
@@ -54,7 +55,7 @@ function nextOf(
 
 type Progress = Pick<
   ClassOverview,
-  'source' | 'program' | 'courseTitle' | 'next' | 'done' | 'total'
+  'source' | 'program' | 'plan' | 'courseTitle' | 'next' | 'done' | 'total'
 >;
 
 /** The class's own programme first; with none, the state programme of its grade, if imported. */
@@ -65,6 +66,30 @@ function progressOf(
   cls: { id: string; grade: number; programId: string | null },
   held: ReadonlySet<string>,
 ): Progress {
+  // A plan of the year the teacher put together for this class goes first (stage 11, Y4) — when
+  // it has ready lessons at all: a plan of topics in words gives the home page nothing to start.
+  const year = yearPlanOf(db, teacherId, cls.id);
+  if (year?.rows.some((row) => row.lessonId && content.getLesson(row.lessonId))) {
+    const { plan, rows } = year;
+    const index = rows.findIndex(
+      (row) =>
+        row.lessonId !== null &&
+        !row.isDone &&
+        !held.has(row.lessonId) &&
+        content.getLesson(row.lessonId) !== undefined,
+    );
+    const row = index >= 0 ? rows[index] : undefined;
+    return {
+      source: 'plan',
+      program: null,
+      plan: { id: plan.id, title: plan.title },
+      courseTitle: null,
+      next: row?.lessonId ? nextOf(content, row.lessonId, index + 1, row.quarter) : null,
+      done: rows.filter((r) => r.isDone || (r.lessonId !== null && held.has(r.lessonId))).length,
+      total: rows.length,
+    };
+  }
+
   const program = cls.programId
     ? db
         .select()
@@ -81,6 +106,7 @@ function progressOf(
     return {
       source: 'program',
       program: { id: program.id, title: program.title, mine: program.ownerId === teacherId },
+      plan: null,
       courseTitle: null,
       next: item ? nextOf(content, item.lessonId, index + 1, item.quarter) : null,
       done: items.filter((i) => held.has(i.lessonId)).length,
@@ -96,12 +122,21 @@ function progressOf(
       .map((lesson) => ({ lesson, course })),
   );
   if (lessons.length === 0) {
-    return { source: 'none', program: null, courseTitle: null, next: null, done: 0, total: 0 };
+    return {
+      source: 'none',
+      program: null,
+      plan: null,
+      courseTitle: null,
+      next: null,
+      done: 0,
+      total: 0,
+    };
   }
   const first = lessons.find(({ lesson }) => !held.has(lesson.id));
   return {
     source: 'state',
     program: null,
+    plan: null,
     courseTitle: (first ?? lessons[0])?.course.title ?? null,
     next: first ? nextOf(content, first.lesson.id, first.lesson.num, null) : null,
     done: lessons.filter(({ lesson }) => held.has(lesson.id)).length,

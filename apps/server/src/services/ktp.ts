@@ -14,6 +14,7 @@ import {
   type AcademicYear,
   type AddKtpRow,
   type BuiltSlot,
+  type CalendarPlanned,
   type CreateBuiltKtp,
   type CreateKtp,
   type KtpBuilt,
@@ -622,6 +623,72 @@ export function sessionKtp(
   const linked = view.items.find((i) => i.lessonId === session.lessonId);
   const row = linked ?? view.items.find((i) => !i.isDone) ?? null;
   return { ktp: { planId: view.id, planTitle: view.title, row, linked: !!linked } };
+}
+
+// ---------- the plan of the year elsewhere (stage 11, Y4)
+
+/**
+ * The teacher's plan of the year for a class, with its lessons in order: the newest built plan of
+ * the state programme, or — with none — of a club. The home page takes "the next lesson" from it.
+ */
+export function yearPlanOf(
+  db: Db,
+  teacherId: string,
+  classId: string,
+): { plan: PlanRow; rows: TopicRow[] } | null {
+  const plans = db
+    .select()
+    .from(schema.ktpPlans)
+    .where(
+      and(
+        eq(schema.ktpPlans.teacherId, teacherId),
+        eq(schema.ktpPlans.classId, classId),
+        eq(schema.ktpPlans.kind, 'built'),
+      ),
+    )
+    .orderBy(desc(schema.ktpPlans.updatedAt))
+    .all();
+  const plan = plans.find((p) => p.subject === 'gos') ?? plans[0];
+  return plan ? { plan, rows: topicsOf(db, plan.id) } : null;
+}
+
+/**
+ * Lessons of the teacher's plans of the year that fall on the days from `from` to `to` and are
+ * still ahead: not marked done, and their ready lesson not held by the class yet.
+ */
+export function plannedLessons(
+  db: Db,
+  content: ContentStore,
+  teacherId: string,
+  from: string,
+  to: string,
+): CalendarPlanned[] {
+  const plans = db
+    .select()
+    .from(schema.ktpPlans)
+    .where(and(eq(schema.ktpPlans.teacherId, teacherId), eq(schema.ktpPlans.kind, 'built')))
+    .all();
+  return plans
+    .flatMap((plan) => {
+      const view = ktpPlan(db, content, plan);
+      return view.items.flatMap((item, i): CalendarPlanned[] =>
+        item.date && item.date >= from && item.date <= to && !item.isDone && !item.heldAt
+          ? [
+              {
+                planId: plan.id,
+                rowId: item.id,
+                classId: plan.classId,
+                className: view.className,
+                date: item.date,
+                number: i + 1,
+                topic: item.topic,
+                lessonId: item.lessonId,
+              },
+            ]
+          : [],
+      );
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.className.localeCompare(b.className));
 }
 
 export function deleteKtp(db: Db, teacherId: string, planId: string): void {
