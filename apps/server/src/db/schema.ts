@@ -13,6 +13,7 @@ import type {
   ClassSettings,
   PracticeMarks,
   ProgramItem,
+  SchoolCalendar,
 } from '@sinf/shared';
 
 /**
@@ -772,41 +773,6 @@ export const pilotRequests = sqliteTable(
   (t) => [index('pilot_requests_created_idx').on(t.createdAt)],
 );
 
-/** Tables in a foreign-key-safe deletion order (children first). */
-export const TABLES_FOR_RESET = [
-  pilotRequests,
-  licenses,
-  passwordResets,
-  schoolInvites,
-  emaktabMarks,
-  ktpRows,
-  ktpPlans,
-  journalColumns,
-  libraryReports,
-  programs,
-  authoredLessons,
-  practiceChecks,
-  studentFiles,
-  screenshots,
-  seats,
-  roomComputers,
-  grades,
-  quizAttempts,
-  practiceResults,
-  screenResults,
-  activityEvents,
-  attendance,
-  sessions,
-  students,
-  classTeachers,
-  classes,
-  devices,
-  schoolJoinRequests,
-  schoolMembers,
-  users,
-  schools,
-] as const;
-
 /**
  * How far a teacher has read "Подготовка к уроку" of a lesson (stage 9, L2): the steps they opened.
  * The lesson is one of `content/` or a teacher's own, so there is no foreign key to it.
@@ -885,3 +851,72 @@ export const lessonMoods = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
 );
+
+/**
+ * A school year's calendar (stage 11, Y1; ADR-031): the quarters and the days without lessons. One
+ * per school and year, set by the school's administrator; or a teacher's own, for classes without a
+ * school — then `owner_id` is set and `school_id` is not. Lives on the platform only, as the KTP.
+ */
+export const schoolCalendars = sqliteTable(
+  'school_calendars',
+  {
+    id: id(),
+    schoolId: text('school_id').references(() => schools.id),
+    ownerId: text('owner_id').references(() => users.id),
+    /** `2026-2027`. */
+    year: text('year').notNull(),
+    data: text('data', { mode: 'json' }).$type<SchoolCalendar>().notNull(),
+    updatedBy: text('updated_by')
+      .notNull()
+      .references(() => users.id),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('school_calendars_school_idx').on(t.schoolId, t.year),
+    uniqueIndex('school_calendars_owner_idx').on(t.ownerId, t.year),
+  ],
+);
+
+/**
+ * Tables in a foreign-key-safe deletion order (children first), for `pnpm seed --reset`. Every table
+ * that points at another one is here (`schema-reset.test.ts` checks it); it stays at the end of the
+ * file so a new table can be named in it.
+ */
+export const TABLES_FOR_RESET = [
+  schoolCalendars,
+  lessonMoods,
+  lessonFeedback,
+  screenNotes,
+  lessonPrep,
+  pilotRequests,
+  licenses,
+  passwordResets,
+  schoolInvites,
+  emaktabMarks,
+  ktpRows,
+  ktpPlans,
+  journalColumns,
+  libraryReports,
+  programs,
+  authoredLessons,
+  practiceChecks,
+  studentFiles,
+  screenshots,
+  seats,
+  roomComputers,
+  grades,
+  quizAttempts,
+  practiceResults,
+  screenResults,
+  activityEvents,
+  attendance,
+  sessions,
+  students,
+  classTeachers,
+  classes,
+  devices,
+  schoolJoinRequests,
+  schoolMembers,
+  users,
+  schools,
+] as const;

@@ -24,6 +24,9 @@ import {
   ClassProgramSchema,
   EmaktabRemindersResponseSchema,
   SchoolSettingsResponseSchema,
+  SchoolCalendarResponseSchema,
+  ClassCalendarResponseSchema,
+  type SchoolCalendar,
   SchoolReportSchema,
   SuperadminLicensesResponseSchema,
   AdminUpdatesResponseSchema,
@@ -495,6 +498,30 @@ export const api = {
       SchoolDetailsResponseSchema,
     ),
   /** The school's rules (stage 5, A1): its administrator only. */
+  /** A school year's calendar (stage 11, Y1): the school's, the teacher's own, and a class's. */
+  schoolCalendar: (schoolId: string, year: string) =>
+    request(
+      'GET',
+      `/api/schools/${encodeURIComponent(schoolId)}/calendar/${year}`,
+      SchoolCalendarResponseSchema,
+    ),
+  saveSchoolCalendar: (schoolId: string, calendar: SchoolCalendar) =>
+    request(
+      'PUT',
+      `/api/schools/${encodeURIComponent(schoolId)}/calendar/${calendar.year}`,
+      SchoolCalendarResponseSchema,
+      calendar,
+    ),
+  ownCalendar: (year: string) =>
+    request('GET', `/api/calendar/own/${year}`, SchoolCalendarResponseSchema),
+  saveOwnCalendar: (calendar: SchoolCalendar) =>
+    request('PUT', `/api/calendar/own/${calendar.year}`, SchoolCalendarResponseSchema, calendar),
+  classCalendar: (classId: string, year: string) =>
+    request(
+      'GET',
+      `/api/classes/${encodeURIComponent(classId)}/calendar/${year}`,
+      ClassCalendarResponseSchema,
+    ),
   schoolSettings: (id: string) =>
     request('GET', `/api/schools/${encodeURIComponent(id)}/settings`, SchoolSettingsResponseSchema),
   updateSchoolSettings: (id: string, body: UpdateSchoolSettings) =>
