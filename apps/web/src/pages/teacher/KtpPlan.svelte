@@ -172,6 +172,9 @@
       subtitle={t('ktp.meta', { count: plan.rows, done: plan.done })}
     >
       {#snippet actions()}
+        {#if plan?.kind === 'built'}
+          <Button href={`/teacher/ktp/${plan.id}/build`} data-board>{t('ktp.openBoard')}</Button>
+        {/if}
         <Button
           variant="secondary"
           download

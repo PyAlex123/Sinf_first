@@ -53,7 +53,8 @@
 <AppShell>
   <PageHeader title={t('ktp.title')} subtitle={t('ktp.subtitle')}>
     {#snippet actions()}
-      <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
+      <Button variant="secondary" href="/teacher/ktp/import">{t('ktp.import')}</Button>
+      <Button href="/teacher/ktp/new" data-build>{t('ktp.build')}</Button>
     {/snippet}
   </PageHeader>
   {#if error}<Notice kind="error">{error}</Notice>{/if}
@@ -61,7 +62,8 @@
   {#if loaded && plans.length === 0}
     <Card>
       <EmptyState icon="ktp" title={t('ktp.none')} text={t('ktp.noneHint')}>
-        <Button href="/teacher/ktp/import">{t('ktp.import')}</Button>
+        <Button href="/teacher/ktp/new">{t('ktp.build')}</Button>
+        <Button variant="secondary" href="/teacher/ktp/import">{t('ktp.import')}</Button>
       </EmptyState>
     </Card>
   {/if}
@@ -92,8 +94,14 @@
                   >
                 {/if}
                 {#if plan.sourceFile}· {plan.sourceFile}{/if}
+                {#if plan.kind === 'built'}· {t('ktp.kind.built')}{/if}
               </div>
             </div>
+            {#if plan.kind === 'built'}
+              <Button size="sm" href={`/teacher/ktp/${plan.id}/build`} data-board>
+                {t('ktp.openBoard')}
+              </Button>
+            {/if}
             <Button size="sm" variant="secondary" href={`/teacher/ktp/${plan.id}`}>
               {t('teacher.lesson.open')}
             </Button>

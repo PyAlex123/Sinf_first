@@ -47,6 +47,9 @@ import {
   KtpLessonsResponseSchema,
   KtpListResponseSchema,
   KtpPlanSchema,
+  type BuiltSlot,
+  type CreateBuiltKtp,
+  type SaveBuiltKtp,
   SessionKtpResponseSchema,
   ParsedTablesSchema,
   ProgramSchema,
@@ -284,6 +287,11 @@ export const api = {
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),
   ktp: (id: string) => request('GET', `/api/ktp/${encodeURIComponent(id)}`, KtpPlanSchema),
   createKtp: (body: CreateKtp) => request('POST', '/api/ktp', KtpPlanSchema, body),
+  /** A plan of the year put together on the board (stage 11, Y2–Y3). */
+  createBuiltKtp: (body: Omit<CreateBuiltKtp, 'slots'> & { slots?: BuiltSlot[] }) =>
+    request('POST', '/api/ktp/built', KtpPlanSchema, body),
+  saveBuiltKtp: (id: string, body: SaveBuiltKtp) =>
+    request('PUT', `/api/ktp/${encodeURIComponent(id)}/built`, KtpPlanSchema, body),
   deleteKtp: (id: string) =>
     request('DELETE', `/api/ktp/${encodeURIComponent(id)}`, KtpListResponseSchema),
   /** The KTP by hand and with lessons (W11). */
