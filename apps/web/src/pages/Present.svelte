@@ -210,6 +210,7 @@
         bind:index
         navigation="locked"
         header={false}
+        pointer={store?.pointer ?? null}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />

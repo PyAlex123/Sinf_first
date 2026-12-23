@@ -7,6 +7,8 @@
   import Slide from './screens/Slide.svelte';
   import TypeWord from './screens/TypeWord.svelte';
   import type { WinInfo } from './lib/types.js';
+  import type { PointerAt } from '../lib/ui/pointer.js';
+  import PointerTrail from '../lib/ui/PointerTrail.svelte';
   import WinDialog from './WinDialog.svelte';
 
   let {
@@ -20,6 +22,7 @@
     stars = 0,
     range,
     frozen = false,
+    pointer,
     onScreenDone,
     onNavigate,
   }: {
@@ -44,6 +47,8 @@
     frozen?: boolean;
     onScreenDone?: (index: number, stars: number) => void;
     onNavigate?: (index: number) => void;
+    /** The teacher's pointer over this slide (S1.17); null when nobody is pointing. */
+    pointer?: PointerAt | null;
   } = $props();
 
   const count = $derived(lesson.screens.length);
@@ -133,6 +138,9 @@
         {/if}
       {/key}
     {/if}
+    {#if pointer !== undefined}
+      <PointerTrail point={pointer} clearKey={index} />
+    {/if}
   </main>
 
   {#if navigation === 'free'}
@@ -214,6 +222,11 @@
     padding: 0 var(--space-5);
     border-radius: var(--radius-lg);
     font-size: var(--text-lg);
+  }
+  /* One hint per word (S1.17): once it is spent the button has to look spent. */
+  .lesson-root :global(.hintb:disabled) {
+    opacity: 0.45;
+    cursor: default;
   }
   .lesson-root :global(.win .box) {
     border-radius: var(--radius-lg);

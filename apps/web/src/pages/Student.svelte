@@ -215,6 +215,7 @@
           frozen={!!lock || resting}
           doneScreens={me?.doneScreens ?? []}
           stars={me?.stars ?? 0}
+          pointer={store?.pointer ?? null}
           onNavigate={(i: number) => store?.setScreen(i)}
           onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
         />

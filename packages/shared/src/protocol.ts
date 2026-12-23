@@ -185,6 +185,21 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
   /** One step onwards: question → answer → leaderboard → next question (or the podium). */
   z.strictObject({ v, type: z.literal('teacher.quiz.next') }),
   z.strictObject({ v, type: z.literal('teacher.quiz.finish') }),
+  /**
+   * The teacher's pointer (the laser they circle a slide with). Coordinates are a fraction of the
+   * lesson stage, 0..1, so the same point lands in the same place on the projector, on a child's
+   * screen and in the teacher's own preview, whatever each one's size. `on: false` puts it away.
+   *
+   * This message never reaches the session engine: the server passes it straight to the room
+   * (ADR-006 keeps state in the reducer, and a mouse moving is not state).
+   */
+  z.strictObject({
+    v,
+    type: z.literal('teacher.pointer'),
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    on: z.boolean(),
+  }),
   z.strictObject({ v, type: z.literal('teacher.session.end') }),
   z.strictObject({ v, type: z.literal('student.screen.set'), index: screenIndex }),
   z.strictObject({
@@ -247,6 +262,14 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
   }),
   z.strictObject({ v, type: z.literal('demoSpeed.changed'), speed: z.number().int().positive() }),
   z.strictObject({ v, type: z.literal('lock.changed'), lock: LockStateSchema }),
+  /** Where the teacher's pointer is now; nothing is stored and nothing is replayed (S1.17). */
+  z.strictObject({
+    v,
+    type: z.literal('pointer.moved'),
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    on: z.boolean(),
+  }),
   /** The whole quiz block at once, the way `stage.changed` carries the whole stage. */
   z.strictObject({
     v,

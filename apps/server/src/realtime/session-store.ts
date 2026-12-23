@@ -329,6 +329,20 @@ export class SessionStore {
   }
 
   /** Applies a client message and sends replies to the sender, broadcasts to the room. */
+  /**
+   * Passes a message straight to the rest of the room, without the engine and without the database
+   * (S1.17). It is for what is true only at this moment — the teacher's pointer — where going
+   * through `reduce` would mean writing the session state to disk every time a mouse moves.
+   * Nothing here is remembered: a client that joins later simply never sees the old points.
+   */
+  relay(id: string, sender: RoomSocket, message: ServerMessage): void {
+    const session = this.live.get(id);
+    if (!session) return;
+    for (const socket of session.sockets.keys()) {
+      if (socket !== sender) this.send(socket, message);
+    }
+  }
+
   dispatch(id: string, socket: RoomSocket, message: SessionEvent & { kind: 'command' }): void {
     const session = this.live.get(id);
     if (!session) return;
