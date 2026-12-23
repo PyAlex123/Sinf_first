@@ -98,3 +98,9 @@ export function courseGrade(courseId: string): number | null {
   const grade = found ? Number(found[1]) : NaN;
   return grade >= 1 && grade <= 11 ? grade : null;
 }
+
+/** The quarter an author's course is of, from its id: `1-klass-2-chetvert` → 2; null where it says none. */
+export function courseQuarter(courseId: string): number | null {
+  const found = /(?:^|-)([1-4])-chetvert(?:-|$)/.exec(courseId);
+  return found ? Number(found[1]) : null;
+}

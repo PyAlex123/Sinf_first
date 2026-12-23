@@ -4,9 +4,11 @@ import { FileProblem, readTables } from '@sinf/checkers';
 import { eq } from 'drizzle-orm';
 import {
   AddKtpRowSchema,
+  CreateBuiltKtpSchema,
   CreateKtpSchema,
   LinkKtpRowsSchema,
   LocaleSchema,
+  SaveBuiltKtpSchema,
   UpdateKtpRowSchema,
   type KtpLessonsResponse,
   type KtpListResponse,
@@ -21,6 +23,7 @@ import { schema } from '../db/index.js';
 import { ApiHttpError, notFound } from '../errors.js';
 import {
   addKtpRow,
+  createBuiltKtp,
   createKtp,
   deleteKtp,
   deleteKtpRow,
@@ -30,6 +33,7 @@ import {
   linkKtpRows,
   listKtp,
   ownPlan,
+  saveBuiltKtp,
   sessionKtp,
   updateKtpRow,
 } from '../services/ktp.js';
@@ -104,6 +108,31 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     requireClass(db, teacher, input.classId);
     const id = createKtp(db, teacher.id, input);
     request.log.info({ ktpId: id, rows: input.rows.length }, 'ktp imported');
+    return ktpPlan(db, content, ownPlan(db, teacher.id, id));
+  });
+
+  /**
+   * A plan of the year put together on the board (stage 11, Y2; ADR-031): the lessons of each
+   * quarter, the weekdays of the class, and what the board holds so far — or the topics of an
+   * imported KTP of the same teacher to start from.
+   */
+  app.post('/ktp/built', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const teacher = request.teacher as Teacher;
+    const input = CreateBuiltKtpSchema.parse(request.body);
+    const cls = requireClass(db, teacher, input.classId);
+    const id = createBuiltKtp(db, content, teacher.id, cls, input);
+    request.log.info({ ktpId: id, classId: cls.id }, 'year plan created');
+    return ktpPlan(db, content, ownPlan(db, teacher.id, id));
+  });
+
+  /** The whole board at once; a board older than the plan gets 409 `version_conflict`. */
+  app.put('/ktp/:id/built', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const { id } = IdParams.parse(request.params);
+    const teacher = request.teacher as Teacher;
+    const own = ownPlan(db, teacher.id, id);
+    saveBuiltKtp(db, content, own, SaveBuiltKtpSchema.parse(request.body));
     return ktpPlan(db, content, ownPlan(db, teacher.id, id));
   });
 

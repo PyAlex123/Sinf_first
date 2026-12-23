@@ -14,6 +14,7 @@ import type {
   PracticeMarks,
   ProgramItem,
   SchoolCalendar,
+  WeekSlot,
 } from '@sinf/shared';
 
 /**
@@ -622,6 +623,22 @@ export const ktpPlans = sqliteTable(
       .references(() => classes.id),
     title: text('title').notNull(),
     sourceFile: text('source_file').notNull().default(''),
+    /**
+     * `built` (stage 11, Y2; ADR-031): put together on the board from tiles of lessons, not
+     * imported. Then the plan has its school year, the lessons of each quarter and the weekdays of
+     * the class; the dates of its rows are counted from the calendar, not kept.
+     */
+    kind: text('kind', { enum: ['file', 'built'] })
+      .notNull()
+      .default('file'),
+    subject: text('subject', { enum: ['gos', 'krujok'] })
+      .notNull()
+      .default('gos'),
+    year: text('year'),
+    hours: text('hours', { mode: 'json' }).$type<number[]>(),
+    week: text('week', { mode: 'json' }).$type<WeekSlot[]>(),
+    /** Grows with every save of the board: a stale board is refused. */
+    version: integer('version').notNull().default(1),
     createdAt: timestamp('created_at').notNull(),
     updatedAt: timestamp('updated_at').notNull(),
   },
@@ -655,6 +672,9 @@ export const ktpRows = sqliteTable(
     isDone: integer('is_done', { mode: 'boolean' }).notNull().default(false),
     doneAt: timestamp('done_at'),
     deletedAt: timestamp('deleted_at'),
+    /** In a built plan (Y2): the quarter, 1–4, and what the lesson counts as. */
+    quarter: integer('quarter'),
+    group: text('lesson_group', { enum: ['gos', 'krujok', 'own'] }),
   },
   (t) => [index('ktp_rows_plan_idx').on(t.planId, t.position)],
 );

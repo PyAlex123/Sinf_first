@@ -1,20 +1,36 @@
 import { randomUUID } from 'node:crypto';
 import { and, asc, desc, eq, inArray, isNotNull, isNull, ne, or } from 'drizzle-orm';
 import {
+  AcademicYearSchema,
+  academicYearOf,
+  builtChanges,
+  ktpDueDate,
   ktpPlanned,
+  lessonDays,
+  QuarterHoursSchema,
+  registerDate,
   suggestLesson,
+  WeekSlotsSchema,
+  type AcademicYear,
   type AddKtpRow,
+  type BuiltSlot,
+  type CreateBuiltKtp,
   type CreateKtp,
+  type KtpBuilt,
   type KtpChanges,
+  type KtpGroup,
   type KtpLessonRef,
   type KtpPlan,
   type KtpPlanSummary,
   type KtpRow,
   type Locale,
+  type SaveBuiltKtp,
+  type SchoolCalendar,
   type SessionKtpResponse,
   type UpdateKtpRow,
 } from '@sinf/shared';
 import { colleaguesOf } from '../auth/access.js';
+import { calendarForClass } from './school-calendar.js';
 import { settingsForClass } from './school-settings.js';
 import type { ContentStore } from '../content/index.js';
 import { schema, type Db } from '../db/index.js';
@@ -91,16 +107,94 @@ function className(db: Db, classId: string): string {
   );
 }
 
-function summaryOf(db: Db, plan: PlanRow, topics: TopicRow[], today = new Date()): KtpPlanSummary {
+// ---------- a plan put together on the board (stage 11, Y2; ADR-031)
+
+/** What a built plan has besides its topics, and the day of each topic by the calendar. */
+interface BuiltView {
+  built: KtpBuilt;
+  /** In the topics' order; null — the quarter has no lesson day left for the topic. */
+  dates: (string | null)[];
+  calendar: SchoolCalendar;
+}
+
+/**
+ * A built plan's dates are counted here and never kept: the i-th topic of a quarter is on that
+ * quarter's i-th lesson day by the calendar of the class and its weekdays. What is stored is read
+ * back through its schema — a broken value is "nothing", not an error.
+ */
+function builtView(
+  db: Db,
+  plan: PlanRow,
+  topics: readonly TopicRow[],
+  today: Date,
+): BuiltView | null {
+  if (plan.kind !== 'built') return null;
+  const stored = AcademicYearSchema.safeParse(plan.year);
+  const year: AcademicYear = stored.success
+    ? stored.data
+    : academicYearOf(today.toISOString().slice(0, 10));
+  const hours = QuarterHoursSchema.safeParse(plan.hours);
+  const week = WeekSlotsSchema.safeParse(plan.week);
+  const cls = db
+    .select({ schoolId: schema.classes.schoolId })
+    .from(schema.classes)
+    .where(eq(schema.classes.id, plan.classId))
+    .get();
+  const { calendar, source } = calendarForClass(
+    db,
+    { schoolId: cls?.schoolId ?? null },
+    plan.teacherId,
+    year,
+  );
+  const days = lessonDays(calendar, week.success ? week.data : []);
+  const taken = days.map(() => 0);
+  const dates = topics.map((topic) => {
+    const q = Math.min(Math.max((topic.quarter ?? 1) - 1, 0), days.length - 1);
+    const at = taken[q] ?? 0;
+    taken[q] = at + 1;
+    return days[q]?.[at] ?? null;
+  });
+  return {
+    built: {
+      subject: plan.subject,
+      year,
+      hours: hours.success ? hours.data : [0, 0, 0, 0],
+      week: week.success ? week.data : [],
+      version: plan.version,
+      days: days.map((d) => d.length),
+      calendar: source,
+    },
+    dates,
+    calendar,
+  };
+}
+
+/** A topic's "week or date" as the table and the Excel file show it: a built plan's is its day. */
+function shownDate(topic: TopicRow, date: string | null | undefined, built: boolean): string {
+  if (!built) return topic.weekOrDate;
+  return date ? registerDate(date) : '';
+}
+
+function summaryOf(
+  db: Db,
+  plan: PlanRow,
+  topics: TopicRow[],
+  today = new Date(),
+  view: BuiltView | null = builtView(db, plan, topics, today),
+): KtpPlanSummary {
   return {
     id: plan.id,
     classId: plan.classId,
     className: className(db, plan.classId),
     title: plan.title,
     sourceFile: plan.sourceFile,
+    kind: plan.kind,
     rows: topics.length,
     done: topics.filter((t) => t.isDone).length,
-    planned: ktpPlanned(topics, today),
+    planned: ktpPlanned(
+      topics.map((t, i) => ({ weekOrDate: shownDate(t, view?.dates[i], !!view) })),
+      today,
+    ),
     updatedAt: plan.updatedAt,
   };
 }
@@ -120,8 +214,17 @@ function allowedPercent(db: Db, classId: string): number {
   return settingsForClass(db, classId).ktpChangePercent;
 }
 
-/** Changed against the imported file: topic or date edited, removed, or added by hand. */
-function changesOf(db: Db, plan: PlanRow): KtpChanges {
+/**
+ * Changed against the imported file: topic or date edited, removed, or added by hand. In a built
+ * plan — the lessons that are not of the state programme, of the lessons of the year.
+ */
+function changesOf(db: Db, plan: PlanRow, view: BuiltView | null, topics: TopicRow[]): KtpChanges {
+  if (view) {
+    return {
+      ...builtChanges(view.built.subject, view.built.hours, topics),
+      allowedPercent: allowedPercent(db, plan.classId),
+    };
+  }
   const all = db.select().from(schema.ktpRows).where(eq(schema.ktpRows.planId, plan.id)).all();
   const base = all.filter((r) => r.originalTopic !== null).length;
   const changed = all.filter((r) =>
@@ -177,20 +280,22 @@ function heldDays(db: Db, classId: string): Map<string, string> {
 
 export function ktpPlan(db: Db, content: ContentStore, plan: PlanRow, today = new Date()): KtpPlan {
   const topics = topicsOf(db, plan.id);
+  const view = builtView(db, plan, topics, today);
   const held = heldDays(db, plan.classId);
   const catalog = lessonCatalog(db, content, plan.teacherId);
   // A lesson already used for a topic is not offered for another.
   const used = new Set(topics.flatMap((t) => (t.lessonId ? [t.lessonId] : [])));
   const free = catalog.filter((l) => !used.has(l.id));
   return {
-    ...summaryOf(db, plan, topics, today),
-    items: topics.map((t): KtpRow => ({
+    ...summaryOf(db, plan, topics, today, view),
+    items: topics.map((t, i): KtpRow => ({
       id: t.id,
       position: t.position,
-      number: t.number,
+      // A built plan numbers its lessons itself, in order.
+      number: view ? String(i + 1) : t.number,
       topic: t.topic,
-      hours: t.hours,
-      weekOrDate: t.weekOrDate,
+      hours: view ? 1 : t.hours,
+      weekOrDate: shownDate(t, view?.dates[i], !!view),
       note: t.note,
       lessonId: t.lessonId,
       lessonTitle: t.lessonId ? (content.getLesson(t.lessonId)?.title ?? null) : null,
@@ -198,9 +303,188 @@ export function ktpPlan(db: Db, content: ContentStore, plan: PlanRow, today = ne
       doneAt: t.doneAt,
       heldAt: t.lessonId ? (held.get(t.lessonId) ?? null) : null,
       suggestion: t.lessonId || t.isDone ? null : suggestLesson(t.topic, free),
+      quarter: view ? (t.quarter ?? 1) : null,
+      group: view ? (t.group ?? 'gos') : null,
+      date: view?.dates[i] ?? null,
     })),
-    changes: changesOf(db, plan),
+    changes: changesOf(db, plan, view, topics),
+    built: view?.built ?? null,
   };
+}
+
+/** What a lesson counts as when it comes to a plan: the author's group, the teacher's — their own. */
+function lessonGroup(content: ContentStore, lessonId: string): KtpGroup {
+  return content.getLesson(lessonId)?.group ?? 'own';
+}
+
+/**
+ * The topics of an imported KTP as the lessons of a built one: each in the quarter its date falls
+ * into (after the last quarter — the fourth; without a date — with the topic before it), or, when
+ * the file has no dates at all, in order by the hours of the quarters.
+ */
+function slotsFromPlan(
+  db: Db,
+  content: ContentStore,
+  teacherId: string,
+  planId: string,
+  calendar: SchoolCalendar,
+  hours: readonly number[],
+): BuiltSlot[] {
+  const topics = topicsOf(db, ownPlan(db, teacherId, planId).id);
+  const inYear = new Date(`${calendar.quarters[0]?.from ?? '2000-09-01'}T00:00:00Z`);
+  const days = topics.map((t) => ktpDueDate(t.weekOrDate, inYear)?.toISOString().slice(0, 10));
+  const dated = days.some((d) => d !== undefined);
+  let quarter = 1;
+  let room = hours[0] ?? 0;
+  return topics.map((topic, i): BuiltSlot => {
+    const day = days[i];
+    if (dated) {
+      if (day) {
+        const at = calendar.quarters.findIndex((q) => day <= q.to);
+        quarter = at === -1 ? calendar.quarters.length : at + 1;
+      }
+    } else {
+      while (room <= 0 && quarter < hours.length) {
+        quarter += 1;
+        room = hours[quarter - 1] ?? 0;
+      }
+      room -= 1;
+    }
+    return {
+      id: null,
+      quarter,
+      lessonId: topic.lessonId,
+      topic: topic.topic,
+      // A topic of the teacher's own KTP is the state programme unless its lesson says otherwise.
+      group: topic.lessonId ? lessonGroup(content, topic.lessonId) : 'gos',
+    };
+  });
+}
+
+export function createBuiltKtp(
+  db: Db,
+  content: ContentStore,
+  teacherId: string,
+  cls: { id: string; schoolId: string | null },
+  input: CreateBuiltKtp,
+  now = new Date(),
+): string {
+  const slots = input.fromPlanId
+    ? slotsFromPlan(
+        db,
+        content,
+        teacherId,
+        input.fromPlanId,
+        calendarForClass(db, cls, teacherId, input.year).calendar,
+        input.hours,
+      )
+    : input.slots;
+  for (const slot of slots) requireLesson(content, slot.lessonId);
+  const at = now.toISOString();
+  const id = randomUUID();
+  db.transaction((tx) => {
+    tx.insert(schema.ktpPlans)
+      .values({
+        id,
+        teacherId,
+        classId: cls.id,
+        title: input.title,
+        kind: 'built',
+        subject: input.subject,
+        year: input.year,
+        hours: input.hours,
+        week: input.week,
+        createdAt: at,
+        updatedAt: at,
+      })
+      .run();
+    slots.forEach((slot, position) => {
+      tx.insert(schema.ktpRows)
+        .values({
+          id: randomUUID(),
+          planId: id,
+          position,
+          topic: slot.topic,
+          lessonId: slot.lessonId,
+          quarter: slot.quarter,
+          group: slot.group,
+        })
+        .run();
+    });
+  });
+  return id;
+}
+
+/**
+ * The whole board saved at once. A lesson that was on the board keeps its row — and "done" with
+ * it; one taken off is removed; the order of the board is the order of the plan, quarter by
+ * quarter. A board older than the plan is refused: two tabs do not overwrite each other.
+ */
+export function saveBuiltKtp(
+  db: Db,
+  content: ContentStore,
+  plan: PlanRow,
+  input: SaveBuiltKtp,
+  now = new Date(),
+): void {
+  if (plan.kind !== 'built') {
+    throw new ApiHttpError(409, 'not_built', 'This plan was imported from a file');
+  }
+  if (input.version !== plan.version) {
+    throw new ApiHttpError(409, 'version_conflict', 'The plan was changed elsewhere', {
+      version: plan.version,
+    });
+  }
+  const ids = input.slots.flatMap((slot) => (slot.id ? [slot.id] : []));
+  if (new Set(ids).size !== ids.length) {
+    throw new ApiHttpError(400, 'validation', 'A lesson of the plan is on the board twice');
+  }
+  for (const slot of input.slots) requireLesson(content, slot.lessonId);
+  // Quarters in order, and inside a quarter the order of the board.
+  const ordered = [1, 2, 3, 4].flatMap((q) => input.slots.filter((slot) => slot.quarter === q));
+  const at = now.toISOString();
+  db.transaction((tx) => {
+    const existing = new Map(
+      tx
+        .select()
+        .from(schema.ktpRows)
+        .where(and(eq(schema.ktpRows.planId, plan.id), isNull(schema.ktpRows.deletedAt)))
+        .all()
+        .map((row) => [row.id, row]),
+    );
+    const kept = new Set<string>();
+    ordered.forEach((slot, position) => {
+      const values = {
+        position,
+        topic: slot.topic,
+        lessonId: slot.lessonId,
+        quarter: slot.quarter,
+        group: slot.group,
+      };
+      if (slot.id && existing.has(slot.id)) {
+        kept.add(slot.id);
+        tx.update(schema.ktpRows).set(values).where(eq(schema.ktpRows.id, slot.id)).run();
+      } else {
+        tx.insert(schema.ktpRows)
+          .values({ id: randomUUID(), planId: plan.id, ...values })
+          .run();
+      }
+    });
+    for (const id of existing.keys()) {
+      if (!kept.has(id)) tx.delete(schema.ktpRows).where(eq(schema.ktpRows.id, id)).run();
+    }
+    tx.update(schema.ktpPlans)
+      .set({
+        title: input.title,
+        subject: input.subject,
+        hours: input.hours,
+        week: input.week,
+        version: plan.version + 1,
+        updatedAt: at,
+      })
+      .where(eq(schema.ktpPlans.id, plan.id))
+      .run();
+  });
 }
 
 // ---------- changing a KTP by hand (W11)
@@ -274,7 +558,11 @@ export function linkKtpRows(
 
 /** A topic added by hand, after another one; the ones below move down. */
 export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Date()): void {
-  const after = input.afterId ? ownTopic(db, planId, input.afterId).position : -1;
+  const above = input.afterId ? ownTopic(db, planId, input.afterId) : null;
+  const after = above?.position ?? -1;
+  const plan = db.select().from(schema.ktpPlans).where(eq(schema.ktpPlans.id, planId)).get();
+  // In a built plan the new topic is of the quarter of the one above it, and of the plan's subject.
+  const built = plan?.kind === 'built' ? { quarter: above?.quarter ?? 1, group: plan.subject } : {};
   db.transaction((tx) => {
     const below = tx
       .select()
@@ -289,7 +577,7 @@ export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Da
         .run();
     }
     tx.insert(schema.ktpRows)
-      .values({ id: randomUUID(), planId, position: after + 1, ...input.row })
+      .values({ id: randomUUID(), planId, position: after + 1, ...input.row, ...built })
       .run();
   });
   touch(db, planId, now.toISOString());
