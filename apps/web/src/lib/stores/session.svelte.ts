@@ -6,6 +6,7 @@ import {
   type SessionState,
   type You,
 } from '@sinf/shared';
+import type { PointerAt } from '../ui/pointer.js';
 import { SessionSocket, type ConnectionStatus } from '../ws.js';
 
 /**
@@ -167,6 +168,19 @@ export class SessionStore {
     this.socket?.send({ type: 'student.hand', up });
   }
 
+  // ---------- the teacher's pointer (S1.17)
+
+  /**
+   * Where the teacher is pointing right now. It is not part of the session state: the server passes
+   * these straight through, nothing is stored, and a screen that joins later simply starts empty.
+   */
+  pointer = $state<PointerAt | null>(null);
+
+  /** Sends one position; `on: false` puts the pointer away on every screen. */
+  movePointer(x: number, y: number, on: boolean): void {
+    this.socket?.send({ type: 'teacher.pointer', x, y, on });
+  }
+
   // ---------- the live quiz (S1.12)
 
   startQuiz(): void {
@@ -222,6 +236,9 @@ export class SessionStore {
         return;
       case 'lock.changed':
         if (this.state) this.state = { ...this.state, lock: m.lock };
+        return;
+      case 'pointer.moved':
+        this.pointer = { x: m.x, y: m.y, on: m.on, at: Date.now() };
         return;
       case 'quiz.changed':
         if (this.state) this.state = { ...this.state, quiz: m.quiz };

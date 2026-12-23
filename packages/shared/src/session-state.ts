@@ -377,6 +377,10 @@ function command(
     r.reply.push({ v, type: 'pong', serverNow: e.now });
     return r;
   }
+  // The pointer never gets here: the server passes it to the room itself (S1.17). Where a mouse is
+  // pointing right now is not session state, and running it through the engine would save the
+  // whole session to disk on every movement.
+  if (m.type === 'teacher.pointer') return r;
   const forTeacher = m.type.startsWith('teacher.');
   if (forTeacher && e.role !== 'teacher') {
     r.reply.push({

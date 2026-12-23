@@ -570,3 +570,16 @@ describe('the live quiz (S1.12)', () => {
     expect(plain.state.quiz).toBeNull();
   });
 });
+
+describe('the teacher pointer (S1.17)', () => {
+  it('is not session state: the engine neither stores nor broadcasts it', () => {
+    const state = withStudent(start());
+    const before = JSON.stringify(state);
+    const result = teacher(state, { v: 1, type: 'teacher.pointer', x: 0.5, y: 0.5, on: true }, T0);
+    // The server relays it to the room itself; the engine must leave no trace of it.
+    expect(JSON.stringify(result.state)).toBe(before);
+    expect(result.broadcast).toEqual([]);
+    expect(result.activity).toEqual([]);
+    expect(result.reply).toEqual([]);
+  });
+});

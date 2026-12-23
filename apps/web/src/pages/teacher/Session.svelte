@@ -10,6 +10,7 @@
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Header from '../../lib/ui/Header.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import type { PointerAt } from '../../lib/ui/pointer.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import StageTimer from '../../lib/ui/StageTimer.svelte';
   import Toolbar from '../../lib/ui/Toolbar.svelte';
@@ -55,6 +56,45 @@
   /** The live quiz (S1.12): it starts with its stage, and these buttons move it along. */
   const quiz = $derived(session?.quiz ?? null);
   const hasQuiz = $derived(!!bundle?.quiz);
+
+  /**
+   * The pointer (S1.17). While it is on, the teacher's mouse over the slide draws a fading trail
+   * here, on the projector and on every child's screen. Positions are a fraction of the stage, so
+   * the same point lands in the same place whatever the screen; they are sent at most every 40 ms,
+   * which is smooth to the eye and about 25 tiny messages a second.
+   */
+  let pointerOn = $state(false);
+  let myPointer = $state<PointerAt | null>(null);
+  let sentAt = 0;
+  const SEND_EVERY_MS = 40;
+
+  function pointerMove(event: PointerEvent): void {
+    if (!pointerOn) return;
+    const stage = (event.currentTarget as HTMLElement).querySelector('.stage');
+    if (!stage) return;
+    const r = stage.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    const x = (event.clientX - r.left) / r.width;
+    const y = (event.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    myPointer = { x, y, on: true, at: Date.now() };
+    const now = performance.now();
+    if (now - sentAt < SEND_EVERY_MS) return;
+    sentAt = now;
+    store?.movePointer(x, y, true);
+  }
+
+  /** Takes the pointer off every screen: the mouse left the slide, or the teacher switched it off. */
+  function pointerAway(): void {
+    if (!myPointer) return;
+    myPointer = null;
+    store?.movePointer(0, 0, false);
+  }
+
+  function togglePointer(): void {
+    pointerOn = !pointerOn;
+    if (!pointerOn) pointerAway();
+  }
 
   const paused = $derived(
     session?.stage.pausedAt !== null && session?.stage.pausedAt !== undefined,
@@ -275,6 +315,16 @@
             <button
               type="button"
               class="pill"
+              class:on={pointerOn}
+              aria-pressed={pointerOn}
+              title={t('session.pointer.hint')}
+              onclick={togglePointer}
+            >
+              {t('session.pointer')}
+            </button>
+            <button
+              type="button"
+              class="pill"
               class:on={scenarioOpen}
               aria-pressed={scenarioOpen}
               onclick={() => (scenarioOpen = !scenarioOpen)}
@@ -294,7 +344,13 @@
           {/snippet}
         </Toolbar>
         <div class="previews">
-          <div class="preview">
+          <!-- svelte-ignore a11y_no_static_element_interactions -->
+          <div
+            class="preview"
+            class:pointing={pointerOn}
+            onpointermove={pointerMove}
+            onpointerleave={pointerAway}
+          >
             <LessonPlayer
               lesson={bundle.lesson}
               course={bundle.course}
@@ -302,6 +358,7 @@
               bind:index
               navigation="locked"
               header={false}
+              pointer={myPointer}
             />
           </div>
           {#if next}
@@ -633,6 +690,10 @@
   .preview {
     min-width: 0;
     min-height: 0;
+  }
+  /* While the pointer is on, the preview is a pointing surface and says so. */
+  .pointing {
+    cursor: crosshair;
   }
   .nextpreview {
     position: relative;
