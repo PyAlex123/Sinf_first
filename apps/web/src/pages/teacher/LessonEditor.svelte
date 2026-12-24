@@ -503,10 +503,18 @@
     if (event.key === 'Escape' && preview) preview = false;
   }
 
-  const blockLabel = (b: AuthoredBlock, i: number): string =>
-    b.kind === 'question'
-      ? `? ${b.text.trim().slice(0, 40) || t('editor.questionN', { n: i + 1 })}`
-      : b.title.trim() || b.text.trim().slice(0, 40) || t('editor.slideN', { n: i + 1 });
+  function blockLabel(b: AuthoredBlock, i: number): string {
+    switch (b.kind) {
+      case 'question':
+        return `? ${b.text.trim().slice(0, 40) || t('editor.questionN', { n: i + 1 })}`;
+      case 'task':
+        return `✎ ${b.prompt.trim().slice(0, 40) || t(`task.type.${b.task.type}`)}`;
+      case 'poll':
+        return `◔ ${b.text.trim().slice(0, 40) || t(`poll.mode.${b.mode}`)}`;
+      case 'slide':
+        return b.title.trim() || b.text.trim().slice(0, 40) || t('editor.slideN', { n: i + 1 });
+    }
+  }
 </script>
 
 <svelte:window onkeydown={closeOnEscape} onbeforeunload={flush} />

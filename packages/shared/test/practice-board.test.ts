@@ -164,3 +164,22 @@ describe('practiceBoard', () => {
     expect(practiceBoard(lesson, range, []).finished).toEqual([]);
   });
 });
+
+describe('consolidation tasks of a teacher’s lesson (stage 11, E1)', () => {
+  it('are tasks for everybody; a reflection is not a task', () => {
+    const screens: Screen[] = [
+      slide(),
+      {
+        kind: 'task',
+        stage: 'practice',
+        n: 1,
+        prompt: 'Расставь по порядку',
+        task: { type: 'order', steps: ['а', 'б'] },
+      },
+      { kind: 'poll', stage: 'practice', mode: 'light', text: '' },
+    ];
+    expect(boardTasks(screens, null)).toEqual([
+      { screen: 1, kind: 'task', n: 1, title: 'Расставь по порядку', extra: false },
+    ]);
+  });
+});

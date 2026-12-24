@@ -34,3 +34,5 @@ export * from './calendar.js';
 export * from './school-calendar.js';
 export * from './teaching.js';
 export * from './practice-board.js';
+export * from './tasks.js';
+export * from './polls.js';

@@ -635,6 +635,13 @@ export class SessionStore {
     if (sender) {
       for (const message of result.reply) this.send(sender, message);
     }
+    // What children wrote goes to the teachers' screens only (stage 11, E1; ADR-032).
+    if (result.teachers.length > 0) {
+      for (const [socket, connection] of session.sockets) {
+        if (connection.role !== 'teacher') continue;
+        for (const message of result.teachers) this.send(socket, message);
+      }
+    }
     if (result.broadcast.length > 0) {
       for (const socket of session.sockets.keys()) {
         for (const message of result.broadcast) this.send(socket, message);
@@ -653,7 +660,7 @@ export class SessionStore {
       this.finish(id, session);
       return;
     }
-    if (result.broadcast.length > 0 || result.activity.length > 0) {
+    if (result.broadcast.length > 0 || result.teachers.length > 0 || result.activity.length > 0) {
       this.scheduleSave(id, session);
     }
     this.schedule(id, session);
@@ -815,6 +822,13 @@ export class SessionStore {
       requiredTasks: boardTasks(lesson.screens, null)
         .filter((task) => !task.extra)
         .map((task) => task.screen),
+      // Consolidation tasks and reflections of a teacher's lesson (stage 11, E1).
+      taskScreens: lesson.screens.flatMap((screen, i) => (screen.kind === 'task' ? [i] : [])),
+      pollScreens: Object.fromEntries(
+        lesson.screens.flatMap((screen, i) =>
+          screen.kind === 'poll' ? [[String(i), screen.mode] as const] : [],
+        ),
+      ),
     };
   }
 

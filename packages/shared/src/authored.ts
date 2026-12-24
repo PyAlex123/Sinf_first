@@ -7,8 +7,10 @@ import {
   type Stage,
   type StageKey,
 } from './lesson.js';
+import { PollModeSchema, type PollMode } from './polls.js';
 import { PracticeTaskSchema } from './practice.js';
 import type { Quiz, QuizQuestion } from './quiz.js';
+import { readyTask, TaskDraftSchema } from './tasks.js';
 
 /**
  * A teacher's own lesson (CLAUDE.md §4.3; PLAN.md 3.1; stage 4, W1; ADR-019).
@@ -102,9 +104,34 @@ export const QuestionBlockSchema = z.strictObject({
 });
 export type QuestionBlock = z.infer<typeof QuestionBlockSchema>;
 
+/**
+ * A consolidation task (stage 11, E1; `tasks.ts`): pairs, groups, gaps, an order, "find the
+ * mistake". Kept as the teacher left it; one not finished yet is shown as a slide, never half-given.
+ */
+export const TaskBlockSchema = z.strictObject({
+  id: blockId,
+  kind: z.literal('task'),
+  /** What to do, in the teacher's words; empty — the task type's own line. */
+  prompt: text(200).default(''),
+  task: TaskDraftSchema,
+});
+export type TaskBlock = z.infer<typeof TaskBlockSchema>;
+
+/** A reflection (stage 11, E1; `polls.ts`): a traffic light, a mood, a sentence to finish, words. */
+export const PollBlockSchema = z.strictObject({
+  id: blockId,
+  kind: z.literal('poll'),
+  mode: PollModeSchema,
+  /** The question, or the beginning of the sentence; empty — the mode's own question. */
+  text: text(200).default(''),
+});
+export type PollBlock = z.infer<typeof PollBlockSchema>;
+
 export const AuthoredBlockSchema = z.discriminatedUnion('kind', [
   SlideBlockSchema,
   QuestionBlockSchema,
+  TaskBlockSchema,
+  PollBlockSchema,
 ]);
 export type AuthoredBlock = z.infer<typeof AuthoredBlockSchema>;
 
@@ -413,16 +440,7 @@ export function questionProblem(
 
 /** A question as a screen; one not finished yet is shown as a slide saying so, never half-asked. */
 function questionScreen(stage: AuthoredStage, q: QuestionBlock, n: number, of: number): Screen {
-  if (questionProblem(q)) {
-    return slideScreen(stage, {
-      id: q.id,
-      kind: 'slide',
-      title: q.text.trim() || stage.title,
-      text: '',
-      bullets: [],
-      image: null,
-    });
-  }
+  if (questionProblem(q)) return placeholder(stage, q.id, q.text);
   const options = q.options.filter((o) => o.text.trim());
   return {
     kind: 'question',
@@ -437,11 +455,50 @@ function questionScreen(stage: AuthoredStage, q: QuestionBlock, n: number, of: n
   };
 }
 
-function screensOf(stage: AuthoredStage, numbering: { n: number; of: number }): Screen[] {
+/** A slide that stands for a block not finished yet: the class sees its line, nothing half-made. */
+function placeholder(stage: AuthoredStage, id: string, title: string): Screen {
+  return slideScreen(stage, {
+    id,
+    kind: 'slide',
+    title: title.trim() || stage.title,
+    text: '',
+    bullets: [],
+    image: null,
+  });
+}
+
+/** Why a reflection cannot be asked yet: a sentence to finish needs its beginning. */
+export function pollProblem(block: { mode: PollMode; text: string }): 'text' | null {
+  return block.mode === 'sentence' && !block.text.trim() ? 'text' : null;
+}
+
+function screensOf(
+  stage: AuthoredStage,
+  numbering: { n: number; of: number; task: number },
+): Screen[] {
   const out: Screen[] = stage.blocks.map((block) => {
-    if (block.kind === 'slide') return slideScreen(stage, block);
-    numbering.n += 1;
-    return questionScreen(stage, block, numbering.n, numbering.of);
+    switch (block.kind) {
+      case 'slide':
+        return slideScreen(stage, block);
+      case 'question':
+        numbering.n += 1;
+        return questionScreen(stage, block, numbering.n, numbering.of);
+      case 'task': {
+        const task = readyTask(block.task);
+        if (!task) return placeholder(stage, block.id, block.prompt);
+        numbering.task += 1;
+        return {
+          kind: 'task',
+          stage: stage.key,
+          n: numbering.task,
+          prompt: block.prompt.trim(),
+          task,
+        };
+      }
+      case 'poll':
+        if (pollProblem(block)) return placeholder(stage, block.id, block.text);
+        return { kind: 'poll', stage: stage.key, mode: block.mode, text: block.text.trim() };
+    }
   });
   return out.length > 0 ? out : [stageCover(stage)];
 }
@@ -467,7 +524,7 @@ export function authoredToLesson(source: AuthoredSource): Lesson {
     (sum, s) => sum + s.blocks.filter((b) => b.kind === 'question').length,
     0,
   );
-  const numbering = { n: 0, of: Math.max(1, of) };
+  const numbering = { n: 0, of: Math.max(1, of), task: 0 };
   const screens = source.doc.stages.flatMap((s) => screensOf(s, numbering));
   const media = new Set<string>();
   for (const s of source.doc.stages) {
