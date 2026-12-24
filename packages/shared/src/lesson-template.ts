@@ -153,7 +153,8 @@ function linesOf(content: string): string[] {
   return lines;
 }
 
-const DEFAULT_MINUTES: Record<StageKey, number> = {
+/** The usual time of each stage: 45 minutes when a lesson has all six. */
+export const STAGE_MINUTES: Record<StageKey, number> = {
   greeting: 2,
   goal: 3,
   theory: 10,
@@ -360,6 +361,25 @@ function blockOf(b: Builder, kind: TemplateBlock, title: string, content: string
   }
 }
 
+/**
+ * A block from a title and lines of text, read by the template's rules — for other sources than a
+ * table (a slide of a presentation, stage 11, P1). What cannot be read is simply left out.
+ */
+export function blockFromText(kind: TemplateBlock, title: string, content: string): AuthoredBlock {
+  return blockOf({ notes: [], row: 0 }, kind, title, content);
+}
+
+/** "left = right", "left — right", "left → right": the two sides of a line, or null. */
+export function pairOf(line: string): { left: string; right: string } | null {
+  const m = PAIR.exec(line.trim());
+  return m?.[1] && m[2] ? { left: m[1].trim(), right: m[2].trim() } : null;
+}
+
+/** Why a block is not ready for the class; null when it is. A slide always is. */
+export function blockProblem(block: AuthoredBlock): string | null {
+  return problemOf(block);
+}
+
 /** Why a block is not ready for the class; null when it is. A slide always is. */
 function problemOf(block: AuthoredBlock): string | null {
   switch (block.kind) {
@@ -460,7 +480,7 @@ export function lessonFromRows(rows: readonly string[][]): TemplateResult {
         current = key;
         if (!stages.has(key)) {
           stages.set(key, {
-            ...defaultStage(key, DEFAULT_MINUTES[key]),
+            ...defaultStage(key, STAGE_MINUTES[key]),
             title: stageText.slice(0, 40).trim() || defaultStage(key, 1).title,
             timed: false,
           });
@@ -471,7 +491,7 @@ export function lessonFromRows(rows: readonly string[][]): TemplateResult {
     current ??= 'theory';
     let stage = stages.get(current);
     if (!stage) {
-      stage = { ...defaultStage(current, DEFAULT_MINUTES[current]), timed: false };
+      stage = { ...defaultStage(current, STAGE_MINUTES[current]), timed: false };
       stages.set(current, stage);
     }
 
@@ -527,7 +547,7 @@ export function lessonFromRows(rows: readonly string[][]): TemplateResult {
       row: null,
       detail: String(MAX_LESSON_MINUTES),
     });
-    for (const stage of ordered) stage.minutes = DEFAULT_MINUTES[stage.key];
+    for (const stage of ordered) stage.minutes = STAGE_MINUTES[stage.key];
   }
   const doc = AuthoredLessonDocSchema.parse({ stages: ordered });
   for (const gap of lessonGaps(doc)) {
