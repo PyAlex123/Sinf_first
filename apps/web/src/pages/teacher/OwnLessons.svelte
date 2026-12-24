@@ -143,6 +143,14 @@
       >
         {t('tpl.open')}
       </Button>
+      <Button
+        size="sm"
+        variant="secondary"
+        href="/teacher/lessons/from-presentation"
+        data-from-presentation
+      >
+        {t('pres.open')}
+      </Button>
       <Button size="sm" onclick={() => (creating = true)}>
         <Icon name="plus" size={16} />
         {t('own.create')}
