@@ -216,7 +216,8 @@ function questionBlock(b: Builder, title: string, content: string): AuthoredBloc
   const options: { text: string; correct: boolean }[] = [];
   const answers: string[] = [];
   for (const line of linesOf(content)) {
-    const typed = /^=\s*(.+)$/.exec(line);
+    // «Ответ: слово» is the way that is safe to type in Excel, where "=" starts a formula.
+    const typed = /^(?:=|(?:ответ|javob|answer)\s*:)\s*(.+)$/i.exec(line);
     if (typed?.[1]) {
       answers.push(typed[1]);
       continue;
@@ -543,6 +544,10 @@ export type TemplateLocale = 'ru' | 'uz';
  * The template a teacher downloads (T1): the heading row and a small lesson with a block of every
  * kind — the rows are an example to write over. The last column says how to fill the row; the
  * platform does not read it.
+ *
+ * The marks are ones that are safe to type in Excel: a cell that begins with "+", "-" or "=" is
+ * taken there for a formula. So the template marks with "*" and writes «Ответ:»; the reader takes
+ * the other marks too, for tables typed in Word.
  */
 export function lessonTemplateRows(locale: TemplateLocale): string[][] {
   if (locale === 'uz') {
@@ -560,8 +565,8 @@ export function lessonTemplateRows(locale: TemplateLocale): string[][] {
         '3',
         'Slayd',
         'Dars maqsadi',
-        '- Enter va Shift klavishlari nima uchun kerakligini bilib olamiz\n- Katta harf yozishni o‘rganamiz',
-        'Slayd: chiziqcha bilan boshlangan qatorlar ro‘yxat bo‘ladi, qolgani — matn.',
+        '* Enter va Shift klavishlari nima uchun kerakligini bilib olamiz\n* Katta harf yozishni o‘rganamiz',
+        'Slayd: yulduzcha (*) bilan boshlangan qatorlar ro‘yxat bo‘ladi, qolgani — matn.',
       ],
       [
         'Nazariya',
@@ -576,8 +581,8 @@ export function lessonTemplateRows(locale: TemplateLocale): string[][] {
         '',
         'Savol',
         'Qaysi klavish yangi qatorni boshlaydi?',
-        'Probel\n+Enter\nShift',
-        'Savol: javoblar har qatorga bittadan, to‘g‘risi — plyus bilan. So‘z bilan javob uchun: =javob',
+        'Probel\n*Enter\nShift',
+        'Savol: javoblar har qatorga bittadan, to‘g‘risi — yulduzcha (*) bilan. So‘z bilan javob uchun: «Javob: so‘z».',
       ],
       [
         'Amaliyot',
@@ -653,8 +658,8 @@ export function lessonTemplateRows(locale: TemplateLocale): string[][] {
       '3',
       'Слайд',
       'Цель урока',
-      '- Узнаем, зачем нужны клавиши Enter и Shift\n- Научимся печатать большую букву',
-      'Слайд: строки, которые начинаются с дефиса, станут списком, остальное — текстом.',
+      '* Узнаем, зачем нужны клавиши Enter и Shift\n* Научимся печатать большую букву',
+      'Слайд: строки, которые начинаются со звёздочки (*), станут списком, остальное — текстом.',
     ],
     [
       'Теория',
@@ -669,8 +674,8 @@ export function lessonTemplateRows(locale: TemplateLocale): string[][] {
       '',
       'Вопрос',
       'Какая клавиша начинает новую строку?',
-      'Пробел\n+Enter\nShift',
-      'Вопрос: варианты по одному в строке, верный — с плюсом. Для ответа словом: =ответ',
+      'Пробел\n*Enter\nShift',
+      'Вопрос: варианты по одному в строке, верный — со звёздочкой (*). Для ответа словом: «Ответ: слово».',
     ],
     [
       'Практика',

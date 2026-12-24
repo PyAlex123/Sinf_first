@@ -281,8 +281,13 @@ export const api = {
   parseKtp: (bytes: Blob, name: string) =>
     sendBytes(`/api/ktp/parse?name=${encodeURIComponent(name)}`, bytes, ParsedTablesSchema),
   /** Tables of a file for the grades wizard (W13); works on a school computer too. */
-  parseTables: (bytes: Blob, name: string) =>
-    sendBytes(`/api/tables/parse?name=${encodeURIComponent(name)}`, bytes, ParsedTablesSchema),
+  parseTables: (bytes: Blob, name: string, options: { lines?: boolean } = {}) =>
+    sendBytes(
+      // `lines`: keep the lines of a cell apart, for a lesson template (stage 11, T3).
+      `/api/tables/parse?name=${encodeURIComponent(name)}${options.lines ? '&lines=1' : ''}`,
+      bytes,
+      ParsedTablesSchema,
+    ),
   importGrades: (classId: string, body: ImportGrades) =>
     request('POST', `/api/journal/${encodeURIComponent(classId)}/import`, JournalSchema, body),
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),

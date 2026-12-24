@@ -144,7 +144,7 @@ describe('a table filled by hand', () => {
   it('without a heading row takes the columns in the template’s order, and says so', () => {
     const result = lessonFromRows([
       ['Теория', '10', 'Слайд', 'Мышь', 'Двигает курсор'],
-      ['', '', 'Вопрос', 'Сколько кнопок у мыши?', '=две; =2'],
+      ['', '', 'Вопрос', 'Сколько кнопок у мыши?', '=две; Ответ: 2'],
     ]);
     expect(result.blocks).toBe(2);
     expect(result.notes[0]).toMatchObject({ code: 'no_header', row: null });
@@ -242,6 +242,17 @@ describe('a table filled by hand', () => {
     });
     expect(blocks[3]).toMatchObject({ task: { steps: ['Включи', 'Открой'] } });
     expect(blocks[4]).toMatchObject({ mode: 'mood', text: 'С каким настроением уходим?' });
+  });
+});
+
+describe('marks that are safe to type in Excel', () => {
+  it('the template begins no cell with a sign Excel takes for a formula', () => {
+    for (const locale of ['ru', 'uz'] as const) {
+      for (const row of lessonTemplateRows(locale).slice(1)) {
+        // The last column is the hint: the teacher does not type it.
+        for (const cell of row.slice(0, -1)) expect(cell).not.toMatch(/^[=+\-@]/);
+      }
+    }
   });
 });
 

@@ -53,7 +53,7 @@ describe('the template file', () => {
   it('a Word cell read the old way is one line: why the lesson reader asks for lines', () => {
     const file = lessonTemplateFile('docx', 'ru');
     const [table] = readTables(file.bytes, file.name);
-    expect(table?.rows[3]?.[4]).toBe('Пробел +Enter Shift');
+    expect(table?.rows[3]?.[4]).toBe('Пробел *Enter Shift');
   });
 });
 

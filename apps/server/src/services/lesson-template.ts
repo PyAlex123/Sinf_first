@@ -45,7 +45,7 @@ export function lessonTemplateFile(
         title: text.title,
         intro: text.intro,
         rows,
-        widths: [10, 6, 11, 18, 30, 25],
+        widths: [10, 7, 11, 18, 30, 24],
       }),
       mime: DOCX_MIME,
       name: `${text.file}.docx`,
@@ -56,7 +56,8 @@ export function lessonTemplateFile(
       if (r === 0) return { value, style: 'bold' };
       // The hints are grey and wrap; numbers stay numbers.
       if (c === row.length - 1) return { value, style: 'muted' };
-      return c === 1 && value ? Number(value) : value;
+      // Lines inside a cell show only when the cell wraps; everything sits at the top of its row.
+      return { value: c === 1 && value ? Number(value) : value, style: 'wrap' };
     }),
   );
   return {
