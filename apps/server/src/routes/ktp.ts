@@ -49,7 +49,11 @@ import { attachmentHeader } from './results.js';
 /** A KTP file is a few dozen kilobytes; a big one is a whole year of pictures. */
 const MAX_KTP_FILE_BYTES = 5 * 1024 * 1024;
 
-const ParseQuery = z.object({ name: z.string().min(1).max(200) });
+const ParseQuery = z.object({
+  name: z.string().min(1).max(200),
+  /** Keep the lines of a cell apart (a lesson template, stage 11, T2). */
+  lines: z.enum(['0', '1']).optional(),
+});
 const IdParams = z.object({ id: z.string().min(1) });
 const RowParams = z.object({ id: z.string().min(1), rowId: z.string().min(1) });
 const ExportQuery = z.object({ lang: LocaleSchema.optional() });
@@ -69,13 +73,15 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
 
   /** Tables of an Excel or Word file, for the KTP (W10) and the grades (W13) wizards. */
   const parse = (request: FastifyRequest): ParsedTables => {
-    const { name } = ParseQuery.parse(request.query);
+    const { name, lines } = ParseQuery.parse(request.query);
     const body = request.body;
     if (!Buffer.isBuffer(body)) {
       throw new ApiHttpError(415, 'bytes_expected', 'Send the file as application/octet-stream');
     }
     try {
-      const tables = readTables(new Uint8Array(body), name).filter((t) => t.rows.length > 0);
+      const tables = readTables(new Uint8Array(body), name, { lines: lines === '1' }).filter(
+        (t) => t.rows.length > 0,
+      );
       request.log.info({ name, size: body.byteLength, tables: tables.length }, 'tables read');
       return { tables };
     } catch (error) {

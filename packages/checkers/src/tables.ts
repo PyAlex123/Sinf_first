@@ -77,7 +77,29 @@ function cellText(tc: Element): string {
     .trim();
 }
 
-function fromDocx(bytes: Uint8Array): ReadTable[] {
+/** The text of a paragraph with its line breaks (Shift+Enter in Word) kept as "\n". */
+function paragraphLines(p: Element): string {
+  let out = '';
+  for (const run of descendants(p, 'r')) {
+    for (const part of children(run)) {
+      if (/(^|:)t$/.test(part.name)) out += textContent(part);
+      else if (/(^|:)(br|cr)$/.test(part.name)) out += '\n';
+      else if (/(^|:)tab$/.test(part.name)) out += ' ';
+    }
+  }
+  return out;
+}
+
+/** A cell as its lines: paragraphs and line breaks apart, spaces tidied inside each. */
+function cellLines(tc: Element): string {
+  return descendants(tc, 'p')
+    .flatMap((p) => paragraphLines(p).split('\n'))
+    .map((line) => line.replace(/[ \t\u00a0]+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+function fromDocx(bytes: Uint8Array, lines: boolean): ReadTable[] {
   const parts = openOffice(bytes, (n) => n === 'word/document.xml');
   const doc = parseXml(parts.get('word/document.xml') ?? '<document/>');
   // Only the outermost tables: a table inside a cell belongs to that cell's text.
@@ -93,7 +115,7 @@ function fromDocx(bytes: Uint8Array): ReadTable[] {
       const row: string[] = [];
       for (const tc of children(tr, 'tc')) {
         const span = Number(attr(child(child(tc, 'tcPr'), 'gridSpan'), 'val') ?? 1);
-        row.push(cellText(tc));
+        row.push(lines ? cellLines(tc) : cellText(tc));
         // A merged cell takes several columns: the others stay empty, so columns keep their places.
         for (let k = 1; k < Math.min(span, MAX_COLS); k += 1) row.push('');
       }
@@ -113,9 +135,20 @@ function tidy(grid: (string[] | undefined)[]): string[][] {
 }
 
 /** Tables of an .xlsx or .docx; an old .xls/.doc or a password is a `FileProblem`, as for checks. */
-export function readTables(bytes: Uint8Array, fileName: string): ReadTable[] {
+export function readTables(
+  bytes: Uint8Array,
+  fileName: string,
+  options: {
+    /**
+     * Keep the lines of a Word cell apart with "\n" (stage 11, T2): a lesson template lists
+     * answers and steps one per line. Without it a cell is one line, as a KTP's topic is. An Excel
+     * cell keeps its own line breaks either way.
+     */
+    lines?: boolean;
+  } = {},
+): ReadTable[] {
   const ext = fileName.toLowerCase().split('.').pop();
   if (ext === 'xlsx') return fromXlsx(bytes);
-  if (ext === 'docx') return fromDocx(bytes);
+  if (ext === 'docx') return fromDocx(bytes, options.lines === true);
   throw new FileProblem('unreadable');
 }

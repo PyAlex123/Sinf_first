@@ -257,6 +257,11 @@ export type AuthoredLessonListResponse = z.infer<typeof AuthoredLessonListRespon
 export const CreateAuthoredLessonSchema = AuthoredLessonMetaSchema.extend({
   /** `standard45`: the four stages of CLAUDE.md §4.3, each with its first slide; `empty`: theory only. */
   template: z.enum(['standard45', 'empty']).default('standard45'),
+  /**
+   * The lesson as it was read from a filled template or a presentation (stage 11, T3): made with
+   * its stages and blocks at once, instead of `template`.
+   */
+  doc: AuthoredLessonDocSchema.optional(),
 });
 export type CreateAuthoredLesson = z.infer<typeof CreateAuthoredLessonSchema>;
 

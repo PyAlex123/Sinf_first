@@ -36,3 +36,4 @@ export * from './teaching.js';
 export * from './practice-board.js';
 export * from './tasks.js';
 export * from './polls.js';
+export * from './lesson-template.js';
