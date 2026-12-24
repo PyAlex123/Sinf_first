@@ -3,6 +3,7 @@ import {
   type AppId,
   type LockTargets,
   type Participant,
+  type PollValue,
   type ScreenshotReason,
   type Role,
   type ServerMessage,
@@ -243,6 +244,21 @@ export class SessionStore {
   }
 
   /** A wrong try on a task of the practice (STAGE10 S5): three of them open the way on. */
+  /** A child's answer to a reflection (stage 11, E2): one per screen. */
+  pollAnswer(index: number, value: PollValue): void {
+    this.socket?.send({ type: 'student.poll.answer', index, value });
+  }
+
+  /** The teacher shows a reflection's summary to the class, or takes it off (null). */
+  pollShow(index: number | null): void {
+    this.socket?.send({ type: 'teacher.poll.show', index });
+  }
+
+  /** The teacher takes a child's words out of what the class sees, or puts them back. */
+  pollHide(index: number, participantId: string, hidden: boolean): void {
+    this.socket?.send({ type: 'teacher.poll.hide', index, participantId, hidden });
+  }
+
   screenMiss(index: number): void {
     this.socket?.send({ type: 'student.screen.miss', index });
   }
@@ -325,6 +341,18 @@ export class SessionStore {
             participants: { ...this.state.participants, [m.participant.id]: m.participant },
           };
         }
+        return;
+      case 'poll.answers':
+        // Only a teacher's socket is ever sent this (ADR-032).
+        if (this.state) {
+          this.state = {
+            ...this.state,
+            polls: { ...this.state.polls, [String(m.index)]: m.answers },
+          };
+        }
+        return;
+      case 'poll.shown':
+        if (this.state) this.state = { ...this.state, pollShown: m.shown };
         return;
       case 'session.ended':
         if (this.state) this.state = { ...this.state, status: 'ended' };
