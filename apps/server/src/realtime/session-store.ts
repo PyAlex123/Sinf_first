@@ -903,9 +903,42 @@ export class SessionStore {
       .where(eq(schema.sessions.id, id))
       .run();
     this.markAbsent(id, session.state.classId);
+    this.keepPolls(id, session);
     this.release(id, session, 'session ended');
     this.log.info({ sessionId: id }, 'session ended');
     this.onSessionEnded?.(id);
+  }
+
+  /**
+   * The answers to the lesson's reflections go to their own table when the lesson ends (stage 11,
+   * E4; ADR-032): the results page and the platform read them from there. A child without a row in
+   * the class (an anonymous participant) is left out.
+   */
+  private keepPolls(id: string, session: LiveSession): void {
+    const lesson = this.content.getLesson(session.state.lessonId);
+    const rows = Object.entries(session.state.polls).flatMap(([key, answers]) => {
+      const screen = Number(key);
+      const mode = session.plan.pollScreens?.[key];
+      const shown = lesson?.screens[screen];
+      if (!mode) return [];
+      return answers.flatMap((a) => {
+        const studentId = session.state.participants[a.participantId]?.studentId;
+        if (!studentId) return [];
+        return [
+          {
+            sessionId: id,
+            studentId,
+            screen,
+            mode,
+            question: shown?.kind === 'poll' ? shown.text : '',
+            value: a.value,
+            hidden: a.hidden,
+          },
+        ];
+      });
+    });
+    this.db.delete(schema.pollAnswers).where(eq(schema.pollAnswers.sessionId, id)).run();
+    if (rows.length > 0) this.db.insert(schema.pollAnswers).values(rows).run();
   }
 
   /**

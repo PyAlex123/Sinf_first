@@ -4,13 +4,15 @@ import {
   AuthoredLessonSchema,
   JoinResponseSchema,
   LessonSchema,
+  SessionPollsSchema,
   SessionResponseSchema,
   type AuthoredLesson,
   type ClientMessage,
 } from '@sinf/shared';
 import { schema } from '../src/db/index.js';
 import { rawDataToString } from '../src/realtime/ws.js';
-import { loginTeacher, testApp, type TestApp } from './helpers.js';
+import { buildLessonBundle } from '../src/sync/outbox.js';
+import { loginTeacher, registerTeacher, testApp, type TestApp } from './helpers.js';
 
 /**
  * Stage 11, E1 (ADR-032): consolidation tasks and reflections in a teacher's lesson, over real
@@ -234,5 +236,58 @@ describe('tasks and reflections of a teacher’s lesson', () => {
     for (const wire of [teacher, writer, neighbour, projector, late, colleague]) {
       wire.socket.close();
     }
+
+    // When the lesson ends the answers are kept with its results, for the teachers of the class.
+    t.app.sessions.end(sessionId);
+    const kept = t.database.db.select().from(schema.pollAnswers).all();
+    expect(kept.map((k) => [k.screen, k.mode, k.value])).toEqual(
+      expect.arrayContaining([
+        [4, 'sentence', SECRET],
+        [3, 'light', 2],
+      ]),
+    );
+    expect(kept.find((k) => k.screen === 4)?.question).toBe('Сегодня я узнал…');
+
+    const anon = await t.app.inject({ method: 'GET', url: `/api/sessions/${sessionId}/polls` });
+    expect(anon.statusCode).toBe(401);
+    const report = await t.app.inject({
+      method: 'GET',
+      url: `/api/sessions/${sessionId}/polls`,
+      headers: { cookie },
+    });
+    const { polls } = SessionPollsSchema.parse(report.json());
+    expect(polls.map((p) => [p.screen, p.mode, p.answers.length])).toEqual([
+      [3, 'light', 1],
+      [4, 'sentence', 1],
+    ]);
+    expect(polls[1]?.answers[0]).toEqual({
+      name: `${first.lastName} ${first.firstName}`,
+      value: SECRET,
+      hidden: false,
+    });
+
+    // Another teacher, not of this class, is not shown them.
+    const other = await registerTeacher(t.app, 'other-blocks@sinf.local');
+    const refused = await t.app.inject({
+      method: 'GET',
+      url: `/api/sessions/${sessionId}/polls`,
+      headers: { cookie: other },
+    });
+    expect(refused.statusCode).toBeGreaterThanOrEqual(403);
+
+    // The lesson's package for the platform carries them (ADR-030, ADR-032).
+    const bundle = buildLessonBundle(t.database.db, sessionId);
+    expect(bundle?.polls).toEqual(
+      expect.arrayContaining([
+        {
+          studentId: first.id,
+          screen: 4,
+          mode: 'sentence',
+          question: 'Сегодня я узнал…',
+          value: SECRET,
+          hidden: false,
+        },
+      ]),
+    );
   });
 });

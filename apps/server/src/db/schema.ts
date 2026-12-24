@@ -9,6 +9,7 @@ import {
 } from 'drizzle-orm/sqlite-core';
 import type {
   AuthoredLessonDoc,
+  PollValue,
   CheckReport,
   ClassSettings,
   PracticeMarks,
@@ -873,6 +874,29 @@ export const lessonMoods = sqliteTable(
 );
 
 /**
+ * Answers to a lesson's reflections (stage 11, E4; ADR-032): a traffic light, a mood, a sentence, a
+ * cloud of words. Written when the lesson ends, from the lesson's state; one per child per screen.
+ * A child's own words, so the teacher of the class sees them and nobody else.
+ */
+export const pollAnswers = sqliteTable(
+  'poll_answers',
+  {
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => sessions.id),
+    studentId: text('student_id')
+      .notNull()
+      .references(() => students.id),
+    screen: integer('screen').notNull(),
+    mode: text('mode', { enum: ['light', 'mood', 'sentence', 'cloud'] }).notNull(),
+    question: text('question').notNull().default(''),
+    value: text('value', { mode: 'json' }).$type<PollValue>().notNull(),
+    hidden: integer('hidden', { mode: 'boolean' }).notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.studentId, t.screen] })],
+);
+
+/**
  * A school year's calendar (stage 11, Y1; ADR-031): the quarters and the days without lessons. One
  * per school and year, set by the school's administrator; or a teacher's own, for classes without a
  * school — then `owner_id` is set and `school_id` is not. Lives on the platform only, as the KTP.
@@ -904,6 +928,7 @@ export const schoolCalendars = sqliteTable(
  */
 export const TABLES_FOR_RESET = [
   schoolCalendars,
+  pollAnswers,
   lessonMoods,
   lessonFeedback,
   screenNotes,

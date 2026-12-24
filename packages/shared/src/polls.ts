@@ -108,3 +108,33 @@ export function pollSummary(
 export function pollWaiting(answers: readonly PollAnswer[]): number {
   return answers.filter((a) => !a.hidden && !a.shown).length;
 }
+
+// ---------- after the lesson (stage 11, E4)
+
+/** An answer as it is kept with the lesson's results and sent to the platform (ADR-032). */
+export const StoredPollAnswerSchema = z.strictObject({
+  studentId: z.string().min(1),
+  /** The screen of the lesson the reflection was on. */
+  screen: z.number().int().nonnegative(),
+  mode: PollModeSchema,
+  /** The question as the class saw it; empty — the mode's own question. */
+  question: z.string().max(200),
+  value: PollValueSchema,
+  hidden: z.boolean(),
+});
+export type StoredPollAnswer = z.infer<typeof StoredPollAnswerSchema>;
+
+/** The reflections of a lesson held, for its results page: with names, for the teacher. */
+export const SessionPollsSchema = z.strictObject({
+  polls: z.array(
+    z.strictObject({
+      screen: z.number().int().nonnegative(),
+      mode: PollModeSchema,
+      question: z.string(),
+      answers: z.array(
+        z.strictObject({ name: z.string(), value: PollValueSchema, hidden: z.boolean() }),
+      ),
+    }),
+  ),
+});
+export type SessionPolls = z.infer<typeof SessionPollsSchema>;

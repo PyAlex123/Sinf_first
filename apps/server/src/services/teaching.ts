@@ -11,6 +11,7 @@ import {
   type LessonMood,
   type LessonNotes,
   type SessionFeedback,
+  type SessionPolls,
   type PrepListResponse,
   type PrepState,
   type PrepStep,
@@ -321,4 +322,41 @@ export function feedbackList(db: Db, titleOf: (lessonId: string) => string): Fee
       }))
       .sort((a, b) => b.count - a.count || a.lessonTitle.localeCompare(b.lessonTitle, 'ru')),
   };
+}
+
+/**
+ * The reflections of a lesson held, for its results page (stage 11, E4; ADR-032): each screen's
+ * question and who said what. For the teachers of the class: the route checks that.
+ */
+export function sessionPolls(db: Db, sessionId: string): SessionPolls {
+  const rows = db
+    .select({
+      screen: schema.pollAnswers.screen,
+      mode: schema.pollAnswers.mode,
+      question: schema.pollAnswers.question,
+      value: schema.pollAnswers.value,
+      hidden: schema.pollAnswers.hidden,
+      first: schema.students.firstName,
+      last: schema.students.lastName,
+      order: schema.students.sortOrder,
+    })
+    .from(schema.pollAnswers)
+    .innerJoin(schema.students, eq(schema.students.id, schema.pollAnswers.studentId))
+    .where(eq(schema.pollAnswers.sessionId, sessionId))
+    .all()
+    .sort((a, b) => a.screen - b.screen || a.order - b.order);
+  const polls: SessionPolls['polls'] = [];
+  for (const row of rows) {
+    let poll = polls.at(-1);
+    if (!poll || poll.screen !== row.screen) {
+      poll = { screen: row.screen, mode: row.mode, question: row.question, answers: [] };
+      polls.push(poll);
+    }
+    poll.answers.push({
+      name: `${row.last} ${row.first}`.trim(),
+      value: row.value,
+      hidden: row.hidden,
+    });
+  }
+  return { polls };
 }

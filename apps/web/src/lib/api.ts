@@ -61,6 +61,7 @@ import {
   LessonFeedbackSummarySchema,
   LessonNotesSchema,
   SessionFeedbackSchema,
+  SessionPollsSchema,
   PracticeResponseSchema,
   PrepListResponseSchema,
   PrepStateSchema,
@@ -346,6 +347,9 @@ export const api = {
   /** What was thought of a lesson held (stage 9, L5). */
   sessionFeedback: (id: string) =>
     request('GET', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema),
+  /** The reflections of a lesson held, with names (stage 11, E4). */
+  sessionPolls: (id: string) =>
+    request('GET', `/api/sessions/${encodeURIComponent(id)}/polls`, SessionPollsSchema),
   setSessionFeedback: (id: string, body: LessonFeedback) =>
     request('PUT', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema, body),
   /** A child's answer to "Как тебе урок?", by their lesson token. */
