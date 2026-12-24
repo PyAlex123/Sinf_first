@@ -2,6 +2,7 @@
   import {
     authoredToLesson,
     defaultStage,
+    lessonGaps,
     newBlockId,
     questionProblem,
     quizQuestionProblem,
@@ -15,6 +16,7 @@
     type AuthoredLessonDoc,
     type AuthoredStage,
     type Course,
+    type LessonGap,
     type LessonVisibility,
     type StageKey,
   } from '@sinf/shared';
@@ -31,6 +33,10 @@
   import Notice from '../../lib/ui/Notice.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import PracticeTaskEditor from '../../lib/ui/PracticeTaskEditor.svelte';
+  import BlockGallery from './editor/BlockGallery.svelte';
+  import { freshBlock, type BlockChoice } from './editor/blocks.js';
+  import PollEditor from './editor/PollEditor.svelte';
+  import TaskEditor from './editor/TaskEditor.svelte';
 
   /**
    * The lesson constructor (PLAN.md 3.3; stage 4, W2; ADR-019): the stages on the lesson's 45
@@ -261,36 +267,47 @@
 
   // ---------- blocks
 
-  function addSlide(): void {
+  let gallery = $state(false);
+
+  /** A fresh block of any kind at the end of the stage (stage 11, E3). */
+  function addBlock(choice: BlockChoice): void {
     if (!stage) return;
-    const fresh: AuthoredBlock = {
-      id: newBlockId(),
-      kind: 'slide',
-      title: '',
-      text: '',
-      bullets: [],
-      image: null,
-    };
+    const fresh = freshBlock(choice, {
+      goalTitle: t('editor.goal.title'),
+      goalLines: [t('editor.goal.b1'), t('editor.goal.b2'), t('editor.goal.b3')],
+      sentence: t('editor.poll.preset.1'),
+    });
     stage.blocks = [...stage.blocks, fresh];
     blockId = fresh.id;
+    special = null;
   }
 
-  function addQuestion(): void {
-    if (!stage) return;
-    const fresh: AuthoredBlock = {
-      id: newBlockId(),
-      kind: 'question',
-      text: '',
-      mode: 'single',
-      options: [
-        { text: '', correct: true },
-        { text: '', correct: false },
-        { text: '', correct: false },
-      ],
-      answers: [],
-    };
-    stage.blocks = [...stage.blocks, fresh];
-    blockId = fresh.id;
+  const addSlide = (): void => addBlock({ kind: 'slide' });
+  const addQuestion = (): void => addBlock({ kind: 'question' });
+
+  // ---------- what the lesson lacks (stage 11, E3)
+
+  let gapsHidden = $state(false);
+  const gaps = $derived(doc && !gapsHidden ? lessonGaps(doc) : []);
+
+  /** The stage a missing part belongs to, made if the lesson has none. */
+  function openStage(key: StageKey): void {
+    if (!hasStage(key)) toggleStage(key);
+    else pickStage(key);
+  }
+
+  /** One press on a hint: the part is added, or the gallery opens where it belongs. */
+  function fixGap(gap: LessonGap): void {
+    if (gap === 'goal') {
+      openStage('goal');
+      addBlock({ kind: 'goal' });
+    } else if (gap === 'reflection') {
+      openStage('reflection');
+      addBlock({ kind: 'poll', mode: 'light' });
+    } else {
+      openStage('practice');
+      gallery = true;
+    }
   }
 
   /** One right choice in a "single" question: picking one takes the mark from the others. */
@@ -546,6 +563,23 @@
     {#if !doc}
       {#if !error}<p aria-busy="true" class="muted">{t('common.loading')}</p>{/if}
     {:else}
+      {#if gaps.length > 0}
+        <!-- What every lesson should have and this one has not yet (E3): a hint, never a ban. -->
+        <div class="gaps" data-gaps>
+          <b>{t('editor.gaps.title')}</b>
+          {#each gaps as gap (gap)}
+            <span class="gap">
+              {t(`editor.gaps.${gap}`)}
+              <button type="button" data-gap-fix={gap} onclick={() => fixGap(gap)}
+                >+ {t(`editor.gaps.${gap}.add`)}</button
+              >
+            </span>
+          {/each}
+          <button type="button" class="quiet" onclick={() => (gapsHidden = true)}
+            >{t('editor.gaps.dismiss')}</button
+          >
+        </div>
+      {/if}
       <section class="meta">
         <label class="wide">
           <span>{t('own.lessonTitle')}</span>
@@ -685,6 +719,9 @@
               >
               <Button size="sm" variant="secondary" onclick={addQuestion}
                 >+ {t('editor.addQuestion')}</Button
+              >
+              <Button size="sm" onclick={() => (gallery = true)} data-gallery-open
+                >+ {t('gallery.open')}</Button
               >
               <label class="file ghost">
                 {pdfProgress
@@ -956,6 +993,25 @@
                   >{t('editor.removeQuestion')}</Button
                 >
               </div>
+            {:else if block?.kind === 'task'}
+              {@const taskBlock = block}
+              <TaskEditor bind:block={() => taskBlock, () => {}} />
+              <div class="row">
+                <Button size="sm" variant="secondary" onclick={() => duplicate(taskBlock.id)}
+                  >{t('editor.task.copy')}</Button
+                >
+                <Button size="sm" variant="ghost" onclick={() => removeBlock(taskBlock.id)}
+                  >{t('editor.task.remove')}</Button
+                >
+              </div>
+            {:else if block?.kind === 'poll'}
+              {@const pollBlock = block}
+              <PollEditor bind:block={() => pollBlock, () => {}} />
+              <div class="row">
+                <Button size="sm" variant="ghost" onclick={() => removeBlock(pollBlock.id)}
+                  >{t('editor.task.remove')}</Button
+                >
+              </div>
             {:else}
               <p class="muted">{t('editor.pickSlide')}</p>
             {/if}
@@ -965,6 +1021,10 @@
     {/if}
   </div>
 </AppShell>
+
+{#if stage}
+  <BlockGallery bind:open={gallery} stage={stage.key} onPick={addBlock} />
+{/if}
 
 {#if preview && previewLesson && course}
   <div class="previewer" role="dialog" aria-label={t('editor.preview')}>
@@ -1247,5 +1307,42 @@
     .work {
       grid-template-columns: 1fr;
     }
+  }
+  .gaps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-sun-softer);
+    font-size: var(--text-sm);
+  }
+  .gap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .gaps button {
+    min-height: var(--control-sm);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gaps button:hover {
+    border-color: var(--c-accent);
+  }
+  .gaps .quiet {
+    margin-left: auto;
+    border-color: transparent;
+    background: transparent;
+    color: var(--c-muted);
+    font-weight: 400;
   }
 </style>

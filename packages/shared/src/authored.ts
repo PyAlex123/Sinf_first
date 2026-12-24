@@ -563,6 +563,31 @@ export function authoredQuiz(source: AuthoredSource): Quiz | null {
   return questions.length > 0 ? { lessonId: source.id, questions } : null;
 }
 
+export type LessonGap = 'goal' | 'practice' | 'reflection';
+
+/**
+ * What a lesson lacks of the three things every lesson should have (stage 11, E3): a goal said to
+ * the class, something to consolidate with, a reflection. A hint for the teacher, never a ban.
+ *
+ * - a goal: a "goal" stage with a block, or a slide whose title speaks of it;
+ * - consolidation: a test question, a task, the practice in a program, or the live quiz;
+ * - a reflection: one of the `poll` blocks.
+ */
+export function lessonGaps(doc: AuthoredLessonDoc): LessonGap[] {
+  const blocks = doc.stages.flatMap((s) => s.blocks);
+  const gaps: LessonGap[] = [];
+  const goalStage = doc.stages.some((s) => s.key === 'goal' && s.blocks.length > 0);
+  const goalSlide = blocks.some((b) => b.kind === 'slide' && /цел|maqsad|goal/i.test(b.title));
+  if (!goalStage && !goalSlide) gaps.push('goal');
+  const consolidated =
+    blocks.some((b) => b.kind === 'question' || b.kind === 'task') ||
+    doc.practice !== null ||
+    (doc.quiz?.questions.length ?? 0) > 0;
+  if (!consolidated) gaps.push('practice');
+  if (!blocks.some((b) => b.kind === 'poll')) gaps.push('reflection');
+  return gaps;
+}
+
 /** Minutes and screens, for lists. */
 export function authoredCounts(doc: AuthoredLessonDoc): { minutes: number; screens: number } {
   return {
