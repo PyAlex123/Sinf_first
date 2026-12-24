@@ -10,6 +10,7 @@ import {
   type LessonFeedbackSummary,
   type LessonNotes,
   type SessionFeedback,
+  type SessionPolls,
   type PrepListResponse,
   type PrepState,
   type Teacher,
@@ -27,6 +28,7 @@ import {
   prepList,
   prepState,
   sessionFeedback,
+  sessionPolls,
   setFeedback,
   setMood,
   setNote,
@@ -102,6 +104,13 @@ export const teachingRoutes: FastifyPluginCallback<{ store: SessionStore }> = (a
     const teacher = request.teacher as Teacher;
     requireSessionClass(db, teacher, id);
     return sessionFeedback(db, sessionOf(id), teacher.id);
+  });
+
+  /** The reflections of a lesson held, with names: for the teachers of its class (ADR-032). */
+  app.get('/sessions/:id/polls', { preHandler: requireTeacher }, (request): SessionPolls => {
+    const { id } = SessionParams.parse(request.params);
+    requireSessionClass(db, request.teacher as Teacher, id);
+    return sessionPolls(db, id);
   });
 
   /** The teacher's word, once the lesson is over; only the teacher who held it gives it. */

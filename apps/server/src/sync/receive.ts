@@ -66,6 +66,7 @@ export function receiveLessonBundle(
       ...(bundle.grades ?? []).map((g) => g.studentId),
       ...(bundle.checks ?? []).map((c) => c.studentId),
       ...(bundle.moods ?? []).map((m) => m.studentId),
+      ...(bundle.polls ?? []).map((p) => p.studentId),
     ]),
   ];
   if (studentIds.length > 0) {
@@ -248,6 +249,16 @@ export function receiveLessonBundle(
       for (const m of bundle.moods) {
         tx.insert(schema.lessonMoods)
           .values({ sessionId: session.id, studentId: m.studentId, mood: m.mood, at: m.at })
+          .run();
+      }
+    }
+
+    // Reflections (stage 11, E4): the lesson's answers as they stand on the school computer.
+    if (bundle.polls) {
+      tx.delete(schema.pollAnswers).where(eq(schema.pollAnswers.sessionId, session.id)).run();
+      for (const p of bundle.polls) {
+        tx.insert(schema.pollAnswers)
+          .values({ sessionId: session.id, ...p })
           .run();
       }
     }

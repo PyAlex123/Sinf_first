@@ -81,6 +81,12 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
     .where(eq(schema.lessonMoods.sessionId, sessionId))
     .all();
 
+  const polls = db
+    .select()
+    .from(schema.pollAnswers)
+    .where(eq(schema.pollAnswers.sessionId, sessionId))
+    .all();
+
   return {
     // What was thought of the lesson (stage 9, L5; ADR-030), as it stands now.
     feedback: feedback
@@ -92,6 +98,15 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
         }
       : null,
     moods: moods.map((m) => ({ studentId: m.studentId, mood: m.mood, at: m.at })),
+    // Answers to the lesson's reflections (stage 11, E4; ADR-032).
+    polls: polls.map((p) => ({
+      studentId: p.studentId,
+      screen: p.screen,
+      mode: p.mode,
+      question: p.question,
+      value: p.value,
+      hidden: p.hidden,
+    })),
     session: {
       id: session.id,
       classId: session.classId,

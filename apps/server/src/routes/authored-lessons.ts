@@ -29,6 +29,8 @@ import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
 import { ApiHttpError, notFound } from '../errors.js';
 import { ASSET_MIME, assetPath, storeAsset } from '../services/assets.js';
+import { lessonTemplateFile } from '../services/lesson-template.js';
+import { attachmentHeader } from './results.js';
 
 /**
  * Teachers' own lessons (stage 4, W1; ADR-019): the list, the constructor's reads and saves, the
@@ -171,7 +173,10 @@ export const authoredLessonRoutes: FastifyPluginCallback = (app, _opts, done) =>
       topic: body.topic,
       visibility: body.visibility,
       doc:
-        body.template === 'standard45' ? standardLessonDoc(body.title) : emptyLessonDoc(body.title),
+        body.doc ??
+        (body.template === 'standard45'
+          ? standardLessonDoc(body.title)
+          : emptyLessonDoc(body.title)),
       version: 1,
       sourceId: null,
       createdAt: at,
@@ -182,6 +187,23 @@ export const authoredLessonRoutes: FastifyPluginCallback = (app, _opts, done) =>
     db.insert(schema.authoredLessons).values(row).run();
     request.log.info({ lessonId: row.id }, 'lesson created');
     return full(teacher, row);
+  });
+
+  /** The lesson template to fill in Excel or Word (stage 11, T1). */
+  app.get('/api/lesson-template', { preHandler: requireTeacher }, (request, reply) => {
+    const query = z
+      .object({ format: z.enum(['xlsx', 'docx']), lang: z.enum(['ru', 'uz']).optional() })
+      .parse(request.query);
+    const teacher = request.teacher as Teacher;
+    const file = lessonTemplateFile(
+      query.format,
+      query.lang ?? (teacher.locale === 'uz' ? 'uz' : 'ru'),
+    );
+    return reply
+      .header('Content-Type', file.mime)
+      .header('Content-Disposition', attachmentHeader(file.name))
+      .header('Cache-Control', 'no-store')
+      .send(Buffer.from(file.bytes));
   });
 
   app.get(

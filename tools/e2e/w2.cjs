@@ -54,6 +54,8 @@ function png(w, h) {
   const page = await ctx.newPage();
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('dialog', (d) => void d.accept());
+  // Stage 9: a lesson started by its button asks about preparation and opens in a waiting room.
+  await require('./lib/prep.cjs').startAnyway(page);
   await page.goto(`${BASE}/teacher/login`);
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');

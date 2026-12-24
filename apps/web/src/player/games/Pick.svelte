@@ -18,8 +18,11 @@
     abc: readonly string[];
     abcColors: readonly string[];
     onDone: () => void;
-    /** A wrong pick (STAGE10 S5): three of them open the way on in the practice. */
-    onMiss?: () => void;
+    /**
+     * A wrong pick (STAGE10 S5): three of them open the way on in the practice. Passed on as it
+     * came — the screen above has it only on a task of the practice.
+     */
+    onMiss?: (() => void) | undefined;
   } = $props();
 
   // The level is fixed for the life of this component: LessonPlayer re-creates it per screen with {#key}.

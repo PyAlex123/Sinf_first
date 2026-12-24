@@ -24,6 +24,9 @@ import {
   ClassProgramSchema,
   EmaktabRemindersResponseSchema,
   SchoolSettingsResponseSchema,
+  SchoolCalendarResponseSchema,
+  ClassCalendarResponseSchema,
+  type SchoolCalendar,
   SchoolReportSchema,
   SuperadminLicensesResponseSchema,
   AdminUpdatesResponseSchema,
@@ -44,6 +47,9 @@ import {
   KtpLessonsResponseSchema,
   KtpListResponseSchema,
   KtpPlanSchema,
+  type BuiltSlot,
+  type CreateBuiltKtp,
+  type SaveBuiltKtp,
   SessionKtpResponseSchema,
   ParsedTablesSchema,
   ProgramSchema,
@@ -55,6 +61,7 @@ import {
   LessonFeedbackSummarySchema,
   LessonNotesSchema,
   SessionFeedbackSchema,
+  SessionPollsSchema,
   PracticeResponseSchema,
   PrepListResponseSchema,
   PrepStateSchema,
@@ -274,13 +281,23 @@ export const api = {
   parseKtp: (bytes: Blob, name: string) =>
     sendBytes(`/api/ktp/parse?name=${encodeURIComponent(name)}`, bytes, ParsedTablesSchema),
   /** Tables of a file for the grades wizard (W13); works on a school computer too. */
-  parseTables: (bytes: Blob, name: string) =>
-    sendBytes(`/api/tables/parse?name=${encodeURIComponent(name)}`, bytes, ParsedTablesSchema),
+  parseTables: (bytes: Blob, name: string, options: { lines?: boolean } = {}) =>
+    sendBytes(
+      // `lines`: keep the lines of a cell apart, for a lesson template (stage 11, T3).
+      `/api/tables/parse?name=${encodeURIComponent(name)}${options.lines ? '&lines=1' : ''}`,
+      bytes,
+      ParsedTablesSchema,
+    ),
   importGrades: (classId: string, body: ImportGrades) =>
     request('POST', `/api/journal/${encodeURIComponent(classId)}/import`, JournalSchema, body),
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),
   ktp: (id: string) => request('GET', `/api/ktp/${encodeURIComponent(id)}`, KtpPlanSchema),
   createKtp: (body: CreateKtp) => request('POST', '/api/ktp', KtpPlanSchema, body),
+  /** A plan of the year put together on the board (stage 11, Y2–Y3). */
+  createBuiltKtp: (body: Omit<CreateBuiltKtp, 'slots'> & { slots?: BuiltSlot[] }) =>
+    request('POST', '/api/ktp/built', KtpPlanSchema, body),
+  saveBuiltKtp: (id: string, body: SaveBuiltKtp) =>
+    request('PUT', `/api/ktp/${encodeURIComponent(id)}/built`, KtpPlanSchema, body),
   deleteKtp: (id: string) =>
     request('DELETE', `/api/ktp/${encodeURIComponent(id)}`, KtpListResponseSchema),
   /** The KTP by hand and with lessons (W11). */
@@ -335,6 +352,9 @@ export const api = {
   /** What was thought of a lesson held (stage 9, L5). */
   sessionFeedback: (id: string) =>
     request('GET', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema),
+  /** The reflections of a lesson held, with names (stage 11, E4). */
+  sessionPolls: (id: string) =>
+    request('GET', `/api/sessions/${encodeURIComponent(id)}/polls`, SessionPollsSchema),
   setSessionFeedback: (id: string, body: LessonFeedback) =>
     request('PUT', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema, body),
   /** A child's answer to "Как тебе урок?", by their lesson token. */
@@ -495,6 +515,30 @@ export const api = {
       SchoolDetailsResponseSchema,
     ),
   /** The school's rules (stage 5, A1): its administrator only. */
+  /** A school year's calendar (stage 11, Y1): the school's, the teacher's own, and a class's. */
+  schoolCalendar: (schoolId: string, year: string) =>
+    request(
+      'GET',
+      `/api/schools/${encodeURIComponent(schoolId)}/calendar/${year}`,
+      SchoolCalendarResponseSchema,
+    ),
+  saveSchoolCalendar: (schoolId: string, calendar: SchoolCalendar) =>
+    request(
+      'PUT',
+      `/api/schools/${encodeURIComponent(schoolId)}/calendar/${calendar.year}`,
+      SchoolCalendarResponseSchema,
+      calendar,
+    ),
+  ownCalendar: (year: string) =>
+    request('GET', `/api/calendar/own/${year}`, SchoolCalendarResponseSchema),
+  saveOwnCalendar: (calendar: SchoolCalendar) =>
+    request('PUT', `/api/calendar/own/${calendar.year}`, SchoolCalendarResponseSchema, calendar),
+  classCalendar: (classId: string, year: string) =>
+    request(
+      'GET',
+      `/api/classes/${encodeURIComponent(classId)}/calendar/${year}`,
+      ClassCalendarResponseSchema,
+    ),
   schoolSettings: (id: string) =>
     request('GET', `/api/schools/${encodeURIComponent(id)}/settings`, SchoolSettingsResponseSchema),
   updateSchoolSettings: (id: string, body: UpdateSchoolSettings) =>

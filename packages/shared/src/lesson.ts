@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { PollModeSchema } from './polls.js';
+import { TaskSchema } from './tasks.js';
 
 /**
  * Lesson content format produced by `pnpm import:html` (STAGE1.md S1.2) and read by the server and the player.
@@ -272,12 +274,42 @@ export function isRightAnswer(
   return chosen.length === right.length && chosen.every((v, i) => v === right[i]);
 }
 
+/**
+ * A consolidation task of a teacher's lesson (stage 11, E1; `tasks.ts`): pairs, groups, gaps, an
+ * order, "find the mistake". The child tries until it is right; a star for three tries or fewer.
+ */
+export const TaskScreenSchema = z.strictObject({
+  kind: z.literal('task'),
+  stage: StageKeySchema,
+  /** Number of this task among the lesson's: "Задание n". */
+  n: z.number().int().positive(),
+  /** What to do, in the teacher's words; empty — the task type's own line. */
+  prompt: z.string().max(200),
+  task: TaskSchema,
+});
+export type TaskScreen = z.infer<typeof TaskScreenSchema>;
+
+/**
+ * A reflection of a teacher's lesson (stage 11, E1; `polls.ts`): the child says how it went. No
+ * right answer and no star.
+ */
+export const PollScreenSchema = z.strictObject({
+  kind: z.literal('poll'),
+  stage: StageKeySchema,
+  mode: PollModeSchema,
+  /** The question, or the beginning of the sentence; empty — the mode's own question. */
+  text: z.string().max(200),
+});
+export type PollScreen = z.infer<typeof PollScreenSchema>;
+
 export const ScreenSchema = z.discriminatedUnion('kind', [
   SlideScreenSchema,
   StepScreenSchema,
   TypeScreenSchema,
   GameScreenSchema,
   QuestionScreenSchema,
+  TaskScreenSchema,
+  PollScreenSchema,
 ]);
 export type Screen = z.infer<typeof ScreenSchema>;
 export type ScreenKind = Screen['kind'];
@@ -287,12 +319,14 @@ export const SCREEN_KINDS = [
   'type',
   'game',
   'question',
+  'task',
+  'poll',
 ] as const satisfies readonly ScreenKind[];
 
-/** The most stars one screen can give: a trainer level its own, a typed word or a question one. */
+/** The most stars one screen can give: a trainer level its own; a typed word, a question, a task one. */
 export function screenMaxStars(screen: Screen): number {
   if (screen.kind === 'game') return screen.level.stars;
-  if (screen.kind === 'type' || screen.kind === 'question') return 1;
+  if (screen.kind === 'type' || screen.kind === 'question' || screen.kind === 'task') return 1;
   return 0;
 }
 

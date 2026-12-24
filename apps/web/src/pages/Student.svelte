@@ -17,6 +17,7 @@
     realMsUntilStageEnd,
     type AppId,
     type LessonApp,
+    type PollValue,
     type RoomAppId,
   } from '@sinf/shared';
   import Brand from '../lib/ui/Brand.svelte';
@@ -596,6 +597,11 @@
               onNavigate={(i: number) => store?.setScreen(i)}
               onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
               onMiss={(i: number) => store?.screenMiss(i)}
+              seed={me?.number ?? 0}
+              misses={me?.misses ?? {}}
+              polled={me?.polled ?? []}
+              pollShown={session?.pollShown ?? null}
+              onPoll={(i: number, value: PollValue) => store?.pollAnswer(i, value)}
             />
           {/if}
         </div>

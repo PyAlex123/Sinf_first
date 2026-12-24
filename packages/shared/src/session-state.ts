@@ -13,6 +13,13 @@ import {
 } from './stage-timer.js';
 import type { PracticeCheckState } from './practice.js';
 import {
+  pollSummary,
+  pollValueFits,
+  type PollAnswer,
+  type PollMode,
+  type PollSummary,
+} from './polls.js';
+import {
   PROTOCOL_VERSION,
   type ClientMessage,
   type LessonApp,
@@ -54,6 +61,13 @@ export interface LessonPlan {
    * by one. Absent in older callers: then the child walks the stage freely, as before.
    */
   requiredTasks?: readonly number[];
+  /**
+   * Consolidation tasks (stage 11, E1): a star only for three tries or fewer, so after the third
+   * miss the screen gives none.
+   */
+  taskScreens?: readonly number[];
+  /** Reflections and their modes, by screen number (stage 11, E1). */
+  pollScreens?: Readonly<Record<string, PollMode>>;
 }
 
 /** Wrong tries after which a required task no longer holds the child back (S5, author's choice). */
@@ -148,7 +162,9 @@ export interface ActivityRecord {
     | 'message'
     | 'session_end'
     | 'session_postpone'
-    | 'release';
+    | 'release'
+    | 'poll_answer'
+    | 'poll_show';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -157,6 +173,11 @@ export interface ReduceResult {
   state: SessionState;
   broadcast: ServerMessage[];
   reply: ServerMessage[];
+  /**
+   * For teachers only (stage 11, E1): what children wrote. Never put into `broadcast` — that goes
+   * to every computer of the class.
+   */
+  teachers: ServerMessage[];
   activity: ActivityRecord[];
 }
 
@@ -208,6 +229,8 @@ export function createSessionState(input: NewSessionInput): SessionState {
       room: (input.roomApps ?? []).map((a) => ({ ...a })),
     },
     lobby: input.lobby ?? false,
+    polls: {},
+    pollShown: null,
     participants: {},
   };
 }
@@ -219,7 +242,7 @@ export function reduce(
   event: SessionEvent,
   plan: LessonPlan = EMPTY_PLAN,
 ): ReduceResult {
-  const result: ReduceResult = { state, broadcast: [], reply: [], activity: [] };
+  const result: ReduceResult = { state, broadcast: [], reply: [], teachers: [], activity: [] };
   if (state.status === 'ended') {
     if (event.kind === 'command') {
       result.reply.push({ v, type: 'error', code: 'session_ended', message: 'Session has ended' });
@@ -509,6 +532,7 @@ function join(
         check: null,
         misses: {},
         released: null,
+        polled: [],
         lastSeenAt: e.now,
       };
   return updateParticipant(r, participant, { type: 'join', participantId: participant.id });
@@ -776,11 +800,40 @@ function command(
       r.broadcast.push({ v, type: 'session.ended' });
       r.activity.push({ type: 'session_end', participantId: null });
       return r;
+    case 'teacher.poll.show': {
+      if (m.index === null) {
+        if (!r.state.pollShown) return r;
+        return showPoll(r, null);
+      }
+      const mode = plan.pollScreens?.[String(m.index)];
+      if (!mode) return r;
+      // Everything the teacher has not hidden is now seen and shown.
+      const answers = (r.state.polls[String(m.index)] ?? []).map((a) =>
+        a.hidden || a.shown ? a : { ...a, shown: true },
+      );
+      setPollAnswers(r, m.index, answers);
+      r.activity.push({ type: 'poll_show', participantId: null, data: { index: m.index } });
+      return showPoll(r, pollSummary(m.index, mode, answers));
+    }
+    case 'teacher.poll.hide': {
+      const mode = plan.pollScreens?.[String(m.index)];
+      const answers = r.state.polls[String(m.index)];
+      if (!mode || !answers?.some((a) => a.participantId === m.participantId)) return r;
+      const next = answers.map((a) =>
+        a.participantId === m.participantId ? { ...a, hidden: m.hidden } : a,
+      );
+      setPollAnswers(r, m.index, next);
+      // Hidden words leave the screens of the class at once.
+      return r.state.pollShown?.index === m.index
+        ? showPoll(r, pollSummary(m.index, mode, next))
+        : r;
+    }
     case 'student.screen.set':
     case 'student.screen.miss':
     case 'student.screen.done':
     case 'student.step.done':
     case 'student.quiz.answer':
+    case 'student.poll.answer':
     case 'student.hand':
     case 'student.visibility':
     case 'student.thumb':
@@ -825,7 +878,11 @@ function studentCommand(
     case 'student.screen.done': {
       const index = clampScreen(r.state, m.index);
       if (p.doneScreens.includes(index)) return r;
-      const stars = Math.min(m.stars, plan.screenMaxStars?.[index] ?? 3);
+      // A consolidation task gives its star for three tries or fewer (E1).
+      const late =
+        plan.taskScreens?.includes(index) === true &&
+        (p.misses[String(index)] ?? 0) >= MISSES_TO_PASS;
+      const stars = late ? 0 : Math.min(m.stars, plan.screenMaxStars?.[index] ?? 3);
       return updateParticipant(
         r,
         {
@@ -835,6 +892,24 @@ function studentCommand(
           lastSeenAt: e.now,
         },
         { type: 'screen_done', participantId: p.id, data: { index, stars } },
+      );
+    }
+    case 'student.poll.answer': {
+      const key = String(m.index);
+      const mode = plan.pollScreens?.[key];
+      // A real reflection of this lesson, an answer of its kind, and one per child.
+      if (!mode || !pollValueFits(mode, m.value) || p.polled.includes(m.index)) return r;
+      const answers = [
+        ...(r.state.polls[key] ?? []),
+        { participantId: p.id, value: m.value, hidden: false, shown: false },
+      ];
+      setPollAnswers(r, m.index, answers);
+      // Counts on the screens of the class follow the answers; words wait for the teacher.
+      if (r.state.pollShown?.index === m.index) showPoll(r, pollSummary(m.index, mode, answers));
+      return updateParticipant(
+        r,
+        { ...p, polled: [...p.polled, m.index], lastSeenAt: e.now },
+        { type: 'poll_answer', participantId: p.id, data: { index: m.index } },
       );
     }
     case 'student.step.done': {
@@ -899,6 +974,19 @@ function setLock(r: ReduceResult, targets: LockTargets, text: string | null): Re
     participantId: null,
     data: { targets, ...(text === null ? {} : { text }) },
   });
+  return r;
+}
+
+/** The answers to one reflection changed: the state keeps them, the teachers are told. */
+function setPollAnswers(r: ReduceResult, index: number, answers: PollAnswer[]): void {
+  r.state = { ...r.state, polls: { ...r.state.polls, [String(index)]: answers } };
+  r.teachers.push({ v, type: 'poll.answers', index, answers });
+}
+
+/** What the class sees of a reflection: a summary without names, or nothing. */
+function showPoll(r: ReduceResult, shown: PollSummary | null): ReduceResult {
+  r.state = { ...r.state, pollShown: shown };
+  r.broadcast.push({ v, type: 'poll.shown', shown });
   return r;
 }
 

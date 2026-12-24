@@ -6,6 +6,7 @@ import { LocaleSchema } from './locale.js';
 import { CheckReportSchema, PracticeMarksSchema } from './practice.js';
 import { SyncProgramSchema } from './programs.js';
 import { LessonFeedbackSchema, LessonMoodSchema, NOTE_MAX, PrepStepSchema } from './teaching.js';
+import { StoredPollAnswerSchema } from './polls.js';
 
 /**
  * What a school computer and the platform say to each other (S2.6, ADR-011).
@@ -188,6 +189,11 @@ export const LessonSyncBundleSchema = z.strictObject({
    */
   feedback: LessonSyncFeedbackSchema.nullable().optional(),
   moods: z.array(LessonSyncMoodSchema).optional(),
+  /**
+   * Answers to the lesson's reflections (stage 11, E4; ADR-032), replaced as a whole; absent from
+   * a school computer that does not keep them yet.
+   */
+  polls: z.array(StoredPollAnswerSchema).optional(),
 });
 export type LessonSyncBundle = z.infer<typeof LessonSyncBundleSchema>;
 

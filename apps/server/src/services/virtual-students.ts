@@ -8,6 +8,7 @@ import {
   type Lesson,
   type LessonPlan,
   type Participant,
+  type PollValue,
   type SessionState,
 } from '@sinf/shared';
 import type { ContentStore } from '../content/index.js';
@@ -24,6 +25,15 @@ import type { Connection, RoomSocket, SessionStore } from '../realtime/session-s
  * Nothing here runs on its own clock: `tick(now)` decides what each one does next, a timer calls it
  * twice a second, and tests call it themselves with a fixed random source.
  */
+
+/** What a demo class writes in a reflection: a demo is shown in Russian (ADR-013). */
+const BOT_SENTENCES = [
+  'как это работает',
+  'новое слово',
+  'что это не так трудно',
+  'как делать самому',
+] as const;
+const BOT_WORDS = ['интересно', 'понятно', 'трудно', 'весело', 'здорово'] as const;
 
 export interface VirtualStudentRow {
   id: string;
@@ -297,8 +307,36 @@ export class VirtualStudents {
   ): void {
     const index = state.mode === 'presentation' ? state.screenIndex : p.screenIndex;
     const screen = lesson.screens[index];
+    if (screen?.kind === 'poll' && !p.polled.includes(index)) {
+      // A reflection (stage 11, E1): every bot says something, the stronger ones more gladly.
+      const glad = this.random() < bot.profile.skill;
+      const pick = <T>(list: readonly T[]): T => list[Math.floor(this.random() * list.length)] as T;
+      const value: PollValue =
+        screen.mode === 'light'
+          ? glad
+            ? 0
+            : pick([1, 1, 2])
+          : screen.mode === 'mood'
+            ? glad
+              ? pick([0, 1])
+              : pick([2, 3])
+            : screen.mode === 'sentence'
+              ? pick(BOT_SENTENCES)
+              : [pick(BOT_WORDS)];
+      this.send(sessionId, bot, now, {
+        v: PROTOCOL_VERSION,
+        type: 'student.poll.answer',
+        index,
+        value,
+      });
+      return;
+    }
     const trainer =
-      screen && (screen.kind === 'game' || screen.kind === 'type' || screen.kind === 'question');
+      screen &&
+      (screen.kind === 'game' ||
+        screen.kind === 'type' ||
+        screen.kind === 'question' ||
+        screen.kind === 'task');
     if (screen && trainer && !p.doneScreens.includes(index) && !bot.gaveUp.has(index)) {
       if (screen.kind === 'question') {
         // A test has one try: a weaker child answers it too, and is wrong more often (W4).

@@ -19,6 +19,7 @@
   }
 
   function programText(c: ClassOverview): string {
+    if (c.plan) return c.plan.title;
     if (c.program) return c.program.title;
     if (c.source === 'state') return t('teacher.group.gos');
     return t('classes.programNone');

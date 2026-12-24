@@ -102,7 +102,9 @@
 
   function meta(c: ClassOverview): string {
     const parts: string[] = [];
-    if (c.program) parts.push(c.program.title);
+    // A plan of the year the teacher built goes before the programme (stage 11, Y4).
+    if (c.plan) parts.push(c.plan.title);
+    else if (c.program) parts.push(c.program.title);
     else if (c.source === 'state') parts.push(c.courseTitle ?? t('teacher.group.gos'));
     if (c.next?.quarter) parts.push(t('dash.quarter', { quarter: roman(c.next.quarter) }));
     if (c.next) parts.push(t('teacher.lesson.screens', { count: c.next.screens }));

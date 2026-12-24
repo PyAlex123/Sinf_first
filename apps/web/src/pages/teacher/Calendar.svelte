@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { addDays, lessonDate, weekStart, type CalendarLesson } from '@sinf/shared';
+  import {
+    addDays,
+    lessonDate,
+    weekStart,
+    type CalendarLesson,
+    type CalendarPlanned,
+  } from '@sinf/shared';
   import { untrack } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { dayRange, schoolTime, weekdayShort } from '../../lib/format.js';
@@ -31,6 +37,8 @@
   });
 
   let lessons = $state<CalendarLesson[] | null>(null);
+  /** Lessons of the teacher's plans of the year that are still ahead (stage 11, Y4). */
+  let planned = $state<CalendarPlanned[]>([]);
   let error = $state<string | null>(null);
   let cls = $state('all');
 
@@ -39,7 +47,11 @@
     lessons = null;
     try {
       const answer = await api.calendar(asked, addDays(asked, 6));
-      if (asked === week) lessons = answer.lessons; // an older week answering late is dropped
+      // An older week answering late is dropped.
+      if (asked === week) {
+        lessons = answer.lessons;
+        planned = answer.planned;
+      }
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         router.navigate('/teacher/login', { replace: true });
@@ -62,17 +74,21 @@
     // A temporary list built inside a derived; not reactive state itself.
     // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const known = new Map((me.value?.classes ?? []).map((c) => [c.id, c.name]));
-    for (const l of lessons ?? []) if (!known.has(l.classId)) known.set(l.classId, l.className);
+    for (const l of [...(lessons ?? []), ...planned]) {
+      if (!known.has(l.classId)) known.set(l.classId, l.className);
+    }
     return [...known.entries()];
   });
   const shown = $derived((lessons ?? []).filter((l) => cls === 'all' || l.classId === cls));
+  const ahead = $derived(planned.filter((p) => cls === 'all' || p.classId === cls));
   const days = $derived(
     Array.from({ length: 7 }, (_, i) => addDays(week, i)).filter(
       // Sunday only when something happened on it.
-      (day, i) => i < 6 || shown.some((l) => l.date === day),
+      (day, i) => i < 6 || [...shown, ...ahead].some((l) => l.date === day),
     ),
   );
   const byDay = (day: string): CalendarLesson[] => shown.filter((l) => l.date === day);
+  const aheadOn = (day: string): CalendarPlanned[] => ahead.filter((p) => p.date === day);
 
   type State = 'done' | 'live' | 'open' | 'later';
   const stateOf = (l: CalendarLesson): State =>
@@ -98,7 +114,10 @@
   <PageHeader
     eyebrow={dayRange(week, addDays(week, 5), i18n.locale)}
     title={t('calendar.title')}
-    subtitle={lessons ? t('calendar.count', { count: shown.length }) : undefined}
+    subtitle={lessons
+      ? t('calendar.count', { count: shown.length }) +
+        (ahead.length > 0 ? ` · ${t('calendar.ahead', { count: ahead.length })}` : '')
+      : undefined}
   >
     {#snippet actions()}
       <div class="nav" role="group" aria-label={t('calendar.weeks')}>
@@ -133,7 +152,7 @@
 
   {#if error || !lessons}
     <Loading {error} onretry={() => load(week)} />
-  {:else if shown.length === 0}
+  {:else if shown.length === 0 && ahead.length === 0}
     <Card>
       <EmptyState icon="calendar" title={t('calendar.empty')} text={t('calendar.emptyHint')}>
         <Button href="/teacher">{t('calendar.toHome')}</Button>
@@ -143,13 +162,19 @@
     <ol class="week" style:--days={days.length} data-calendar>
       {#each days as day (day)}
         {@const list = byDay(day)}
-        <li class="day" class:today={day === today} class:none={list.length === 0} data-day={day}>
+        {@const coming = aheadOn(day)}
+        <li
+          class="day"
+          class:today={day === today}
+          class:none={list.length === 0 && coming.length === 0}
+          data-day={day}
+        >
           <h2 class="dayhead">
             <span class="wd">{weekdayShort(day, i18n.locale)}</span>
             <span class="dn">{Number(day.slice(8))}</span>
             {#if day === today}<span class="mark">{t('calendar.todayMark')}</span>{/if}
           </h2>
-          {#if list.length === 0}
+          {#if list.length === 0 && coming.length === 0}
             <p class="empty">{t('calendar.noLessons')}</p>
           {:else}
             <ul class="lessons">
@@ -170,6 +195,21 @@
                     {#if l.prepared === false}
                       <span class="tag later" data-unprepared>{t('prep.unprepared')}</span>
                     {/if}
+                  </a>
+                </li>
+              {/each}
+              {#each coming as p (p.rowId)}
+                <li>
+                  <a
+                    class="lesson planned"
+                    href={p.lessonId
+                      ? `/teacher/lesson/${encodeURIComponent(p.lessonId)}`
+                      : `/teacher/ktp/${encodeURIComponent(p.planId)}/build`}
+                    data-calendar-planned={p.rowId}
+                  >
+                    <span class="time">{t('calendar.planned')}</span>
+                    <span class="cls">{p.className}</span>
+                    <b class="title">{p.number}. {p.topic}</b>
                   </a>
                 </li>
               {/each}
@@ -278,6 +318,11 @@
   }
   .lesson.open {
     border-style: dashed;
+  }
+  /* A lesson of the plan of the year that is still ahead. */
+  .lesson.planned {
+    border-style: dotted;
+    background: var(--c-surface-2);
   }
   .time {
     font-size: var(--text-sm);

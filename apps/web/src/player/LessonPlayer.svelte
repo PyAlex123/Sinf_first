@@ -1,12 +1,14 @@
 <script lang="ts">
-  import type { Course, Lesson, Pics } from '@sinf/shared';
+  import type { Course, Lesson, Pics, PollSummary, PollValue } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { mediaUrls, preload } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import Game from './screens/Game.svelte';
   import Slide from './screens/Slide.svelte';
   import TypeWord from './screens/TypeWord.svelte';
+  import Poll from './screens/Poll.svelte';
   import Question from './screens/Question.svelte';
+  import Task from './screens/Task.svelte';
   import type { WinInfo } from './lib/types.js';
   import WinDialog from './WinDialog.svelte';
   import { turnsSlide } from '../lib/keys.js';
@@ -27,6 +29,12 @@
     onScreenDone,
     onNavigate,
     onMiss,
+    seed = 0,
+    misses = {},
+    polled = [],
+    pollShown = null,
+    pollCount = null,
+    onPoll,
   }: {
     lesson: Lesson;
     course: Course;
@@ -63,6 +71,17 @@
     onNavigate?: (index: number) => void;
     /** A wrong try on a task that knows one (STAGE10 S5). */
     onMiss?: (index: number) => void;
+    /** Mixes the cards of a task (stage 11, E2): the child's number, so neighbours differ. */
+    seed?: number;
+    /** Wrong tries the lesson already knows of, by screen number. */
+    misses?: Readonly<Record<string, number>>;
+    /** Reflections this viewer has answered, by screen number. */
+    polled?: readonly number[];
+    /** The reflection summary the teacher is showing to the class, if any. */
+    pollShown?: PollSummary | null;
+    /** How many children answered the reflection on a screen, for screens that only show. */
+    pollCount?: ((index: number) => { n: number; of: number } | null) | null;
+    onPoll?: (index: number, value: PollValue) => void;
   } = $props();
 
   const count = $derived(lesson.screens.length);
@@ -167,7 +186,27 @@
             done={allDone.has(index)}
             onAnswer={handleAnswer}
           />
-        {:else}
+        {:else if screen.kind === 'task'}
+          <Task
+            {screen}
+            frozen={frozen || !interactive}
+            done={allDone.has(index) && !win}
+            {seed}
+            missed={misses[String(index)] ?? 0}
+            onWin={handleWin}
+            onMiss={() => onMiss?.(index)}
+          />
+        {:else if screen.kind === 'poll'}
+          <Poll
+            {screen}
+            {frozen}
+            {interactive}
+            done={polled.includes(index)}
+            shown={pollShown?.index === index ? pollShown : null}
+            answered={pollCount?.(index) ?? null}
+            onAnswer={(value: PollValue) => onPoll?.(index, value)}
+          />
+        {:else if screen.kind === 'game'}
           <Game
             {screen}
             {pics}

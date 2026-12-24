@@ -196,7 +196,14 @@ public class RoomCodeTests
             gate: new RoomGate());
         Assert.Equal(Url, found?.Url);
         Assert.True(found?.RoomProven);
-        // The teacher next door kept silent: the question was marked with another room.
+        // The teacher next door kept silent: the question was marked with another room. Its beacon
+        // reads the question on its own thread, and the search ends the moment the right teacher
+        // answers — so the count is waited for, not read at once.
+        for (var i = 0; i < 100 && other.Strangers == 0; i++)
+        {
+            await Task.Delay(20);
+        }
+
         Assert.Equal(0, other.Answered);
         Assert.Equal(1, other.Strangers);
     }

@@ -1,4 +1,10 @@
 import { z } from 'zod';
+import {
+  AcademicYearSchema,
+  CalendarSourceSchema,
+  QUARTER_COUNT,
+  WeekSlotsSchema,
+} from './school-calendar.js';
 
 /**
  * The calendar-thematic plan (КТП; CLAUDE.md §4.10; PLAN.md 5.2–5.3; stage 4, W10–W11): the
@@ -30,6 +36,44 @@ export type CreateKtp = z.infer<typeof CreateKtpSchema>;
 const LessonRefSchema = z.strictObject({ id: z.string().min(1), title: z.string().min(1) });
 export type KtpLessonRef = z.infer<typeof LessonRefSchema>;
 
+// ---------- a plan of the year put together on the board (stage 11, Y2; ADR-031)
+
+/** `file` — imported from Excel or Word (W10); `built` — put together from tiles on the board. */
+export const KtpKindSchema = z.enum(['file', 'built']);
+export type KtpKind = z.infer<typeof KtpKindSchema>;
+
+/** What the plan is of: the state programme, or a club with hours of its own. */
+export const KtpSubjectSchema = z.enum(['gos', 'krujok']);
+export type KtpSubject = z.infer<typeof KtpSubjectSchema>;
+
+/**
+ * What a lesson of the plan counts as: of the state programme, of the club, or the teacher's own.
+ * A tile brings its group with it; the teacher may say otherwise — their own lesson on a topic of
+ * the state programme is still the state programme.
+ */
+export const KtpGroupSchema = z.enum(['gos', 'krujok', 'own']);
+export type KtpGroup = z.infer<typeof KtpGroupSchema>;
+
+const quarter = z.number().int().min(1).max(QUARTER_COUNT);
+
+/** Lessons in each of the four quarters. */
+export const QuarterHoursSchema = z.array(z.number().int().min(0).max(80)).length(QUARTER_COUNT);
+
+/** What only a built plan has. */
+export const KtpBuiltSchema = z.strictObject({
+  subject: KtpSubjectSchema,
+  year: AcademicYearSchema,
+  hours: QuarterHoursSchema,
+  /** The weekdays the class has the subject on. */
+  week: WeekSlotsSchema,
+  /** Grows with every save: a stale board is refused, not merged. */
+  version: z.number().int().positive(),
+  /** Lesson days each quarter has by the calendar and the weekdays: "by the calendar — 8 / 8 / 10 / 8". */
+  days: z.array(z.number().int().nonnegative()).length(QUARTER_COUNT),
+  calendar: CalendarSourceSchema,
+});
+export type KtpBuilt = z.infer<typeof KtpBuiltSchema>;
+
 export const KtpRowSchema = KtpRowInputSchema.extend({
   id: z.string().min(1),
   position: z.number().int().nonnegative(),
@@ -43,6 +87,14 @@ export const KtpRowSchema = KtpRowInputSchema.extend({
   heldAt: z.string().nullable(),
   /** A lesson whose title looks like the topic, for a topic without one (W11). */
   suggestion: LessonRefSchema.nullable(),
+  /** In a built plan: the quarter, what the lesson counts as, and its day by the calendar. */
+  quarter: quarter.nullable().default(null),
+  group: KtpGroupSchema.nullable().default(null),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable()
+    .default(null),
 });
 export type KtpRow = z.infer<typeof KtpRowSchema>;
 
@@ -52,6 +104,7 @@ export const KtpPlanSummarySchema = z.strictObject({
   className: z.string().min(1),
   title: z.string().min(1),
   sourceFile: z.string(),
+  kind: KtpKindSchema.default('file'),
   rows: z.number().int().nonnegative(),
   done: z.number().int().nonnegative(),
   /** Topics due by today by their dates or weeks; null when the plan has neither (W11). */
@@ -61,9 +114,12 @@ export const KtpPlanSummarySchema = z.strictObject({
 export type KtpPlanSummary = z.infer<typeof KtpPlanSummarySchema>;
 
 export const KtpChangesSchema = z.strictObject({
-  /** Topics of the imported file. */
+  /** Topics of the imported file; in a built plan — the lessons of the year. */
   base: z.number().int().nonnegative(),
-  /** Of them changed (topic or date), removed, plus topics added by hand. */
+  /**
+   * Of them changed (topic or date), removed, plus topics added by hand; in a built plan — the
+   * lessons that are not of the state programme.
+   */
   changed: z.number().int().nonnegative(),
   /** What the school allows, in percent (CLAUDE.md §4.10); 30 when the class has no school. */
   allowedPercent: z.number().int().min(0).max(100),
@@ -73,11 +129,66 @@ export type KtpChanges = z.infer<typeof KtpChangesSchema>;
 export const KtpPlanSchema = KtpPlanSummarySchema.extend({
   items: z.array(KtpRowSchema),
   changes: KtpChangesSchema,
+  built: KtpBuiltSchema.nullable().default(null),
 });
 export type KtpPlan = z.infer<typeof KtpPlanSchema>;
 
 export const KtpListResponseSchema = z.strictObject({ plans: z.array(KtpPlanSummarySchema) });
 export type KtpListResponse = z.infer<typeof KtpListResponseSchema>;
+
+/** A lesson of a built plan as the board sends it. */
+export const BuiltSlotSchema = z.strictObject({
+  /** A lesson already in the plan keeps its id, and with it "done"; a new one has none. */
+  id: z.string().min(1).nullable(),
+  quarter,
+  /** A ready lesson, or null — a topic in words, a lesson for it comes later. */
+  lessonId: z.string().min(1).max(64).nullable(),
+  topic: z.string().trim().min(1).max(300),
+  group: KtpGroupSchema,
+});
+export type BuiltSlot = z.infer<typeof BuiltSlotSchema>;
+
+export const CreateBuiltKtpSchema = z.strictObject({
+  classId: z.string().min(1),
+  title: z.string().trim().min(1).max(120),
+  subject: KtpSubjectSchema.default('gos'),
+  year: AcademicYearSchema,
+  hours: QuarterHoursSchema,
+  week: WeekSlotsSchema,
+  slots: z.array(BuiltSlotSchema).max(MAX_KTP_ROWS).default([]),
+  /** Start from the topics of an imported KTP of the teacher's, instead of `slots`. */
+  fromPlanId: z.string().min(1).nullable().default(null),
+});
+export type CreateBuiltKtp = z.infer<typeof CreateBuiltKtpSchema>;
+
+/** The whole board, saved at once. */
+export const SaveBuiltKtpSchema = z.strictObject({
+  version: z.number().int().positive(),
+  title: z.string().trim().min(1).max(120),
+  subject: KtpSubjectSchema,
+  hours: QuarterHoursSchema,
+  week: WeekSlotsSchema,
+  slots: z.array(BuiltSlotSchema).max(MAX_KTP_ROWS),
+});
+export type SaveBuiltKtp = z.infer<typeof SaveBuiltKtpSchema>;
+
+/**
+ * The share of a built plan that is not the state programme (CLAUDE.md §4.10): lessons of the club
+ * and the teacher's own, of all the lessons of the year. A plan of a club has no such share — its
+ * hours are the club's own.
+ */
+export function builtChanges(
+  subject: KtpSubject,
+  hours: readonly number[],
+  slots: readonly { group: KtpGroup | null }[],
+): { base: number; changed: number } {
+  const year = hours.reduce((sum, h) => sum + h, 0);
+  return {
+    // More lessons on the board than hours in the year: the share is of what is there.
+    base: Math.max(year, slots.length),
+    changed: subject === 'krujok' ? 0 : slots.filter((s) => s.group !== 'gos').length,
+  };
+}
 
 export const UpdateKtpRowSchema = z
   .strictObject({

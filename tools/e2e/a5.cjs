@@ -117,8 +117,9 @@ const json = (page, m, u, b) =>
     .locator('[data-tab]')
     .evaluateAll((bs) => bs.map((b) => b.dataset.tab));
   check(
-    'учителю — только «Учителя» и «Классы»',
-    tabs.join(',') === 'teachers,classes',
+    // «Календарь» (этап 11, Y1) учитель читает: по нему считаются даты его планов года.
+    'учителю — «Учителя», «Классы» и «Календарь» (только чтение)',
+    tabs.join(',') === 'teachers,classes,calendar',
     tabs.join(','),
   );
 

@@ -34,6 +34,7 @@
   import ClassPanel from './session/ClassPanel.svelte';
   import { capitalize } from './session/names.js';
   import LobbyBoard from './session/LobbyBoard.svelte';
+  import PollAnswers from './session/PollAnswers.svelte';
   import PracticeBoard from './session/PracticeBoard.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
@@ -136,6 +137,8 @@
 
   const count = $derived(bundle?.lesson.screens.length ?? 0);
   const next = $derived(bundle?.lesson.screens[(session?.screenIndex ?? 0) + 1]);
+  /** The screen the teacher's panel shows now. */
+  const shownScreen = $derived(bundle?.lesson.screens[session?.screenIndex ?? 0]);
   const stages = $derived(bundle?.lesson.stages ?? []);
   /**
    * The next screen belongs to another stage: "Next" starts that stage for the whole class (the stage
@@ -613,7 +616,7 @@
               </section>
             {:else}
               <section class="card slide">
-                <div class="player">
+                <div class="player" class:brief={shownScreen?.kind === 'poll'}>
                   <LessonPlayer
                     lesson={bundle.lesson}
                     course={bundle.course}
@@ -622,6 +625,7 @@
                     navigation="locked"
                     header={false}
                     interactive={false}
+                    pollShown={session.pollShown}
                   />
                 </div>
                 <div class="bar" data-slidebar>
@@ -681,6 +685,11 @@
                   </Button>
                 </div>
               {/if}
+            {/if}
+
+            {#if store && shownScreen?.kind === 'poll' && !(quiz && question)}
+              <!-- A reflection (stage 11, E4): who said what, and the button that shows the class. -->
+              <PollAnswers {store} {session} screen={session.screenIndex} mode={shownScreen.mode} />
             {/if}
 
             {#if notes && !(quiz && question)}
@@ -882,6 +891,10 @@
   .player {
     height: max(360px, calc(100vh - 236px));
     min-height: 0;
+  }
+  /* A reflection is a question and little else: its answers below must be in sight (E4). */
+  .player.brief {
+    height: 240px;
   }
   .bar {
     display: flex;

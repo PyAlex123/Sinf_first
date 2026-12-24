@@ -321,6 +321,7 @@ export function resetDemoClass(db: Db, now = new Date()): SeedResult {
         schema.attendance,
         schema.lessonMoods,
         schema.lessonFeedback,
+        schema.pollAnswers,
       ]) {
         tx.delete(table).where(inArray(table.sessionId, sessionIds)).run();
       }
