@@ -25,11 +25,19 @@ export type KtpRowInput = z.infer<typeof KtpRowInputSchema>;
 
 export const MAX_KTP_ROWS = 400;
 
+/**
+ * A new KTP's row may come linked to its lesson already: a KTP made from a programme of lessons
+ * (fix_bug F4). An imported or typed row has none.
+ */
+export const CreateKtpRowSchema = KtpRowInputSchema.extend({
+  lessonId: z.string().min(1).max(64).nullable().default(null),
+});
+
 export const CreateKtpSchema = z.strictObject({
   classId: z.string().min(1),
   title: z.string().trim().min(1).max(120),
   sourceFile: text(200).default(''),
-  rows: z.array(KtpRowInputSchema).min(1).max(MAX_KTP_ROWS),
+  rows: z.array(CreateKtpRowSchema).min(1).max(MAX_KTP_ROWS),
 });
 export type CreateKtp = z.infer<typeof CreateKtpSchema>;
 
@@ -204,12 +212,20 @@ export const UpdateKtpRowSchema = z
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');
 export type UpdateKtpRow = z.infer<typeof UpdateKtpRowSchema>;
 
-export const AddKtpRowSchema = z.strictObject({
-  row: KtpRowInputSchema,
-  /** The new topic goes after this one; null — first. */
-  afterId: z.string().min(1).nullable(),
-});
+export const AddKtpRowSchema = z
+  .strictObject({
+    row: KtpRowInputSchema.optional(),
+    /** Several topics at once, pasted as a list (fix_bug F3); in this order. */
+    rows: z.array(KtpRowInputSchema).min(1).max(MAX_KTP_ROWS).optional(),
+    /** The new topics go after this one; null — first. */
+    afterId: z.string().min(1).nullable(),
+  })
+  .refine((v) => (v.row === undefined) !== (v.rows === undefined), 'Send row or rows');
 export type AddKtpRow = z.infer<typeof AddKtpRowSchema>;
+
+/** A topic one place up or down among the live ones (fix_bug F3). */
+export const MoveKtpRowSchema = z.strictObject({ direction: z.enum(['up', 'down']) });
+export type MoveKtpRow = z.infer<typeof MoveKtpRowSchema>;
 
 /** Several topics linked at once: "link all suggestions". */
 export const LinkKtpRowsSchema = z.strictObject({
@@ -253,15 +269,29 @@ const fold = (s: string): string =>
     .replace(/ё/g, 'е')
     .replace(/\u00ad/g, '');
 
-/** What a header says, in Russian and Uzbek, as teachers write it. */
+/** What a header says, in Russian, Uzbek and English (our own template), as teachers write it. */
 const HEADER_HINTS: Record<KtpField, RegExp[]> = {
   number: [/^(n|no|n°|#|номер|т\/р|t\/r)\.?$|№/],
-  topic: [/тем|mavzu|название|раздел/],
-  hours: [/час|soat|кол/],
+  topic: [/тем|mavzu|название|раздел|topic/],
+  hours: [/час|soat|кол|hour/],
   // A date beats a week number when the file has both: the plan is followed by dates.
-  weekOrDate: [/дат|sana|срок/, /недел|hafta/],
-  note: [/примеч|izoh|коммент|изох/],
+  weekOrDate: [/дат|sana|срок|date/, /недел|hafta|week/],
+  note: [/примеч|izoh|коммент|изох|note/],
 };
+
+/**
+ * The guess needs no checking (fix_bug F2): there is a header, the topic is found, and every
+ * column the header names is taken by some field. The wizard then folds its column choices away.
+ */
+export function ktpMappingKnown(
+  rows: readonly string[][],
+  header: number,
+  mapping: KtpMapping,
+): boolean {
+  if (header < 0 || mapping.topic < 0) return false;
+  const taken = new Set(Object.values(mapping));
+  return (rows[header] ?? []).every((cell, c) => cell.trim() === '' || taken.has(c));
+}
 
 /**
  * Where the table's header is and which column is which, guessed from the words in the first rows.
@@ -352,6 +382,76 @@ export function mapKtpRows(
       problem: bad ? 'bad_hours' : null,
     };
   });
+}
+
+// ---------- a KTP from scratch (fix_bug F3, F4)
+
+/** Days of the week as `Date.getUTCDay()` counts them: Monday is 1, Saturday 6. */
+export const KTP_WEEKDAYS = [1, 2, 3, 4, 5, 6] as const;
+
+/** A school holiday, both days included, `YYYY-MM-DD`. */
+export interface KtpBreak {
+  from: string;
+  to: string;
+}
+
+const DAY_MS = 86_400_000;
+
+function isoDay(iso: string): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return null;
+  const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(t) ? null : t;
+}
+
+/**
+ * The dates of `count` lessons from `start` on, on the given days of the week, around the
+ * holidays. Fewer when the days run out (no weekday chosen, or over ten years of lessons).
+ */
+export function ktpSchedule(
+  start: string,
+  weekdays: readonly number[],
+  count: number,
+  breaks: readonly KtpBreak[] = [],
+): string[] {
+  const first = isoDay(start);
+  const days = new Set(weekdays);
+  if (first === null || days.size === 0 || count <= 0) return [];
+  const off = breaks.flatMap((b) => {
+    const from = isoDay(b.from);
+    const to = isoDay(b.to);
+    return from !== null && to !== null && from <= to ? [[from, to] as const] : [];
+  });
+  const dates: string[] = [];
+  for (let day = first; dates.length < count && day < first + 3650 * DAY_MS; day += DAY_MS) {
+    if (!days.has(new Date(day).getUTCDay())) continue;
+    if (off.some(([from, to]) => day >= from && day <= to)) continue;
+    dates.push(new Date(day).toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
+/** `2026-09-05` → `05.09.2026`, as KTP files write a date. */
+export function ktpDateText(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return y && m && d ? `${d}.${m}.${y}` : iso;
+}
+
+/**
+ * Topics pasted as a list: one per line, a column copied from Excel or Word. A leading number —
+ * its own cell or «12.» / «12)» — is the row's number, not the topic; empty lines are dropped.
+ */
+export function ktpTopicLines(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((line) => {
+      const cells = line
+        .split('\t')
+        .map((c) => c.trim())
+        .filter((c) => c !== '' && !/^\d{1,3}[.)]?$/.test(c));
+      return (cells[0] ?? '').replace(/^\d{1,3}[.)]\s+/, '').slice(0, 300);
+    })
+    .filter(Boolean);
 }
 
 // ---------- where am I by the plan (W11)

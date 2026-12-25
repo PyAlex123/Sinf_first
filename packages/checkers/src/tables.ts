@@ -69,12 +69,15 @@ function fromXlsx(bytes: Uint8Array): ReadTable[] {
 }
 
 function cellText(tc: Element): string {
-  return descendants(tc, 'p')
-    .map((p) => descendants(p, 't').map(textContent).join(''))
-    .filter((s) => s.trim())
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    descendants(tc, 'p')
+      // A line break inside a paragraph (Shift+Enter) parts words as a space does.
+      .map((p) => paragraphLines(p).replace(/\n/g, ' '))
+      .filter((s) => s.trim())
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /** The text of a paragraph with its line breaks (Shift+Enter in Word) kept as "\n". */

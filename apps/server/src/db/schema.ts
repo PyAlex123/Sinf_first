@@ -158,6 +158,11 @@ export const classes = sqliteTable(
     homeCode: text('home_code'),
     /** The programme the class follows (stage 4, W7); it says which lesson comes next. */
     programId: text('program_id'),
+    /**
+     * A class the teacher deleted (fix_bug F7, ADR-032): out of every list, the license and the
+     * school computers' roster; its lessons, grades and works stay for the school's history.
+     */
+    deletedAt: timestamp('deleted_at'),
   },
   (t) => [
     index('classes_school_idx').on(t.schoolId),
@@ -251,7 +256,8 @@ export const attendance = sqliteTable(
     studentId: text('student_id')
       .notNull()
       .references(() => students.id),
-    status: text('status', { enum: ['present', 'absent'] }).notNull(),
+    /** Who logged in, and what the teacher put over it: "о" late, "у" excused (fix_bug F9). */
+    status: text('status', { enum: ['present', 'absent', 'late', 'excused'] }).notNull(),
     joinedAt: timestamp('joined_at'),
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
@@ -419,6 +425,11 @@ export const grades = sqliteTable(
     columnId: text('column_id'),
     /** "н" in a column without a lesson: the child was not there (W9). */
     absent: integer('absent', { mode: 'boolean' }).notNull().default(false),
+    /**
+     * Н, О or У in a column without a lesson (fix_bug F9, ADR-032). `absent` stays true for Н and У,
+     * so a computer from before F9 still reads "н".
+     */
+    attendance: text('attendance', { enum: ['absent', 'late', 'excused'] }),
     /** For a grade in a teacher's column: when it last changed, and when the platform took it. */
     updatedAt: timestamp('updated_at'),
     syncedAt: timestamp('synced_at'),

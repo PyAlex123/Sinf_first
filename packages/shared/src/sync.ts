@@ -3,6 +3,7 @@ import { LicenseTermsSchema } from './license.js';
 import { SchoolSettingsSchema } from './school.js';
 import { ClassSettingsSchema, SchoolRoleSchema } from './api.js';
 import { LocaleSchema } from './locale.js';
+import { AttendanceMarkSchema, AttendanceStatusSchema } from './results.js';
 import { CheckReportSchema, PracticeMarksSchema } from './practice.js';
 import { SyncProgramSchema } from './programs.js';
 import { LessonFeedbackSchema, LessonMoodSchema, NOTE_MAX, PrepStepSchema } from './teaching.js';
@@ -102,7 +103,8 @@ export const LessonSyncMoodSchema = z.strictObject({ studentId: id, mood: Lesson
 
 export const LessonSyncAttendanceSchema = z.strictObject({
   studentId: id,
-  status: z.enum(['present', 'absent']),
+  /** "о" and "у" the teacher put after the lesson travel too (fix_bug F9, ADR-032). */
+  status: AttendanceStatusSchema,
   joinedAt: at.nullable(),
 });
 
@@ -266,7 +268,10 @@ export const JournalSyncGradeSchema = z.strictObject({
   columnId: id,
   studentId: id,
   value: z.number().int().min(2).max(5).nullable(),
+  /** "н" or "у" — kept for a computer from before F9, which knows only this. */
   absent: z.boolean(),
+  /** Н, О, У (F9); a computer from before F9 sends none, and `absent` is read as "н". */
+  attendance: AttendanceMarkSchema.nullable().optional(),
   comment: z.string().max(200).nullable(),
   updatedAt: at,
 });

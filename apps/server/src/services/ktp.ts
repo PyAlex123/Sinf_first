@@ -9,6 +9,7 @@ import {
   lessonDays,
   QuarterHoursSchema,
   registerDate,
+  MAX_KTP_ROWS,
   suggestLesson,
   WeekSlotsSchema,
   type AcademicYear,
@@ -27,6 +28,7 @@ import {
   type Locale,
   type SaveBuiltKtp,
   type SchoolCalendar,
+  type MoveKtpRow,
   type SessionKtpResponse,
   type UpdateKtpRow,
 } from '@sinf/shared';
@@ -506,7 +508,7 @@ function ownTopic(db: Db, planId: string, rowId: string): TopicRow {
   return row;
 }
 
-function requireLesson(content: ContentStore, lessonId: string | null | undefined): void {
+export function requireLesson(content: ContentStore, lessonId: string | null | undefined): void {
   if (lessonId && !content.getLesson(lessonId)) {
     throw new ApiHttpError(400, 'unknown_lesson', 'No such lesson');
   }
@@ -557,12 +559,16 @@ export function linkKtpRows(
   touch(db, planId, now.toISOString());
 }
 
-/** A topic added by hand, after another one; the ones below move down. */
+/** Topics added by hand, after another one; the ones below move down. */
 export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Date()): void {
+  const rows = input.rows ?? (input.row ? [input.row] : []);
   const above = input.afterId ? ownTopic(db, planId, input.afterId) : null;
   const after = above?.position ?? -1;
+  if (topicsOf(db, planId).length + rows.length > MAX_KTP_ROWS) {
+    throw new ApiHttpError(400, 'too_many_rows', `A KTP holds at most ${MAX_KTP_ROWS} topics`);
+  }
   const plan = db.select().from(schema.ktpPlans).where(eq(schema.ktpPlans.id, planId)).get();
-  // In a built plan the new topic is of the quarter of the one above it, and of the plan's subject.
+  // In a built plan the new topics are of the quarter of the one above, and of the plan's subject.
   const built = plan?.kind === 'built' ? { quarter: above?.quarter ?? 1, group: plan.subject } : {};
   db.transaction((tx) => {
     const below = tx
@@ -573,13 +579,58 @@ export function addKtpRow(db: Db, planId: string, input: AddKtpRow, now = new Da
       .filter((r) => r.position > after);
     for (const r of below) {
       tx.update(schema.ktpRows)
-        .set({ position: r.position + 1 })
+        .set({ position: r.position + rows.length })
         .where(eq(schema.ktpRows.id, r.id))
         .run();
     }
-    tx.insert(schema.ktpRows)
-      .values({ id: randomUUID(), planId, position: after + 1, ...input.row, ...built })
+    rows.forEach((row, i) => {
+      tx.insert(schema.ktpRows)
+        .values({ id: randomUUID(), planId, position: after + 1 + i, ...row, ...built })
+        .run();
+    });
+  });
+  touch(db, planId, now.toISOString());
+}
+
+/**
+ * A topic one place up or down (fix_bug F3): it swaps places with its live neighbour. The first
+ * topic going up, or the last going down, stays where it is.
+ */
+export function moveKtpRow(
+  db: Db,
+  planId: string,
+  rowId: string,
+  { direction }: MoveKtpRow,
+  now = new Date(),
+): void {
+  const row = ownTopic(db, planId, rowId);
+  const live = topicsOf(db, planId);
+  const at = live.findIndex((r) => r.id === row.id);
+  const other = live[direction === 'up' ? at - 1 : at + 1];
+  if (!other) return;
+  db.transaction((tx) => {
+    tx.update(schema.ktpRows)
+      .set({ position: other.position })
+      .where(eq(schema.ktpRows.id, row.id))
       .run();
+    tx.update(schema.ktpRows)
+      .set({ position: row.position })
+      .where(eq(schema.ktpRows.id, other.id))
+      .run();
+  });
+  touch(db, planId, now.toISOString());
+}
+
+/** «№» as the topics stand now: 1, 2, 3… after topics were added or moved (fix_bug F3). */
+export function renumberKtp(db: Db, planId: string, now = new Date()): void {
+  const live = topicsOf(db, planId);
+  db.transaction((tx) => {
+    live.forEach((r, i) => {
+      tx.update(schema.ktpRows)
+        .set({ number: String(i + 1) })
+        .where(eq(schema.ktpRows.id, r.id))
+        .run();
+    });
   });
   touch(db, planId, now.toISOString());
 }
@@ -722,6 +773,45 @@ export function ktpRows(plan: KtpPlan, locale: Locale): Cell[][] {
       t.isDone ? DONE[locale] : '',
     ]),
   ];
+}
+
+/** Three rows that show how the template is filled; the teacher writes over them. */
+const EXAMPLES: Record<Locale, Cell[][]> = {
+  ru: [
+    [1, 'Компьютер и его части', 1, '05.09', ''],
+    [2, 'Работа с мышью', 1, '12.09', ''],
+    [3, 'Клавиатура. Набор текста', 1, '19.09', 'практика в Блокноте'],
+  ],
+  uz: [
+    [1, 'Kompyuter va uning qismlari', 1, '05.09', ''],
+    [2, 'Sichqoncha bilan ishlash', 1, '12.09', ''],
+    [3, 'Klaviatura. Matn terish', 1, '19.09', 'Bloknotda amaliyot'],
+  ],
+  en: [
+    [1, 'The computer and its parts', 1, '05.09', ''],
+    [2, 'Working with the mouse', 1, '12.09', ''],
+    [3, 'The keyboard. Typing', 1, '19.09', 'practice in Notepad'],
+  ],
+};
+
+/**
+ * An empty KTP to fill in Excel (fix_bug F2): the columns the import wizard knows by name, so a
+ * filled template is read without choosing columns.
+ */
+export function ktpTemplateRows(locale: Locale): Cell[][] {
+  return [
+    LABELS[locale].slice(0, 5).map((value) => ({ value, style: 'boldCenter' as const })),
+    ...EXAMPLES[locale],
+  ];
+}
+
+export function ktpTemplateXlsx(locale: Locale): Uint8Array {
+  return buildXlsx({
+    name: 'КТП',
+    rows: ktpTemplateRows(locale),
+    widths: [6, 60, 7, 14, 30],
+    freeze: { rows: 1, cols: 1 },
+  });
 }
 
 export function ktpXlsx(plan: KtpPlan, locale: Locale): Uint8Array {

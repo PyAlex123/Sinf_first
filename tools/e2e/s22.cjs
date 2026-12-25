@@ -64,11 +64,11 @@ const PASTE =
 
   const started = Date.now();
   // создание класса
-  await page.click('button:has-text("Создать класс")');
-  await page.waitForSelector('input[maxlength="20"]');
-  await page.fill('input[maxlength="20"]', '5Б');
-  await page.selectOption('dialog select', '5');
-  await page.click('dialog button[type=submit]');
+  await page.click('button:has-text("Добавить классы")');
+  // fix_bug F7: classes come from the grid.
+  await page.waitForSelector('[data-grid-class="5Б"]');
+  await page.click('[data-grid-class="5Б"]');
+  await page.click('[data-grid-submit]');
   await page.waitForURL('**/teacher/class/**', { timeout: 10000 });
   // SPA оставляет старую разметку, пока не отрисуется новая: ждём именно заголовок класса.
   await page.waitForSelector('h1:has-text("5Б")', { timeout: 10000 });

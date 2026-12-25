@@ -2,7 +2,7 @@
   import type { FeedbackBrief } from '@sinf/shared';
   import { api } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
   import { startLesson } from '../../lib/start-lesson.js';
   import type { PageProps } from '../../lib/router.svelte.js';
@@ -95,6 +95,16 @@
             rating: (feedback.rating ?? 0).toFixed(1).replace('.', ','),
             n: feedback.count,
           })}
+        </Button>
+      {/if}
+      {#if bundle.lesson.group === 'own'}
+        <Button
+          variant="ghost"
+          download
+          href={api.lessonPlanUrl(lessonId, i18n.locale)}
+          data-plan-download
+        >
+          {t('plan.download')}
         </Button>
       {/if}
       <Button

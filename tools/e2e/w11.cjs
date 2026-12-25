@@ -19,6 +19,7 @@ const check = (name, pass, extra = '') => {
     await browser.newContext({ viewport: { width: 1366, height: 768 } })
   ).newPage();
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await require('./lib/prep.cjs').startAnyway(page);
   page.on('dialog', (d) => void d.accept());
   await page.goto(`${BASE}/teacher/login`);
   await page.fill('input[type=email]', 'demo@sinf.local');
@@ -111,7 +112,7 @@ const check = (name, pass, extra = '') => {
     /Изменено 1 из 4/.test(document.querySelector('[data-changes]')?.textContent ?? ''),
   );
   check('изменения считаются против файла', true);
-  await page.fill('input[data-field=ktp-new-topic]', 'Контрольная работа');
+  await page.fill('[data-field=ktp-new-topic]', 'Контрольная работа');
   await page.locator('button:has-text("Добавить тему")').click();
   await page.waitForFunction(() =>
     /больше, чем разрешает школа/.test(document.querySelector('[data-changes]')?.textContent ?? ''),
