@@ -3,7 +3,7 @@ import { buildDocxTable, DOCX_MIME } from './docx.js';
 import { buildXlsx, XLSX_MIME, type Cell } from './xlsx.js';
 
 /**
- * The lesson template as a file to fill in (stage 11, T1; ADR-033): the same table for Excel and
+ * The lesson template as a file to fill in (stage 11, T1; ADR-035): the same table for Excel and
  * for Word — a heading row and a small lesson with a block of every kind, to write over.
  */
 

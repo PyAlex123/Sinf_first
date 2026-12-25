@@ -11,7 +11,7 @@ import {
 } from '@sinf/shared';
 
 /**
- * Stage 11, P1–P3 (ADR-034): a presentation made by another program (python-pptx; `make.py` beside
+ * Stage 11, P1–P3 (ADR-036): a presentation made by another program (python-pptx; `make.py` beside
  * it) read by the checkers and given roles by the rules — the path a teacher's file takes.
  */
 

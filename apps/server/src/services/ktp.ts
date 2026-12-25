@@ -108,7 +108,7 @@ function className(db: Db, classId: string): string {
   );
 }
 
-// ---------- a plan put together on the board (stage 11, Y2; ADR-031)
+// ---------- a plan put together on the board (stage 11, Y2; ADR-033)
 
 /** What a built plan has besides its topics, and the day of each topic by the calendar. */
 interface BuiltView {

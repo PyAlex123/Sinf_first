@@ -13,7 +13,7 @@
   import { shortName } from './names.js';
 
   /**
-   * "Ответы класса" under a reflection in the teacher's panel (stage 11, E4; ADR-032): who said
+   * "Ответы класса" under a reflection in the teacher's panel (stage 11, E4; ADR-034): who said
    * what — for the teacher's eyes only — and the button that shows the class a summary without
    * names. A child's words can be taken out before or after.
    */

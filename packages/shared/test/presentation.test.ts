@@ -11,7 +11,7 @@ import {
   type SlideFacts,
 } from '../src/index.js';
 
-/** Stage 11, P1 (ADR-034): the roles of a presentation's slides, by rules and with reasons. */
+/** Stage 11, P1 (ADR-036): the roles of a presentation's slides, by rules and with reasons. */
 
 const slide = (title: string, ...paragraphs: string[]): SlideFacts => ({ title, paragraphs });
 

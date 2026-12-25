@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Reflection of a teacher's lesson (stage 11, E1; ADR-032): a traffic light, a mood, an unfinished
+ * Reflection of a teacher's lesson (stage 11, E1; ADR-034): a traffic light, a mood, an unfinished
  * sentence, a cloud of words. There is no right answer and no star: the child says how it went, and
  * the teacher sees the class.
  *
@@ -111,7 +111,7 @@ export function pollWaiting(answers: readonly PollAnswer[]): number {
 
 // ---------- after the lesson (stage 11, E4)
 
-/** An answer as it is kept with the lesson's results and sent to the platform (ADR-032). */
+/** An answer as it is kept with the lesson's results and sent to the platform (ADR-034). */
 export const StoredPollAnswerSchema = z.strictObject({
   studentId: z.string().min(1),
   /** The screen of the lesson the reflection was on. */

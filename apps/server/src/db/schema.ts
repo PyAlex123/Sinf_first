@@ -625,7 +625,7 @@ export const ktpPlans = sqliteTable(
     title: text('title').notNull(),
     sourceFile: text('source_file').notNull().default(''),
     /**
-     * `built` (stage 11, Y2; ADR-031): put together on the board from tiles of lessons, not
+     * `built` (stage 11, Y2; ADR-033): put together on the board from tiles of lessons, not
      * imported. Then the plan has its school year, the lessons of each quarter and the weekdays of
      * the class; the dates of its rows are counted from the calendar, not kept.
      */
@@ -874,7 +874,7 @@ export const lessonMoods = sqliteTable(
 );
 
 /**
- * Answers to a lesson's reflections (stage 11, E4; ADR-032): a traffic light, a mood, a sentence, a
+ * Answers to a lesson's reflections (stage 11, E4; ADR-034): a traffic light, a mood, a sentence, a
  * cloud of words. Written when the lesson ends, from the lesson's state; one per child per screen.
  * A child's own words, so the teacher of the class sees them and nobody else.
  */
@@ -897,7 +897,7 @@ export const pollAnswers = sqliteTable(
 );
 
 /**
- * A school year's calendar (stage 11, Y1; ADR-031): the quarters and the days without lessons. One
+ * A school year's calendar (stage 11, Y1; ADR-033): the quarters and the days without lessons. One
  * per school and year, set by the school's administrator; or a teacher's own, for classes without a
  * school — then `owner_id` is set and `school_id` is not. Lives on the platform only, as the KTP.
  */

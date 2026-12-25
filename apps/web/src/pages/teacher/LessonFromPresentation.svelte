@@ -26,7 +26,7 @@
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
   /**
-   * "Урок из презентации" (stage 11, P2; ADR-034): the slides of a `.pptx` sorted into the stages
+   * "Урок из презентации" (stage 11, P2; ADR-036): the slides of a `.pptx` sorted into the stages
    * of a lesson by rules, each with its reason. Nothing is decided for the teacher: a stage can be
    * changed, a slide left out, and a slide that looks like a question, steps or pairs made a task
    * with one press. The same presentation as PDF, if added, gives the slides their own look.

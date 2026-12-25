@@ -118,7 +118,7 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
   });
 
   /**
-   * A plan of the year put together on the board (stage 11, Y2; ADR-031): the lessons of each
+   * A plan of the year put together on the board (stage 11, Y2; ADR-033): the lessons of each
    * quarter, the weekdays of the class, and what the board holds so far — or the topics of an
    * imported KTP of the same teacher to start from.
    */

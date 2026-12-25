@@ -106,7 +106,7 @@ export const teachingRoutes: FastifyPluginCallback<{ store: SessionStore }> = (a
     return sessionFeedback(db, sessionOf(id), teacher.id);
   });
 
-  /** The reflections of a lesson held, with names: for the teachers of its class (ADR-032). */
+  /** The reflections of a lesson held, with names: for the teachers of its class (ADR-034). */
   app.get('/sessions/:id/polls', { preHandler: requireTeacher }, (request): SessionPolls => {
     const { id } = SessionParams.parse(request.params);
     requireSessionClass(db, request.teacher as Teacher, id);

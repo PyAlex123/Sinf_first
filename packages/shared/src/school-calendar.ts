@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { addDays } from './calendar.js';
 
 /**
- * The school's calendar of a school year (stage 11, Y1; ADR-031): four quarters and the days
+ * The school's calendar of a school year (stage 11, Y1; ADR-033): four quarters and the days
  * without lessons. The school's administrator sets it once for every teacher; a teacher with a class
  * of their own sets theirs. From it and the weekdays a class has informatics on, the dates of the
  * year's lessons are counted — never stored, so moving a holiday moves the dates.

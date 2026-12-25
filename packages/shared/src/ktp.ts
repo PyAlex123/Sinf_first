@@ -36,7 +36,7 @@ export type CreateKtp = z.infer<typeof CreateKtpSchema>;
 const LessonRefSchema = z.strictObject({ id: z.string().min(1), title: z.string().min(1) });
 export type KtpLessonRef = z.infer<typeof LessonRefSchema>;
 
-// ---------- a plan of the year put together on the board (stage 11, Y2; ADR-031)
+// ---------- a plan of the year put together on the board (stage 11, Y2; ADR-033)
 
 /** `file` — imported from Excel or Word (W10); `built` — put together from tiles on the board. */
 export const KtpKindSchema = z.enum(['file', 'built']);
