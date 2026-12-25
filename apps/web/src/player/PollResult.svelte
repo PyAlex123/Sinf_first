@@ -4,7 +4,7 @@
   import PollFace from './PollFace.svelte';
 
   /**
-   * What the class said, without names (stage 11, E2; ADR-032): counts for a traffic light and a
+   * What the class said, without names (stage 11, E2; ADR-034): counts for a traffic light and a
    * mood, a cloud for words, a list for sentences. The same on a child's screen, on the projector
    * and in the teacher's panel. Every count is a number beside its label, never a colour alone.
    */

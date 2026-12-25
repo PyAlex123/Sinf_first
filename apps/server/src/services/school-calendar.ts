@@ -10,7 +10,7 @@ import {
 import { schema, type Db } from '../db/index.js';
 
 /**
- * The calendar of a school year (stage 11, Y1; ADR-031): the school's, kept once for all its
+ * The calendar of a school year (stage 11, Y1; ADR-033): the school's, kept once for all its
  * teachers, or a teacher's own for classes without a school. A class follows the school's when it
  * has a school, else its teacher's; until either is saved — the usual dates.
  */

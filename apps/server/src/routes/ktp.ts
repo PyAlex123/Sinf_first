@@ -9,10 +9,12 @@ import {
   LinkKtpRowsSchema,
   LocaleSchema,
   SaveBuiltKtpSchema,
+  MoveKtpRowSchema,
   UpdateKtpRowSchema,
   type KtpLessonsResponse,
   type KtpListResponse,
   type KtpPlan,
+  type Locale,
   type ParsedTables,
   type SessionKtpResponse,
   type Teacher,
@@ -28,12 +30,16 @@ import {
   deleteKtp,
   deleteKtpRow,
   ktpPlan,
+  ktpTemplateXlsx,
   ktpXlsx,
   lessonCatalog,
   linkKtpRows,
   listKtp,
+  moveKtpRow,
   ownPlan,
   saveBuiltKtp,
+  renumberKtp,
+  requireLesson,
   sessionKtp,
   updateKtpRow,
 } from '../services/ktp.js';
@@ -57,6 +63,11 @@ const ParseQuery = z.object({
 const IdParams = z.object({ id: z.string().min(1) });
 const RowParams = z.object({ id: z.string().min(1), rowId: z.string().min(1) });
 const ExportQuery = z.object({ lang: LocaleSchema.optional() });
+const TEMPLATE_NAME: Record<Locale, string> = {
+  ru: 'КТП-шаблон.xlsx',
+  uz: 'KTP-shablon.xlsx',
+  en: 'KTP-template.xlsx',
+};
 
 export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
   const { db, content } = app.ctx;
@@ -112,13 +123,15 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const teacher = request.teacher as Teacher;
     const input = CreateKtpSchema.parse(request.body);
     requireClass(db, teacher, input.classId);
+    // A KTP made from a programme comes with its lessons (fix_bug F4).
+    for (const row of input.rows) requireLesson(content, row.lessonId);
     const id = createKtp(db, teacher.id, input);
     request.log.info({ ktpId: id, rows: input.rows.length }, 'ktp imported');
     return ktpPlan(db, content, ownPlan(db, teacher.id, id));
   });
 
   /**
-   * A plan of the year put together on the board (stage 11, Y2; ADR-031): the lessons of each
+   * A plan of the year put together on the board (stage 11, Y2; ADR-033): the lessons of each
    * quarter, the weekdays of the class, and what the board holds so far — or the topics of an
    * imported KTP of the same teacher to start from.
    */
@@ -177,6 +190,21 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
   });
 
+  app.post('/ktp/:id/rows/:rowId/move', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const { rowId } = RowParams.parse(request.params);
+    const own = plan(request);
+    moveKtpRow(db, own.id, rowId, MoveKtpRowSchema.parse(request.body));
+    return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
+  });
+
+  app.post('/ktp/:id/renumber', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const own = plan(request);
+    renumberKtp(db, own.id);
+    return ktpPlan(db, content, ownPlan(db, own.teacherId, own.id));
+  });
+
   app.delete('/ktp/:id/rows/:rowId', { preHandler: requireTeacher }, (request): KtpPlan => {
     platformOnly();
     const { rowId } = RowParams.parse(request.params);
@@ -206,6 +234,17 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const session = db.select().from(schema.sessions).where(eq(schema.sessions.id, id)).get();
     if (!session) throw notFound('Session');
     return sessionKtp(db, content, teacher.id, session);
+  });
+
+  /** An empty KTP to fill in Excel and load back without choosing columns (fix_bug F2). */
+  app.get('/ktp/template.xlsx', { preHandler: requireTeacher }, (request, reply) => {
+    const { lang } = ExportQuery.parse(request.query);
+    const locale = lang ?? (request.teacher as Teacher).locale;
+    return reply
+      .header('Content-Type', XLSX_MIME)
+      .header('Content-Disposition', attachmentHeader(TEMPLATE_NAME[locale]))
+      .header('Cache-Control', 'no-store')
+      .send(Buffer.from(ktpTemplateXlsx(locale)));
   });
 
   app.get('/ktp/:id/export.xlsx', { preHandler: requireTeacher }, (request, reply) => {

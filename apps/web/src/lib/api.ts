@@ -3,6 +3,8 @@ import type { ApiError as ApiErrorBody } from '@sinf/shared';
 import {
   ApiErrorSchema,
   ClassDetailsResponseSchema,
+  CreateClassesResponseSchema,
+  ImportStudentsResponseSchema,
   CalendarResponseSchema,
   ClassesOverviewResponseSchema,
   CourseListResponseSchema,
@@ -87,6 +89,9 @@ import {
   type UpdateSchool,
   type AddStudents,
   type CreateClass,
+  type CreateClasses,
+  type ImportStudents,
+  type UpdateClass,
   type TeacherLogin,
   type UpdateStudent,
   type TeacherRegister,
@@ -290,6 +295,11 @@ export const api = {
     ),
   importGrades: (classId: string, body: ImportGrades) =>
     request('POST', `/api/journal/${encodeURIComponent(classId)}/import`, JournalSchema, body),
+  /** A plain link: the empty KTP to fill in Excel (fix_bug F2). */
+  ktpTemplateUrl: (lang: Locale) => `/api/ktp/template.xlsx?lang=${lang}`,
+  /** The lesson plan of a teacher's lesson as a Word file (fix_bug F6, ADR-031). */
+  lessonPlanUrl: (id: string, lang: Locale) =>
+    `/api/authored-lessons/${encodeURIComponent(id)}/plan.docx?lang=${lang}`,
   ktpList: () => request('GET', '/api/ktp', KtpListResponseSchema),
   ktp: (id: string) => request('GET', `/api/ktp/${encodeURIComponent(id)}`, KtpPlanSchema),
   createKtp: (body: CreateKtp) => request('POST', '/api/ktp', KtpPlanSchema, body),
@@ -316,6 +326,15 @@ export const api = {
       `/api/ktp/${encodeURIComponent(id)}/rows/${encodeURIComponent(rowId)}`,
       KtpPlanSchema,
     ),
+  moveKtpRow: (id: string, rowId: string, direction: 'up' | 'down') =>
+    request(
+      'POST',
+      `/api/ktp/${encodeURIComponent(id)}/rows/${encodeURIComponent(rowId)}/move`,
+      KtpPlanSchema,
+      { direction },
+    ),
+  renumberKtp: (id: string) =>
+    request('POST', `/api/ktp/${encodeURIComponent(id)}/renumber`, KtpPlanSchema),
   linkKtp: (id: string, body: LinkKtpRows) =>
     request('POST', `/api/ktp/${encodeURIComponent(id)}/links`, KtpPlanSchema, body),
   ktpLessons: (id: string) =>
@@ -459,6 +478,17 @@ export const api = {
     request('GET', `/api/classes/${encodeURIComponent(id)}`, ClassDetailsResponseSchema),
   createClass: (body: CreateClass) =>
     request('POST', '/api/classes', z.strictObject({ class: ClassSummarySchema }), body),
+  /** Several classes from the grid; those already there are skipped (fix_bug F7, ADR-032). */
+  createClasses: (body: CreateClasses) =>
+    request('POST', '/api/classes/bulk', CreateClassesResponseSchema, body),
+  updateClass: (id: string, body: UpdateClass) =>
+    request('PATCH', `/api/classes/${encodeURIComponent(id)}`, ClassDetailsResponseSchema, body),
+  /** Students of several classes from one table (fix_bug F8). */
+  importStudents: (body: ImportStudents) =>
+    request('POST', '/api/students/import', ImportStudentsResponseSchema, body),
+  studentsTemplateUrl: (lang: Locale) => `/api/students/template.xlsx?lang=${lang}`,
+  deleteClass: (id: string) =>
+    request('DELETE', `/api/classes/${encodeURIComponent(id)}`, OkSchema),
   addStudents: (classId: string, body: AddStudents) =>
     request(
       'POST',

@@ -1,8 +1,8 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "d3bb034f-6e3a-4395-bcd1-9aff76fa57bf",
-  "prevId": "f0b286c4-22f2-49d7-adaa-fb3cb9db8446",
+  "id": "e4a09769-6d3c-426b-b7b2-9051d26c07b3",
+  "prevId": "7fa7960c-3ddd-48b3-8c39-577f7a6c2941",
   "tables": {
     "activity_events": {
       "name": "activity_events",
@@ -396,6 +396,13 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
@@ -704,6 +711,13 @@
           "notNull": true,
           "autoincrement": false,
           "default": false
+        },
+        "attendance": {
+          "name": "attendance",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         },
         "updated_at": {
           "name": "updated_at",

@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     ktpChangesOver,
+    ktpTopicLines,
     registerDate,
     type KtpLessonRef,
     type KtpPlan,
@@ -34,6 +35,10 @@
   let draft = $state({ number: '', topic: '', hours: '', weekOrDate: '', note: '' });
   let newTopic = $state('');
   let newDate = $state('');
+  /** "Тема ниже": the add form stands under this topic instead of at the end (fix_bug F3). */
+  let insertAfter = $state<string | null>(null);
+  /** Pasted lines: several topics at once. */
+  const newLines = $derived(ktpTopicLines(newTopic));
 
   const id = $derived(params.id ?? '');
   const suggestions = $derived(plan?.items.filter((i) => i.suggestion) ?? []);
@@ -138,21 +143,29 @@
     if (sure) void change(() => api.deleteKtpRow(id, row.id));
   }
 
-  function add(event: SubmitEvent): void {
+  function add(event: SubmitEvent, afterId: string | null): void {
     event.preventDefault();
-    if (!newTopic.trim() || !plan) return;
-    const afterId = plan.items.at(-1)?.id ?? null;
-    const row = {
-      number: '',
-      topic: newTopic.trim(),
-      hours: null,
-      weekOrDate: newDate.trim(),
-      note: '',
-    };
+    const lines = newLines;
+    if (lines.length === 0 || !plan) return;
+    const blank = { number: '', hours: null, weekOrDate: '', note: '' };
+    const body =
+      lines.length === 1
+        ? { afterId, row: { ...blank, topic: lines[0] ?? '', weekOrDate: newDate.trim() } }
+        : { afterId, rows: lines.map((topic) => ({ ...blank, topic })) };
     newTopic = '';
     newDate = '';
-    void change(() => api.addKtpRow(id, { afterId, row }));
+    insertAfter = null;
+    void change(() => api.addKtpRow(id, body));
   }
+
+  function startInsert(row: KtpRow): void {
+    newTopic = '';
+    newDate = '';
+    insertAfter = insertAfter === row.id ? null : row.id;
+  }
+
+  const move = (row: KtpRow, direction: 'up' | 'down') =>
+    change(() => api.moveKtpRow(id, row.id, direction));
 
   onMount(async () => {
     try {
@@ -174,6 +187,15 @@
       {#snippet actions()}
         {#if plan?.kind === 'built'}
           <Button href={`/teacher/ktp/${plan.id}/build`} data-board>{t('ktp.openBoard')}</Button>
+        {/if}
+        <!-- A built plan numbers and orders its lessons on the board (stage 11). -->
+        {#if plan?.kind !== 'built'}
+          <Button
+            variant="ghost"
+            disabled={busy}
+            onclick={() => change(() => api.renumberKtp(id))}
+            data-renumber>{t('ktp.renumber')}</Button
+          >
         {/if}
         <Button
           variant="secondary"
@@ -259,7 +281,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each plan.items as row (row.id)}
+            {#each plan.items as row, i (row.id)}
               <tr data-row={row.position} class:done={row.isDone} class:next={row.id === next?.id}>
                 {#if editing === row.id}
                   <td colspan="7">
@@ -375,6 +397,32 @@
                   </td>
                   <td>
                     <div class="actions">
+                      <span class="arrows">
+                        <button
+                          type="button"
+                          class="arrow"
+                          disabled={busy || i === 0 || plan.kind === 'built'}
+                          title={t('ktp.row.up')}
+                          aria-label={t('ktp.row.up')}
+                          onclick={() => move(row, 'up')}
+                          data-up={row.position}>↑</button
+                        >
+                        <button
+                          type="button"
+                          class="arrow"
+                          disabled={busy || i === plan.items.length - 1 || plan.kind === 'built'}
+                          title={t('ktp.row.down')}
+                          aria-label={t('ktp.row.down')}
+                          onclick={() => move(row, 'down')}
+                          data-down={row.position}>↓</button
+                        >
+                      </span>
+                      <button
+                        type="button"
+                        class="link muted"
+                        onclick={() => startInsert(row)}
+                        data-insert={row.position}>{t('ktp.row.insert')}</button
+                      >
                       <button
                         type="button"
                         class="link muted"
@@ -388,33 +436,50 @@
                   </td>
                 {/if}
               </tr>
+              {#if insertAfter === row.id}
+                <tr class="inserting">
+                  <td colspan="7">{@render addForm(row.id)}</td>
+                </tr>
+              {/if}
             {/each}
           </tbody>
         </table>
       </div>
-      <form class="add" onsubmit={add}>
-        <input
-          class="grow"
-          bind:value={newTopic}
-          maxlength="300"
-          placeholder={t('ktp.row.newTopic')}
-          data-field="ktp-new-topic"
-        />
-        {#if plan.kind !== 'built'}
-          <input
-            class="date"
-            bind:value={newDate}
-            maxlength="40"
-            placeholder={t('ktp.field.weekOrDate')}
-          />
-        {/if}
-        <Button size="sm" variant="secondary" type="submit" disabled={busy || !newTopic.trim()}>
-          {t('ktp.row.add')}
-        </Button>
-      </form>
+      {#if insertAfter === null}
+        <div class="bottom">{@render addForm(plan.items.at(-1)?.id ?? null)}</div>
+      {/if}
     </Card>
   {/if}
 </AppShell>
+
+{#snippet addForm(afterId: string | null)}
+  <form class="add" onsubmit={(e) => add(e, afterId)} data-add-form>
+    <textarea
+      class="grow"
+      rows={newLines.length > 1 ? Math.min(newLines.length, 8) : 1}
+      bind:value={newTopic}
+      placeholder={t('ktp.row.newTopic')}
+      data-field="ktp-new-topic"
+    ></textarea>
+    {#if newLines.length <= 1 && plan?.kind !== 'built'}
+      <input
+        class="date"
+        bind:value={newDate}
+        maxlength="40"
+        placeholder={t('ktp.field.weekOrDate')}
+      />
+    {/if}
+    <Button size="sm" variant="secondary" type="submit" disabled={busy || newLines.length === 0}>
+      {newLines.length > 1 ? t('ktp.row.addMany', { count: newLines.length }) : t('ktp.row.add')}
+    </Button>
+    {#if afterId !== null && insertAfter !== null}
+      <Button size="sm" variant="ghost" onclick={() => (insertAfter = null)}
+        >{t('common.cancel')}</Button
+      >
+    {/if}
+  </form>
+  <p class="muted small hint">{t('ktp.row.pasteHint')}</p>
+{/snippet}
 
 <style>
   .where p {
@@ -533,6 +598,7 @@
   }
   .edit input,
   .add input,
+  .add textarea,
   .pick input {
     min-height: var(--control-sm);
     padding: var(--space-1) var(--space-2);
@@ -548,8 +614,35 @@
     align-items: center;
     flex-wrap: wrap;
   }
-  .add {
+  .add textarea {
+    font: inherit;
+    resize: vertical;
+  }
+  .bottom {
     margin-top: var(--space-3);
+  }
+  .hint {
+    margin: var(--space-1) 0 0;
+  }
+  tr.inserting td {
+    background: var(--c-accent-softer);
+  }
+  .arrows {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+  .arrow {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
+    background: var(--c-surface);
+    color: var(--c-dark);
+    cursor: pointer;
+  }
+  .arrow:disabled {
+    opacity: 0.4;
+    cursor: default;
   }
   .num {
     width: 5em;

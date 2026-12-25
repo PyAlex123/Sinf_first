@@ -77,9 +77,10 @@ async function login(browser, email, password) {
   );
 
   await teacher.goto(`${BASE}/teacher/classes`);
-  await teacher.locator('button:has-text("Создать класс")').click();
-  await teacher.fill('input[placeholder="5Б"]', '5Б');
-  await teacher.locator('form button[type=submit]').click();
+  await teacher.locator('button:has-text("Добавить классы")').click();
+  // fix_bug F7: classes come from the grid.
+  await teacher.click('[data-grid-class="5Б"]');
+  await teacher.locator('[data-grid-submit]').click();
   await teacher.waitForSelector('.notice');
   const why = await teacher.locator('.notice').innerText();
   check('второй класс школы — понятный отказ', /заняла все 1 классов/.test(why), why);

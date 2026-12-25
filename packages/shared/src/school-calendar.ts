@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { addDays } from './calendar.js';
 
 /**
- * The school's calendar of a school year (stage 11, Y1; ADR-031): four quarters and the days
+ * The school's calendar of a school year (stage 11, Y1; ADR-033): four quarters and the days
  * without lessons. The school's administrator sets it once for every teacher; a teacher with a class
  * of their own sets theirs. From it and the weekdays a class has informatics on, the dates of the
  * year's lessons are counted — never stored, so moving a holiday moves the dates.
@@ -207,4 +207,22 @@ export function slotDates(
   return calendar.quarters.map((_, q) =>
     Array.from({ length: hours[q] ?? 0 }, (_unused, i) => days[q]?.[i] ?? null),
   );
+}
+
+/**
+ * The stretches without lessons of a calendar, both days included: the holidays between the
+ * quarters and every single day off. For a KTP made as a list of topics (fix_bug F3), whose dates
+ * skip such stretches: the school's calendar fills them in.
+ */
+export function calendarBreaks(calendar: SchoolCalendar): { from: string; to: string }[] {
+  const breaks: { from: string; to: string }[] = [];
+  calendar.quarters.forEach((quarter, i) => {
+    const next = calendar.quarters[i + 1];
+    if (!next) return;
+    const from = addDays(quarter.to, 1);
+    const to = addDays(next.from, -1);
+    if (from <= to) breaks.push({ from, to });
+  });
+  for (const off of calendar.daysOff) breaks.push({ from: off.from, to: off.to });
+  return breaks.sort((a, b) => a.from.localeCompare(b.from));
 }

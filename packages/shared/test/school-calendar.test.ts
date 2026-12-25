@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   academicYearBounds,
   academicYearOf,
+  calendarBreaks,
   defaultCalendar,
   isDayOff,
   lessonDays,
@@ -131,5 +132,19 @@ describe('the days of the lessons', () => {
       expect(total).toBeGreaterThanOrEqual(30);
       expect(total).toBeLessThanOrEqual(36);
     }
+  });
+});
+
+describe('the stretches without lessons, for a KTP made as a list of topics', () => {
+  it('are the holidays between the quarters and the days off, in order', () => {
+    const calendar = defaultCalendar('2026-2027');
+    const breaks = calendarBreaks(calendar);
+    expect(breaks.slice(0, 3)).toEqual([
+      { from: '2026-10-01', to: '2026-10-01' },
+      { from: '2026-11-04', to: '2026-11-10' },
+      { from: '2026-12-08', to: '2026-12-08' },
+    ]);
+    // Three holidays between four quarters; nothing after the last one.
+    expect(breaks.filter((b) => b.from !== b.to)).toHaveLength(3);
   });
 });

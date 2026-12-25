@@ -1,13 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq, ne } from 'drizzle-orm';
+import { and, eq, isNull, ne } from 'drizzle-orm';
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import {
   AddStudentsSchema,
+  classKey,
+  CreateClassesSchema,
   CreateClassSchema,
+  ImportStudentsSchema,
+  LocaleSchema,
+  parallelOf,
   MoveStudentSchema,
   MAX_STUDENTS_PER_CLASS,
   SeatUpdateSchema,
+  UpdateClassSchema,
   UpdateClassSettingsSchema,
   UpdateStudentSchema,
   type AddStudentsResponse,
@@ -15,6 +21,9 @@ import {
   type ClassesOverviewResponse,
   type ClassSettings,
   type ClassSummary,
+  type CreateClassesResponse,
+  type ImportStudentsResponse,
+  type Locale,
   type MoveStudentResponse,
   type SeatPlan,
   type Student,
@@ -22,7 +31,9 @@ import {
   type Teacher,
 } from '@sinf/shared';
 import { requireClass, requireStudent, schoolsOf, type ClassRow } from '../auth/access.js';
-import { hashSecretSync } from '../auth/password.js';
+import { hashSecret, hashSecretSync } from '../auth/password.js';
+import { buildXlsx, XLSX_MIME } from '../services/xlsx.js';
+import { attachmentHeader } from './results.js';
 import { ensureHomeCodes } from '../services/student-files.js';
 import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
@@ -38,6 +49,48 @@ import {
 } from '../services/codes.js';
 
 const Params = z.object({ id: z.string().min(1) });
+const LangQuery = z.object({ lang: LocaleSchema.optional() });
+
+/** The students' template in the teacher's language (F8): the header the import recognises. */
+const STUDENTS_TEMPLATE: Record<Locale, { file: string; head: string[]; rows: string[][] }> = {
+  ru: {
+    file: 'Ученики-шаблон.xlsx',
+    head: ['Класс', 'Фамилия', 'Имя'],
+    rows: [
+      ['5А', 'Алиев', 'Тимур'],
+      ['5А', 'Каримова', 'Нилуфар'],
+      ['5Б', 'Юсупов', 'Сардор'],
+    ],
+  },
+  uz: {
+    file: 'Oquvchilar-shablon.xlsx',
+    head: ['Sinf', 'Familiya', 'Ism'],
+    rows: [
+      ['5A', 'Aliyev', 'Temur'],
+      ['5A', 'Karimova', 'Nilufar'],
+      ['5B', 'Yusupov', 'Sardor'],
+    ],
+  },
+  en: {
+    file: 'Students-template.xlsx',
+    head: ['Class', 'Surname', 'First name'],
+    rows: [
+      ['5A', 'Aliyev', 'Temur'],
+      ['5A', 'Karimova', 'Nilufar'],
+      ['5B', 'Yusupov', 'Sardor'],
+    ],
+  },
+};
+
+export function studentsTemplateXlsx(locale: Locale): Uint8Array {
+  const t = STUDENTS_TEMPLATE[locale];
+  return buildXlsx({
+    name: t.head[0] ?? 'Sheet1',
+    rows: [t.head.map((value) => ({ value, style: 'boldCenter' as const })), ...t.rows],
+    widths: [10, 22, 18],
+    freeze: { rows: 1, cols: 1 },
+  });
+}
 
 type StudentRow = typeof schema.students.$inferSelect;
 
@@ -232,57 +285,255 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
     },
   );
 
-  app.post('/classes', { preHandler: requireTeacher }, (request): { class: ClassSummary } => {
-    const body = CreateClassSchema.parse(request.body);
-    const teacher = request.teacher as Teacher;
-    // A class of a school the teacher belongs to, or a personal one when they belong to none (ADR-009).
+  /** A class of a school the teacher belongs to, or a personal one when they belong to none (ADR-009). */
+  const schoolFor = (teacher: Teacher, wanted: string | undefined): string | null => {
     const schools = schoolsOf(db, teacher.id);
-    let schoolId: string | null = null;
-    if (body.schoolId) {
-      if (!schools.includes(body.schoolId))
-        throw new ApiHttpError(404, 'not_found', 'School not found');
-      schoolId = body.schoolId;
-    } else if (schools.length === 1) {
-      schoolId = schools[0] as string;
-    } else if (schools.length > 1) {
+    if (wanted) {
+      if (!schools.includes(wanted)) throw new ApiHttpError(404, 'not_found', 'School not found');
+      return wanted;
+    }
+    if (schools.length === 1) return schools[0] as string;
+    if (schools.length > 1) {
       throw new ApiHttpError(400, 'school_required', 'Choose the school for this class');
     }
-    // What the school paid for, or the free plan's one personal class (stage 6, B2). A school
-    // computer mirrors its classes from the platform and makes none of its own.
+    return null;
+  };
+
+  type NewClass = ClassRow;
+
+  /**
+   * One more class, its creator its teacher. What the school paid for, or the free plan's one
+   * personal class (stage 6, B2), is checked first: inside a transaction, a refusal undoes the rest.
+   */
+  const insertClass = (
+    tx: Pick<typeof db, 'insert' | 'select'>,
+    teacher: Teacher,
+    schoolId: string | null,
+    fields: { name: string; grade: number; academicYear?: string | undefined },
+  ): NewClass => {
     if (schoolId) requireClassSeat(db, schoolId);
     else requirePersonalSeat(db, teacher.id);
     const settings: ClassSettings = {
-      starsToGrade: body.grade >= 3,
+      starsToGrade: fields.grade >= 3,
       codePics: [...DEFAULT_CODE_PICS],
     };
-    const row = {
+    const row: NewClass = {
       id: randomUUID(),
       schoolId,
       ownerId: teacher.id,
-      name: body.name,
-      grade: body.grade,
-      academicYear: body.academicYear ?? currentAcademicYear(),
+      name: fields.name,
+      grade: fields.grade,
+      academicYear: fields.academicYear ?? currentAcademicYear(),
       settings,
       createdAt: new Date().toISOString(),
-      homeCode: null as string | null,
-      programId: null as string | null,
+      homeCode: null,
+      programId: null,
+      deletedAt: null,
     };
-    db.transaction((tx) => {
-      tx.insert(schema.classes).values(row).run();
-      tx.insert(schema.classTeachers)
-        .values({ classId: row.id, userId: teacher.id, createdAt: row.createdAt })
-        .run();
-    });
-    // The code for "Мои работы" at home; a school computer gets the platform's with the roster.
-    if (!app.sync) ensureHomeCodes(db);
-    row.homeCode =
+    tx.insert(schema.classes).values(row).run();
+    tx.insert(schema.classTeachers)
+      .values({ classId: row.id, userId: teacher.id, createdAt: row.createdAt })
+      .run();
+    return row;
+  };
+
+  /** The code for "Мои работы" at home; a school computer gets the platform's with the roster. */
+  const withHomeCode = (row: NewClass): ClassRow => {
+    const homeCode =
       db
         .select({ homeCode: schema.classes.homeCode })
         .from(schema.classes)
         .where(eq(schema.classes.id, row.id))
         .get()?.homeCode ?? null;
+    return { ...row, homeCode };
+  };
+
+  /**
+   * The live classes a new name must not repeat (ADR-032): of the school, whoever made them, or the
+   * teacher's personal ones — of the same school year.
+   */
+  const takenNames = (
+    teacher: Teacher,
+    schoolId: string | null,
+    year: string,
+  ): Map<string, ClassRow> =>
+    new Map(
+      db
+        .select()
+        .from(schema.classes)
+        .where(
+          and(
+            schoolId
+              ? eq(schema.classes.schoolId, schoolId)
+              : and(eq(schema.classes.ownerId, teacher.id), isNull(schema.classes.schoolId)),
+            eq(schema.classes.academicYear, year),
+            isNull(schema.classes.deletedAt),
+          ),
+        )
+        .all()
+        .map((row) => [classKey(row.name), row]),
+    );
+
+  app.post('/classes', { preHandler: requireTeacher }, (request): { class: ClassSummary } => {
+    const body = CreateClassSchema.parse(request.body);
+    const teacher = request.teacher as Teacher;
+    const schoolId = schoolFor(teacher, body.schoolId);
+    const row = db.transaction((tx) => insertClass(tx, teacher, schoolId, body));
+    if (!app.sync) ensureHomeCodes(db);
     request.log.info({ classId: row.id, schoolId }, 'class created');
-    return { class: summaryOf(row, 0) };
+    return { class: summaryOf(withHomeCode(row), 0) };
+  });
+
+  /**
+   * Several classes at once, from the grid (fix_bug F7, ADR-032): the ones already there are
+   * skipped; the rest are made together or, past what the school paid for, not at all.
+   */
+  app.post('/classes/bulk', { preHandler: requireTeacher }, (request): CreateClassesResponse => {
+    const body = CreateClassesSchema.parse(request.body);
+    const teacher = request.teacher as Teacher;
+    const schoolId = schoolFor(teacher, body.schoolId);
+    const year = currentAcademicYear();
+    const taken = takenNames(teacher, schoolId, year);
+    const skipped: string[] = [];
+    const fresh: { name: string; grade: number }[] = [];
+    for (const c of body.classes) {
+      const key = classKey(c.name);
+      if (!key || taken.has(key) || fresh.some((f) => classKey(f.name) === key)) {
+        skipped.push(c.name);
+        continue;
+      }
+      fresh.push(c);
+    }
+    const rows = db.transaction((tx) =>
+      fresh.map((c) => insertClass(tx, teacher, schoolId, { ...c, academicYear: year })),
+    );
+    if (rows.length > 0 && !app.sync) ensureHomeCodes(db);
+    request.log.info(
+      { schoolId, created: rows.length, skipped: skipped.length },
+      'classes created',
+    );
+    return { created: rows.map((row) => summaryOf(withHomeCode(row), 0)), skipped };
+  });
+
+  /** The teachers of the class, on the platform; a school computer's copy would be overwritten. */
+  const requireEditable = (cls: ClassRow, teacher: Teacher): void => {
+    if (!canEditSettings(cls, teacher)) {
+      throw new ApiHttpError(
+        403,
+        'class_locked',
+        app.sync
+          ? 'Classes are changed on the platform'
+          : 'Only a teacher of this class changes it',
+      );
+    }
+  };
+
+  /** A new name or parallel ("5а" → "5А"); a name another class has is refused (ADR-032). */
+  app.patch('/classes/:id', { preHandler: requireTeacher }, (request): ClassDetailsResponse => {
+    const { id } = Params.parse(request.params);
+    const body = UpdateClassSchema.parse(request.body);
+    const teacher = request.teacher as Teacher;
+    const cls = requireClass(db, teacher, id);
+    requireEditable(cls, teacher);
+    const same = takenNames(teacher, cls.schoolId, cls.academicYear).get(classKey(body.name));
+    if (same && same.id !== cls.id) {
+      throw new ApiHttpError(409, 'class_exists', 'There is a class with this name already', {
+        name: same.name,
+      });
+    }
+    db.update(schema.classes)
+      .set({ name: body.name, grade: body.grade })
+      .where(eq(schema.classes.id, cls.id))
+      .run();
+    request.log.info({ classId: cls.id }, 'class changed');
+    return details({ ...cls, name: body.name, grade: body.grade }, teacher);
+  });
+
+  /**
+   * Deletes a class (ADR-032): it leaves the lists, the license and the school computers; its
+   * lessons, grades and works stay in the database. Not while a lesson of it is on.
+   */
+  app.delete('/classes/:id', { preHandler: requireTeacher }, (request): { ok: true } => {
+    const { id } = Params.parse(request.params);
+    const teacher = request.teacher as Teacher;
+    const cls = requireClass(db, teacher, id);
+    requireEditable(cls, teacher);
+    if (app.sessions.activeSessionOfClass(cls.id)) {
+      throw new ApiHttpError(409, 'class_in_lesson', 'The class has a lesson on now');
+    }
+    db.update(schema.classes)
+      .set({ deletedAt: new Date().toISOString() })
+      .where(eq(schema.classes.id, cls.id))
+      .run();
+    request.log.info({ classId: cls.id }, 'class deleted');
+    return { ok: true };
+  });
+
+  /**
+   * Who of `names` is new to the class, each with a fresh code; the rest are skipped. A class never
+   * grows past 40 (CLAUDE.md §2): then nobody is added.
+   */
+  const freshStudents = (
+    cls: { name: string; grade: number; codePics: string[] },
+    existing: StudentRow[],
+    names: readonly { lastName: string; firstName: string }[],
+  ): {
+    skipped: string[];
+    kind: 'pics' | 'digits';
+    fresh: { lastName: string; firstName: string; code: string }[];
+  } => {
+    const have = new Set(existing.map((st) => nameKey(st)));
+    const skipped: string[] = [];
+    const chosen: { lastName: string; firstName: string }[] = [];
+    for (const name of names) {
+      if (have.has(nameKey(name))) {
+        skipped.push(`${name.lastName} ${name.firstName}`);
+        continue;
+      }
+      have.add(nameKey(name));
+      chosen.push(name);
+    }
+    if (existing.length + chosen.length > MAX_STUDENTS_PER_CLASS) {
+      throw new ApiHttpError(
+        400,
+        'class_full',
+        `A class holds at most ${MAX_STUDENTS_PER_CLASS} students`,
+        {
+          limit: MAX_STUDENTS_PER_CLASS,
+          current: existing.length,
+          adding: chosen.length,
+          name: cls.name,
+        },
+      );
+    }
+    const kind = codeKindFor(cls.grade);
+    const taken = new Set(existing.map((st) => st.codePublic));
+    const fresh = chosen.map((name) => {
+      const code =
+        kind === 'pics' ? randomPictureCode(cls.codePics, taken) : randomDigitCode(taken);
+      taken.add(code);
+      return { ...name, code };
+    });
+    return { skipped, kind, fresh };
+  };
+
+  const studentRow = (
+    classId: string,
+    kind: 'pics' | 'digits',
+    st: { lastName: string; firstName: string; code: string },
+    codeHash: string,
+    sortOrder: number,
+  ): StudentRow => ({
+    id: randomUUID(),
+    classId,
+    firstName: st.firstName,
+    lastName: st.lastName,
+    codeKind: kind,
+    codeHash,
+    codePublic: st.code,
+    isVirtual: false,
+    isActive: true,
+    sortOrder,
   });
 
   /** Adds a pasted roster. Names already in the class are skipped, never duplicated. */
@@ -294,47 +545,15 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
       const body = AddStudentsSchema.parse(request.body);
       const cls = requireClass(db, request.teacher as Teacher, id);
       const existing = studentsOf(cls.id);
-      const have = new Set(existing.map((s) => nameKey(s)));
-      const skipped: string[] = [];
-      const fresh: { lastName: string; firstName: string }[] = [];
-      for (const name of body.students) {
-        if (have.has(nameKey(name))) {
-          skipped.push(`${name.lastName} ${name.firstName}`);
-          continue;
-        }
-        have.add(nameKey(name));
-        fresh.push(name);
-      }
-      if (existing.length + fresh.length > MAX_STUDENTS_PER_CLASS) {
-        throw new ApiHttpError(
-          400,
-          'class_full',
-          `A class holds at most ${MAX_STUDENTS_PER_CLASS} students`,
-          { limit: MAX_STUDENTS_PER_CLASS, current: existing.length, adding: fresh.length },
-        );
-      }
+      const { skipped, kind, fresh } = freshStudents(
+        { name: cls.name, grade: cls.grade, codePics: cls.settings.codePics },
+        existing,
+        body.students,
+      );
       if (fresh.length > 0) {
-        const kind = codeKindFor(cls.grade);
-        const taken = new Set(existing.map((s) => s.codePublic));
-        const rows = fresh.map((name, i) => {
-          const code =
-            kind === 'pics'
-              ? randomPictureCode(cls.settings.codePics, taken)
-              : randomDigitCode(taken);
-          taken.add(code);
-          return {
-            id: randomUUID(),
-            classId: cls.id,
-            firstName: name.firstName,
-            lastName: name.lastName,
-            codeKind: kind,
-            codeHash: hashSecretSync(code),
-            codePublic: code,
-            isVirtual: false,
-            isActive: true,
-            sortOrder: existing.length + i + 1,
-          };
-        });
+        const rows = fresh.map((st, i) =>
+          studentRow(cls.id, kind, st, hashSecretSync(st.code), existing.length + i + 1),
+        );
         db.insert(schema.students).values(rows).run();
         renumber(cls.id);
       }
@@ -345,6 +564,96 @@ export const classRoutes: FastifyPluginCallback = (app, _opts, done) => {
       return { ...details(cls, request.teacher as Teacher), added: fresh.length, skipped };
     },
   );
+
+  /**
+   * Students of several classes from one Excel table (fix_bug F8, ADR-032): the classes it names
+   * that are not there are made, the children already in their class are skipped; all of it at
+   * once or, if anything is refused (a class past 40, past the license), nothing.
+   */
+  app.post(
+    '/students/import',
+    { preHandler: requireTeacher },
+    async (request): Promise<ImportStudentsResponse> => {
+      const body = ImportStudentsSchema.parse(request.body);
+      const teacher = request.teacher as Teacher;
+      const schoolId = schoolFor(teacher, body.schoolId);
+      const year = currentAcademicYear();
+      const taken = takenNames(teacher, schoolId, year);
+      const groups = new Map<
+        string,
+        { name: string; names: { lastName: string; firstName: string }[] }
+      >();
+      for (const row of body.rows) {
+        const key = classKey(row.className);
+        const group = groups.get(key) ?? { name: row.className, names: [] };
+        group.names.push({ lastName: row.lastName, firstName: row.firstName });
+        groups.set(key, group);
+      }
+      const plans = [...groups.entries()].map(([key, group]) => {
+        const found = taken.get(key);
+        const cls = found ? requireClass(db, teacher, found.id) : null;
+        const grade = cls?.grade ?? parallelOf(group.name);
+        if (!grade) {
+          throw new ApiHttpError(400, 'class_grade', 'A new class needs a parallel', {
+            name: group.name,
+          });
+        }
+        const existing = cls ? studentsOf(cls.id) : [];
+        const codePics = cls?.settings.codePics ?? [...DEFAULT_CODE_PICS];
+        return {
+          cls,
+          name: group.name,
+          grade,
+          existing,
+          ...freshStudents({ name: group.name, grade, codePics }, existing, group.names),
+        };
+      });
+      // The codes are hashed off the main thread: a whole school is hundreds of them.
+      const hashes = await Promise.all(
+        plans.map((plan) => Promise.all(plan.fresh.map((st) => hashSecret(st.code)))),
+      );
+      const touched = db.transaction((tx) =>
+        plans.map((plan, p) => {
+          const classId =
+            plan.cls?.id ??
+            insertClass(tx, teacher, schoolId, {
+              name: plan.name,
+              grade: plan.grade,
+              academicYear: year,
+            }).id;
+          const rows = plan.fresh.map((st, i) =>
+            studentRow(classId, plan.kind, st, hashes[p]?.[i] ?? '', plan.existing.length + i + 1),
+          );
+          if (rows.length > 0) tx.insert(schema.students).values(rows).run();
+          return classId;
+        }),
+      );
+      for (const classId of touched) renumber(classId);
+      const createdClasses = plans.filter((plan) => !plan.cls).map((plan) => plan.name);
+      if (createdClasses.length > 0 && !app.sync) ensureHomeCodes(db);
+      const added = plans.reduce((sum, plan) => sum + plan.fresh.length, 0);
+      request.log.info(
+        { schoolId, added, classes: plans.length, created: createdClasses.length },
+        'students imported',
+      );
+      return {
+        createdClasses,
+        added,
+        skipped: plans.flatMap((plan) => plan.skipped.map((name) => `${plan.name}: ${name}`)),
+      };
+    },
+  );
+
+  /** An empty table to fill in Excel and load back: class, surname, first name (F8). */
+  app.get('/students/template.xlsx', { preHandler: requireTeacher }, (request, reply) => {
+    const { lang } = LangQuery.parse(request.query);
+    const locale = lang ?? (request.teacher as Teacher).locale;
+    return reply
+      .header('Content-Type', XLSX_MIME)
+      .header('Content-Disposition', attachmentHeader(STUDENTS_TEMPLATE[locale].file))
+      .header('Cache-Control', 'no-store')
+      .send(Buffer.from(studentsTemplateXlsx(locale)));
+  });
 
   /** Fixes a misspelled name; the code and the card stay as they are. */
   app.patch('/students/:id', { preHandler: requireTeacher }, (request): ClassDetailsResponse => {

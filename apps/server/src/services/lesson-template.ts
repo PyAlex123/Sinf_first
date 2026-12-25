@@ -1,9 +1,9 @@
 import { lessonTemplateRows, type TemplateLocale } from '@sinf/shared';
-import { buildDocxTable, DOCX_MIME } from './docx.js';
+import { buildDocx, DOCX_MIME, DOCX_WIDTH } from './docx.js';
 import { buildXlsx, XLSX_MIME, type Cell } from './xlsx.js';
 
 /**
- * The lesson template as a file to fill in (stage 11, T1; ADR-033): the same table for Excel and
+ * The lesson template as a file to fill in (stage 11, T1; ADR-035): the same table for Excel and
  * for Word — a heading row and a small lesson with a block of every kind, to write over.
  */
 
@@ -40,13 +40,18 @@ export function lessonTemplateFile(
   const text = TEXT[locale];
   const rows = lessonTemplateRows(locale);
   if (format === 'docx') {
+    // The same writer as the lesson plan's (fix_bug F6): a title, two lines, the table.
+    const shares = [10, 7, 11, 18, 30, 24];
+    const widths = shares.map((share) => Math.round((DOCX_WIDTH.landscape * share) / 100));
     return {
-      bytes: buildDocxTable({
-        title: text.title,
-        intro: text.intro,
-        rows,
-        widths: [10, 7, 11, 18, 30, 24],
-      }),
+      bytes: buildDocx(
+        [
+          { kind: 'p', runs: [{ text: text.title }], style: 'title' },
+          ...text.intro.map((line) => ({ kind: 'p' as const, runs: [{ text: line }] })),
+          { kind: 'table', widths, rows },
+        ],
+        { landscape: true },
+      ),
       mime: DOCX_MIME,
       name: `${text.file}.docx`,
     };

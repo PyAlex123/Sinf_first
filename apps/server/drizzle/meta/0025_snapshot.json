@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "61925b4d-df0f-412f-82a8-9464acb33c04",
+  "id": "969bb308-7cfe-4a42-9eb1-24d53e600afb",
   "prevId": "e7e830af-68c7-4b0b-834b-b23476456388",
   "tables": {
     "activity_events": {
@@ -392,6 +392,13 @@
         },
         "program_id": {
           "name": "program_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -2042,104 +2049,6 @@
       },
       "indexes": {},
       "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
-    "school_calendars": {
-      "name": "school_calendars",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "school_id": {
-          "name": "school_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "owner_id": {
-          "name": "owner_id",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "year": {
-          "name": "year",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "data": {
-          "name": "data",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "school_calendars_school_idx": {
-          "name": "school_calendars_school_idx",
-          "columns": ["school_id", "year"],
-          "isUnique": true
-        },
-        "school_calendars_owner_idx": {
-          "name": "school_calendars_owner_idx",
-          "columns": ["owner_id", "year"],
-          "isUnique": true
-        }
-      },
-      "foreignKeys": {
-        "school_calendars_school_id_schools_id_fk": {
-          "name": "school_calendars_school_id_schools_id_fk",
-          "tableFrom": "school_calendars",
-          "tableTo": "schools",
-          "columnsFrom": ["school_id"],
-          "columnsTo": ["id"],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "school_calendars_owner_id_users_id_fk": {
-          "name": "school_calendars_owner_id_users_id_fk",
-          "tableFrom": "school_calendars",
-          "tableTo": "users",
-          "columnsFrom": ["owner_id"],
-          "columnsTo": ["id"],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "school_calendars_updated_by_users_id_fk": {
-          "name": "school_calendars_updated_by_users_id_fk",
-          "tableFrom": "school_calendars",
-          "tableTo": "users",
-          "columnsFrom": ["updated_by"],
-          "columnsTo": ["id"],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}

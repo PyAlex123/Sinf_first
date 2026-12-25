@@ -1,4 +1,4 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import {
@@ -45,6 +45,7 @@ export const joinRoutes: FastifyPluginCallback<{ store: SessionStore; guard?: At
     const classes = db
       .select({ id: schema.classes.id, name: schema.classes.name, grade: schema.classes.grade })
       .from(schema.classes)
+      .where(isNull(schema.classes.deletedAt))
       .orderBy(schema.classes.grade, schema.classes.name)
       .all();
     return {

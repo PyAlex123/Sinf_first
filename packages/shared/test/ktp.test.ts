@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   guessKtpMapping,
   ktpChangesOver,
+  ktpDateText,
   ktpDueDate,
+  ktpMappingKnown,
   ktpPlanned,
+  ktpSchedule,
+  ktpTopicLines,
   mapKtpRows,
   suggestLesson,
 } from '../src/index.js';
@@ -62,6 +66,26 @@ describe('the column wizard', () => {
   });
 });
 
+describe('a file that needs no column choices (fix_bug F2)', () => {
+  it('is known when every named column is taken', () => {
+    const rows = [
+      ['№', 'Тема урока', 'Часы', 'Неделя / дата', 'Примечание'],
+      ['1', 'Компьютер', '1', '05.09', ''],
+    ];
+    const { header, mapping } = guessKtpMapping(rows);
+    expect(ktpMappingKnown(rows, header, mapping)).toBe(true);
+  });
+
+  it('is not known when a column is left over, or there is no header', () => {
+    // «Неделя» stays without a field: the date column won it.
+    const { header, mapping } = guessKtpMapping(excel);
+    expect(ktpMappingKnown(excel, header, mapping)).toBe(false);
+    const bare = [['1', 'Компьютер']];
+    const guess = guessKtpMapping(bare);
+    expect(ktpMappingKnown(bare, guess.header, guess.mapping)).toBe(false);
+  });
+});
+
 describe('where the class is by the plan', () => {
   const today = new Date(Date.UTC(2026, 9, 1)); // 1 October 2026
 
@@ -104,5 +128,32 @@ describe('a lesson for a topic', () => {
   it('tells when the changes are over what the school allows', () => {
     expect(ktpChangesOver({ base: 10, changed: 3, allowedPercent: 30 })).toBe(false);
     expect(ktpChangesOver({ base: 10, changed: 4, allowedPercent: 30 })).toBe(true);
+  });
+});
+
+describe('a KTP from scratch (fix_bug F3)', () => {
+  it('puts lessons on the chosen days, around the holidays', () => {
+    // 1 September 2026 is a Tuesday; lessons on Tuesdays and Thursdays.
+    expect(ktpSchedule('2026-09-01', [2, 4], 4)).toEqual([
+      '2026-09-01',
+      '2026-09-03',
+      '2026-09-08',
+      '2026-09-10',
+    ]);
+    expect(
+      ktpSchedule('2026-09-01', [2, 4], 3, [{ from: '2026-09-02', to: '2026-09-08' }]),
+    ).toEqual(['2026-09-01', '2026-09-10', '2026-09-15']);
+    expect(ktpSchedule('2026-09-01', [], 3)).toEqual([]);
+    expect(ktpSchedule('not a date', [1], 3)).toEqual([]);
+  });
+
+  it('writes a date as KTP files do', () => {
+    expect(ktpDateText('2026-09-05')).toBe('05.09.2026');
+  });
+
+  it('reads topics pasted from a list or a table', () => {
+    expect(
+      ktpTopicLines('1. Компьютер\n\n2) Мышь\r\n3\tКлавиатура\t1\t05.09\n  Без номера  '),
+    ).toEqual(['Компьютер', 'Мышь', 'Клавиатура', 'Без номера']);
   });
 });

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /**
- * Consolidation tasks of a teacher's lesson (stage 11, E1; ADR-032): pairs, groups, gaps, an order,
+ * Consolidation tasks of a teacher's lesson (stage 11, E1; ADR-034): pairs, groups, gaps, an order,
  * "find the mistake". A task is data; whether an answer is right is decided here, by the same code
  * in the browser, on the classroom computer and in the tests.
  *

@@ -2,7 +2,7 @@ import type { KtpGroup } from './ktp.js';
 import { QUARTER_COUNT } from './school-calendar.js';
 
 /**
- * The board of a plan of the year (stage 11, Y3; ADR-031) as the page keeps it: lessons quarter by
+ * The board of a plan of the year (stage 11, Y3; ADR-033) as the page keeps it: lessons quarter by
  * quarter, moved about by dragging. Pure functions, so the moves are tested without a browser.
  */
 

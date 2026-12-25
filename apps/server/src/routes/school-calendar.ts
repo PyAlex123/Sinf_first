@@ -20,7 +20,7 @@ import {
 } from '../services/school-calendar.js';
 
 /**
- * The school year's calendar (stage 11, Y1; ADR-031).
+ * The school year's calendar (stage 11, Y1; ADR-033).
  * - A school's: every teacher of the school reads it, its administrator changes it.
  * - A teacher's own, for classes without a school: theirs alone.
  * - A class's: the one it follows, always a whole one — the planner of the year counts dates from it.

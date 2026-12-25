@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
 import {
+  attendedWith,
   DEFAULT_GRADE_THRESHOLDS,
   gradeFor,
   GradeValueSchema,
@@ -193,10 +194,10 @@ function computeSession(
   const people = students.filter((s) => ids.has(s.id)).sort(byStudentName);
 
   const result: ResultRow[] = people.map((student) => {
-    const present =
-      attendance.find((a) => a.studentId === student.id)?.status === 'present' ||
-      // A result without an attendance row still means the child was there.
-      !attendance.some((a) => a.studentId === student.id);
+    const status = attendance.find((a) => a.studentId === student.id)?.status;
+    // A result without an attendance row still means the child was there; "о" is there (F9).
+    const present = status === undefined || attendedWith(status);
+    const mark = status === undefined || status === 'present' ? null : status;
     const ownScreens = screens.filter((r) => r.studentId === student.id);
     const ownPractice = practice.find((r) => r.studentId === student.id);
     const ownAnswers = answers.filter((r) => r.studentId === student.id);
@@ -237,6 +238,7 @@ function computeSession(
       isActive: student.isActive,
       isVirtual: student.isVirtual,
       present,
+      mark,
       trainerStars,
       screensDone: ownScreens.length,
       practiceStars,
@@ -423,8 +425,10 @@ export function classJournal(db: Db, content: ContentStore, classId: string): Jo
             (x) => x.columnId === c.column.id && x.studentId === student.id,
           );
           const value = g?.value != null ? GradeValueSchema.safeParse(g.value) : null;
+          const mark = g ? (g.attendance ?? (g.absent ? 'absent' : null)) : null;
           return {
-            present: !g?.absent,
+            present: mark !== 'absent' && mark !== 'excused',
+            mark,
             stars: 0,
             grade: value?.success ? value.data : null,
             confirmed: true,
@@ -435,6 +439,7 @@ export function classJournal(db: Db, content: ContentStore, classId: string): Jo
         return row
           ? {
               present: row.present,
+              mark: row.mark,
               stars: row.totalStars,
               grade: row.grade,
               confirmed: row.gradeConfirmed,

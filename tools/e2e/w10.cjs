@@ -27,6 +27,12 @@ const check = (name, pass, extra = '') => {
   await page.click('button[type=submit]');
   await page.waitForSelector('[data-dashboard]');
 
+  const openColumns = async () => {
+    const change = page.locator('[data-columns-known] button');
+    if (await change.count()) await change.click();
+    await page.waitForSelector('select[data-map]');
+  };
+
   await page.goto(`${BASE}/teacher`);
   await page.locator('a:has-text("КТП")').first().click();
   await page.waitForURL('**/teacher/ktp');
@@ -36,6 +42,12 @@ const check = (name, pass, extra = '') => {
   // Word: a heading, a table, quarter rows across it.
   await page.setInputFiles('input[data-field=ktp-file]', join(FIXTURES, 'ktp.docx'));
   await page.waitForSelector('[data-summary]');
+  // Columns found in full are folded into one line (fix_bug F2); «изменить» opens them.
+  check(
+    'Word: колонки узнаны — сопоставление свёрнуто',
+    (await page.locator('[data-columns-known]').count()) === 1,
+  );
+  await openColumns();
   const guessed = await page.$$eval('select[data-map]', (s) =>
     Object.fromEntries(s.map((e) => [e.dataset.map, e.selectedOptions[0]?.textContent ?? ''])),
   );
@@ -54,6 +66,15 @@ const check = (name, pass, extra = '') => {
 
   // Excel: a title row over the header, a week and a date column; the date wins.
   await page.setInputFiles('input[data-field=ktp-file]', join(FIXTURES, 'ktp.xlsx'));
+  await page.waitForFunction(
+    () =>
+      !!document.querySelector('[data-columns-known]') ||
+      /Колонка 5/.test(
+        document.querySelector('select[data-map=weekOrDate]')?.selectedOptions[0]?.textContent ??
+          '',
+      ),
+  );
+  await openColumns();
   await page.waitForFunction(() =>
     /Колонка 5/.test(
       document.querySelector('select[data-map=weekOrDate]')?.selectedOptions[0]?.textContent ?? '',

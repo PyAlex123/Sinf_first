@@ -16,7 +16,7 @@ import type { PollMode } from './polls.js';
 import { TASK_LIMITS, taskProblem, type TaskType } from './tasks.js';
 
 /**
- * A lesson from a table (stage 11, T1–T2; ADR-033): the teacher fills a template in Word or Excel —
+ * A lesson from a table (stage 11, T1–T2; ADR-035): the teacher fills a template in Word or Excel —
  * one row is one block — and the platform makes the lesson of it.
  *
  * `lessonFromRows` is a pure function from the rows of the table, as text, to the lesson's document
