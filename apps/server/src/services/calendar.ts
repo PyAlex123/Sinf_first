@@ -29,6 +29,7 @@ export function teacherCalendar(
       startedAt: schema.sessions.startedAt,
       endedAt: schema.sessions.endedAt,
       status: schema.sessions.status,
+      prepared: schema.sessions.prepared,
     })
     .from(schema.sessions)
     .innerJoin(schema.classes, eq(schema.classes.id, schema.sessions.classId))

@@ -17,6 +17,7 @@ const check = (name, pass, extra = '') =>
   let probing = false; // my own deliberate 404 probes must not count as page errors
   demo.on('console', (m) => m.type() === 'error' && errors.push(`демо: ${m.text()}`));
   await demo.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(demo);
   await demo.fill('input[type=email]', 'demo@sinf.local');
   await demo.fill('input[type=password]', 'demo1234');
   await demo.click('button[type=submit]');

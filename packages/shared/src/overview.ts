@@ -64,6 +64,25 @@ export const ClassOverviewSchema = z.strictObject({
       startedAt: isoDate,
     })
     .nullable(),
+  /**
+   * Lessons put aside to go on later (stage 9, L1), the newest first: where each stopped. Absent in
+   * an answer of an older server.
+   */
+  postponed: z
+    .array(
+      z.strictObject({
+        sessionId: id,
+        lessonId: id,
+        lessonTitle: z.string().min(1),
+        startedAt: isoDate,
+        /** 1-based: "этап 3 из 6, экран 12 из 35". */
+        stage: z.number().int().positive(),
+        stages: z.number().int().nonnegative(),
+        screen: z.number().int().positive(),
+        screens: z.number().int().positive(),
+      }),
+    )
+    .default([]),
   lastLessonAt: isoDate.nullable(),
 });
 export type ClassOverview = z.infer<typeof ClassOverviewSchema>;

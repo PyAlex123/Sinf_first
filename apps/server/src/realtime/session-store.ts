@@ -127,6 +127,10 @@ export class SessionStore {
     lessonId: string;
     teacherId: string;
     demoSpeed?: number | undefined;
+    /** Had the teacher read the lesson's preparation (stage 9, L2)? Kept with the lesson. */
+    prepared?: boolean | undefined;
+    /** Start in the waiting room (stage 9, L7). */
+    lobby?: boolean | undefined;
   }): SessionSummary {
     const lesson = this.content.getLesson(input.lessonId);
     if (!lesson) throw notFound(`Lesson "${input.lessonId}" not found`);
@@ -156,6 +160,7 @@ export class SessionStore {
       // The school's programs (A3): fixed for this lesson.
       allowedApps: settingsForClass(this.db, input.classId).apps,
       roomApps: this.roomApps(),
+      lobby: input.lobby ?? false,
     });
     const joinCode = this.freeJoinCode();
     this.db
@@ -169,6 +174,7 @@ export class SessionStore {
         status: 'active',
         startedAt,
         demoSpeed,
+        prepared: input.prepared ?? null,
         stateJson: { state, tokens: {} } satisfies PersistedState,
       })
       .run();
@@ -216,8 +222,76 @@ export class SessionStore {
     return row ? this.summary(row.id) : undefined;
   }
 
-  end(id: string): void {
+  /**
+   * "Продолжить позже" (stage 9, L1): the lesson is put aside where it is. Everybody leaves, the
+   * clock stops, nobody is marked absent yet — the lesson is not over. Its snapshot waits in the
+   * database until `resume` or `end`.
+   */
+  postpone(id: string): void {
     const session = this.get(id);
+    if (!session) return;
+    const result = reduce(
+      session.state,
+      { kind: 'session.postpone', now: this.now() },
+      session.plan,
+    );
+    session.state = result.state;
+    for (const socket of session.sockets.keys()) {
+      for (const message of result.broadcast) this.send(socket, message);
+    }
+    this.onDemoChanged?.(id, null);
+    this.recordActivity(id, session, result.activity);
+    this.stopTimers(session);
+    this.db
+      .update(schema.sessions)
+      .set({
+        status: 'postponed',
+        // What happened so far is sent again when the lesson ends (S2.6).
+        syncedAt: null,
+        stateJson: {
+          state: session.state,
+          tokens: Object.fromEntries(session.tokens),
+        } satisfies PersistedState,
+      })
+      .where(eq(schema.sessions.id, id))
+      .run();
+    this.release(id, session, 'session postponed');
+    this.log.info({ sessionId: id }, 'session postponed');
+  }
+
+  /**
+   * A postponed lesson goes on (L1): the same screen and stage, the clock paused until the teacher
+   * starts it. One lesson per class at a time; the lesson's code is its own unless another lesson
+   * took it meanwhile.
+   */
+  resume(id: string): void {
+    const row = this.db.select().from(schema.sessions).where(eq(schema.sessions.id, id)).get();
+    if (!row) throw notFound('Session not found');
+    if (row.status === 'active') return;
+    if (row.status !== 'postponed')
+      throw new ApiHttpError(410, 'session_ended', 'Session has ended');
+    if (this.activeRows(row.classId).length > 0) {
+      throw new ApiHttpError(409, 'conflict', 'Another lesson of this class is going on');
+    }
+    const taken = this.db
+      .select({ id: schema.sessions.id })
+      .from(schema.sessions)
+      .where(and(eq(schema.sessions.joinCode, row.joinCode), eq(schema.sessions.status, 'active')))
+      .get();
+    this.db
+      .update(schema.sessions)
+      .set({
+        status: 'active',
+        syncedAt: null,
+        ...(taken ? { joinCode: this.freeJoinCode() } : {}),
+      })
+      .where(eq(schema.sessions.id, id))
+      .run();
+    this.log.info({ sessionId: id }, 'session resumed');
+  }
+
+  end(id: string): void {
+    const session = this.get(id, true);
     if (!session) return;
     const result = reduce(
       session.state,
@@ -511,11 +585,13 @@ export class SessionStore {
 
   // ---------- internals
 
-  private get(id: string): LiveSession | undefined {
+  /** The lesson in memory; a postponed one is loaded only to be ended (`postponedToo`). */
+  private get(id: string, postponedToo = false): LiveSession | undefined {
     const cached = this.live.get(id);
     if (cached) return cached;
     const row = this.db.select().from(schema.sessions).where(eq(schema.sessions.id, id)).get();
-    if (!row || row.status !== 'active' || !row.stateJson) return undefined;
+    if (!row || !row.stateJson) return undefined;
+    if (row.status !== 'active' && !(postponedToo && row.status === 'postponed')) return undefined;
     const persisted = row.stateJson as unknown as PersistedState;
     const parsed = SessionStateSchema.safeParse(persisted.state);
     if (!parsed.success) {
@@ -758,8 +834,7 @@ export class SessionStore {
       .run();
   }
 
-  private finish(id: string, session: LiveSession): void {
-    this.onHandIn?.(id, 'session_end');
+  private stopTimers(session: LiveSession): void {
     if (session.timer) {
       clearTimeout(session.timer);
       session.timer = null;
@@ -768,18 +843,15 @@ export class SessionStore {
       clearTimeout(session.saveTimer);
       session.saveTimer = null;
     }
-    this.db
-      .update(schema.sessions)
-      .set({
-        status: 'ended',
-        endedAt: new Date(this.now()).toISOString(),
-        stateJson: { state: session.state, tokens: {} } satisfies PersistedState,
-      })
-      .where(eq(schema.sessions.id, id))
-      .run();
-    this.markAbsent(id, session.state.classId);
+  }
+
+  /**
+   * Everybody out and the lesson out of memory. The children's tokens still open their own working
+   * folders for a moment: a classroom computer sends its last saves after the lesson (H15).
+   */
+  private release(id: string, session: LiveSession, reason: string): void {
     for (const socket of session.sockets.keys()) {
-      socket.close(1000, 'session ended');
+      socket.close(1000, reason);
     }
     session.sockets.clear();
     for (const [key, value] of this.closing) {
@@ -795,6 +867,24 @@ export class SessionStore {
       until: this.now() + FILES_AFTER_END_MS,
     });
     this.live.delete(id);
+  }
+
+  private finish(id: string, session: LiveSession): void {
+    this.onHandIn?.(id, 'session_end');
+    this.stopTimers(session);
+    this.db
+      .update(schema.sessions)
+      .set({
+        status: 'ended',
+        endedAt: new Date(this.now()).toISOString(),
+        // A lesson that was postponed may have been sent as it was: the whole of it goes again.
+        syncedAt: null,
+        stateJson: { state: session.state, tokens: {} } satisfies PersistedState,
+      })
+      .where(eq(schema.sessions.id, id))
+      .run();
+    this.markAbsent(id, session.state.classId);
+    this.release(id, session, 'session ended');
     this.log.info({ sessionId: id }, 'session ended');
     this.onSessionEnded?.(id);
   }

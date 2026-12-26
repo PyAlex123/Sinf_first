@@ -319,6 +319,8 @@ export function resetDemoClass(db: Db, now = new Date()): SeedResult {
         schema.screenResults,
         schema.activityEvents,
         schema.attendance,
+        schema.lessonMoods,
+        schema.lessonFeedback,
       ]) {
         tx.delete(table).where(inArray(table.sessionId, sessionIds)).run();
       }

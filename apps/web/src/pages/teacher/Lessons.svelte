@@ -1,11 +1,13 @@
 <script lang="ts">
-  import type { Course, LessonSummary } from '@sinf/shared';
+  import type { Course, LessonSummary, PrepListResponse } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadCourses } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
-  import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { prepMark } from '../../lib/prep-mark.js';
+  import { startLesson } from '../../lib/start-lesson.js';
+  import type { PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Button from '../../lib/ui/Button.svelte';
@@ -53,11 +55,15 @@
     return [...byNum.entries()].sort(([a], [b]) => a - b);
   });
 
+  /** What this teacher has read of the lessons' preparation (stage 9, L2). */
+  let prepStates = $state<PrepListResponse['lessons'] | null>(null);
+
   async function load(): Promise<void> {
     error = null;
     try {
       await me.load();
       courses = tab === 'course' ? await loadCourses() : [];
+      prepStates = (await api.prepStates().catch(() => null))?.lessons ?? null;
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return;
       error = e instanceof Error ? e.message : t('common.error');
@@ -69,8 +75,8 @@
     busy = lessonId;
     actionError = null;
     try {
-      const { session } = await api.createSession({ classId: cls.id, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      if (!(await startLesson(cls.id, lessonId))) busy = null;
     } catch (e) {
       actionError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       busy = null;
@@ -146,6 +152,12 @@
                     <div class="ls">{lesson.sub}</div>
                     <div class="ls">
                       {t('teacher.lesson.screens', { count: lesson.screens })}
+                      {#if prepStates}
+                        {@const mark = prepMark(prepStates, lesson.id)}
+                        ·
+                        <span class:ready={mark?.done} data-prep-mark={lesson.id}>{mark?.text}</span
+                        >
+                      {/if}
                     </div>
                   </div>
                   <div class="btns">
@@ -270,6 +282,9 @@
   .ls {
     color: var(--c-muted);
     font-size: var(--text-sm);
+  }
+  .ls .ready {
+    color: var(--c-accent-strong);
   }
   .btns {
     grid-column: 1 / -1;

@@ -65,6 +65,7 @@ export function receiveLessonBundle(
       ...bundle.quizAttempts.map((a) => a.studentId),
       ...(bundle.grades ?? []).map((g) => g.studentId),
       ...(bundle.checks ?? []).map((c) => c.studentId),
+      ...(bundle.moods ?? []).map((m) => m.studentId),
     ]),
   ];
   if (studentIds.length > 0) {
@@ -91,6 +92,7 @@ export function receiveLessonBundle(
         startedAt: session.startedAt,
         endedAt: session.endedAt,
         syncedAt: new Date().toISOString(),
+        prepared: session.prepared ?? null,
       })
       .onConflictDoUpdate({
         target: schema.sessions.id,
@@ -98,6 +100,7 @@ export function receiveLessonBundle(
           status: session.status,
           endedAt: session.endedAt,
           syncedAt: new Date().toISOString(),
+          ...(session.prepared !== undefined ? { prepared: session.prepared } : {}),
         },
       })
       .run();
@@ -215,6 +218,36 @@ export function receiveLessonBundle(
               ...(row.comment !== undefined ? { comment: row.comment } : {}),
             },
           })
+          .run();
+      }
+    }
+
+    // What was thought of the lesson (stage 9, L5; ADR-030), as it stands on the school computer:
+    // the teacher's word (none — what the platform holds stays), the children's answers replaced.
+    if (bundle.feedback) {
+      const f = bundle.feedback;
+      tx.insert(schema.lessonFeedback)
+        .values({
+          sessionId: session.id,
+          teacherId: session.teacherId,
+          lessonId: session.lessonId,
+          rating: f.rating,
+          tags: f.tags,
+          comment: f.comment,
+          createdAt: f.at,
+          updatedAt: f.at,
+        })
+        .onConflictDoUpdate({
+          target: schema.lessonFeedback.sessionId,
+          set: { rating: f.rating, tags: f.tags, comment: f.comment, updatedAt: f.at },
+        })
+        .run();
+    }
+    if (bundle.moods) {
+      tx.delete(schema.lessonMoods).where(eq(schema.lessonMoods.sessionId, session.id)).run();
+      for (const m of bundle.moods) {
+        tx.insert(schema.lessonMoods)
+          .values({ sessionId: session.id, studentId: m.studentId, mood: m.mood, at: m.at })
           .run();
       }
     }

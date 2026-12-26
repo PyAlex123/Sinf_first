@@ -44,6 +44,7 @@ const check = (name, pass, extra = '') => {
   const page = await ctx.newPage();
   watch(page, 'учитель');
   await page.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(page);
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');

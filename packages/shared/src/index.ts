@@ -30,3 +30,5 @@ export * from './updates.js';
 export * from './site.js';
 export * from './overview.js';
 export * from './calendar.js';
+export * from './teaching.js';
+export * from './practice-board.js';

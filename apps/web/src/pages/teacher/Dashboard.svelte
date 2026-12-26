@@ -1,12 +1,14 @@
 <script lang="ts">
-  import type { ClassOverview, EmaktabReminder } from '@sinf/shared';
+  import type { ClassOverview, EmaktabReminder, PrepListResponse } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { address, longDay, partOfDay, roman, sameDay, shortDay } from '../../lib/format.js';
   import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
   import { hostSend, platform } from '../../lib/platform.js';
+  import { prepMark } from '../../lib/prep-mark.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { endPostponed, resumeLesson, startLesson } from '../../lib/start-lesson.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
   import Button from '../../lib/ui/Button.svelte';
@@ -49,6 +51,13 @@
   });
   const cls = $derived(overview?.find((c) => c.id === chosenId) ?? lastTaught);
   const running = $derived((overview ?? []).filter((c) => c.open && sameDay(c.open.startedAt)));
+  /** What this teacher has read of the lessons' preparation (stage 9, L2). */
+  let prepStates = $state<PrepListResponse['lessons'] | null>(null);
+  const nextPrep = $derived(cls?.next ? prepMark(prepStates, cls.next.lessonId) : null);
+  /** Lessons put aside to go on later (stage 9, L1), of every class. */
+  const postponed = $derived(
+    (overview ?? []).flatMap((c) => c.postponed.map((p) => ({ ...p, className: c.name }))),
+  );
 
   interface Todo {
     key: string;
@@ -105,12 +114,14 @@
     loadError = null;
     try {
       await me.load();
-      const [o, r] = await Promise.all([
+      const [o, r, p] = await Promise.all([
         api.classesOverview(),
         api.emaktabReminders().catch(() => ({ reminders: [] })),
+        api.prepStates().catch(() => null),
       ]);
       overview = o.classes;
       reminders = r.reminders;
+      prepStates = p?.lessons ?? null;
     } catch (e) {
       // The menu sends a signed-out visitor to sign in.
       if (e instanceof ApiError && e.status === 401) return;
@@ -123,8 +134,8 @@
     busy = true;
     actionError = null;
     try {
-      const { session } = await api.createSession({ classId: cls.id, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      if (!(await startLesson(cls.id, lessonId))) busy = false;
     } catch (e) {
       actionError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       busy = false;
@@ -199,6 +210,38 @@
         </div>
       {/each}
 
+      {#if postponed.length > 0}
+        <!-- Lessons put aside to go on later (stage 9, L1). -->
+        <section class="later" data-postponed-list aria-label={t('dash.postponed')}>
+          <h2 class="later-title">{t('dash.postponed')}</h2>
+          {#each postponed as p (p.sessionId)}
+            <div class="later-row" data-postponed={p.sessionId}>
+              <span class="live-text">
+                <b>{p.lessonTitle}</b> · {p.className} ·
+                {shortDay(p.startedAt, i18n.locale)} ·
+                {t('dash.postponed.where', {
+                  stage: p.stage,
+                  stages: p.stages,
+                  screen: p.screen,
+                  screens: p.screens,
+                })}
+              </span>
+              <Button size="sm" data-resume onclick={() => void resumeLesson(p.sessionId)}
+                >{t('teacher.session.continue')}</Button
+              >
+              <Button
+                size="sm"
+                variant="ghost"
+                data-end-postponed
+                onclick={async () => {
+                  if (await endPostponed(p.sessionId)) await load();
+                }}>{t('dash.postponed.end')}</Button
+              >
+            </div>
+          {/each}
+        </section>
+      {/if}
+
       <div class="top">
         {#if cls}
           <Card tone="dark" label={t('dash.next')}>
@@ -262,6 +305,12 @@
                       {t('dash.prepare')}
                     </Button>
                   </div>
+                  {#if nextPrep}
+                    <p class="fmeta" data-prep-mark={nextPrep.done ? 'done' : 'not'}>
+                      {#if nextPrep.done}<Icon name="check" size={16} />{/if}
+                      {nextPrep.text}
+                    </p>
+                  {/if}
                 </div>
               {:else}
                 <h2>{cls.source === 'none' ? t('classes.noProgram') : t('dash.allDone')}</h2>
@@ -379,6 +428,26 @@
     border-radius: var(--radius-lg);
     background: var(--c-accent-soft);
     color: var(--c-accent-ink);
+  }
+  .later {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-sun-softer);
+  }
+  .later-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--c-sun-ink);
+  }
+  .later-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
   .live-text {
     flex: 1 1 auto;

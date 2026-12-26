@@ -1,17 +1,22 @@
 import type { FastifyPluginCallback } from 'fastify';
+import { z } from 'zod';
 import {
   LessonSyncBundleSchema,
   ScreenshotSyncSchema,
+  TeachingSyncSchema,
   type LessonSyncResponse,
   type ScreenshotSyncResponse,
   type SchoolSnapshot,
   type SyncStatus,
+  type TeachingPull,
+  type TeachingSyncResponse,
 } from '@sinf/shared';
 import { requireDevice } from '../auth/access.js';
 import { requireTeacher } from '../auth/teacher.js';
 import { notFound } from '../errors.js';
 import { buildSchoolSnapshot } from '../sync/snapshot.js';
 import { receiveLessonBundle, receiveScreenshot } from '../sync/receive.js';
+import { mergeTeaching, schoolTeacherIds, teachingChanges } from '../sync/teaching.js';
 import type { SyncWorker } from '../sync/worker.js';
 
 /**
@@ -23,6 +28,9 @@ import type { SyncWorker } from '../sync/worker.js';
  *
  * Both platform routes go through `requireDevice`, the way the lesson material does (S2.5).
  */
+/** `since` — the `until` of the last answer; empty or absent — everything. */
+const TeachingQuery = z.object({ since: z.string().max(40).default('') });
+
 export const syncRoutes: FastifyPluginCallback<{ worker: SyncWorker | null }> = (
   app,
   opts,
@@ -42,6 +50,24 @@ export const syncRoutes: FastifyPluginCallback<{ worker: SyncWorker | null }> = 
     const device = await requireDevice(db, request.headers.authorization);
     const bundle = LessonSyncBundleSchema.parse(request.body);
     return receiveLessonBundle(db, device, bundle);
+  });
+
+  /**
+   * What the school's teachers keep for themselves — the preparation read, the notes to the screens
+   * (stage 9; ADR-030): what changed on the platform since the computer last asked.
+   */
+  app.get('/sync/teaching', async (request): Promise<TeachingPull> => {
+    const device = await requireDevice(db, request.headers.authorization);
+    const { since } = TeachingQuery.parse(request.query);
+    return teachingChanges(db, schoolTeacherIds(db, device.schoolId), since);
+  });
+
+  /** The same, the other way: what changed on the school computer. */
+  app.post('/sync/teaching', async (request): Promise<TeachingSyncResponse> => {
+    const device = await requireDevice(db, request.headers.authorization);
+    const data = TeachingSyncSchema.parse(request.body);
+    const merged = mergeTeaching(db, data, new Set(schoolTeacherIds(db, device.schoolId)));
+    return { ok: true, ...merged };
   });
 
   /** A screenshot of a lesson this platform already has (H10). */

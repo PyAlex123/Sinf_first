@@ -115,7 +115,8 @@ export class SessionSocket {
         this.ended = true;
         this.options.onStatus?.('ended');
       }
-      if (message.type === 'session.ended') {
+      // Over, or put aside to go on later (stage 9, L1): either way nothing more comes here.
+      if (message.type === 'session.ended' || message.type === 'session.postponed') {
         this.ended = true;
         this.options.onStatus?.('ended');
       }

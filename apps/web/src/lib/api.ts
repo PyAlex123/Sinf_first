@@ -29,7 +29,10 @@ import {
   AdminUpdatesResponseSchema,
   SiteInfoSchema,
   PilotRequestListResponseSchema,
+  type LessonFeedback,
+  type LessonMood,
   type PilotRequestInput,
+  type PrepStep,
   StoredUpdateSchema,
   type UpdateManifest,
   ClassReportSchema,
@@ -47,7 +50,14 @@ import {
   ProgramListResponseSchema,
   LibraryResponseSchema,
   LibraryReportsResponseSchema,
+  FeedbackBriefSchema,
+  FeedbackListSchema,
+  LessonFeedbackSummarySchema,
+  LessonNotesSchema,
+  SessionFeedbackSchema,
   PracticeResponseSchema,
+  PrepListResponseSchema,
+  PrepStateSchema,
   SessionResponseSchema,
   SessionStateSchema,
   StudentCodeResponseSchema,
@@ -300,6 +310,51 @@ export const api = {
     request('GET', `/api/sessions/${encodeURIComponent(id)}`, SessionWithStateSchema),
   endSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/end`, SessionResponseSchema),
+  /** How far this teacher has read a lesson's preparation (stage 9, L2). */
+  prepState: (lessonId: string) =>
+    request('GET', `/api/lessons/${encodeURIComponent(lessonId)}/prep-state`, PrepStateSchema),
+  visitPrep: (lessonId: string, step: PrepStep) =>
+    request('PUT', `/api/lessons/${encodeURIComponent(lessonId)}/prep-state`, PrepStateSchema, {
+      step,
+    }),
+  prepStates: () => request('GET', '/api/prep-states', PrepListResponseSchema),
+  /** This teacher's notes to a lesson's screens (stage 9, L3). */
+  lessonNotes: (lessonId: string) =>
+    request('GET', `/api/lessons/${encodeURIComponent(lessonId)}/notes`, LessonNotesSchema),
+  setLessonNote: (lessonId: string, screen: number, text: string) =>
+    request(
+      'PUT',
+      `/api/lessons/${encodeURIComponent(lessonId)}/notes/${screen}`,
+      LessonNotesSchema,
+      { text },
+    ),
+  /** What was thought of a lesson held (stage 9, L5). */
+  sessionFeedback: (id: string) =>
+    request('GET', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema),
+  setSessionFeedback: (id: string, body: LessonFeedback) =>
+    request('PUT', `/api/sessions/${encodeURIComponent(id)}/feedback`, SessionFeedbackSchema, body),
+  /** A child's answer to "Как тебе урок?", by their lesson token. */
+  setMood: (id: string, token: string, mood: LessonMood) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/mood`, OkSchema, { token, mood }),
+  lessonFeedback: (lessonId: string) =>
+    request(
+      'GET',
+      `/api/lessons/${encodeURIComponent(lessonId)}/feedback`,
+      LessonFeedbackSummarySchema,
+    ),
+  /** For the link on a lesson's page; "not yours" is an answer, not an error. */
+  lessonFeedbackBrief: (lessonId: string) =>
+    request(
+      'GET',
+      `/api/lessons/${encodeURIComponent(lessonId)}/feedback-brief`,
+      FeedbackBriefSchema,
+    ),
+  adminFeedback: () => request('GET', '/api/admin/feedback', FeedbackListSchema),
+  /** "Продолжить позже" (stage 9, L1), and going on with a postponed lesson. */
+  postponeSession: (id: string) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/postpone`, SessionResponseSchema),
+  resumeSession: (id: string) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/resume`, SessionResponseSchema),
   demoStatus: () => request('GET', '/api/demo', DemoStatusSchema),
   addVirtual: (body: AddVirtual) => request('POST', '/api/demo/virtual', DemoStatusSchema, body),
   resetDemo: () => request('POST', '/api/demo/reset', DemoResetResponseSchema),

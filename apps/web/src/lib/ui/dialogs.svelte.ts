@@ -27,7 +27,23 @@ export interface AskRequest {
   resolve: (value: string | null) => void;
 }
 
-export type DialogRequest = ConfirmRequest | AskRequest;
+/** One of several ways to go on (stage 9): "End the lesson", "Go on later". */
+export interface ChoiceOption {
+  id: string;
+  label: string;
+  variant?: 'primary' | 'secondary' | 'danger';
+}
+
+export interface ChooseRequest {
+  kind: 'choose';
+  title: string;
+  text?: string;
+  /** In the order of the buttons; "Cancel" is always there besides them. */
+  options: ChoiceOption[];
+  resolve: (id: string | null) => void;
+}
+
+export type DialogRequest = ConfirmRequest | AskRequest | ChooseRequest;
 
 export interface ToastItem {
   id: number;
@@ -53,6 +69,14 @@ class Dialogs {
     this.settle(null);
     return new Promise((resolve) => {
       this.current = { kind: 'ask', value: '', ...options, resolve };
+    });
+  }
+
+  /** Which of the ways the person took; null — none ("Cancel", Esc). */
+  choose(options: Omit<ChooseRequest, 'kind' | 'resolve'>): Promise<string | null> {
+    this.settle(null);
+    return new Promise((resolve) => {
+      this.current = { kind: 'choose', ...options, resolve };
     });
   }
 

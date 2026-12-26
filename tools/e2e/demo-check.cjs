@@ -8,6 +8,7 @@ require('node:fs').mkdirSync(S, { recursive: true });
   const errors = [];
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await p.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(p);
   await p.fill('input[type=email]', 'demo@sinf.local');
   await p.fill('input[type=password]', 'demo1234');
   await p.click('button[type=submit]');

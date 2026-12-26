@@ -55,6 +55,7 @@ const PASTE =
   await page.goto(`${BASE}/teacher/register`);
   const email = `uch${Date.now()}@example.com`;
   await page.fill('input[autocomplete=name]', 'Новый Учитель');
+  await require('./lib/prep.cjs').startAnyway(page);
   await page.fill('input[type=email]', email);
   await page.fill('input[type=password]', 'parol12345');
   await page.click('button[type=submit]');

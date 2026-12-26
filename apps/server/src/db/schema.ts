@@ -214,7 +214,8 @@ export const sessions = sqliteTable(
       .notNull()
       .references(() => users.id),
     joinCode: text('join_code').notNull(),
-    status: text('status', { enum: ['active', 'ended'] }).notNull(),
+    /** `postponed` (stage 9, L1): put aside by the teacher; `state_json` holds where it stopped. */
+    status: text('status', { enum: ['active', 'postponed', 'ended'] }).notNull(),
     startedAt: timestamp('started_at').notNull(),
     endedAt: timestamp('ended_at'),
     demoSpeed: integer('demo_speed').notNull().default(1),
@@ -226,6 +227,11 @@ export const sessions = sqliteTable(
     syncedAt: timestamp('synced_at'),
     /** Snapshot of the in-memory session state (ADR-006). */
     stateJson: text('state_json', { mode: 'json' }).$type<Record<string, unknown>>(),
+    /**
+     * Had the teacher read the whole preparation when the lesson started (stage 9, L2)? Null for
+     * lessons held before this was kept, and for those received from a school computer without it.
+     */
+    prepared: integer('prepared', { mode: 'boolean' }),
   },
   (t) => [
     index('sessions_class_idx').on(t.classId),
@@ -800,3 +806,82 @@ export const TABLES_FOR_RESET = [
   users,
   schools,
 ] as const;
+
+/**
+ * How far a teacher has read "Подготовка к уроку" of a lesson (stage 9, L2): the steps they opened.
+ * The lesson is one of `content/` or a teacher's own, so there is no foreign key to it.
+ */
+export const lessonPrep = sqliteTable(
+  'lesson_prep',
+  {
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    steps: text('steps', { mode: 'json' }).$type<string[]>().notNull(),
+    /** When the last of the steps was opened; null until then. */
+    doneAt: timestamp('done_at'),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.teacherId, t.lessonId] })],
+);
+
+/**
+ * A teacher's own note to a screen of a lesson (stage 9, L3), by the screen's number. Theirs alone:
+ * no query reads it for anybody else.
+ */
+export const screenNotes = sqliteTable(
+  'screen_notes',
+  {
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    screen: integer('screen').notNull(),
+    text: text('text').notNull(),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.teacherId, t.lessonId, t.screen] })],
+);
+
+/**
+ * The teacher's word about a lesson they held (stage 9, L5): a mark, ticks, a few lines. One per
+ * lesson held; `lesson_id` is repeated here so everything said about a lesson is one lookup.
+ */
+export const lessonFeedback = sqliteTable(
+  'lesson_feedback',
+  {
+    sessionId: text('session_id')
+      .primaryKey()
+      .references(() => sessions.id),
+    teacherId: text('teacher_id')
+      .notNull()
+      .references(() => users.id),
+    lessonId: text('lesson_id').notNull(),
+    rating: integer('rating').notNull(),
+    tags: text('tags', { mode: 'json' }).$type<string[]>().notNull(),
+    comment: text('comment').notNull().default(''),
+    createdAt: timestamp('created_at').notNull(),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [index('lesson_feedback_lesson_idx').on(t.lessonId)],
+);
+
+/**
+ * A child's answer to "Как тебе урок?" when it ended (stage 9, L5): one of three buttons. Study
+ * data like the stars: it goes with the lesson and is deleted with it.
+ */
+export const lessonMoods = sqliteTable(
+  'lesson_moods',
+  {
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => sessions.id),
+    studentId: text('student_id')
+      .notNull()
+      .references(() => students.id),
+    mood: text('mood', { enum: ['liked', 'ok', 'hard'] }).notNull(),
+    at: timestamp('at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
+);

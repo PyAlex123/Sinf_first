@@ -1,12 +1,14 @@
 <script lang="ts">
-  import type { LessonPrep } from '@sinf/shared';
+  import { PREP_STEPS, type LessonPrep } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
+  import { startLesson } from '../../lib/start-lesson.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
+  import { LessonNotes } from '../../lib/stores/notes.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import FocusBar from '../../lib/ui/FocusBar.svelte';
@@ -14,6 +16,7 @@
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
+  import ScreenNote from '../../lib/ui/ScreenNote.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
 
   /**
@@ -26,7 +29,7 @@
   let { params, query }: PageProps = $props();
   const lessonId = $derived(params['id'] ?? '');
 
-  const STEPS = ['overview', 'scenario', 'screens', 'quiz', 'grading'] as const;
+  const STEPS = PREP_STEPS;
   type Step = (typeof STEPS)[number];
 
   let bundle = $state<LessonBundle | null>(null);
@@ -39,6 +42,36 @@
   let screen = $state(0);
   let starting = $state(false);
   let startError = $state<string | null>(null);
+  /**
+   * The steps this teacher has opened, kept by the server (stage 9, L2): the lesson's first start
+   * asks about the preparation until all of them were.
+   */
+  let seen = $state<readonly string[]>([]);
+  /** The last step on its way to the server: "Начать урок" waits for it, or it would ask in vain. */
+  let visiting: Promise<void> = Promise.resolve();
+  $effect(() => {
+    const id = lessonId;
+    const now = step;
+    // Only once the lesson is on the page: an address of a missing lesson marks nothing.
+    if (!id || !lesson || seen.includes(now)) return;
+    seen = [...seen, now];
+    visiting = api.visitPrep(id, now).then(
+      (state) => {
+        if (id === lessonId) seen = [...new Set([...seen, ...state.steps])];
+      },
+      () => undefined,
+    );
+  });
+  /** The teacher's own notes to the screens (stage 9, L3): written here, read during the lesson. */
+  let notes = $state<LessonNotes | null>(null);
+  $effect(() => {
+    const id = lessonId;
+    if (!id || !lesson) return;
+    const mine = new LessonNotes(id);
+    notes = mine;
+    void mine.load();
+    return () => mine.flush();
+  });
   /** Ticks of "Перед уроком", kept by this browser for this lesson. */
   let ready = $state<number[]>([]);
 
@@ -160,8 +193,9 @@
     starting = true;
     startError = null;
     try {
-      const { session } = await api.createSession({ classId, lessonId });
-      router.navigate(`/teacher/session/${session.id}`);
+      // Asks first when the lesson's preparation was not read (stage 9, L2).
+      await visiting;
+      if (!(await startLesson(classId, lessonId, { from: 'prep' }))) starting = false;
     } catch (e) {
       startError = licenseError(e) ?? (e instanceof Error ? e.message : t('common.error'));
       starting = false;
@@ -217,7 +251,10 @@
                 data-step={s}
                 onclick={() => go(s)}
               >
-                <span class="n">{i + 1}</span>{t(`prep.step.${s}`)}
+                <span class="n" class:seen={seen.includes(s)} data-seen={seen.includes(s)}>
+                  {#if seen.includes(s) && s !== step}<Icon name="check" size={16} />{:else}{i +
+                      1}{/if}
+                </span>{t(`prep.step.${s}`)}
               </button>
             </li>
           {/each}
@@ -314,6 +351,10 @@
               bind:index={screen}
             />
           </div>
+          {#if notes}
+            <!-- Written now, at hand during the lesson (stage 9, L3). -->
+            <ScreenNote {notes} {screen} />
+          {/if}
         {:else if step === 'quiz'}
           {#if bundle?.quiz}
             <ol class="quiz">
@@ -379,6 +420,14 @@
         </Button>
       {/if}
     </footer>
+    <!-- What the server remembers of this teacher's reading (stage 9, L2). -->
+    <p class="seen-line" class:all={seen.length >= STEPS.length} data-prep-seen>
+      {#if seen.length >= STEPS.length}
+        <Icon name="check" size={16} />{t('prep.seen.done')}
+      {:else}
+        {t('prep.seen', { n: seen.length, total: STEPS.length })}
+      {/if}
+    </p>
   {/if}
 </div>
 
@@ -453,6 +502,22 @@
     border-radius: 50%;
     border: 1px solid var(--c-line-strong);
     font-size: var(--text-sm);
+  }
+  .seen-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    margin: 0;
+    color: var(--c-muted);
+    font-size: var(--text-sm);
+  }
+  .seen-line.all {
+    color: var(--c-accent-strong);
+  }
+  .steps .n.seen {
+    border-color: var(--c-accent);
+    color: var(--c-accent-ink);
   }
   .steps .on .n {
     border-color: var(--c-accent);

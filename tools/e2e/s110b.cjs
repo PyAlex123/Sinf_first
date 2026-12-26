@@ -12,6 +12,7 @@ const check = (name, pass, extra = '') =>
     await browser.newContext({ viewport: { width: 1366, height: 768 } })
   ).newPage();
   await teacher.goto(`${BASE}/teacher/login`);
+  await require('./lib/prep.cjs').startAnyway(teacher);
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
