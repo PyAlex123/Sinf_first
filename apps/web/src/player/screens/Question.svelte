@@ -1,6 +1,14 @@
 <script lang="ts">
   import { isRightAnswer, type QuestionScreen } from '@sinf/shared';
+  import { z } from 'zod';
   import { t } from '../../lib/i18n/index.svelte.js';
+  import { showSync } from '../lib/show.svelte.js';
+
+  const ShownAnswer = z.object({
+    chosen: z.array(z.number().int().nonnegative()).max(20),
+    typed: z.string().max(60),
+    result: z.enum(['right', 'wrong']).nullable(),
+  });
 
   /**
    * A question of a teacher's test (PLAN.md 3.5; stage 4, W4). One try: the child answers, sees
@@ -23,6 +31,18 @@
   let chosen = $state<number[]>([]);
   let typed = $state('');
   let result = $state<'right' | 'wrong' | null>(null);
+
+  // A showing (S6): what the teacher chose or typed, on every screen.
+  showSync(
+    () => ({ chosen, typed, result }),
+    (state) => {
+      const got = ShownAnswer.safeParse(state);
+      if (!got.success) return;
+      const options = screen.mode === 'input' ? 0 : screen.options.length;
+      ({ typed, result } = got.data);
+      chosen = got.data.chosen.filter((i) => i < options);
+    },
+  );
 
   const answered = $derived(done || result !== null);
   const ready = $derived(screen.mode === 'input' ? typed.trim().length > 0 : chosen.length > 0);

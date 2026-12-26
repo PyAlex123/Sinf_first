@@ -92,6 +92,11 @@ const HOW_MANY = 4;
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(600);
+  // On the practice the board of tasks is in front (STAGE10 S6). The practice goes in order (S5)
+  // and starts with three typing tasks; this scenario is about the steps, so the class is let on.
+  await teacher.locator('[data-release-all]').click();
+  await teacher.click('[data-view=screens]');
+  await teacher.waitForSelector('.tile');
   const stageName = await teacher
     .locator('[data-stage-chip][aria-current=step] .name')
     .first()

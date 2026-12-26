@@ -31,6 +31,7 @@ import {
   type QuizState,
   type ServerMessage,
   type SessionState,
+  type Show,
 } from './protocol.js';
 
 /**
@@ -164,7 +165,8 @@ export interface ActivityRecord {
     | 'session_postpone'
     | 'release'
     | 'poll_answer'
-    | 'poll_show';
+    | 'poll_show'
+    | 'task_show';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -231,6 +233,7 @@ export function createSessionState(input: NewSessionInput): SessionState {
     lobby: input.lobby ?? false,
     polls: {},
     pollShown: null,
+    show: null,
     participants: {},
   };
 }
@@ -364,6 +367,8 @@ function goToStage(
   if (leaving?.key === PRACTICE_STAGE_KEY && index !== r.state.stage.index) {
     r.broadcast.push({ v, type: 'screenshot.request', targets: 'all', reason: 'stage_end' });
   }
+  // A task shown to the class belongs to the stage it was shown in (S6).
+  if (r.state.show && index !== r.state.stage.index) r = setShow(r, null);
   const part = partAt(stage, 0);
   r = setStage(r, startStage(index, now, part), now);
   const screenIndex =
@@ -621,6 +626,24 @@ function command(
       });
       return r;
     }
+    case 'teacher.show.start': {
+      if (m.index >= r.state.screenCount) return r;
+      r.activity.push({
+        type: 'task_show',
+        participantId: null,
+        data: { index: m.index, to: m.to },
+      });
+      return setShow(r, { index: m.index, to: m.to, run: (e.now % 0xfffffff0) + 1, state: null });
+    }
+    case 'teacher.show.state':
+      // A state that comes after the showing is over is nobody's.
+      return r.state.show ? setShow(r, { ...r.state.show, state: m.state }) : r;
+    case 'teacher.show.to':
+      return r.state.show && r.state.show.to !== m.to
+        ? setShow(r, { ...r.state.show, to: m.to })
+        : r;
+    case 'teacher.show.stop':
+      return r.state.show ? setShow(r, null) : r;
     case 'teacher.apps.set': {
       const apps = r.state.apps;
       // Only what the school allows (A3) and the classroom's own programs this lesson started
@@ -974,6 +997,13 @@ function setLock(r: ReduceResult, targets: LockTargets, text: string | null): Re
     participantId: null,
     data: { targets, ...(text === null ? {} : { text }) },
   });
+  return r;
+}
+
+/** What the teacher shows of a task, to the projector or to everybody; null — nothing. */
+function setShow(r: ReduceResult, show: Show | null): ReduceResult {
+  r.state = { ...r.state, show };
+  r.broadcast.push({ v, type: 'show.changed', show });
   return r;
 }
 

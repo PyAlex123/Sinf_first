@@ -159,6 +159,9 @@ const LIVE = ['Алиев', 'Каримова'];
   await button('Свободно').click();
   await menu('Демо-скорость');
   await wait(15000);
+  // On the practice the board of tasks is in front (STAGE10 S6); the tiles are one tab away.
+  await teacher.click('[data-view=screens]');
+  await teacher.waitForSelector('.tile');
   const stars = (await teacher.locator('.tile .tmeta .stars').allInnerTexts()).map((s) =>
     Number((s.match(/\d+/) ?? ['0'])[0]),
   );

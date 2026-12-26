@@ -15,12 +15,18 @@
     participants,
     onOpen,
     onReleaseAll,
+    onShow,
+    onEnd = null,
   }: {
     board: PracticeBoard;
     participants: Participant[];
     onOpen: (id: string) => void;
     /** "Пустить всех дальше" (STAGE10 S5): the order of the tasks is lifted for the whole class. */
     onReleaseAll: () => void;
+    /** "Показать, как выполнять" (STAGE10 S6): the teacher does this task for the class to see. */
+    onShow: (screen: number) => void;
+    /** "Закончить практику" — there while a stage follows this one. */
+    onEnd?: (() => void) | null;
   } = $props();
 
   const byId = $derived(new Map(participants.map((p) => [p.id, p])));
@@ -66,6 +72,16 @@
       </span>
       <b class="count">{t('session.of.n', { n: row.done, total: row.total })}</b>
       <span class="who">{@render chips(row.at)}</span>
+      <button
+        type="button"
+        class="showit"
+        title={t('show.do')}
+        aria-label={`${t('show.do')}: ${label(row)}`}
+        data-board-show={row.screen}
+        onclick={() => onShow(row.screen)}
+      >
+        <Icon name="screen" size={16} /><span>{t('show.do')}</span>
+      </button>
     </div>
   {/each}
 {/snippet}
@@ -88,17 +104,18 @@
       >
         <Icon name="forward" size={16} />{t('session.release.all')}
       </Button>
+      {#if onEnd}
+        <Button size="sm" data-end-practice onclick={onEnd}>{t('practice.end')}</Button>
+      {/if}
     </span>
   </div>
   <p class="order">{t('session.release.hint')}</p>
 
   <section class="block" data-board-waiting>
     <h3>{t('board.waiting')} <span class="num">{waiting}</span></h3>
-    {#if board.total === 0}
-      <p class="soft">{t('board.nobody')}</p>
-    {:else}
-      {@render rows(board.required)}
-    {/if}
+    <!-- The tasks are listed before anybody is in too: the teacher may show one (S6). -->
+    {#if board.total === 0}<p class="soft">{t('board.nobody')}</p>{/if}
+    {@render rows(board.required)}
   </section>
 
   {#if board.extra.length > 0}
@@ -183,7 +200,7 @@
   }
   .row {
     display: grid;
-    grid-template-columns: 6.5em minmax(8em, 1.4fr) 96px 4.5em minmax(0, 2fr);
+    grid-template-columns: 6.5em minmax(8em, 1.4fr) 96px 4.5em minmax(0, 2fr) auto;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2) 0;
@@ -239,6 +256,27 @@
     font-size: var(--text-sm);
     cursor: pointer;
   }
+  /* "Показать, как выполнять" (S6): quiet, at the end of the task's row. */
+  .showit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 32px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--c-surface);
+    color: var(--c-accent-strong);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .showit:hover {
+    border-color: var(--c-accent);
+    background: var(--c-accent-softer);
+  }
   .chip:hover {
     border-color: var(--c-accent);
   }
@@ -264,6 +302,10 @@
     }
     .who {
       grid-column: 1 / -1;
+    }
+    .showit {
+      grid-column: 1 / -1;
+      justify-self: start;
     }
   }
 </style>

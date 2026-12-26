@@ -7,8 +7,10 @@
     taskWrong,
     type TaskScreen,
   } from '@sinf/shared';
+  import { z } from 'zod';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { shake } from '../lib/drag.js';
+  import { showSync } from '../lib/show.svelte.js';
   import type { WinInfo } from '../lib/types.js';
   import Gap from '../tasks/Gap.svelte';
   import Match from '../tasks/Match.svelte';
@@ -16,6 +18,17 @@
   import { Placing } from '../tasks/placing.svelte.js';
   import Sort from '../tasks/Sort.svelte';
   import Spot from '../tasks/Spot.svelte';
+
+  const places = z.array(z.number().int().min(-1).max(200)).max(200);
+  /** A task as it travels in a showing (S6): where the cards lie and what is marked. */
+  const ShownTask = z.object({
+    at: places,
+    selected: z.number().int().nonnegative().nullable(),
+    wrong: places,
+    marked: places,
+    said: z.literal('wrong').nullable(),
+    solved: z.boolean(),
+  });
 
   /**
    * A consolidation task of a teacher's lesson (stage 11, E2): pairs, groups, gaps, an order, "find
@@ -86,6 +99,36 @@
     if (placing) placing.solve(taskSolution(task));
     else marked = taskSolution(task);
   }
+
+  // A showing (S6): the teacher's cards, on every screen.
+  showSync(
+    () => ({
+      at: placing ? placing.at : [],
+      selected: placing ? placing.selected : null,
+      wrong: placing ? placing.wrong : [],
+      marked,
+      said,
+      solved,
+    }),
+    (state) => {
+      const got = ShownTask.safeParse(state);
+      if (!got.success) return;
+      if (got.data.solved) {
+        if (!solved) showSolved();
+        return;
+      }
+      if (placing) {
+        const { at, selected, wrong } = got.data;
+        if (at.length !== placing.cards || at.some((place) => place >= placing.places)) return;
+        placing.at = at;
+        placing.selected = selected !== null && selected < placing.cards ? selected : null;
+        placing.wrong = wrong.filter((w) => w >= 0);
+      } else if (task.type === 'spot') {
+        marked = got.data.marked.filter((line) => line >= 0 && line < task.lines.length);
+      }
+      said = got.data.said;
+    },
+  );
 
   const misses = $derived(missed + tries);
   const ready = $derived(placing ? placing.complete : marked.length > 0);

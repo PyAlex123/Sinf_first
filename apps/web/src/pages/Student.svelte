@@ -29,6 +29,7 @@
   import RestScreen from '../lib/ui/RestScreen.svelte';
   import StageTimer from '../lib/ui/StageTimer.svelte';
   import LessonPlayer from '../player/LessonPlayer.svelte';
+  import ShownTask from '../player/ShownTask.svelte';
   import FilesPanel from '../lib/ui/FilesPanel.svelte';
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
@@ -209,6 +210,8 @@
   const free = $derived(session?.mode === 'free');
   /** During the rest part of practice the screen is covered (STAGE1 S1.8). */
   const resting = $derived(session?.stage.part === 'rest');
+  /** A task the teacher shows on every screen (STAGE10 S6); a showing for the projector is not ours. */
+  const shownToAll = $derived(session?.show?.to === 'all' ? session.show : null);
   /**
    * A step of the Paint practice (S1.11): the child works in Paint and tells the teacher when the
    * step is done. It is shown whoever drives the screens, because the work happens off-screen.
@@ -590,7 +593,7 @@
               header={false}
               navigation={free ? 'free' : 'locked'}
               {range}
-              frozen={!!lock || resting}
+              frozen={!!lock || resting || !!shownToAll}
               doneScreens={me?.doneScreens ?? []}
               stars={me?.stars ?? 0}
               {holdAt}
@@ -603,6 +606,17 @@
               pollShown={session?.pollShown ?? null}
               onPoll={(i: number, value: PollValue) => store?.pollAnswer(i, value)}
             />
+          {/if}
+          {#if shownToAll && !lock && !resting}
+            <!-- The teacher shows how a task is done (STAGE10 S6). It lies over the child's own
+                 screen, which stays as it was underneath and is back when the showing ends. -->
+            <div class="showing" data-task-shown={shownToAll.index}>
+              <p class="showhead" role="status">
+                <Icon name="screen" size={18} /><b>{t('show.child')}</b>
+                <span>{t('show.child.text')}</span>
+              </p>
+              <div class="showbody"><ShownTask {bundle} show={shownToAll} /></div>
+            </div>
           {/if}
         </div>
         {#if taskShown && task}
@@ -813,7 +827,33 @@
     gap: var(--space-4);
     padding: var(--space-4) var(--space-5);
   }
+  .showing {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    background: var(--c-surface);
+  }
+  .showhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    background: var(--c-sun-soft);
+    color: var(--c-text);
+  }
+  .showhead span {
+    color: var(--c-muted);
+  }
+  .showbody {
+    position: relative;
+    min-height: 0;
+  }
   .lessoncard {
+    position: relative;
     flex: 1;
     min-width: 0;
     min-height: 0;

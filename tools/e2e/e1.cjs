@@ -414,11 +414,10 @@ async function newPage(browser, errors, who) {
   await teacher.screenshot({ path: `${S}/e1-teacher-0.png` });
   await teacher.click('[data-view=lesson]');
   await teacher.waitForSelector('[data-slidebar]');
-  // The teacher's own screen goes on to the reflection; the stage changes with it.
-  for (let i = 0; i < 6 && !(await teacher.locator('[data-poll-answers]').count()); i++) {
-    await teacher.locator('[data-slide=next]').click();
-    await teacher.waitForTimeout(300);
-  }
+  // The practice has no "Назад / Дальше" (STAGE10 S6): it ends with its own button, and the class
+  // goes on to the reflection.
+  await teacher.locator('[data-slidebar] [data-end-practice]').click();
+  await teacher.locator('dialog[open] button[type=submit]').click();
   await teacher.waitForSelector('[data-poll-answers=light]');
   check('у учителя под светофором — «Ответы класса»', true);
 

@@ -36,6 +36,7 @@
   import LobbyBoard from './session/LobbyBoard.svelte';
   import PollAnswers from './session/PollAnswers.svelte';
   import PracticeBoard from './session/PracticeBoard.svelte';
+  import TaskShow from './session/TaskShow.svelte';
   import ScreensGrid from './session/ScreensGrid.svelte';
   import StudentDialog from './session/StudentDialog.svelte';
   import StudentCode from './session/StudentCode.svelte';
@@ -211,12 +212,7 @@
    */
   type View = 'lesson' | 'screens' | 'tasks';
   let choice = $state<{ view: View; mode: string; quiz: boolean } | null>(null);
-  const usual = $derived<View>(!quiz && session?.mode === 'free' ? 'screens' : 'lesson');
-  const view = $derived<View>(
-    choice && session && choice.mode === session.mode && choice.quiz === !!quiz
-      ? choice.view
-      : usual,
-  );
+  const alone = $derived(!quiz && session?.mode === 'free');
   function setView(value: View): void {
     if (session) choice = { view: value, mode: session.mode, quiz: !!quiz };
   }
@@ -234,7 +230,44 @@
     if (boardTasks(screens, range).length === 0) return null;
     return practiceBoard(screens, range, participants);
   });
-  const shown = $derived<View>(view === 'tasks' && !board ? usual : view);
+  /**
+   * The practice (STAGE10 S6): each child goes alone through the stage's tasks. There is nothing
+   * for the teacher to page through, so the board of tasks is in front and "Назад / Дальше" are
+   * gone; a task is shown from the board, and the practice ends with its own button.
+   */
+  const practising = $derived(alone && !!board);
+  const usual = $derived<View>(practising ? 'tasks' : alone ? 'screens' : 'lesson');
+  const view = $derived<View>(
+    choice && session && choice.mode === session.mode && choice.quiz === !!quiz
+      ? choice.view
+      : usual,
+  );
+  const shown = $derived<View>(view === 'tasks' && !board ? (alone ? 'screens' : 'lesson') : view);
+  /** The stage after this one: "Закончить практику" takes the class there. */
+  const stageAfter = $derived(stages[stageIndex + 1] ?? null);
+  async function endPractice(): Promise<void> {
+    if (!stageAfter) return;
+    const sure = await dialogs.confirm({
+      title: t('practice.end.title'),
+      text: t('practice.end.text', { title: capitalize(stageAfter.title) }),
+      confirm: t('practice.end'),
+    });
+    if (sure) store?.skipStage();
+  }
+  /** The name of the task being shown, as the board calls it. */
+  const shownTask = $derived.by(() => {
+    const at = session?.show?.index;
+    if (at === undefined || !board) return '';
+    const row = [...board.required, ...board.extra].find((r) => r.screen === at);
+    if (!row) return '';
+    const name =
+      row.kind !== 'step'
+        ? t('board.task', { n: row.n ?? 0 })
+        : row.n === null
+          ? t('board.step.free')
+          : t('board.step', { n: row.n });
+    return row.title ? `${name}. ${row.title}` : name;
+  });
 
   // The teacher's slide follows the shared screen index.
   $effect(() => {
@@ -567,6 +600,8 @@
               {participants}
               onOpen={zoom}
               onReleaseAll={() => store?.release('all')}
+              onShow={(screen: number) => store?.showStart(screen, 'projector')}
+              onEnd={practising && stageAfter ? endPractice : null}
             />
           </div>
         {:else if shown === 'screens'}
@@ -628,15 +663,22 @@
                     pollShown={session.pollShown}
                   />
                 </div>
-                <div class="bar" data-slidebar>
-                  <Button
-                    variant="secondary"
-                    disabled={session.screenIndex === 0}
-                    data-slide="prev"
-                    onclick={() => go(-1)}
-                  >
-                    <Icon name="back" size={16} />{t('common.prev')}
-                  </Button>
+                <div class="bar" data-slidebar data-practising={practising ? '' : undefined}>
+                  {#if practising}
+                    <!-- The practice (S6): nothing to page through; the tasks are on the board. -->
+                    <Button variant="secondary" data-to-board onclick={() => setView('tasks')}>
+                      <Icon name="check" size={16} />{t('practice.toBoard')}
+                    </Button>
+                  {:else}
+                    <Button
+                      variant="secondary"
+                      disabled={session.screenIndex === 0}
+                      data-slide="prev"
+                      onclick={() => go(-1)}
+                    >
+                      <Icon name="back" size={16} />{t('common.prev')}
+                    </Button>
+                  {/if}
                   <div class="pos">
                     <b>{t('session.screen', { index: session.screenIndex + 1, count })}</b>
                     <div class="meter" aria-hidden="true">
@@ -644,8 +686,14 @@
                       ></i>
                     </div>
                     <span class="soft">
-                      {session.mode === 'free' ? t('session.ownScreens') : t('session.sameScreen')}
-                      {#if next}· {t('session.nextIs', { kind: t(`screen.${next.kind}`) })}{/if}
+                      {#if practising}
+                        {t('practice.own')}
+                      {:else}
+                        {session.mode === 'free'
+                          ? t('session.ownScreens')
+                          : t('session.sameScreen')}
+                        {#if next}· {t('session.nextIs', { kind: t(`screen.${next.kind}`) })}{/if}
+                      {/if}
                     </span>
                   </div>
                   {#if session.mode === 'free'}
@@ -665,16 +713,24 @@
                       {t('session.toProjector')} ↗
                     </Button>
                   {/if}
-                  <Button
-                    disabled={session.screenIndex >= count - 1}
-                    data-slide="next"
-                    data-next-stage={nextStage?.key}
-                    onclick={() => go(1)}
-                  >
-                    {nextStage
-                      ? t('stage.next', { title: capitalize(nextStage.title) })
-                      : t('common.next')}<Icon name="forward" size={16} />
-                  </Button>
+                  {#if practising}
+                    {#if stageAfter}
+                      <Button data-end-practice onclick={endPractice}>
+                        {t('practice.end')}<Icon name="forward" size={16} />
+                      </Button>
+                    {/if}
+                  {:else}
+                    <Button
+                      disabled={session.screenIndex >= count - 1}
+                      data-slide="next"
+                      data-next-stage={nextStage?.key}
+                      onclick={() => go(1)}
+                    >
+                      {nextStage
+                        ? t('stage.next', { title: capitalize(nextStage.title) })
+                        : t('common.next')}<Icon name="forward" size={16} />
+                    </Button>
+                  {/if}
                 </div>
               </section>
               {#if hasQuiz}
@@ -759,6 +815,10 @@
       {questionScreens}
       stageKey={bundle.lesson.stages[session.stage.index]?.key}
     />
+    {#if session.show && store}
+      <!-- "Показать, как выполнять" (STAGE10 S6): the teacher does the task, the class watches. -->
+      <TaskShow {store} {bundle} show={session.show} title={shownTask} />
+    {/if}
   {/if}
 </div>
 
