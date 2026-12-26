@@ -73,10 +73,13 @@ expect "a new server has the data" "$(class_name)" C1
 say "a mistake in the address is said soon, not after a quarter of an hour"
 sed -i 's#^BACKUP_S3_URL=.*#BACKUP_S3_URL=http://storage:9000/no-such-bucket#' .env
 "${compose[@]}" up -d backup
-SECONDS=0
-if copy_now; then echo "FAILED: copied to nowhere"; exit 1; fi
-expect "within two minutes" "$((SECONDS < 120))" 1
-expect "the site says so" "$(in_app cat /data/backup-status.json | grep -o 'no such bucket')" 'no such bucket'
+# The service itself tries as it starts; nobody has to ask it.
+for _ in $(seq 1 45); do
+  said=$(in_app cat /data/backup-status.json | grep -o 'no such bucket' || true)
+  [[ -n "$said" ]] && break
+  sleep 2
+done
+expect "the site says so within a minute and a half" "$said" 'no such bucket'
 sed -i 's#^BACKUP_S3_URL=.*#BACKUP_S3_URL=http://storage:9000/sinf#' .env
 
 say "the copies are encrypted, and another password does not open them"
