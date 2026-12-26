@@ -156,7 +156,8 @@
       ? [...student.installed, app]
       : student.installed.filter((a) => a !== app);
     if (student.search === 'lesson' && !student.closed) {
-      post(studentFrame, 'student', { type: 'installed', apps: student.installed });
+      // A plain copy: the reactive list itself cannot be posted to a frame.
+      post(studentFrame, 'student', { type: 'installed', apps: [...student.installed] });
     }
   }
 

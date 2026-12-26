@@ -5,6 +5,7 @@
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import { appName } from '../lib/apps.js';
+  import { myPrograms } from '../lib/my-programs.js';
   import { hostSend, onHostEvent, platform } from '../lib/platform.js';
   import { router, type PageProps } from '../lib/router.svelte.js';
   import { readParticipantToken, SessionStore } from '../lib/stores/session.svelte.js';
@@ -34,6 +35,7 @@
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
   import LessonBar from './student/LessonBar.svelte';
+  import MyPrograms from './student/MyPrograms.svelte';
   import MoodAsk from './student/MoodAsk.svelte';
   import TaskProgress from './student/TaskProgress.svelte';
 
@@ -246,9 +248,9 @@
   const taskApp = $derived<LessonApp | null>(
     task && (LESSON_APPS as readonly string[]).includes(task.app) ? (task.app as LessonApp) : null,
   );
-  const lessonApps = $derived<LessonApp[]>(
-    !inPractice ? [] : paintLesson ? ['paint'] : taskApp ? [taskApp] : [],
-  );
+  /** The lesson's own programs, whatever the stage: Paint of a club lesson, the task's program. */
+  const ownApps = $derived<LessonApp[]>(paintLesson ? ['paint'] : taskApp ? [taskApp] : []);
+  const lessonApps = $derived<LessonApp[]>(inPractice ? ownApps : []);
   /** The program opens the practice's file from the lesson's working folder (H15). */
   function launch(app: AppId): void {
     hostSend(
@@ -269,6 +271,21 @@
     ),
   );
   const tiles = $derived(allowedApps.filter((a) => installed.includes(a)));
+  /**
+   * "Мои программы" (STAGE10 S7): the same programs with those that open later, from the waiting
+   * room on. In a browser it is a list: only the classroom app opens programs.
+   */
+  const programs = $derived(
+    myPrograms({
+      lesson: ownApps,
+      inPractice,
+      given: (me ? session?.apps.byParticipant[me.id] : undefined) ?? session?.apps.all ?? null,
+      allowed: session?.apps.allowed ?? null,
+      room: session?.apps.room ?? [],
+      installed: platform.role === 'student' ? installed : null,
+    }),
+  );
+  let programsOpen = $state(false);
 
   /**
    * The live quiz (S1.12). While it is on, it is the whole screen: the lesson waits, and the child
@@ -510,6 +527,14 @@
           })}
         </p>
       </section>
+      {#if programs.length > 0}
+        <!-- "Мои программы" (STAGE10 S7): what this lesson will open, seen before it starts. -->
+        <section class="lobbyprograms" data-lobby-programs>
+          <h2>{t('programs.title')}</h2>
+          <p class="muted">{t(inClassroomApp ? 'programs.text' : 'programs.browser')}</p>
+          <MyPrograms {programs} room={session?.apps.room} onOpen={launch} />
+        </section>
+      {/if}
     </main>
   {:else}
     <div class="play">
@@ -632,6 +657,28 @@
             />
           </div>
         {/if}
+        {#if programsOpen && !lock}
+          <!-- "Мои программы" (STAGE10 S7): over the lesson because the child opened it. -->
+          <div class="filesover" role="dialog" aria-label={t('programs.title')} data-programs-panel>
+            <div class="fhead">
+              <h2>{t('programs.title')}</h2>
+              <Button variant="secondary" size="lg" onclick={() => (programsOpen = false)}>
+                {t('common.close')}
+              </Button>
+            </div>
+            <div class="programsbody">
+              <p class="muted">{t(inClassroomApp ? 'programs.text' : 'programs.browser')}</p>
+              <MyPrograms
+                {programs}
+                room={session?.apps.room}
+                onOpen={(app: AppId) => {
+                  programsOpen = false;
+                  launch(app);
+                }}
+              />
+            </div>
+          </div>
+        {/if}
         {#if filesOpen && filesToken && !lock}
           <!-- "Мои работы" (H12): over the lesson because the child opened it; the strip stays. -->
           <div class="filesover" role="dialog" aria-label={t('files.title')}>
@@ -707,6 +754,24 @@
               {me?.hand ? t('step.helpCalled') : t('step.help')}
             </button>
           {/if}
+        {/if}
+        {#if programs.length > 0 && !quiz}
+          <!-- "Мои программы" (S7): on every stage, beside "Мои работы". -->
+          <button
+            type="button"
+            class="programsbtn"
+            aria-expanded={programsOpen}
+            aria-label={t('programs.title')}
+            title={t('programs.title')}
+            data-my-programs-open
+            onclick={() => {
+              programsOpen = !programsOpen;
+              filesOpen = false;
+            }}
+          >
+            <Icon name="programs" size={20} />
+            <span class="lbl">{t('programs.title')}</span>
+          </button>
         {/if}
         {#if !inClassroomApp && filesToken && !quiz}
           <button
@@ -1027,6 +1092,38 @@
   .filesover :global(.files) {
     max-width: 760px;
     margin: 0 auto;
+  }
+  /* A phone has no room for a third worded button in the bar: "Мои программы" is its icon there. */
+  @media (max-width: 480px) {
+    :global(.acts) button.programsbtn {
+      flex: 0 0 auto;
+    }
+    .programsbtn .lbl {
+      display: none;
+    }
+  }
+  .programsbody {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .programsbody .muted {
+    margin: 0;
+  }
+  /* "Мои программы" in the waiting room (S7): under the card, the same width. */
+  .lobbyprograms {
+    display: grid;
+    gap: var(--space-2);
+    width: min(100%, 560px);
+    text-align: left;
+  }
+  .lobbyprograms h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  .lobbyprograms .muted {
+    margin: 0;
   }
   /* The folder's own buttons are the teacher's size elsewhere; a child's finger needs 56 px. */
   .filesover :global(.btn) {

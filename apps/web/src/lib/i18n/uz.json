@@ -1011,7 +1011,7 @@
   "session.message.selected": "Tanlanganlarga",
   "session.message.sent": "Yuborildi.",
   "session.message.soft": "Brauzerda havola bolada tugma bilan ochiladi; sinf ilovasida saytlar ochilmaydi.",
-  "programs.title": "Dasturlar",
+  "programs.title": "Mening dasturlarim",
   "programs.subtitle": "Yillik darslar choraklar bo‘yicha: o‘zingizniki va maktab o‘qituvchilariniki. Dastur sinfga «Dasturlar» sahifasida biriktiriladi.",
   "programs.mine": "Mening dasturlarim",
   "programs.school": "Maktab dasturlari",
@@ -2181,5 +2181,14 @@
   "practice.end.title": "Amaliyot tugatilsinmi?",
   "practice.end.text": "Sinf «{title}» bosqichiga o‘tadi. Bolalarda amaliyot topshiriqlari yopiladi; bajarilgani saqlanadi.",
   "practice.own": "Amaliyotda har kim o‘zi ishlaydi: varaqlash kerak emas. Kim nimani bajargani — «Topshiriqlar» doskasida.",
-  "practice.toBoard": "Topshiriqlarga"
+  "practice.toBoard": "Topshiriqlarga",
+  "programs.text": "Shu darsning dasturlari. Kulranglari keyinroq ochiladi.",
+  "programs.empty": "Bu darsda dasturlar kerak emas.",
+  "programs.open": "Ochish",
+  "programs.state.open": "Ochish mumkin",
+  "programs.state.practice": "Amaliyotda ochiladi",
+  "programs.state.teacher": "O‘qituvchi ruxsat berganda ochiladi",
+  "programs.state.absent": "Bu kompyuterda yo‘q — o‘qituvchiga ayt",
+  "programs.state.browser": "Sinfdagi kompyuterda ochiladi",
+  "programs.browser": "Brauzerda dasturlar ochilmaydi: bu yerda faqat ro‘yxat."
 }
