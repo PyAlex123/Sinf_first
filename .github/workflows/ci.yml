@@ -104,6 +104,7 @@ jobs:
   # file and restore.sh of a server, to its own disk and to an S3 storage.
   backup:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Copy, lose, restore

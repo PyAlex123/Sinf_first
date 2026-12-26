@@ -56,6 +56,7 @@ say "copies in a storage"
 # rclone speaking S3 over a plain folder: small, still published, and its files can be looked into.
 docker run -d --name storage --network deploy_default -v ci-storage:/data \
   rclone/rclone:1.74 serve s3 --addr :9000 --auth-key sinf,sinf-storage-pass /data > /dev/null
+docker exec storage mkdir -p /data/sinf # the bucket: a person makes it in the storage's own pages
 printf '%s\n' 'BACKUP_S3_URL=http://storage:9000/sinf' 'BACKUP_S3_KEY=sinf' \
   'BACKUP_S3_SECRET=sinf-storage-pass' 'BACKUP_PASSWORD=ci-backup-password' >> .env
 "${compose[@]}" up -d app backup
@@ -68,6 +69,15 @@ copy_now
 ./deploy/restore.sh latest --yes
 healthy
 expect "a new server has the data" "$(class_name)" C1
+
+say "a mistake in the address is said soon, not after a quarter of an hour"
+sed -i 's#^BACKUP_S3_URL=.*#BACKUP_S3_URL=http://storage:9000/no-such-bucket#' .env
+"${compose[@]}" up -d backup
+SECONDS=0
+if copy_now; then echo "FAILED: copied to nowhere"; exit 1; fi
+expect "within two minutes" "$((SECONDS < 120))" 1
+expect "the site says so" "$(in_app cat /data/backup-status.json | grep -o 'no such bucket')" 'no such bucket'
+sed -i 's#^BACKUP_S3_URL=.*#BACKUP_S3_URL=http://storage:9000/sinf#' .env
 
 say "the copies are encrypted, and another password does not open them"
 expect "there are copies in the storage" "$(docker run --rm -v ci-storage:/data alpine sh -c 'ls /data/sinf/snapshots | wc -l' | sed 's/^0$/none/;s/^[1-9].*/some/')" some

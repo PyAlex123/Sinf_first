@@ -25,11 +25,12 @@ copy() {
   sqlite3 -cmd '.timeout 20000' "$DATA/sinf.db" ".backup '$WORK/sinf.db'" || return 1
   [ "$(sqlite3 "$WORK/sinf.db" 'PRAGMA quick_check')" = ok ] || { echo 'the copy is damaged'; return 1; }
 
-  if ! found=$(restic cat config 2>&1); then
-    # Another password is not an empty storage: say so instead of trying to make a new one there.
-    case "$found" in *"wrong password"*) echo 'BACKUP_PASSWORD does not open these copies'; return 1 ;; esac
-    restic init || return 1
-  fi
+  open_repository
+  case $? in
+    0) ;;
+    10) restic init || return 1 ;;
+    *) return 1 ;;
+  esac
   # A copy cut short by a restart leaves its lock; this takes away only the stale ones.
   restic unlock --quiet || return 1
   # Windows installers (updates/) are not copied: they are large and can be uploaded again.

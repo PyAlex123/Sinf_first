@@ -25,3 +25,17 @@ use_repository() {
   fi
   export RESTIC_CACHE_DIR="$BACKUPS/cache"
 }
+
+# Is there a set of copies at the repository, and does it open? 0 — yes; 10 — none yet; 1 — no, and
+# it says why. restic by itself goes on trying a storage that does not answer for a quarter of an
+# hour without a word, and a mistake in the address would look like a copy being made.
+open_repository() {
+  found=$(timeout "${STORAGE_WAIT:-60}" restic cat config 2>&1) && return 0
+  case $? in
+    10) return 10 ;;
+    12) echo 'BACKUP_PASSWORD does not open these copies' ;;
+    124 | 143) echo 'the storage does not answer, or it has no such bucket, or the key is wrong: check BACKUP_S3_*' ;;
+    *) printf '%s\n' "$found" | tail -n 1 ;;
+  esac
+  return 1
+}
