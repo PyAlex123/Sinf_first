@@ -2206,5 +2206,12 @@
   "warmup.score": "Ochko: {n}",
   "warmup.streak": "Ketma-ket: {n}",
   "warmup.best": "Eng uzun qator: {n}",
-  "warmup.note": "Ochkolarni faqat sen ko‘rasan. Dars boshlansa, razminka o‘zi yopiladi."
+  "warmup.note": "Ochkolarni faqat sen ko‘rasan. Dars boshlansa, razminka o‘zi yopiladi.",
+  "backup.last": "Ma’lumotlarning oxirgi nusxasi: {ago}.",
+  "backup.never": "hali bo‘lmagan",
+  "backup.ok": "Serverdan tashqarida, shifrlangan holda saqlanadi.",
+  "backup.here-only": "Shu serverning o‘zida turibdi: server yo‘qolsa, nusxa ham yo‘qoladi. Omborni .env fayliga yozing (docs/deploy.md, 2.5-bo‘lim).",
+  "backup.late": "Nusxalar olinmay qoldi. Serverda: docker compose -f deploy/docker-compose.yml logs backup",
+  "backup.failed": "Yangi nusxa olinmadi:",
+  "backup.none": "Ma’lumotlardan nusxa olinmayapti (docs/deploy.md, 2.5-bo‘lim)."
 }

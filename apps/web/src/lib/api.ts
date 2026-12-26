@@ -31,6 +31,7 @@ import {
   type SchoolCalendar,
   SchoolReportSchema,
   SuperadminLicensesResponseSchema,
+  AdminBackupResponseSchema,
   AdminUpdatesResponseSchema,
   SiteInfoSchema,
   PilotRequestListResponseSchema,
@@ -617,6 +618,7 @@ export const api = {
   markPilotRequest: (id: string) =>
     request('POST', `/api/admin/pilot-requests/${encodeURIComponent(id)}/handled`, OkSchema),
   /** Updates of the Windows app, the superadmin's (B6). */
+  adminBackup: () => request('GET', '/api/admin/backup', AdminBackupResponseSchema),
   adminUpdates: () => request('GET', '/api/admin/updates', AdminUpdatesResponseSchema),
   deleteUpdate: (version: string) =>
     request('DELETE', `/api/admin/updates/${encodeURIComponent(version)}`, OkSchema),

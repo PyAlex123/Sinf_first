@@ -24,6 +24,19 @@ services:
       - sinf-data:/data
     restart: unless-stopped
 
+  # Copies of the database and the children's files (stage 12, Z3; ADR-038): every 15 minutes,
+  # encrypted, to the S3 storage of .env's BACKUP_*; while they are empty — daily, to a volume here.
+  # Back from a copy: ./deploy/restore.sh
+  backup:
+    build:
+      context: backup
+    env_file:
+      - ../.env
+    volumes:
+      - sinf-data:/data
+      - sinf-backups:/backups
+    restart: unless-stopped
+
   caddy:
     image: caddy:2
     ports:
@@ -43,5 +56,6 @@ services:
 
 volumes:
   sinf-data:
+  sinf-backups:
   caddy-data:
   caddy-config:

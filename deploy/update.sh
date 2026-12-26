@@ -39,6 +39,10 @@ if [[ -z "$SINF_DOMAIN" ]]; then
   echo "В .env нет SINF_DOMAIN — сайт будет только по http://IP (docs/deploy.md, раздел 2)." >&2
 fi
 export SINF_DOMAIN="${SINF_DOMAIN:-:80}"
+if ! grep -qE '^BACKUP_S3_URL=.+' .env; then
+  echo "В .env нет BACKUP_S3_URL — копии данных лежат на этом же сервере и пропадут вместе с ним" >&2
+  echo "(docs/deploy.md, раздел 2.5)." >&2
+fi
 
 echo "== ветка $branch"
 git fetch --quiet origin "$branch"
