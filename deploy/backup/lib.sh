@@ -29,8 +29,7 @@ use_repository() {
 # One at a time: a copy by the clock and one by hand (or a restore) use the same working folder, and
 # two that begin in an empty storage would each make it anew and spoil it for good.
 take_turn() {
-  exec 9> "$BACKUPS/lock"
-  flock 9
+  exec 9> "$BACKUPS/lock" && flock 9 || { echo 'cannot take turns: no lock'; exit 1; }
 }
 
 # Is there a set of copies at the repository, and does it open? 0 — yes; 10 — none yet; 1 — no, and
