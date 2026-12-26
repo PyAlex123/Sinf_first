@@ -26,28 +26,27 @@ internal sealed class RoomAppsDialog : Form
         MaximumSize = new Size(560, 0),
         ForeColor = Palette.Danger,
     };
-    private readonly Button add = new() { Text = "Добавить", AutoSize = true };
-    private readonly Button remove = new() { Text = "Удалить выбранную", AutoSize = true, Enabled = false };
+    private readonly NativeButton add = new("Добавить", ButtonVariant.Accent) { AutoSize = true };
+    private readonly NativeButton remove = new("Удалить выбранную", ButtonVariant.Plain) { AutoSize = true, Enabled = false };
 
     public RoomAppsDialog(IReadOnlyList<RoomApp> current)
     {
         apps = [.. current.Where(a => RoomApps.IsId(a.Id) && RoomApps.Problem(a.Name, a.Exe) is null)];
         Text = "Программы кабинета";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterParent;
         MaximizeBox = false;
         MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 10.5f);
         BackColor = Palette.Surface;
         ForeColor = Palette.Text;
-        Padding = new Padding(20);
         list.Columns.Add("Название на плитке", 240);
         list.Columns.Add("Файл программы", 300);
         list.SelectedIndexChanged += (_, _) => remove.Enabled = list.SelectedItems.Count > 0;
 
-        var pick = new Button { Text = "Выбрать файл…", AutoSize = true };
+        var pick = new NativeButton("Выбрать файл…", ButtonVariant.Plain) { AutoSize = true };
         pick.Click += (_, _) => PickFile();
         add.Click += (_, _) => Add();
         remove.Click += (_, _) => Remove();
@@ -59,8 +58,8 @@ internal sealed class RoomAppsDialog : Form
         form.Controls.Add(exe, 1, 1);
         form.Controls.Add(pick, 2, 1);
 
-        var save = new Button { Text = "Сохранить", AutoSize = true, DialogResult = DialogResult.OK };
-        var cancel = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
+        var save = new NativeButton("Сохранить", ButtonVariant.Accent) { AutoSize = true, DialogResult = DialogResult.OK };
+        var cancel = new NativeButton("Отмена", ButtonVariant.Ghost) { AutoSize = true, DialogResult = DialogResult.Cancel };
         AcceptButton = save;
         CancelButton = cancel;
         var buttons = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 12, 0, 0) };

@@ -66,6 +66,7 @@ import {
   TeacherSchema,
   type CreateSession,
   type JoinRequest,
+  type SimJoin,
   AddStudentsResponseSchema,
   AdminSchoolListResponseSchema,
   ClassSummarySchema,
@@ -308,6 +309,9 @@ export const api = {
     request('POST', '/api/sessions', SessionResponseSchema, body),
   session: (id: string) =>
     request('GET', `/api/sessions/${encodeURIComponent(id)}`, SessionWithStateSchema),
+  /** The simulator lets a student of the lesson's class in, as if from a classroom PC (stage 10, S2). */
+  simJoin: (id: string, body: SimJoin) =>
+    request('POST', `/api/sessions/${encodeURIComponent(id)}/sim-join`, JoinResponseSchema, body),
   endSession: (id: string) =>
     request('POST', `/api/sessions/${encodeURIComponent(id)}/end`, SessionResponseSchema),
   /** How far this teacher has read a lesson's preparation (stage 9, L2). */

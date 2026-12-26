@@ -12,6 +12,10 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/lessons', load: () => import('./pages/teacher/Lessons.svelte') },
   { pattern: '/teacher/lessons/mine', load: () => import('./pages/teacher/MyLessons.svelte') },
   { pattern: '/teacher/help', load: () => import('./pages/teacher/Help.svelte') },
+  {
+    pattern: '/teacher/simulator',
+    load: () => import('./pages/teacher/simulator/Simulator.svelte'),
+  },
   { pattern: '/teacher/calendar', load: () => import('./pages/teacher/Calendar.svelte') },
   { pattern: '/teacher/lesson/:id/prep', load: () => import('./pages/teacher/Prep.svelte') },
   {

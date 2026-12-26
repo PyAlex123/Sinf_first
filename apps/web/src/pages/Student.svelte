@@ -10,6 +10,7 @@
   import { readParticipantToken, SessionStore } from '../lib/stores/session.svelte.js';
   import {
     LESSON_APPS,
+    MISSES_TO_PASS,
     PRACTICE_STAGE_KEY,
     QUIZ_OPTION_LETTERS,
     isRoomAppId,
@@ -302,6 +303,25 @@
     );
   });
 
+  /**
+   * Required tasks still holding this child (STAGE10 S5): the server keeps the same rule. Left out:
+   * steps marked done, tasks tried three times, and everything once the teacher let the child go.
+   */
+  const requiredScreens = $derived(
+    bundle
+      ? boardTasks(bundle.lesson.screens, null)
+          .filter((task) => !task.extra)
+          .map((task) => task.screen)
+      : [],
+  );
+  const holdAt = $derived.by((): number[] => {
+    if (!session || !bundle || !me || session.mode !== 'free') return [];
+    if (me.released === bundle.lesson.stages[session.stage.index]?.key) return [];
+    return requiredScreens.filter(
+      (s) => !me.steps.includes(s) && (me.misses[String(s)] ?? 0) < MISSES_TO_PASS,
+    );
+  });
+
   /** "Open this screen for everybody" (W6): in free mode the child is taken there, once per press. */
   let lastGoto = 0;
   $effect(() => {
@@ -572,8 +592,10 @@
               frozen={!!lock || resting}
               doneScreens={me?.doneScreens ?? []}
               stars={me?.stars ?? 0}
+              {holdAt}
               onNavigate={(i: number) => store?.setScreen(i)}
               onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
+              onMiss={(i: number) => store?.screenMiss(i)}
             />
           {/if}
         </div>

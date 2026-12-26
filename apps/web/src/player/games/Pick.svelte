@@ -11,12 +11,15 @@
     abc,
     abcColors,
     onDone,
+    onMiss,
   }: {
     level: PickLevel;
     pics: Pics;
     abc: readonly string[];
     abcColors: readonly string[];
     onDone: () => void;
+    /** A wrong pick (STAGE10 S5): three of them open the way on in the practice. */
+    onMiss?: () => void;
   } = $props();
 
   // The level is fixed for the life of this component: LessonPlayer re-creates it per screen with {#key}.
@@ -34,6 +37,7 @@
     } else {
       beep(false);
       shake(el);
+      onMiss?.();
     }
   }
 </script>

@@ -23,8 +23,10 @@
     range,
     frozen = false,
     interactive = true,
+    holdAt = [],
     onScreenDone,
     onNavigate,
+    onMiss,
   }: {
     lesson: Lesson;
     course: Course;
@@ -51,8 +53,16 @@
      * mouse, touch, focus or keys; slides stay as they are, so a tall one still scrolls.
      */
     interactive?: boolean;
+    /**
+     * Required tasks that keep the child from going further until done (STAGE10 S5). Those passed
+     * by wrong tries or freed by the teacher are left out by the page; done ones are checked here,
+     * with the screens done this very moment, so "well done" leads straight on.
+     */
+    holdAt?: readonly number[];
     onScreenDone?: (index: number, stars: number) => void;
     onNavigate?: (index: number) => void;
+    /** A wrong try on a task that knows one (STAGE10 S5). */
+    onMiss?: (index: number) => void;
   } = $props();
 
   const count = $derived(lesson.screens.length);
@@ -64,9 +74,16 @@
   let localStars = $state(0);
   const allDone = $derived(new Set([...doneScreens, ...localDone]));
   const totalStars = $derived(stars + localStars);
+  /** The furthest screen the child may go to now: the first required task not done, at most. */
+  const reach = $derived.by(() => {
+    const open = holdAt.find((s) => s >= first && s <= last && !allDone.has(s));
+    return open === undefined ? last : Math.max(open, index);
+  });
+  /** "Дальше" waits for the task on this screen (S5). */
+  const held = $derived(navigation === 'free' && index >= reach && index < last);
 
   function go(next: number): void {
-    const clamped = Math.max(first, Math.min(last, next));
+    const clamped = Math.max(first, Math.min(next > index ? reach : last, next));
     if (clamped === index) return;
     win = null;
     index = clamped;
@@ -141,6 +158,7 @@
             frozen={frozen || !interactive}
             done={allDone.has(index) && !win}
             onWin={(s: number) => handleWin({ stars: s })}
+            onMiss={() => onMiss?.(index)}
           />
         {:else if screen.kind === 'question'}
           <Question
@@ -157,6 +175,7 @@
             abcColors={course.abcColors}
             done={allDone.has(index) && !win}
             onWin={handleWin}
+            onMiss={() => onMiss?.(index)}
           />
         {/if}
       {/key}
@@ -169,7 +188,13 @@
         ← {t('common.prev')}
       </button>
       <div class="sp"></div>
-      <button class="nb go2" type="button" disabled={index >= last} onclick={() => go(index + 1)}>
+      {#if held}<span class="hold" data-hold>{t('player.doFirst')}</span>{/if}
+      <button
+        class="nb go2"
+        type="button"
+        disabled={index >= last || held}
+        onclick={() => go(index + 1)}
+      >
         {index >= last ? t('player.done') : `${t('common.next')} →`}
       </button>
     </footer>
@@ -242,6 +267,12 @@
     padding: 0 var(--space-5);
     border-radius: var(--radius-lg);
     font-size: var(--text-lg);
+  }
+  /* "Сначала выполни задание" (STAGE10 S5): beside the waiting "Дальше", calm, not a warning. */
+  .hold {
+    color: var(--c-muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
   .lesson-root :global(.win .box) {
     border-radius: var(--radius-lg);

@@ -18,6 +18,7 @@
     lockText,
     stepScreens,
     questionScreens,
+    stageKey,
   }: {
     store: SessionStore;
     session: SessionState;
@@ -26,6 +27,8 @@
     lockText: string;
     stepScreens: readonly number[];
     questionScreens: readonly number[];
+    /** The stage now: "Пустить дальше" frees the child for it (STAGE10 S5). */
+    stageKey: string | undefined;
   } = $props();
 
   const p = $derived<Participant | null>(id ? (session.participants[id] ?? null) : null);
@@ -127,6 +130,21 @@
           <Icon name="hand" />{t('session.handDown')}
         </Button>
       {/if}
+      {#if session.mode === 'free' && stageKey}
+        <!-- The tasks go in order (S5); a child who is stuck is let through by the teacher. -->
+        {#if p.released === stageKey}
+          <span class="freed" data-released>{t('session.release.done')}</span>
+        {:else}
+          <Button
+            variant="secondary"
+            title={t('session.release.hint')}
+            data-release={p.id}
+            onclick={() => p && store.release([p.id])}
+          >
+            <Icon name="forward" />{t('session.release.one')}
+          </Button>
+        {/if}
+      {/if}
       {#if p.pc}
         <Button variant="secondary" onclick={() => p && store.screenshot([p.id])}>
           <Icon name="screen" />{t('session.shot.one')}
@@ -147,6 +165,11 @@
 </Modal>
 
 <style>
+  .freed {
+    align-self: center;
+    color: var(--c-accent-ink);
+    font-weight: 700;
+  }
   .body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 220px;

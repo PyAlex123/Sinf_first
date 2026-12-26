@@ -1,6 +1,7 @@
 import type { FastifyBaseLogger } from 'fastify';
 import {
   lockFor,
+  MISSES_TO_PASS,
   PROTOCOL_VERSION,
   stageScreenRange,
   type ClientMessage,
@@ -318,7 +319,10 @@ export class VirtualStudents {
           stars,
         });
       } else {
-        bot.gaveUp.add(index);
+        // A wrong try, as a child's (STAGE10 S5): after three the order of the practice lets the
+        // bot go on without the task, so it never stands for good.
+        this.send(sessionId, bot, now, { v: PROTOCOL_VERSION, type: 'student.screen.miss', index });
+        if ((p.misses[String(index)] ?? 0) + 1 >= MISSES_TO_PASS) bot.gaveUp.add(index);
       }
       return;
     }

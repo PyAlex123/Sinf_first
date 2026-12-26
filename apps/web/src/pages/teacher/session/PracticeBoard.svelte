@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { BoardRow, Participant, PracticeBoard } from '@sinf/shared';
   import { t } from '../../../lib/i18n/index.svelte.js';
+  import Button from '../../../lib/ui/Button.svelte';
   import Icon from '../../../lib/ui/Icon.svelte';
   import { shortName } from './names.js';
 
@@ -13,10 +14,13 @@
     board,
     participants,
     onOpen,
+    onReleaseAll,
   }: {
     board: PracticeBoard;
     participants: Participant[];
     onOpen: (id: string) => void;
+    /** "Пустить всех дальше" (STAGE10 S5): the order of the tasks is lifted for the whole class. */
+    onReleaseAll: () => void;
   } = $props();
 
   const byId = $derived(new Map(participants.map((p) => [p.id, p])));
@@ -74,7 +78,19 @@
     >
     <span class="fact" class:warn={away.length > 0}>{t('board.away', { n: away.length })}</span>
     <span class="fact">{t('board.offline', { n: offline.length })}</span>
+    <span class="release">
+      <Button
+        variant="ghost"
+        size="sm"
+        title={t('session.release.hint')}
+        data-release-all
+        onclick={onReleaseAll}
+      >
+        <Icon name="forward" size={16} />{t('session.release.all')}
+      </Button>
+    </span>
   </div>
+  <p class="order">{t('session.release.hint')}</p>
 
   <section class="block" data-board-waiting>
     <h3>{t('board.waiting')} <span class="num">{waiting}</span></h3>
@@ -112,6 +128,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .release {
+    margin-left: auto;
+  }
+  .order {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: var(--text-sm);
   }
   .fact {
     padding: var(--space-1) var(--space-3);

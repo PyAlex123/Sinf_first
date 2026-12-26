@@ -18,6 +18,7 @@ internal abstract class SmallDialog : Form
     {
         Text = title;
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         MinimizeBox = false;
@@ -26,8 +27,6 @@ internal abstract class SmallDialog : Form
         TopMost = topMost;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 11f);
-        Padding = new Padding(20);
         Controls.Add(Body);
     }
 
@@ -37,7 +36,8 @@ internal abstract class SmallDialog : Form
 
     protected void AddButtons(params Button[] buttons)
     {
-        var row = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight };
+        // The main button at the right, as in the simulator's windows: the first given is the rightmost.
+        var row = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.RightToLeft, Margin = new Padding(0, 12, 0, 0) };
         foreach (var button in buttons)
         {
             button.AutoSize = true;
@@ -77,12 +77,12 @@ internal sealed class ExitPasswordDialog : SmallDialog
         Body.Controls.Add(Hint(purpose));
         Body.Controls.Add(password);
 
-        var cancel = new Button { Text = "Отмена", DialogResult = DialogResult.Cancel };
+        var cancel = new NativeButton("Отмена", ButtonVariant.Ghost) { DialogResult = DialogResult.Cancel };
         CancelButton = cancel;
         if (offerSetup)
         {
-            var exit = new Button { Text = "Выйти из Sinf" };
-            var setup = new Button { Text = "Сменить настройки" };
+            var exit = new NativeButton("Выйти из Sinf", ButtonVariant.Accent);
+            var setup = new NativeButton("Сменить настройки", ButtonVariant.Plain);
             exit.Click += (_, _) => Confirm(Choice.Exit);
             setup.Click += (_, _) => Confirm(Choice.Setup);
             AcceptButton = exit;
@@ -90,7 +90,7 @@ internal sealed class ExitPasswordDialog : SmallDialog
         }
         else
         {
-            var ok = new Button { Text = "Продолжить" };
+            var ok = new NativeButton("Продолжить", ButtonVariant.Accent);
             ok.Click += (_, _) => Confirm(Choice.Exit);
             AcceptButton = ok;
             AddButtons(ok, cancel);
@@ -148,8 +148,8 @@ internal sealed class NewExitPasswordDialog : SmallDialog
         Body.Controls.Add(first);
         Body.Controls.Add(Hint("Ещё раз:"));
         Body.Controls.Add(second);
-        var ok = new Button { Text = "Сохранить" };
-        var cancel = new Button { Text = "Позже", DialogResult = DialogResult.Cancel };
+        var ok = new NativeButton("Сохранить", ButtonVariant.Accent);
+        var cancel = new NativeButton("Позже", ButtonVariant.Ghost) { DialogResult = DialogResult.Cancel };
         ok.Click += (_, _) => Confirm();
         AcceptButton = ok;
         CancelButton = cancel;

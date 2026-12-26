@@ -46,6 +46,7 @@
     paintSteps,
     practiceBlocked,
     onOpen,
+    onCode,
   }: {
     store: SessionStore;
     session: SessionState;
@@ -70,6 +71,8 @@
     paintSteps: number;
     practiceBlocked: LessonApp | null;
     onOpen: (id: string) => void;
+    /** A child who has not come in was pressed: show their code (author, 2026-12-18). */
+    onCode: (studentId: string) => void;
   } = $props();
 
   const text = $derived(lockText.trim() || t('session.lock.text'));
@@ -404,11 +407,17 @@
                   />{/if}
               </button>
             {:else}
-              <span class="who out" data-absent>
+              <button
+                type="button"
+                class="who out"
+                data-absent
+                aria-label={t('studentCode.show', { name: row.name })}
+                onclick={() => onCode(row.key)}
+              >
                 <span class="ring"></span>
                 <span class="n">{String(row.n).padStart(2, '0')}</span>
                 <span class="nm">{row.name}</span>
-              </span>
+              </button>
             {/if}
           </li>
         {/each}

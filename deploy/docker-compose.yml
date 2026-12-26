@@ -1,8 +1,8 @@
 # Cloud server: the app behind Caddy (automatic HTTPS, WebSocket passes through).
 # Usage (from the repository root):
 #   cp .env.example .env            # set DEMO_TEACHER_PASSWORD and SESSION_SECRET
-#   export SINF_DOMAIN=lesson.example.uz   # or, with no domain: 1-2-3-4.sslip.io (the server's IP)
-#   docker compose -f deploy/docker-compose.yml up -d --build
+#   SINF_DOMAIN=lesson.example.uz in .env, then: ./deploy/update.sh (docs/deploy.md, section 2)
+#   (it runs `docker compose -f deploy/docker-compose.yml up -d --build` with that domain)
 services:
   app:
     build:

@@ -27,13 +27,12 @@ internal sealed class RoleDialog : Form
     {
         Text = "Sinf — что это за компьютер?";
         FormBorderStyle = FormBorderStyle.FixedDialog;
+        NativeStyle.Dialog(this);
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
         MinimizeBox = false;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        Font = new Font("Segoe UI", 11f);
-        Padding = new Padding(20);
         // Also opened from the kiosk, which stays on top of everything.
         TopMost = true;
 
@@ -42,8 +41,8 @@ internal sealed class RoleDialog : Form
         name.Text = current.PcName ?? string.Empty;
         room.Text = current.IsStudent && current.RoomCode is { } code ? Core.RoomCode.Format(code) : string.Empty;
 
-        var ok = new Button { Text = "Готово", AutoSize = true, DialogResult = DialogResult.None };
-        var cancel = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
+        var ok = new NativeButton("Готово", ButtonVariant.Accent) { AutoSize = true, DialogResult = DialogResult.None };
+        var cancel = new NativeButton("Отмена", ButtonVariant.Ghost) { AutoSize = true, DialogResult = DialogResult.Cancel };
         ok.Click += (_, _) => Confirm();
         AcceptButton = ok;
         CancelButton = cancel;

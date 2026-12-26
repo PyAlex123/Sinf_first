@@ -21,6 +21,7 @@
     { id: 'journal', icon: 'journal', tips: 3, href: '/teacher/classes' },
     { id: 'programs', icon: 'programs', tips: 3, href: '/teacher/programs' },
     { id: 'room', icon: 'pc', tips: 3, href: '/teacher' },
+    { id: 'sim', icon: 'screen', tips: 2, href: '/teacher/simulator' },
   ];
 </script>
 

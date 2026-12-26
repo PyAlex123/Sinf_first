@@ -1,0 +1,77 @@
+# Updates the cloud server to the newest commit of a branch (stage 10, S1). Started by hand only:
+# Actions → Deploy → Run workflow → the branch. The server was set up once by docs/deploy.md,
+# section 2; this connects over SSH and runs deploy/update.sh there.
+#
+# Repository secrets (Settings → Secrets and variables → Actions), set by the author:
+#   DEPLOY_HOST         the server's domain or IP
+#   DEPLOY_USER         the user that owns the checkout and may run docker
+#   DEPLOY_SSH_KEY      the private key of a key pair made for this (its public half in the user's
+#                       ~/.ssh/authorized_keys on the server)
+#   DEPLOY_KNOWN_HOSTS  the server's host key, as `ssh-keyscan -t ed25519 <host>` prints it: the
+#                       workflow refuses to talk to a server it does not recognise
+#   DEPLOY_PATH         optional; the checkout on the server, ~/sinf by default
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Ветка для сервера'
+        required: true
+        default: 'claude/stage10-sim'
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check the branch and the secrets
+        env:
+          BRANCH: ${{ inputs.branch }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "::error::Не та ветка: $BRANCH"
+            exit 1
+          fi
+          missing=""
+          [[ -n "$HOST" ]] || missing="$missing DEPLOY_HOST"
+          [[ -n "$USER" ]] || missing="$missing DEPLOY_USER"
+          [[ -n "$KEY" ]] || missing="$missing DEPLOY_SSH_KEY"
+          [[ -n "$KNOWN" ]] || missing="$missing DEPLOY_KNOWN_HOSTS"
+          if [[ -n "$missing" ]]; then
+            echo "::error::Нет секретов:$missing — docs/deploy.md, раздел 2.4"
+            exit 1
+          fi
+
+      - name: Update the server
+        env:
+          BRANCH: ${{ inputs.branch }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          install -d -m 700 ~/.ssh
+          install -m 600 /dev/null ~/.ssh/deploy_key
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          dir="${DEPLOY_PATH:-sinf}"
+          # The branch was checked above; the path is the author's own secret.
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "$USER@$HOST" "cd $(printf '%q' "$dir") && ./deploy/update.sh $(printf '%q' "$BRANCH")"
+
+      - name: Forget the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

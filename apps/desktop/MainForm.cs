@@ -16,12 +16,14 @@ internal sealed class MainForm : Form
 {
     private readonly AppPaths paths;
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
-    private readonly Panel bar = new() { Dock = DockStyle.Top, Height = 52, BackColor = Palette.Forest };
+    private readonly Panel bar = new() { Dock = DockStyle.Top, Height = 40, BackColor = Palette.Surface };
     // The bar is quiet (K2): when the screen is repeated on the projector, the class sees it. The room
-    // and how many of its computers are on the line; everything else is in one menu.
-    private readonly Label titleLabel = new() { AutoSize = true, ForeColor = Palette.OnForest };
-    private readonly Label statusLabel = new() { AutoSize = true, ForeColor = Palette.OnForestSoft };
-    private readonly Button roomButton = new() { Text = "⚙  Кабинет", AutoSize = true };
+    // and how many of its computers are on the line; everything else is in one menu. One light line,
+    // as the author approved it in the simulator (stage 10, S4; `TeacherBar.svelte`).
+    private readonly Label titleLabel = new() { AutoSize = true, ForeColor = Palette.Text };
+    private readonly RoundDot statusDot = new() { Color = Palette.LineStrong };
+    private readonly Label statusLabel = new() { AutoSize = true, ForeColor = Palette.Muted };
+    private readonly NativeButton roomButton = new("⚙  Кабинет", ButtonVariant.Ghost, ButtonSize.Sm);
     private readonly ContextMenuStrip roomMenu = new();
     private readonly ToolStripMenuItem addressItem = new("Адрес для учеников") { Enabled = false };
     private readonly ToolStripMenuItem schoolItem = new("Привязать к школе…");
@@ -64,8 +66,8 @@ internal sealed class MainForm : Form
         BackColor = Palette.Background,
         ForeColor = Palette.Text,
     };
-    private readonly Button openLogButton = new() { Text = "Открыть журнал", AutoSize = true };
-    private readonly Button retryButton = new() { Text = "Повторить", AutoSize = true };
+    private readonly NativeButton openLogButton = new("Открыть журнал", ButtonVariant.Plain);
+    private readonly NativeButton retryButton = new("Повторить", ButtonVariant.Accent);
 
     private HostConfig config;
     private readonly Platform platform;
@@ -131,13 +133,17 @@ internal sealed class MainForm : Form
         {
             Dock = DockStyle.Left,
             AutoSize = true,
-            FlowDirection = FlowDirection.TopDown,
-            Padding = new Padding(12, 7, 12, 7),
+            FlowDirection = FlowDirection.LeftToRight,
+            Padding = new Padding(16, 0, 12, 0),
             WrapContents = false,
         };
-        titleLabel.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+        titleLabel.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
+        titleLabel.Margin = new Padding(0, 11, 16, 0);
+        statusDot.Margin = new Padding(0, 16, 8, 0);
+        statusLabel.Margin = new Padding(0, 11, 0, 0);
         ShowTitle();
         left.Controls.Add(titleLabel);
+        left.Controls.Add(statusDot);
         left.Controls.Add(statusLabel);
         // "ПК на связи" opens the list of the room's computers (K4).
         statusLabel.Cursor = Cursors.Hand;
@@ -148,31 +154,30 @@ internal sealed class MainForm : Form
             Dock = DockStyle.Right,
             AutoSize = true,
             FlowDirection = FlowDirection.RightToLeft,
-            Padding = new Padding(8, 10, 12, 10),
+            Padding = new Padding(8, 2, 8, 0),
             WrapContents = false,
         };
-        roomButton.FlatStyle = FlatStyle.Flat;
-        roomButton.BackColor = Palette.Surface;
-        roomButton.ForeColor = Palette.Text;
-        roomButton.FlatAppearance.BorderColor = Palette.Forest;
-        roomButton.Padding = new Padding(10, 4, 10, 4);
         roomButton.Click += (_, _) => roomMenu.Show(roomButton, new Point(0, roomButton.Height));
         right.Controls.Add(roomButton);
 
         roomMenu.Font = new Font("Segoe UI", 10.5f);
+        roomMenu.Renderer = new NativeMenuRenderer();
+        roomMenu.Padding = new Padding(4);
         addressItem.Click += (_, _) => CopyAddress();
         schoolItem.Click += (_, _) => PairWithSchool();
         updateItem.Click += async (_, _) => await UpdateContentAsync(manual: true).ConfigureAwait(true);
         keyItem.Click += (_, _) => ShowKey();
         roomItem.Click += (_, _) => ShowRoom(firstRun: false);
         fullScreenItem.Click += (_, _) => ToggleFullScreen();
+        // In groups, as in the simulator: the room, its computers and programs, the school, the window.
         roomMenu.Items.AddRange(
         [
-            new ToolStripMenuItem("Компьютеры кабинета…", null, (_, _) => ShowComputers()),
             addressItem,
+            roomItem,
+            new ToolStripSeparator(),
+            new ToolStripMenuItem("Компьютеры кабинета…", null, (_, _) => ShowComputers()),
             new ToolStripMenuItem("Пароль учеников…", null, (_, _) => SetExitPassword()),
             new ToolStripMenuItem("Программы кабинета…", null, (_, _) => ShowRoomApps()),
-            roomItem,
             new ToolStripSeparator(),
             schoolItem,
             updateItem,
@@ -188,6 +193,11 @@ internal sealed class MainForm : Form
         panelWatch.Tick += (_, _) => PlaceTeacherPanel();
         bar.Controls.Add(left);
         bar.Controls.Add(right);
+        bar.Paint += (_, e) =>
+        {
+            using var line = new Pen(Palette.Line);
+            e.Graphics.DrawLine(line, 0, bar.Height - 1, bar.Width, bar.Height - 1);
+        };
     }
 
     /// <summary>"Sinf · Кабинет 204": which room this window runs (K2).</summary>
@@ -279,7 +289,9 @@ internal sealed class MainForm : Form
         }
 
         statusLabel.Text = text;
-        statusLabel.ForeColor = warning ? Palette.Sun : Palette.OnForestSoft;
+        statusLabel.ForeColor = warning ? Palette.Danger : Palette.Muted;
+        statusDot.Color = warning ? Palette.Danger : beacon is not null && computers.Count(DateTimeOffset.UtcNow).Online > 0 ? Palette.Ok : Palette.LineStrong;
+        statusDot.Invalidate();
         if (computers.TakeChanged())
         {
             SaveComputers();
@@ -356,12 +368,8 @@ internal sealed class MainForm : Form
             Padding = new Padding(0, 0, 0, 8),
             WrapContents = false,
         };
-        foreach (var button in new[] { retryButton, openLogButton })
+        foreach (var button in new Button[] { retryButton, openLogButton })
         {
-            button.FlatStyle = FlatStyle.Flat;
-            button.BackColor = Palette.Surface;
-            button.ForeColor = Palette.Text;
-            button.Padding = new Padding(10, 4, 10, 4);
             button.Margin = new Padding(0, 0, 8, 0);
             buttons.Controls.Add(button);
         }

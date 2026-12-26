@@ -13,12 +13,15 @@
     done = false,
     frozen = false,
     onWin,
+    onMiss,
   }: {
     screen: Extract<Screen, { kind: 'type' }>;
     done?: boolean;
     /** The lesson is covered (lock or rest, S1.10): typing must not reach the word. */
     frozen?: boolean;
     onWin: (stars: number) => void;
+    /** A whole word typed wrong (STAGE10 S5); a word not finished yet is not a try. */
+    onMiss?: () => void;
   } = $props();
 
   const letters = $derived([...screen.word]);
@@ -44,6 +47,7 @@
     } else {
       shake(boxes);
       beep(false);
+      onMiss?.();
     }
   }
 

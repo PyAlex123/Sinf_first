@@ -11,3 +11,12 @@ export function shortName(full: string): string {
   if (!last) return full;
   return first ? `${last} ${first.charAt(0)}.` : last;
 }
+
+/**
+ * "Каримова Мадина" → "Мадина Каримова": the circle with initials reads "МК", as the child sees it
+ * on their own screen (Join, NamePicker) — the lists here keep the register's "surname first".
+ */
+export function faceName(full: string): string {
+  const [last, first] = full.trim().split(/\s+/, 2);
+  return last && first ? `${first} ${last}` : full;
+}

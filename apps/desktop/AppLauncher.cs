@@ -118,13 +118,6 @@ internal static class AppLauncher
         ForegroundProcessName() is { } name && AppCatalog.IsPracticeProcess(name, Catalog);
 
     /// <summary>
-    /// Windows' own Task Manager is in front (finding 3). Without the agent nothing forbids it, and the
-    /// kiosk must not take the focus from it; with the agent a policy does not let it open at all.
-    /// </summary>
-    public static bool TaskManagerInFront() =>
-        string.Equals(ForegroundProcessName(), "Taskmgr", StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>
     /// A window of this Sinf is in front (K5): the teacher's panel, the projector, one of its dialogs.
     /// Otherwise the teacher is in another program, and the small panel over it is needed.
     /// </summary>

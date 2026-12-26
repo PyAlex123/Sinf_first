@@ -52,6 +52,31 @@ public class RoomAppsTests
         Assert.Equal(RoomApps.Denied.Order(StringComparer.Ordinal), names);
     }
 
+    [Theory]
+    [InlineData("chrome.exe")]
+    [InlineData("msedge.exe")]
+    [InlineData("firefox.exe")]
+    [InlineData("calc.exe")]
+    [InlineData("SnippingTool.exe")]
+    [InlineData("SystemSettings.exe")]
+    [InlineData("WindowsTerminal.exe")]
+    public void Never_a_program_the_agents_watcher_closes(string exe)
+    {
+        // Merged with the closed environment (2026-12-16): the watcher closes these in the student's
+        // session, so a classroom tile must not offer them.
+        Assert.True(AgentPlan.ShouldClose(exe));
+        Assert.False(RoomApps.IsAllowedExe(exe));
+        Assert.NotNull(RoomApps.Problem("Программа", exe));
+    }
+
+    [Fact]
+    public void The_watcher_leaves_a_classroom_program_alone()
+    {
+        Assert.True(RoomApps.IsAllowedExe("kumir2.exe"));
+        Assert.False(AgentPlan.ShouldClose("kumir2"));
+        Assert.False(AgentPlan.ShouldClose("gimp-2.10.exe"));
+    }
+
     [Fact]
     public void Explain_to_the_teacher_what_is_wrong()
     {
