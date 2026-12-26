@@ -8,7 +8,7 @@
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
@@ -65,9 +65,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" />
-
-<main class="page mid stack">
+<AppShell width="mid">
   <PageHeader title={t('schools.title')} subtitle={t('schools.hint')} />
 
   {#if asked}
@@ -106,7 +104,7 @@
       </ul>
     {/if}
   </Card>
-</main>
+</AppShell>
 
 <style>
   .empty {

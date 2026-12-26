@@ -72,7 +72,7 @@ const check = (name, pass, extra = '') => {
   );
 
   await page.goto(`${BASE}/teacher/class/class-1a`);
-  await page.locator('a:has-text("Отчёт")').click();
+  await page.locator('nav.tabs a:has-text("Отчёт")').click();
   await page.waitForURL('**/teacher/class/class-1a/report');
   await page.waitForSelector('[data-student="Алиев Тимур"]');
   check(

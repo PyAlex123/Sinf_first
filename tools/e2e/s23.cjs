@@ -47,7 +47,9 @@ async function register(ctx, name, email) {
   root.on('response', (r) => {
     if (r.status() >= 400) errors.push(`админ: ${r.status()} ${r.url()}`);
   });
-  await root.click('a:has-text("Школы платформы")');
+  // «Школы платформы» — в меню профиля внизу бокового меню.
+  await root.click('aside button[aria-haspopup=menu]');
+  await root.click('[role=menu] a:has-text("Школы платформы")');
   await root.waitForURL('**/admin');
   await root.waitForSelector('h1:has-text("Школы платформы")');
   await root.fill('input[maxlength="120"]', SCHOOL);
@@ -55,6 +57,20 @@ async function register(ctx, name, email) {
   await root.click('button:has-text("Создать школу")');
   await root.waitForSelector(`tr:has-text("${SCHOOL}")`, { timeout: 10000 });
   check('суперадмин создал школу', true);
+  // Классы школы — по лицензии (B2): выдаём на год, как суперадмин после договора.
+  const licensed = await root.evaluate(async (name) => {
+    const { schools } = await (await fetch('/api/admin/schools')).json();
+    const school = schools.find((s) => s.name === name);
+    const today = new Date().toISOString().slice(0, 10);
+    const to = `${Number(today.slice(0, 4)) + 1}-05-31`;
+    const r = await fetch(`/api/admin/schools/${school.id}/licenses`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ classesLimit: 5, validFrom: today, validTo: to }),
+    });
+    return r.status;
+  }, SCHOOL);
+  check('лицензия выдана', licensed === 200, `код ${licensed}`);
 
   // 2. будущий директор регистрируется, суперадмин назначает его администратором
   const director = await register(await browser.newContext(), 'Директор Школы', adminEmail);
@@ -70,7 +86,9 @@ async function register(ctx, name, email) {
   // 3. директор видит кабинет школы
   await director.goto(`${BASE}/teacher`);
   await director.waitForSelector('h1');
-  await director.click('a[href^="/school/"]');
+  // «Моя школа» — в меню профиля внизу бокового меню.
+  await director.click('aside button[aria-haspopup=menu]');
+  await director.click('[role=menu] a[href^="/school/"]');
   await director.waitForURL('**/school/**');
   await director.waitForSelector(`h1:has-text("${SCHOOL}")`);
   check('директор открыл кабинет школы', true);
@@ -104,7 +122,9 @@ async function register(ctx, name, email) {
   );
 
   // 5. директор подтверждает
+  // Заявки — на вкладке «Учителя» страницы школы (A5).
   await director.reload();
+  await director.click('[data-tab=teachers]');
   await director.waitForSelector('h2:has-text("Заявки")', { timeout: 10000 });
   await director
     .locator('tr', { hasText: 'Учитель Информатики' })
@@ -120,8 +140,8 @@ async function register(ctx, name, email) {
   await director.click('button:has-text("Создать класс")');
   await director.waitForSelector('input[maxlength="20"]');
   await director.fill('input[maxlength="20"]', '6А');
-  await director.selectOption('select', '6');
-  await director.click('button:has-text("Создать")');
+  await director.selectOption('dialog select', '6');
+  await director.click('dialog button[type=submit]');
   await director.waitForURL('**/teacher/class/**');
   await director.waitForSelector('h1:has-text("6А")');
 
@@ -142,7 +162,10 @@ async function register(ctx, name, email) {
   );
   await director.goto(director.url().replace(/\/teacher\/class\/.*/, '/teacher'));
   await director.waitForSelector('h1');
-  await director.click('a[href^="/school/"]');
+  // «Моя школа» — в меню профиля внизу бокового меню.
+  await director.click('aside button[aria-haspopup=menu]');
+  await director.click('[role=menu] a[href^="/school/"]');
+  await director.click('[data-tab=teachers]');
   await director.waitForSelector('h2:has-text("Учителя")');
   await director
     .locator('tr', { hasText: 'Учитель Информатики' })

@@ -24,7 +24,7 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
 
   const lessonId = await page.evaluate(async () => {
     const r = await fetch('/api/authored-lessons', {

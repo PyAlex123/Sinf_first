@@ -5,15 +5,26 @@
   /**
    * One button for the whole platform (ADR-010). The variant says how loud the action is, so a page
    * reads at a glance: one `primary`, `secondary` for the usual, `ghost` for the quiet ones and
-   * `danger` for what cannot be taken back — removing a child, unpairing a computer.
+   * `danger` for what cannot be taken back — removing a child, unpairing a computer. On the one dark
+   * card of a screen, `sun` starts and `on-dark` is the second choice.
    */
-  type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-ghost';
+  type Variant =
+    | 'primary'
+    | 'secondary'
+    | 'ghost'
+    | 'danger'
+    | 'danger-ghost'
+    /** Saffron: the one "start" on a dark card. */
+    | 'sun'
+    /** An outlined button on a dark card. */
+    | 'on-dark';
   type Size = 'sm' | 'md' | 'lg' | 'xl';
 
   let {
     variant = 'primary',
     size = 'md',
     href,
+    target,
     download = false,
     disabled = false,
     block = false,
@@ -24,6 +35,8 @@
     variant?: Variant;
     size?: Size;
     href?: string;
+    /** `_blank`: the link opens in a new window (the projector); the router then leaves it alone. */
+    target?: string;
     /** The link is a file to save (the journal in Excel); the router then leaves it alone. */
     download?: boolean;
     disabled?: boolean;
@@ -31,6 +44,14 @@
     block?: boolean;
     children: Snippet;
   } & HTMLButtonAttributes = $props();
+
+  // A link-button keeps its `data-*` and `aria-*` marks (tests and screen readers find it by them);
+  // the button-only attributes stay off the `<a>`.
+  const linkAttrs = $derived(
+    Object.fromEntries(
+      Object.entries(rest).filter(([k]) => k.startsWith('data-') || k.startsWith('aria-')),
+    ) as Record<`data-${string}` | `aria-${string}`, string>,
+  );
 </script>
 
 {#if href && !disabled}
@@ -38,7 +59,10 @@
     class="btn {variant} {size}"
     class:block
     {href}
+    {target}
+    rel={target === '_blank' ? 'noopener' : undefined}
     download={download ? '' : undefined}
+    {...linkAttrs}
     role="button">{@render children()}</a
   >
 {:else}
@@ -91,7 +115,8 @@
 
   .primary {
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
+    box-shadow: var(--depth-accent);
   }
   .primary:not(:disabled):hover {
     background: var(--c-accent-strong);
@@ -101,6 +126,7 @@
     background: var(--c-surface);
     color: var(--c-dark);
     border-color: var(--c-line-strong);
+    box-shadow: var(--depth-plain);
   }
   .secondary:not(:disabled):hover {
     background: var(--c-bg-2);
@@ -119,7 +145,8 @@
 
   .danger {
     background: var(--c-danger);
-    color: #fff;
+    color: var(--c-on-accent);
+    box-shadow: var(--depth-accent);
   }
   .danger:not(:disabled):hover {
     background: var(--c-danger-strong);
@@ -132,6 +159,25 @@
   }
   .danger-ghost:not(:disabled):hover {
     background: var(--c-danger-soft);
+  }
+
+  .sun {
+    background: var(--c-sun);
+    color: var(--c-on-sun);
+    font-weight: 800;
+    box-shadow: var(--depth-sun);
+  }
+  .sun:not(:disabled):hover {
+    background: var(--c-sun-strong);
+  }
+
+  .on-dark {
+    background: transparent;
+    color: var(--c-on-forest);
+    border-color: var(--c-forest-line);
+  }
+  .on-dark:not(:disabled):hover {
+    background: var(--c-forest-2);
   }
 
   .block {

@@ -300,6 +300,62 @@ describe('free mode stays inside the stage (S1.9)', () => {
   });
 });
 
+describe("the stage follows the teacher's screen (author's test, 2026-12-15)", () => {
+  /** Theory (screens 4–5), presented by the teacher, with one child in the lesson. */
+  const inTheory = () =>
+    teacher(withStudent(start()), { v: 1, type: 'teacher.stage.set', index: 2 }, T0).state;
+
+  it('"Next" from the last slide starts the practice: the children work on their own', () => {
+    let state = teacher(inTheory(), { v: 1, type: 'teacher.screen.set', index: 5 }, T0).state;
+    expect(state.stage.index).toBe(2); // still theory: the screen is the theory's own
+    expect(state.mode).toBe('presentation');
+
+    const next = teacher(state, { v: 1, type: 'teacher.screen.set', index: 6 }, T0 + 1000);
+    state = next.state;
+    expect(state.stage).toMatchObject({ index: 3, startedAt: T0 + 1000 });
+    expect(state.mode).toBe('free');
+    expect(state.screenIndex).toBe(6);
+    expect(state.participants['p1']?.screenIndex).toBe(6);
+    expect(next.broadcast.map((m) => m.type)).toEqual(
+      expect.arrayContaining(['stage.changed', 'screen.changed', 'mode.changed']),
+    );
+    expect(next.activity).toContainEqual({
+      type: 'stage_change',
+      participantId: null,
+      data: { index: 3, key: 'practice' },
+    });
+    // The child now walks through the practice without the teacher.
+    const own = student(state, { v: 1, type: 'student.screen.set', index: 7 });
+    expect(own.state.participants['p1']?.screenIndex).toBe(7);
+  });
+
+  it('"Back" from the first task returns to the last slide, not to the start of the theory', () => {
+    let state = teacher(inTheory(), { v: 1, type: 'teacher.screen.set', index: 6 }, T0).state;
+    state = student(state, { v: 1, type: 'student.screen.set', index: 7 }).state;
+
+    const back = teacher(state, { v: 1, type: 'teacher.screen.set', index: 5 }, T0 + 1000);
+    expect(back.state.stage.index).toBe(2);
+    expect(back.state.mode).toBe('presentation');
+    expect(back.state.screenIndex).toBe(5);
+    expect(back.state.participants['p1']?.screenIndex).toBe(5);
+    // Leaving the practice photographs the work, as "previous stage" does.
+    expect(back.broadcast).toContainEqual(
+      expect.objectContaining({ type: 'screenshot.request', reason: 'stage_end' }) as unknown,
+    );
+  });
+
+  it('within a stage only the screen changes', () => {
+    let state = teacher(inTheory(), { v: 1, type: 'teacher.screen.set', index: 6 }, T0).state;
+    const startedAt = state.stage.startedAt;
+    const within = teacher(state, { v: 1, type: 'teacher.screen.set', index: 7 }, T0 + 5000);
+    state = within.state;
+    expect(state.stage).toMatchObject({ index: 3, startedAt });
+    expect(state.mode).toBe('free');
+    expect(state.participants['p1']?.screenIndex).toBe(6); // the child keeps their own screen
+    expect(within.broadcast).toEqual([{ v: 1, type: 'screen.changed', index: 7 }]);
+  });
+});
+
 describe('the Paint practice (S1.11)', () => {
   it('marks a step as done and takes it back', () => {
     let state = withStudent(start());
@@ -446,6 +502,14 @@ describe('the live quiz (S1.12)', () => {
       limitSec: 20,
     });
     expect(result.broadcast.some((m) => m.type === 'quiz.changed')).toBe(true);
+  });
+
+  it('starts too when the teacher pages into its stage with "Next"', () => {
+    const practice = run(withTwo(start()), { v: 1, type: 'teacher.stage.set', index: 3 }, T0);
+    // Screen 8 is the reflection's: the stage follows the screen and the quiz begins.
+    const result = run(practice.state, { v: 1, type: 'teacher.screen.set', index: 8 }, T0 + 1000);
+    expect(result.state.stage.index).toBe(4);
+    expect(result.state.quiz).toMatchObject({ questionIndex: 0, phase: 'question' });
   });
 
   it('counts an answer once, scores speed and ignores a late one', () => {

@@ -19,17 +19,27 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const errors = [];
   teacher.on('console', (m) => m.type() === 'error' && errors.push(`учитель: ${m.text()}`));
   teacher.on('dialog', (d) => void d.accept());
+  /** A rare action of the lesson lives behind "⋯" in the dark band (STAGE7 R5). */
+  const menu = async (text) => {
+    await teacher.click('[data-topbar] .more .trigger');
+    await teacher.locator(`[role=menu] [role=menuitem]:has-text("${text}")`).click();
+  };
 
   await teacher.goto(`${BASE}/teacher/login`);
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")', { timeout: 15000 });
+  await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
+  // «Демо» — в меню профиля внизу бокового меню.
+  await teacher.click('aside button[aria-haspopup=menu]');
   check(
-    'у демо-класса есть кнопка «Демо»',
-    (await teacher.locator('a:has-text("Демо")').count()) === 1,
+    'у демо-учителя есть пункт «Демо»',
+    (await teacher.locator('[role=menu] a[href="/teacher/demo"]').count()) === 1,
   );
+  await teacher.keyboard.press('Escape');
 
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
     .locator('button:has-text("Начать урок")')
@@ -45,7 +55,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await projector.goto(`${BASE}/present/${sessionId}`);
 
   // ---------- страница «Демо»: двадцать виртуальных учеников
-  await teacher.locator('a:has-text("Виртуальные ученики")').click();
+  await menu('Виртуальные ученики');
   await teacher.waitForURL('**/teacher/demo');
   await teacher.waitForSelector('input[type=number]');
   await teacher.fill('input[type=number]', '20');
@@ -55,6 +65,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.screenshot({ path: `${S}/40-demo-page.png`, fullPage: true });
 
   await teacher.locator('a:has-text("К панели урока")').click();
+  await teacher.click('[data-view=screens]');
   await teacher.waitForSelector('.tiles', { timeout: 15000 }).catch(() => undefined);
   await wait(5000);
   const early = await teacher.locator('.tile').count();
@@ -68,10 +79,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('все в сети', online === 20, `в сети: ${online}`);
 
   // ---------- практика в свободном режиме на демо-скорости ×10
-  await teacher.locator('button:has-text("×1")').click();
+  await menu('Демо-скорость');
   await teacher.locator('button:has-text("Свободно")').click();
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await wait(250);
   }
   await wait(25000);
@@ -91,8 +102,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---------- викторина: отвечают сами
   // Викторина идёт в настоящем времени, а этап на ×10 кончается за 30 секунд и уносит её с собой
   // (так устроено с S1.12): перед викториной скорость возвращаем.
-  await teacher.locator('button:has-text("×10")').click();
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await menu('Обычная скорость');
+  await teacher.locator('[data-stage-skip]').click();
   await projector.waitForSelector('.quiz', { timeout: 10000 });
   let allAnswered = 0;
   for (let q = 0; q < 6; q++) {
@@ -121,7 +132,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await projector.screenshot({ path: `${S}/43-podium-virtual.png` });
 
   // ---------- итоги и журнал
-  await teacher.locator('button:has-text("Завершить урок")').click();
+  await teacher.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL(`**/teacher/session/${sessionId}/results`, { timeout: 10000 });
   await teacher.waitForSelector('tbody tr');
   const header = (await teacher.locator('.head').innerText()).replace(/\s+/g, ' ');
@@ -142,13 +154,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // ---------- сброс демо
   await teacher.goto(`${BASE}/teacher/demo`);
   await teacher.locator('button:has-text("Сбросить демо")').click();
+  await teacher.locator('dialog.dialog[open] button:has-text("Сбросить демо")').click();
   await teacher.waitForSelector('text=Демо сброшено');
   await teacher.goto(`${BASE}/teacher/journal/class-1a`);
-  await teacher.waitForSelector('h1');
-  check(
-    'после сброса журнал пуст',
-    (await teacher.locator('text=Пока нет проведённых уроков').count()) === 1,
-  );
+  const empty = await teacher
+    .waitForSelector('text=Пока нет проведённых уроков', { timeout: 5000 })
+    .then(() => true)
+    .catch(() => false);
+  check('после сброса журнал пуст', empty);
 
   check('ошибок в консоли нет', errors.length === 0, errors.slice(0, 3).join(' | '));
   console.log(out.join('\n'));

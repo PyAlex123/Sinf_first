@@ -18,7 +18,7 @@
 
 <style>
   .qr {
-    background: #fff;
+    background: var(--c-print-paper);
     border-radius: var(--radius);
     padding: 6px;
   }

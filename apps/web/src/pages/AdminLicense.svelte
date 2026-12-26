@@ -2,6 +2,7 @@
   import { registerDate, type AdminSchool, type License } from '@sinf/shared';
   import { api } from '../lib/api.js';
   import { t } from '../lib/i18n/index.svelte.js';
+  import { dialogs } from '../lib/ui/dialogs.svelte.js';
   import Badge from '../lib/ui/Badge.svelte';
   import Button from '../lib/ui/Button.svelte';
 
@@ -51,7 +52,14 @@
   }
 
   async function revoke(license: License): Promise<void> {
-    if (!confirm(t('license.revokeConfirm'))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('license.revokeConfirm'),
+        confirm: t('license.revoke'),
+        danger: true,
+      }))
+    )
+      return;
     licenses = (await api.revokeLicense(school.id, license.id)).licenses;
     onchange();
   }

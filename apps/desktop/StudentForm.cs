@@ -18,7 +18,6 @@ namespace Sinf.Desktop;
 /// </summary>
 internal sealed class StudentForm : Form
 {
-    private static readonly Color Dark = Color.FromArgb(19, 35, 58);
     private static readonly TimeSpan SearchPause = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan WatchPeriod = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan TakeFocusBack = TimeSpan.FromMilliseconds(300);
@@ -30,14 +29,14 @@ internal sealed class StudentForm : Form
     private readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(2) };
     private readonly CancellationTokenSource life = new();
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
-    private readonly Panel waiting = new() { Dock = DockStyle.Fill, BackColor = Dark };
+    private readonly Panel waiting = new() { Dock = DockStyle.Fill, BackColor = Palette.Forest };
     private readonly Label title = new()
     {
         AutoSize = false,
         Dock = DockStyle.Top,
         Height = 120,
         TextAlign = ContentAlignment.BottomCenter,
-        ForeColor = Color.White,
+        ForeColor = Palette.OnForest,
         Text = "Ищем компьютер учителя…",
     };
     private readonly Label status = new()
@@ -46,7 +45,7 @@ internal sealed class StudentForm : Form
         Dock = DockStyle.Top,
         Height = 80,
         TextAlign = ContentAlignment.MiddleCenter,
-        ForeColor = Color.Gainsboro,
+        ForeColor = Palette.OnForestSoft,
     };
     private readonly Button manual = new() { Text = "Ввести адрес вручную", AutoSize = true };
     /// <summary>The way out anyone can see (finding 4): it asks for the password, as the key combination does.</summary>
@@ -169,7 +168,7 @@ internal sealed class StudentForm : Form
             };
         }
 
-        BackColor = Dark;
+        BackColor = Palette.Forest;
         Font = new Font("Segoe UI", 12f);
         title.Font = new Font("Segoe UI", 26f, FontStyle.Bold);
         status.Font = new Font("Segoe UI", 13f);
@@ -183,7 +182,8 @@ internal sealed class StudentForm : Form
         }
 
         manual.FlatStyle = FlatStyle.Flat;
-        manual.BackColor = Color.White;
+        manual.BackColor = Palette.Surface;
+        manual.ForeColor = Palette.Text;
         manual.Padding = new Padding(12, 6, 12, 6);
         manual.Click += (_, _) => EnterAddress();
         var bottom = new FlowLayoutPanel
@@ -201,13 +201,13 @@ internal sealed class StudentForm : Form
             Dock = DockStyle.Bottom,
             Height = 40,
             TextAlign = ContentAlignment.MiddleCenter,
-            ForeColor = Color.Gray,
+            ForeColor = Palette.OnForestSoft,
             Text = config.PcName ?? string.Empty,
         };
 
         exitButton.FlatStyle = FlatStyle.Flat;
-        exitButton.BackColor = Color.White;
-        exitButton.ForeColor = Dark;
+        exitButton.BackColor = Palette.Surface;
+        exitButton.ForeColor = Palette.Text;
         exitButton.Font = new Font("Segoe UI", 15f, FontStyle.Bold);
         exitButton.Click += (_, _) => AskPassword();
         var exitBar = new Panel { Dock = DockStyle.Bottom, Height = 96 };
@@ -619,6 +619,16 @@ internal sealed class StudentForm : Form
                     break;
                 case "pip":
                     SetPip(root.TryGetProperty("on", out var po) && po.ValueKind == JsonValueKind.True);
+                    break;
+                case "exit":
+                    // "Выход (пароль учителя)" of the page's waiting screen (STAGE7 R6): the same
+                    // password as the key combination; the page itself frees nothing. Under the
+                    // teacher's "Attention!" only the combination opens the dialog.
+                    if (!lockedByTeacher)
+                    {
+                        AskPassword();
+                    }
+
                     break;
             }
         }

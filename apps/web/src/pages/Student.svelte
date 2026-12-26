@@ -14,6 +14,7 @@
     realMsUntilStageEnd,
     type LessonApp,
   } from '@sinf/shared';
+  import Brand from '../lib/ui/Brand.svelte';
   import Button from '../lib/ui/Button.svelte';
   import Icon from '../lib/ui/Icon.svelte';
   import QuizOption from '../lib/ui/QuizOption.svelte';
@@ -24,6 +25,8 @@
   import LessonPlayer from '../player/LessonPlayer.svelte';
   import FilesPanel from '../lib/ui/FilesPanel.svelte';
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
+  import { capitalize } from './teacher/session/names.js';
+  import LessonBar from './student/LessonBar.svelte';
 
   let { params }: PageProps = $props();
   const sessionId = $derived(params['id'] ?? '');
@@ -283,6 +286,14 @@
     if (session && session.mode === 'presentation') index = session.screenIndex;
   });
 
+  /** The child's strip under the lesson (ADR-027): the name, the stage, the practice task beside. */
+  const myName = $derived(me ? me.name || t('student.numberShort', { number: me.number }) : '');
+  const stageName = $derived.by(() => {
+    const title = session && bundle ? bundle.lesson.stages[session.stage.index]?.title : undefined;
+    return title ? capitalize(title) : null;
+  });
+  const taskShown = $derived(inPractice && !!task && !lock && !resting && !quiz && !fullscreenDemo);
+
   /** The classroom app's window already covers the screen (stage 3): nothing to press there. */
   const inClassroomApp = platform.role === 'student';
 
@@ -347,106 +358,197 @@
 
 <div class="student">
   {#if error}
-    <main class="page"><Notice kind="error">{error}</Notice></main>
+    <main class="center"><div class="endcard"><Notice kind="error">{error}</Notice></div></main>
   {:else if kicked}
     <main class="center">
-      <h1>{t('student.kicked')}</h1>
-      <Button href="/join" size="lg">{t('student.loginAgain')}</Button>
+      <section class="endcard">
+        <span class="ico" aria-hidden="true"><Icon name="pc" size={40} /></span>
+        <h1>{t('student.kicked')}</h1>
+        <Button href="/join" size="xl">{t('student.loginAgain')}</Button>
+      </section>
     </main>
   {:else if ended}
     <main class="center">
-      <h1>{t('student.ended')}</h1>
-      <Button href="/join" size="lg">{t('common.home')}</Button>
+      <section class="endcard">
+        <span class="ico sun" aria-hidden="true"><Icon name="star" size={40} /></span>
+        <h1>{t('student.ended')}</h1>
+        {#if me && me.stars > 0}
+          <p class="muted">{t('student.endedStars', { count: me.stars })}</p>
+        {/if}
+        <Button href="/join" size="xl">{t('common.home')}</Button>
+      </section>
     </main>
   {:else if !bundle}
     <main class="center" aria-busy="true">{t('common.loading')}</main>
   {:else if !started}
     <main class="center">
-      <h1>{bundle.lesson.title}</h1>
-      <p class="muted">{t('student.startHint')}</p>
-      <Button size="xl" onclick={start}>{t('student.start')}</Button>
+      <section class="endcard">
+        <Brand />
+        <h1>{bundle.lesson.title}</h1>
+        <p class="muted">{t('student.startHint')}</p>
+        <Button size="xl" onclick={start}>
+          <Icon name="play" />
+          {t('student.start')}
+        </Button>
+      </section>
     </main>
   {:else}
     <div class="play">
-      {#if quiz && question}
-        <main class="quiz">
-          <p class="qnum muted">
-            {t('quiz.question', { n: quiz.questionIndex + 1, total: quiz.questionCount })}
-          </p>
-          <h1 class="qtext">{question.text}</h1>
-          <div class="opts" class:two={question.options.length <= 2}>
-            {#each question.options as option, i (i)}
-              <QuizOption
-                {option}
-                index={i}
-                pics={bundle.pics}
-                big
-                state={optionState(i)}
-                onclick={quiz.phase === 'question' && !myAnswer
-                  ? () => store?.answerQuiz(quiz.questionIndex, i)
-                  : undefined}
-              />
-            {/each}
-          </div>
-          <div class="qfoot">
-            {#if quiz.phase === 'question'}
-              {#if myAnswer}
-                <span class="said">{t('quiz.accepted')}</span>
+      {#if store?.message && !lock}
+        <!-- The teacher's message (W6), a strip over the lesson rather than a window on it. A link
+             opens in a browser; the classroom app opens no sites. -->
+        <div class="message" role="alert" data-message>
+          <span class="mico" aria-hidden="true"><Icon name="flag" size={24} /></span>
+          <div class="mtext">
+            <p>{store.message.text}</p>
+            {#if store.message.url}
+              {#if inClassroomApp}
+                <p class="link">{store.message.url}</p>
+                <p class="small">{t('student.message.noSites')}</p>
               {:else}
-                <button type="button" class="say" onclick={() => speak(question.say)}>
-                  🔊 {t('quiz.repeat')}
-                </button>
+                <a href={store.message.url} target="_blank" rel="noopener noreferrer">
+                  {t('student.message.open')} ↗
+                </a>
               {/if}
-            {:else if myAnswer && myAnswer.optionIndex === question.correct}
-              <span class="said ok">{t('quiz.correct', { points: myAnswer.points })}</span>
-            {:else if myAnswer}
-              <span class="said no">
-                {t('quiz.wrong', { letter: QUIZ_OPTION_LETTERS[question.correct] ?? '' })}
-              </span>
-            {:else}
-              <!-- Не ответил вовсе — упрекать не за что, просто показываем верный. -->
-              <span class="said">
-                {t('quiz.rightIs', { letter: QUIZ_OPTION_LETTERS[question.correct] ?? '' })}
-              </span>
             {/if}
-            <span class="score">{t('quiz.score', { points: myScore })}</span>
           </div>
-        </main>
-      {:else}
-        <LessonPlayer
-          lesson={bundle.lesson}
-          course={bundle.course}
-          pics={bundle.pics}
-          bind:index
-          navigation={free ? 'free' : 'locked'}
-          {range}
-          frozen={!!lock || resting}
-          doneScreens={me?.doneScreens ?? []}
-          stars={me?.stars ?? 0}
-          onNavigate={(i: number) => store?.setScreen(i)}
-          onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
-        />
+          <Button size="lg" variant="secondary" onclick={() => store && (store.message = null)}>
+            {t('common.close')}
+          </Button>
+        </div>
       {/if}
-      {#if resting}
-        <RestScreen />
-      {/if}
-      {#if (step || (inClassroomApp && tiles.length > 0)) && !lock && !resting}
-        <div class="steps">
+
+      <div class="main" class:withtask={taskShown}>
+        <div class="lessoncard">
+          {#if quiz && question}
+            <!-- The live quiz (S1.12) owns the card while it runs: four big buttons and nothing else. -->
+            <section class="quiz">
+              <header class="qhead">
+                <span class="qnum">
+                  {t('quiz.question', { n: quiz.questionIndex + 1, total: quiz.questionCount })}
+                </span>
+                {#if quiz.phase === 'question' && !myAnswer}
+                  <button type="button" class="say" onclick={() => speak(question.say)}>
+                    🔊 {t('quiz.repeat')}
+                  </button>
+                {/if}
+              </header>
+              <h1 class="qtext">{question.text}</h1>
+              <div class="opts" class:two={question.options.length <= 2}>
+                {#each question.options as option, i (i)}
+                  <QuizOption
+                    {option}
+                    index={i}
+                    pics={bundle.pics}
+                    big
+                    state={optionState(i)}
+                    onclick={quiz.phase === 'question' && !myAnswer
+                      ? () => store?.answerQuiz(quiz.questionIndex, i)
+                      : undefined}
+                  />
+                {/each}
+              </div>
+              <div class="qfoot" aria-live="polite">
+                {#if quiz.phase === 'question'}
+                  {#if myAnswer}<span class="said">{t('quiz.accepted')}</span>{/if}
+                {:else if myAnswer && myAnswer.optionIndex === question.correct}
+                  <span class="said ok">{t('quiz.correct', { points: myAnswer.points })}</span>
+                {:else if myAnswer}
+                  <span class="said no">
+                    {t('quiz.wrong', { letter: QUIZ_OPTION_LETTERS[question.correct] ?? '' })}
+                  </span>
+                {:else}
+                  <!-- Не ответил вовсе — упрекать не за что, просто показываем верный. -->
+                  <span class="said">
+                    {t('quiz.rightIs', { letter: QUIZ_OPTION_LETTERS[question.correct] ?? '' })}
+                  </span>
+                {/if}
+              </div>
+            </section>
+          {:else}
+            <LessonPlayer
+              lesson={bundle.lesson}
+              course={bundle.course}
+              pics={bundle.pics}
+              bind:index
+              header={false}
+              navigation={free ? 'free' : 'locked'}
+              {range}
+              frozen={!!lock || resting}
+              doneScreens={me?.doneScreens ?? []}
+              stars={me?.stars ?? 0}
+              onNavigate={(i: number) => store?.setScreen(i)}
+              onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
+            />
+          {/if}
+        </div>
+        {#if taskShown && task}
+          <div class="task">
+            <PracticeCard
+              {task}
+              check={me?.check ?? null}
+              classroom={inClassroomApp}
+              access={!inClassroomApp && filesToken
+                ? { kind: 'lesson', sessionId, token: filesToken }
+                : null}
+              onOpen={() => taskApp && launch(taskApp)}
+            />
+          </div>
+        {/if}
+        {#if filesOpen && filesToken && !lock}
+          <!-- "Мои работы" (H12): over the lesson because the child opened it; the strip stays. -->
+          <div class="filesover" role="dialog" aria-label={t('files.title')}>
+            <div class="fhead">
+              <h2>{t('files.title')}</h2>
+              <Button variant="secondary" size="lg" onclick={() => (filesOpen = false)}>
+                {t('common.close')}
+              </Button>
+            </div>
+            <FilesPanel access={{ kind: 'lesson', sessionId, token: filesToken }} />
+          </div>
+        {/if}
+      </div>
+
+      <LessonBar
+        name={myName}
+        stage={stageName}
+        {index}
+        count={bundle.lesson.screens.length}
+        stars={me?.stars ?? 0}
+        score={quiz ? myScore : null}
+        reconnecting={store?.status !== 'open'}
+        {filmed}
+      >
+        {#snippet timer()}
+          {#if session && bundle}
+            <StageTimer
+              {session}
+              stages={bundle.lesson.stages}
+              now={() => store?.now() ?? Date.now()}
+              compact
+            />
+          {/if}
+        {/snippet}
+        {#if !lock && !resting && !quiz}
           {#if inClassroomApp}
+            <!-- Program tiles (CLAUDE.md §4.2; H15): the real program is the loudest button (H6). -->
             {#each tiles as app (app)}
-              <button type="button" class="paint" data-app={app} onclick={() => launch(app)}>
+              <button type="button" class="paint go" data-app={app} onclick={() => launch(app)}>
                 <Icon name="screen" size={20} />
                 {paintRunning
                   ? t('student.app.back', { app: t(`apps.${app}`) })
                   : t('student.app.open', { app: t(`apps.${app}`) })}
               </button>
             {/each}
-            {#if lastSaved}<span class="saved">{t('student.saved', { name: lastSaved })}</span>{/if}
+            {#if lastSaved}<span class="note saved">{t('student.saved', { name: lastSaved })}</span
+              >{/if}
           {/if}
           {#if step}
+            <!-- A step of the Paint practice (S1.11): the child tells the teacher it is done. -->
             <button
               type="button"
               class="did"
+              class:go={!stepDone}
               class:on={stepDone}
               onclick={() => store?.stepDone(index, !stepDone)}
             >
@@ -456,6 +558,7 @@
             <button
               type="button"
               class="help"
+              class:sun={!me?.hand}
               class:up={me?.hand}
               onclick={() => store?.hand(!me?.hand)}
             >
@@ -463,56 +566,35 @@
               {me?.hand ? t('step.helpCalled') : t('step.help')}
             </button>
           {/if}
-        </div>
-      {/if}
-      <div class="hud" class:raised={!!step || !!quiz}>
-        {#if session && bundle}
-          <span class="num">
-            <StageTimer
-              {session}
-              stages={bundle.lesson.stages}
-              now={() => store?.now() ?? Date.now()}
-              compact
-            />
-          </span>
         {/if}
-        {#if me}
-          <span class="num">
-            {me.name
-              ? t('student.name', { name: me.name })
-              : t('student.number', { number: me.number })}
-          </span>
-        {/if}
-        {#if store?.status !== 'open'}<span class="conn">{t('student.reconnecting')}</span>{/if}
         {#if !inClassroomApp && filesToken && !quiz}
-          <button type="button" class="pill filesbtn" onclick={() => (filesOpen = !filesOpen)}>
+          <button
+            type="button"
+            class="filesbtn"
+            aria-expanded={filesOpen}
+            onclick={() => (filesOpen = !filesOpen)}
+          >
+            <Icon name="folder" size={20} />
             {t('files.title')}
           </button>
         {/if}
         {#if !step && !quiz}
-          <!-- On a step the child has their own "Помогите" button below; one hand is enough.
-               During a quiz nothing may sit on top of an answer. -->
+          <!-- On a step the child has "Помогите" instead; one hand is enough. -->
           <button
             type="button"
             class="hand"
+            class:sun={!me?.hand}
             class:up={me?.hand}
             onclick={() => store?.hand(!me?.hand)}
           >
-            <Icon name="hand" />
+            <Icon name="hand" size={20} />
             {me?.hand ? t('student.handDown') : t('student.hand')}
           </button>
         {/if}
-      </div>
-      {#if inPractice && task && !lock && !resting && !quiz && !fullscreenDemo}
-        <PracticeCard
-          {task}
-          check={me?.check ?? null}
-          classroom={inClassroomApp}
-          access={!inClassroomApp && filesToken
-            ? { kind: 'lesson', sessionId, token: filesToken }
-            : null}
-          onOpen={() => taskApp && launch(taskApp)}
-        />
+      </LessonBar>
+
+      {#if resting}
+        <RestScreen />
       {/if}
       {#if watching && store && demo && !lock}
         {#await import('../lib/ui/ScreenView.svelte') then { default: ScreenView }}
@@ -526,42 +608,9 @@
           </div>
         {/await}
       {/if}
-      {#if filmed}
-        <div class="filmed" role="status">{t('share.yours')}</div>
-      {/if}
-      {#if filesOpen && filesToken && !lock}
-        <div class="filesover" role="dialog" aria-label={t('files.title')}>
-          <div class="fhead">
-            <h2>{t('files.title')}</h2>
-            <Button variant="secondary" size="sm" onclick={() => (filesOpen = false)}>
-              {t('common.close')}
-            </Button>
-          </div>
-          <FilesPanel access={{ kind: 'lesson', sessionId, token: filesToken }} />
-        </div>
-      {/if}
-      {#if store?.message && !lock}
-        <!-- The teacher's message (W6). A link opens in a browser; the classroom app opens no sites. -->
-        <div class="message" role="alert" data-message>
-          <p>{store.message.text}</p>
-          {#if store.message.url}
-            {#if inClassroomApp}
-              <p class="link">{store.message.url}</p>
-              <p class="muted small">{t('student.message.noSites')}</p>
-            {:else}
-              <a href={store.message.url} target="_blank" rel="noopener noreferrer">
-                {t('student.message.open')} ↗
-              </a>
-            {/if}
-          {/if}
-          <Button size="sm" variant="secondary" onclick={() => store && (store.message = null)}>
-            {t('common.close')}
-          </Button>
-        </div>
-      {/if}
       {#if lock}
         <div class="lock" role="alert">
-          <Icon name="lock" size={64} />
+          <span class="lockicon" aria-hidden="true"><Icon name="lock" size={56} /></span>
           <div class="lock-text">{lock.text || t('student.lockDefault')}</div>
         </div>
       {/if}
@@ -570,16 +619,263 @@
 </div>
 
 <style>
+  .student {
+    height: 100vh;
+    background: var(--c-bg);
+  }
+  .center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    text-align: center;
+  }
+  /* The start, the end and "logged in elsewhere": one friendly card in the middle. */
+  .endcard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: min(100%, 560px);
+    padding: var(--space-7) var(--space-6);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .endcard h1 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+  }
+  .ico.sun {
+    background: var(--c-sun);
+    color: var(--c-on-sun);
+  }
+  .muted {
+    margin: 0;
+    color: var(--c-muted);
+    font-size: var(--text-lg);
+  }
+
+  /* The lesson: the message strip, the lesson card (and the task beside it), the child's strip. */
+  .play {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .main {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+  .lessoncard {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  /* A long slide of the author's (sized by the window) scrolls inside the card instead of being
+     cut off; its look stays the author's (ADR-010 §4). "safe" keeps the top of a too-tall slide in
+     view: a row slide centres vertically with align-items, a column one with justify-content. */
+  .lessoncard :global(.slide) {
+    overflow-y: auto;
+    align-items: safe center;
+    justify-content: safe center;
+  }
+  /* The practice's task (H16) beside the lesson, not on it. */
+  .task {
+    flex: 0 0 340px;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .message {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: var(--space-4) var(--space-5) 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--c-sun);
+    border-radius: var(--radius-lg);
+    background: var(--c-sun-soft);
+    color: var(--c-dark);
+    font-size: var(--text-lg);
+  }
+  .mico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--c-sun);
+    color: var(--c-on-sun);
+  }
+  .mtext {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .mtext p {
+    margin: 0;
+    white-space: pre-wrap;
+    font-weight: 600;
+  }
+  .mtext a {
+    color: var(--c-link);
+    font-weight: 700;
+  }
+  .mtext .link {
+    font-family: monospace;
+    word-break: break-all;
+  }
+  .mtext .small {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--c-text);
+  }
+
+  /* The quiz in the lesson card: the question on top, four big buttons under the thumb. */
+  .quiz {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    overflow: auto;
+  }
+  .qhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .qnum {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+    font-weight: 700;
+  }
+  .qtext {
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+  .opts {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    min-height: 0;
+  }
+  .opts.two {
+    grid-template-rows: 1fr;
+  }
+  .qfoot {
+    min-height: var(--control);
+    display: flex;
+    align-items: center;
+  }
+  .say {
+    min-height: var(--tap);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--c-field-line);
+    border-radius: var(--radius-lg);
+    background: var(--c-surface);
+    box-shadow: var(--depth-plain);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--c-dark);
+    cursor: pointer;
+  }
+  .said {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    color: var(--c-dark);
+  }
+  .said.ok {
+    color: var(--c-ok);
+  }
+  .said.no {
+    color: var(--c-danger);
+  }
+
+  /* The buttons in the child's strip whose look depends on the moment. */
+  .did.on {
+    border-color: var(--c-ok);
+    background: var(--c-ok);
+    color: var(--c-on-accent);
+  }
+  .hand.up,
+  .help.up {
+    border-color: var(--c-sun);
+    color: var(--c-sun);
+  }
+
+  .filesover {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: auto;
+    padding: var(--space-4) var(--space-5);
+    background: var(--c-bg);
+  }
+  .fhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 760px;
+    margin: 0 auto var(--space-3);
+  }
+  .fhead h2 {
+    margin: 0;
+  }
+  .filesover :global(.files) {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  /* The folder's own buttons are the teacher's size elsewhere; a child's finger needs 56 px. */
+  .filesover :global(.btn) {
+    min-height: var(--control-lg);
+  }
+
+  /* A screen broadcast (H14): "В окне" is a panel in the corner, by design (CLAUDE.md §4.4). */
   .demo {
     position: fixed;
     z-index: 25;
-    background: #111;
+    background: var(--c-screen);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow-lg, 0 8px 30px rgb(0 0 0 / 0.35));
-    /* "В окне": a panel in the corner; the child keeps working beside it. */
+    box-shadow: var(--shadow-lg);
     right: var(--space-3);
-    bottom: var(--space-3);
+    bottom: 96px;
     width: min(48vw, 640px);
     height: min(27vw, 360px);
   }
@@ -598,280 +894,61 @@
       border-radius: 0;
     }
   }
-  .message {
-    position: fixed;
-    z-index: 60;
-    top: var(--space-4);
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(640px, calc(100vw - 2 * var(--space-4)));
-    display: grid;
-    gap: var(--space-2);
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-    background: var(--c-dark);
-    color: #fff;
-    box-shadow: var(--shadow-lg);
-    font-size: var(--text-lg);
-  }
-  .message p {
-    margin: 0;
-    white-space: pre-wrap;
-  }
-  .message a {
-    color: #fff;
-    font-weight: 700;
-  }
-  .message .link {
-    font-family: monospace;
-    word-break: break-all;
-  }
-  .message :global(.btn) {
-    justify-self: end;
-  }
-  .small {
-    font-size: var(--text-sm);
-  }
-  .saved {
-    align-self: center;
-    color: var(--c-ok);
-    font-weight: 600;
-  }
-  .filmed {
-    position: fixed;
-    z-index: 25;
-    top: var(--space-2);
-    left: 50%;
-    transform: translateX(-50%);
-    padding: var(--space-1) var(--space-3);
-    border-radius: 999px;
-    background: var(--c-danger);
-    color: #fff;
-    font-weight: 700;
-  }
-  .filesover {
-    position: fixed;
-    inset: 56px 0 0 0;
-    overflow: auto;
-    padding: var(--space-4);
-    background: var(--c-bg);
-    z-index: 20;
-  }
-  .fhead {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 760px;
-    margin: 0 auto var(--space-3);
-  }
-  .filesover :global(.files) {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .student {
-    height: 100vh;
-  }
-  .center {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    text-align: center;
-  }
-  .muted {
-    color: var(--c-muted);
-  }
-  .play {
-    position: relative;
-    height: 100%;
-  }
-  .hud {
-    position: fixed;
-    right: var(--space-3);
-    bottom: 92px;
-  }
-  /* The practice buttons and the quiz take the bottom strip, so the badges move above them. */
-  .hud.raised {
-    bottom: calc(var(--tap) * 2 + var(--space-6));
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-2);
-    z-index: 40;
-  }
-  .num,
-  .conn {
-    background: rgba(19, 35, 58, 0.85);
-    color: #fff;
-    border-radius: var(--radius-pill);
-    padding: var(--space-1) var(--space-3);
-    font-size: var(--text-sm);
-    font-weight: 600;
-  }
-  .conn {
-    background: var(--c-danger);
-  }
-  .hand,
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--tap);
-    padding: 0 var(--space-4);
-    border-radius: var(--radius-pill);
-    border: 2px solid #fff;
-    background: var(--c-teal);
-    color: #fff;
-    font-weight: 700;
-    font-size: var(--text-md);
-    box-shadow: var(--shadow-lg);
-  }
-  .hand.up {
-    background: var(--c-accent);
-  }
-  /* The quiz owns the screen while it runs: question on top, four buttons under the thumb. */
-  .quiz {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    background: var(--c-bg);
-    overflow: auto;
-  }
-  .qnum {
-    margin: 0;
-  }
-  .qtext {
-    margin: 0;
-    font-size: var(--text-xl);
-    text-wrap: balance;
-  }
-  .opts {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-    min-height: 0;
-  }
-  .opts.two {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr;
-  }
-  .qfoot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-  }
-  .say {
-    min-height: var(--tap);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-pill);
-    background: var(--c-surface);
-    font-weight: 700;
-    font-size: var(--text-lg);
-    color: var(--c-dark);
-  }
-  .said {
-    font-size: var(--text-lg);
-    font-weight: 800;
-    color: var(--c-dark);
-  }
-  .said.ok {
-    color: var(--c-ok);
-  }
-  .said.no {
-    color: var(--c-danger);
-  }
-  .score {
-    font-weight: 700;
-    color: var(--c-muted);
-  }
 
-  /* The two buttons of the practice: big, low on the screen, away from the lesson itself. */
-  .steps {
-    position: fixed;
-    left: 50%;
-    /* Above the lesson's own "Назад / Дальше" bar, which is one tap target tall. */
-    bottom: calc(var(--tap) + var(--space-5));
-    transform: translateX(-50%);
-    display: flex;
-    gap: var(--space-3);
-    z-index: 45;
-  }
-  /* The real program is the main thing of this practice: the loudest button (H6). */
-  .steps .paint {
-    background: var(--c-accent);
-    color: #fff;
-    border-color: var(--c-accent);
-  }
-  .steps button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--tap);
-    padding: 0 var(--space-5);
-    border-radius: var(--radius-pill);
-    border: 2px solid #fff;
-    font-weight: 700;
-    font-size: var(--text-lg);
-    color: #fff;
-    box-shadow: var(--shadow-lg);
-  }
-  .did {
-    background: var(--c-accent);
-  }
-  .did.on {
-    background: var(--c-ok);
-  }
-  .help {
-    background: var(--c-teal);
-  }
-  .help.up {
-    background: var(--c-star);
-    color: var(--c-dark);
-  }
-  @media (max-width: 560px) {
-    .steps button {
-      min-height: var(--control-lg);
-      padding: 0 var(--space-4);
-      font-size: var(--text-md);
-    }
-  }
+  /* "Внимание!" (CLAUDE.md §4.5): the whole screen, nothing to press. */
   .lock {
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: var(--c-dark);
-    color: #fff;
+    background: var(--c-forest);
+    color: var(--c-on-forest);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-5);
+    gap: var(--space-6);
     padding: var(--space-6);
     text-align: center;
   }
-  .lock-text {
-    font-size: clamp(28px, 6vw, 64px);
-    font-weight: 800;
-    line-height: 1.2;
+  .lockicon {
+    display: grid;
+    place-items: center;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: var(--c-sun);
+    color: var(--c-on-sun);
   }
-  @media (max-width: 480px) {
-    .hud {
-      bottom: 84px;
-      right: var(--space-2);
+  .lock-text {
+    max-width: 22ch;
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 860px) {
+    .main {
+      flex-direction: column;
+      padding: var(--space-3);
+      gap: var(--space-3);
     }
-    .hand {
-      min-height: var(--control);
-      padding: 0 var(--space-3);
-      font-size: var(--text-sm);
+    .task {
+      flex: 0 1 auto;
+      max-height: 40vh;
+    }
+    .message {
+      margin: var(--space-3) var(--space-3) 0;
+      flex-wrap: wrap;
+    }
+    .quiz {
+      padding: var(--space-3);
+    }
+    .qtext {
+      font-size: var(--text-xl);
+    }
+    .filesover {
+      padding: var(--space-3);
     }
   }
 </style>

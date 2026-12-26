@@ -162,7 +162,7 @@
   }
   .tabs .on {
     background: var(--c-dark);
-    color: #fff;
+    color: var(--c-on-forest);
   }
   .picker {
     display: flex;
@@ -218,7 +218,7 @@
     border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: #fff;
+    background: var(--c-surface);
     position: relative;
   }
   .stagebox > :global(.lesson-root) {
@@ -275,7 +275,7 @@
     z-index: 100;
     border: 0;
     padding: var(--space-3);
-    background: rgba(19, 35, 58, 0.92);
+    background: var(--c-scrim-strong);
     display: flex;
     align-items: center;
     justify-content: center;

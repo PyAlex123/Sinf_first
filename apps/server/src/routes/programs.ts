@@ -19,6 +19,7 @@ import {
 import { colleaguesOf, requireClass } from '../auth/access.js';
 import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
+import { heldLessons } from '../services/class-overview.js';
 import { ApiHttpError, notFound } from '../errors.js';
 
 /**
@@ -237,14 +238,7 @@ export const programRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const cls = requireClass(db, teacher, classId);
     const row = cls.programId ? live(cls.programId) : undefined;
     if (!row) return { program: null, items: [], next: null };
-    const held = new Set(
-      db
-        .select({ lessonId: schema.sessions.lessonId })
-        .from(schema.sessions)
-        .where(eq(schema.sessions.classId, classId))
-        .all()
-        .map((s) => s.lessonId),
-    );
+    const held = heldLessons(db, classId);
     const items = lessonsOf(row.items);
     return {
       program: summary(teacher, row),

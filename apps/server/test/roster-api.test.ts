@@ -6,6 +6,7 @@ import {
   ClassSummarySchema,
   MAX_STUDENTS_PER_CLASS,
   MeResponseSchema,
+  MoveStudentResponseSchema,
   parseRoster,
   SessionResponseSchema,
   type ClassSummary,
@@ -233,6 +234,130 @@ describe('fixing and removing a student', () => {
     const after = ClassDetailsResponseSchema.parse(res.json());
     const kept = after.students.find((s) => s.id === student.id);
     expect(kept?.isActive).toBe(false);
+  });
+});
+
+describe('moving a student to another class (STAGE7 R3)', () => {
+  async function classWith(name: string, grade: number, roster: string) {
+    const cls = await newClass({ name, grade });
+    const added = AddStudentsResponseSchema.parse((await addStudents(cls.id, roster)).json());
+    return { cls, students: added.students };
+  }
+
+  async function move(studentId: string, classId: string, who = cookie) {
+    return t.app.inject({
+      method: 'POST',
+      url: `/api/students/${studentId}/move`,
+      headers: { cookie: who },
+      payload: { classId },
+    });
+  }
+
+  async function roster(classId: string) {
+    return ClassDetailsResponseSchema.parse(
+      (
+        await t.app.inject({ method: 'GET', url: `/api/classes/${classId}`, headers: { cookie } })
+      ).json(),
+    ).students;
+  }
+
+  it('moves a child within the school and keeps a code that fits', async () => {
+    const from = await classWith('5Б', 5, 'Алиев\tТимур\nКаримова\tМадина');
+    const to = await classWith('5В', 5, 'Юсупов\tБобур');
+    const child = from.students[0];
+    if (!child) throw new Error('no student');
+
+    const res = await move(child.id, to.cls.id);
+    expect(res.statusCode).toBe(200);
+    const body = MoveStudentResponseSchema.parse(res.json());
+    expect(body.codeChanged).toBe(false);
+    // The answer is the class the child left, renumbered.
+    expect(body.students.map((s) => [s.lastName, s.sortOrder])).toEqual([['Каримова', 1]]);
+    const there = await roster(to.cls.id);
+    expect(there.map((s) => [s.lastName, s.sortOrder])).toEqual([
+      ['Алиев', 1],
+      ['Юсупов', 2],
+    ]);
+    expect(there[0]?.code).toEqual(child.code);
+  });
+
+  it('gives a new code when the kind of code changes with the grade', async () => {
+    const from = await classWith('1В', 1, 'Алиев\tТимур');
+    const to = await newClass({ name: '5Г', grade: 5 });
+    const child = from.students[0];
+    if (!child) throw new Error('no student');
+    expect(child.codeKind).toBe('pics');
+
+    const body = MoveStudentResponseSchema.parse((await move(child.id, to.id)).json());
+    expect(body.codeChanged).toBe(true);
+    const there = (await roster(to.id))[0];
+    expect(there?.codeKind).toBe('digits');
+    expect(there?.code.join('')).toMatch(/^\d{4,6}$/);
+  });
+
+  it('refuses a child with lessons in this class, a full class and a name already there', async () => {
+    const to = await classWith('5Д', 5, 'Алиев\tТимур');
+    const from = await classWith('5Е', 5, 'Алиев\tТимур\nКаримова\tМадина\nРахимов\tАзиз');
+    const [twin, withLessons, last] = from.students;
+    if (!twin || !withLessons || !last) throw new Error('no students');
+
+    const sameName = await move(twin.id, to.cls.id);
+    expect(sameName.statusCode).toBe(409);
+    expect(sameName.json()).toMatchObject({ error: 'name_taken' });
+
+    const { schema } = await import('../src/db/index.js');
+    t.database.db
+      .insert(schema.grades)
+      .values({
+        id: 'grade-moved',
+        studentId: withLessons.id,
+        classId: from.cls.id,
+        date: '2026-12-01',
+        value: 5,
+        source: 'manual',
+        createdAt: new Date().toISOString(),
+      })
+      .run();
+    const history = await move(withLessons.id, to.cls.id);
+    expect(history.statusCode).toBe(409);
+    expect(history.json()).toMatchObject({ error: 'has_history' });
+
+    const same = await move(last.id, from.cls.id);
+    expect(same.statusCode).toBe(400);
+
+    const full = await classWith(
+      '5Ж',
+      5,
+      `${CLASS_OF_30}\n${Array.from({ length: MAX_STUDENTS_PER_CLASS - 30 }, (_, i) => `Запасной${'абвгдежзий'[i] ?? ''}\tУченик`).join('\n')}`,
+    );
+    expect(full.students).toHaveLength(MAX_STUDENTS_PER_CLASS);
+    const over = await move(last.id, full.cls.id);
+    expect(over.statusCode).toBe(400);
+    expect(over.json()).toMatchObject({ error: 'class_full' });
+
+    // Nothing moved.
+    expect(await roster(from.cls.id)).toHaveLength(3);
+  });
+
+  it('moves neither into nor out of another teacher class', async () => {
+    const mine = await classWith('5З', 5, 'Алиев\tТимур');
+    const child = mine.students[0];
+    if (!child) throw new Error('no student');
+    const outsider = await registerOutsider();
+    const theirs = CreatedSchema.parse(
+      (await createClass({ name: '5И', grade: 5 }, outsider)).json(),
+    ).class;
+
+    expect((await move(child.id, theirs.id)).statusCode).toBe(404);
+    expect((await move(child.id, mine.cls.id, outsider)).statusCode).toBe(404);
+    expect(await roster(mine.cls.id)).toHaveLength(1);
+  });
+
+  it('tells the web whether this server is a classroom computer', async () => {
+    const me = MeResponseSchema.parse(
+      (await t.app.inject({ method: 'GET', url: '/api/me', headers: { cookie } })).json(),
+    );
+    expect(me.classroom).toBe(false);
   });
 });
 

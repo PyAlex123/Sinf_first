@@ -389,7 +389,7 @@
     display: grid;
     place-items: center;
     background: var(--c-dark);
-    color: #fff;
+    color: var(--c-on-forest);
     font-weight: 700;
   }
   .minutes {

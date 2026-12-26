@@ -1,4 +1,5 @@
 import type { LessonApp } from '@sinf/shared';
+import type { ClickerKey } from './keys.js';
 /**
  * Adapter between the web code and the desktop host (CLAUDE.md §5.5). The desktop app injects
  * `window.sinfHost` before the page runs; in the browser it is absent and every desktop-only capability
@@ -89,10 +90,23 @@ export type HostCommand =
    */
   | { type: 'share'; on: boolean; sessionId: string; token?: string }
   /**
+   * The projector (§4.4, the presenter's mode): the teacher's app opens the lesson's projector page in
+   * a window of its own — on the second screen when there is one, else over the whole screen with a
+   * small panel — or closes it. The panel stays where it was (K1).
+   */
+  | { type: 'projector'; on: boolean; sessionId: string }
+  /** A key or a button of the projector window, handed to the lesson panel; `close` ends the show. */
+  | { type: 'key'; key: ClickerKey | 'close' }
+  /**
    * "Мой экран в окне" while a program is open (H14): the lesson window becomes a small picture in
    * a corner, over the program; off brings it back to full screen.
    */
-  | { type: 'pip'; on: boolean };
+  | { type: 'pip'; on: boolean }
+  /**
+   * "Выход (пароль учителя)" on the waiting screen (CLAUDE.md §8): the app asks for the room's
+   * password, the same as for the administrator's key combination. The page itself frees nothing.
+   */
+  | { type: 'exit' };
 
 /** What the classroom app tells the page. */
 export type HostEvent =
@@ -106,6 +120,10 @@ export type HostEvent =
   | { type: 'saved'; name: string }
   /** "Помогите" pressed on the panel over the program (H6). */
   | { type: 'hand' }
+  /** The teacher's app opened or closed the projector window (K1). */
+  | { type: 'projector'; open: boolean }
+  /** A clicker key pressed while the projector window had the focus (K1). */
+  | { type: 'key'; key: ClickerKey }
   /** A screenshot asked for: base64 JPEG up to 1920 px (H5). */
   | {
       type: 'screenshot';
@@ -127,17 +145,22 @@ function channel(): WebViewChannel | null {
   return chrome?.webview ?? null;
 }
 
+/** What the teacher's app takes from its pages: its screen for the class (H14) and the projector (K1). */
+const TEACHER_COMMANDS: ReadonlySet<HostCommand['type']> = new Set(['share', 'projector', 'key']);
+
 /** Sends a command to the classroom app; in a browser there is nobody to hear it. */
 export function hostSend(command: HostCommand): void {
-  // The teacher's app takes only "share" — its screen for the class (H14); a browser takes nothing.
-  if (platform.role === 'student' || (platform.role === 'teacher' && command.type === 'share')) {
+  if (
+    platform.role === 'student' ||
+    (platform.role === 'teacher' && TEACHER_COMMANDS.has(command.type))
+  ) {
     channel()?.postMessage(command);
   }
 }
 
 /** Listens to the classroom app; returns the way to stop listening. */
 export function onHostEvent(listener: (event: HostEvent) => void): () => void {
-  const webview = platform.role === 'student' ? channel() : null;
+  const webview = platform.isDesktop ? channel() : null;
   if (!webview) return () => undefined;
   const handler = (event: { data: unknown }): void => {
     const data = event.data;

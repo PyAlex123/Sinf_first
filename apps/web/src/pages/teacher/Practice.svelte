@@ -4,8 +4,9 @@
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
+  import LessonTabs from './LessonTabs.svelte';
   import PracticeTaskEditor from '../../lib/ui/PracticeTaskEditor.svelte';
   import type { PracticeEditorHandle } from '../../lib/practice-catalog.js';
 
@@ -42,9 +43,7 @@
   });
 </script>
 
-<Header back="/teacher" title={t('practice.title')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('practice.title')} subtitle={t('practice.subtitle')}>
     {#snippet actions()}
       <Button variant="secondary" onclick={() => editor?.sample()}>{t('practice.sample')}</Button>
@@ -52,10 +51,11 @@
         {copied ? t('practice.copied') : t('practice.copy')}
       </Button>
     {/snippet}
+    {#snippet filters()}<LessonTabs selected="practice" />{/snippet}
   </PageHeader>
 
   <PracticeTaskEditor
     onReady={(handle: PracticeEditorHandle) => (editor = handle)}
     onChange={(task) => (ready = task !== null)}
   />
-</main>
+</AppShell>

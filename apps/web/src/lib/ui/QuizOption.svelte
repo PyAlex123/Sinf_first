@@ -57,7 +57,7 @@
     border: 3px solid transparent;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
-    color: #fff;
+    color: var(--c-on-quiz);
     overflow: hidden;
   }
   .big {
@@ -65,16 +65,16 @@
   }
   /* Four colours a child can call by name, the same on both screens. */
   .c0 {
-    background: #d64545;
+    background: var(--c-quiz-1);
   }
   .c1 {
-    background: #2f6fd0;
+    background: var(--c-quiz-2);
   }
   .c2 {
-    background: #c98306;
+    background: var(--c-quiz-3);
   }
   .c3 {
-    background: #2e8b57;
+    background: var(--c-quiz-4);
   }
   .letter {
     position: absolute;
@@ -115,12 +115,12 @@
     font-size: clamp(22px, 3vw, 40px);
   }
   .chosen {
-    border-color: #fff;
+    border-color: var(--c-on-quiz);
     box-shadow: var(--shadow-lg);
   }
   /* After the answer: the right one steps forward, the rest step back. */
   .correct {
-    border-color: #fff;
+    border-color: var(--c-on-quiz);
     box-shadow: 0 0 0 6px var(--c-ok);
   }
   .wrong {

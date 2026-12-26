@@ -7,12 +7,14 @@
   import Badge from '../../lib/ui/Badge.svelte';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
+  import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Field from '../../lib/ui/Field.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
 
   /**
-   * The teacher's own lessons on the main page (stage 4, W1; ADR-019): a new one from the 45-minute
+   * The teacher's own lessons, "Lessons › My lessons" (stage 4, W1; ADR-019; STAGE7 R8): a new one from the 45-minute
    * template in one click, the list of mine and of my school's, start for the class chosen on the
    * left, open, change, copy, delete.
    */
@@ -78,7 +80,12 @@
   }
 
   async function remove(lesson: AuthoredLessonSummary): Promise<void> {
-    if (!confirm(t('own.deleteConfirm', { title: lesson.title }))) return;
+    const sure = await dialogs.confirm({
+      title: t('own.deleteConfirm', { title: lesson.title }),
+      confirm: t('own.delete'),
+      danger: true,
+    });
+    if (!sure) return;
     try {
       await api.deleteAuthoredLesson(lesson.id);
       lessons = lessons.filter((l) => l.id !== lesson.id);
@@ -168,8 +175,10 @@
     </Card>
   {/if}
 
-  {#if loaded && lessons.length === 0}
-    <p class="muted small">{scope === 'mine' ? t('own.none') : t('own.noneSchool')}</p>
+  {#if loaded && lessons.length === 0 && !creating}
+    <Card>
+      <EmptyState icon="lessons" title={scope === 'mine' ? t('own.none') : t('own.noneSchool')} />
+    </Card>
   {/if}
 
   <ul class="list">

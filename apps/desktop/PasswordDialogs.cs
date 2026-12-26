@@ -5,7 +5,7 @@ namespace Sinf.Desktop;
 /// <summary>Small dialogs share one look: a title, fields, a red line for mistakes, two buttons.</summary>
 internal abstract class SmallDialog : Form
 {
-    protected readonly Label Error = new() { AutoSize = true, ForeColor = Color.Firebrick, MaximumSize = new Size(420, 0) };
+    protected readonly Label Error = new() { AutoSize = true, ForeColor = Palette.Danger, MaximumSize = new Size(420, 0) };
     protected readonly FlowLayoutPanel Body = new()
     {
         AutoSize = true,

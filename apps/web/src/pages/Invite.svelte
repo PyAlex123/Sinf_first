@@ -6,8 +6,7 @@
   import { withNext } from '../lib/next.js';
   import { router, type PageProps } from '../lib/router.svelte.js';
   import Button from '../lib/ui/Button.svelte';
-  import Card from '../lib/ui/Card.svelte';
-  import Header from '../lib/ui/Header.svelte';
+  import AuthShell from '../lib/ui/AuthShell.svelte';
   import Notice from '../lib/ui/Notice.svelte';
 
   /**
@@ -58,37 +57,34 @@
   });
 </script>
 
-<Header back="/" />
-<main class="page narrow">
-  <Card>
-    {#if gone}
-      <h1>{t('invite.goneTitle')}</h1>
-      <p class="muted">{t('invite.gone')}</p>
-    {:else if error}
-      <Notice kind="error">{error}</Notice>
-    {:else if !info}
-      <p class="muted" aria-busy="true">{t('common.loading')}</p>
+<AuthShell back="/">
+  {#if gone}
+    <h1>{t('invite.goneTitle')}</h1>
+    <p class="muted">{t('invite.gone')}</p>
+  {:else if error}
+    <Notice kind="error">{error}</Notice>
+  {:else if !info}
+    <p class="muted" aria-busy="true">{t('common.loading')}</p>
+  {:else}
+    <h1 data-invite-school>{t('invite.title', { name: info.school.name })}</h1>
+    {#if info.school.city}<p class="muted">{info.school.city}</p>{/if}
+    {#if member}
+      <p>{t('invite.already')}</p>
+      <Button href={`/school/${info.school.id}`}>{t('school.open')}</Button>
+    {:else if signedIn}
+      <p>{t('invite.hint')}</p>
+      <Button onclick={join} disabled={busy}>{t('invite.join')}</Button>
     {:else}
-      <h1 data-invite-school>{t('invite.title', { name: info.school.name })}</h1>
-      {#if info.school.city}<p class="muted">{info.school.city}</p>{/if}
-      {#if member}
-        <p>{t('invite.already')}</p>
-        <Button href={`/school/${info.school.id}`}>{t('school.open')}</Button>
-      {:else if signedIn}
-        <p>{t('invite.hint')}</p>
-        <Button onclick={join} disabled={busy}>{t('invite.join')}</Button>
-      {:else}
-        <p>{t('invite.signIn')}</p>
-        <div class="row">
-          <Button href={withNext('/teacher/login', here)}>{t('login.submit')}</Button>
-          <Button variant="secondary" href={withNext('/teacher/register', here)}>
-            {t('register.submit')}
-          </Button>
-        </div>
-      {/if}
+      <p>{t('invite.signIn')}</p>
+      <div class="row">
+        <Button href={withNext('/teacher/login', here)}>{t('login.submit')}</Button>
+        <Button variant="secondary" href={withNext('/teacher/register', here)}>
+          {t('register.submit')}
+        </Button>
+      </div>
     {/if}
-  </Card>
-</main>
+  {/if}
+</AuthShell>
 
 <style>
   .row {

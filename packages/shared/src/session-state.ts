@@ -231,8 +231,18 @@ function tick(r: ReduceResult, now: number, plan: LessonPlan): ReduceResult {
   return r;
 }
 
-/** Switches to a stage: resets its timer, moves everybody to its first screen and picks the mode. */
-function goToStage(r: ReduceResult, index: number, now: number, plan: LessonPlan): ReduceResult {
+/**
+ * Switches to a stage: resets its timer, moves everybody to its first screen and picks the mode.
+ * `atScreen` — the teacher walked into this stage screen by screen, so everybody goes to that
+ * screen instead of the stage's first one ("back" from the first task lands on the last slide).
+ */
+function goToStage(
+  r: ReduceResult,
+  index: number,
+  now: number,
+  plan: LessonPlan,
+  atScreen?: number,
+): ReduceResult {
   const stage = plan.stages[index];
   // Leaving the practice: the work as it stands is photographed (H5, CLAUDE.md §4.8).
   const leaving = plan.stages[r.state.stage.index];
@@ -241,7 +251,8 @@ function goToStage(r: ReduceResult, index: number, now: number, plan: LessonPlan
   }
   const part = partAt(stage, 0);
   r = setStage(r, startStage(index, now, part), now);
-  const screenIndex = firstScreenOfStage(plan.screenStages, stage?.key, r.state.screenIndex);
+  const screenIndex =
+    atScreen ?? firstScreenOfStage(plan.screenStages, stage?.key, r.state.screenIndex);
   if (screenIndex !== r.state.screenIndex) {
     r.state = { ...r.state, screenIndex };
     r.broadcast.push({ v, type: 'screen.changed', index: screenIndex });
@@ -457,6 +468,14 @@ function command(
     case 'teacher.screen.set': {
       const index = clampScreen(r.state, m.index);
       if (index === r.state.screenIndex) return r;
+      // The stage follows the teacher's screen: "Next" from the last theory slide starts the
+      // practice, so the children work through its tasks on their own (free mode), as they would
+      // after "Next stage" (author's test, 2026-12-15). Within a stage only the screen changes.
+      const stageIndex = plan.stages.findIndex((s) => s.key === plan.screenStages[index]);
+      if (stageIndex >= 0 && stageIndex !== r.state.stage.index) {
+        r.activity.push({ type: 'screen', participantId: null, data: { index } });
+        return goToStage(r, stageIndex, e.now, plan, index);
+      }
       r.state = { ...r.state, screenIndex: index };
       r.broadcast.push({ v, type: 'screen.changed', index });
       r.activity.push({ type: 'screen', participantId: null, data: { index } });

@@ -131,7 +131,9 @@ describe('a class of 30 on one lesson', () => {
           now: Date.now(),
         });
       }
-      command({ v: PROTOCOL_VERSION, type: 'teacher.screen.set', index: round % 10 });
+      // Slides of one stage (the theory, screens 4–9 of g10): a screen of another stage would
+      // start that stage for the whole class, which is a stage change, not a turned slide.
+      command({ v: PROTOCOL_VERSION, type: 'teacher.screen.set', index: 4 + (round % 6) });
     }
     command({ v: PROTOCOL_VERSION, type: 'teacher.quiz.start' });
     const elapsed = performance.now() - started;

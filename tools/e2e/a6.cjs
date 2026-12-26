@@ -70,6 +70,7 @@ const check = (name, pass, extra = '') => {
   );
 
   await admin.locator('[data-invite] button:has-text("Отозвать")').click();
+  await admin.locator('dialog.dialog[open] button:has-text("Отозвать")').click();
   await admin.waitForSelector('[data-invite]', { state: 'detached' });
   const late = await (await browser.newContext()).newPage();
   await late.goto(link);

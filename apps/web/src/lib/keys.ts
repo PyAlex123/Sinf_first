@@ -29,3 +29,19 @@ export function turnsSlide(event: {
   if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return false;
   return !keysBelongToTarget(event.target);
 }
+
+/** What a presentation clicker or the keyboard asks of the lesson (K1). */
+export type ClickerKey = 'next' | 'prev' | 'attention';
+
+/**
+ * A clicker's keys: forward and back send PageDown and PageUp (some the arrows), and the "black
+ * screen" button sends B or the full stop — here it calls "Attention!", the class looks at the
+ * teacher. B and the full stop are read by their place on the keyboard, so a Russian or Uzbek
+ * layout gives the same answer.
+ */
+export function clickerKey(event: { key: string; code: string }): ClickerKey | null {
+  if (event.key === 'ArrowRight' || event.key === 'PageDown') return 'next';
+  if (event.key === 'ArrowLeft' || event.key === 'PageUp') return 'prev';
+  if (event.code === 'KeyB' || event.code === 'Period') return 'attention';
+  return null;
+}

@@ -484,6 +484,7 @@ export function authoredToLesson(source: AuthoredSource): Lesson {
     stages,
     screens,
     teacherScenario: null,
+    teacherPrep: null,
     media: [...media],
   };
 }

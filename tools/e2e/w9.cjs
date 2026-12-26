@@ -19,15 +19,16 @@ const check = (name, pass, extra = '') => {
     await browser.newContext({ viewport: { width: 1366, height: 768 } })
   ).newPage();
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on(
-    'dialog',
-    (d) => void (d.type() === 'prompt' ? d.accept('Устно, без ошибок') : d.accept()),
-  );
+  // No confirm()/prompt() of the browser is left in the journal (STAGE7 R7).
+  page.on('dialog', (d) => {
+    errors.push(`окно браузера: ${d.message()}`);
+    void d.dismiss();
+  });
   await page.goto(`${BASE}/teacher/login`);
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
 
   await page.goto(`${BASE}/teacher/journal/class-1a`);
   await page.locator('button:has-text("Столбец без урока")').click();
@@ -65,6 +66,10 @@ const check = (name, pass, extra = '') => {
 
   await page.locator('[data-cell="0:0"]').focus();
   await page.keyboard.press('KeyC');
+  // The note is asked in our own window (STAGE7 R7), not the browser's prompt().
+  await page.waitForSelector('dialog.dialog[open] textarea');
+  await page.fill('dialog.dialog[open] textarea', 'Устно, без ошибок');
+  await page.locator('dialog.dialog[open] .actions button:has-text("Сохранить")').click();
   await page.waitForSelector('td.noted');
   check(
     'комментарий к оценке',

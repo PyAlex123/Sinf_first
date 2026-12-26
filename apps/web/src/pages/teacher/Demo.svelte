@@ -4,10 +4,11 @@
   import { api, ApiError } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -55,7 +56,14 @@
   }
 
   async function reset(): Promise<void> {
-    if (!confirm(t('demo.reset.confirm'))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('demo.reset.confirm'),
+        confirm: t('demo.reset.button'),
+        danger: true,
+      }))
+    )
+      return;
     busy = true;
     message = null;
     error = null;
@@ -73,9 +81,7 @@
   onMount(() => void load());
 </script>
 
-<Header back="/teacher" />
-
-<main class="page mid stack">
+<AppShell width="mid">
   {#if error && !status}
     <Notice kind="error">{error}</Notice>
   {:else if !status}
@@ -124,7 +130,7 @@
       <Button variant="danger" disabled={busy} onclick={reset}>{t('demo.reset.button')}</Button>
     </Card>
   {/if}
-</main>
+</AppShell>
 
 <style>
   .now {

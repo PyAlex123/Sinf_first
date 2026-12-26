@@ -202,6 +202,13 @@ describe('websocket room', () => {
     expect(await s1.until('screen.changed')).toMatchObject({ index: 5 });
     expect(await s2.until('screen.changed')).toMatchObject({ index: 5 });
     expect(Date.now() - started).toBeLessThan(1000);
+    // Screen 5 is the theory's: the stage follows the teacher's screen and takes the class along.
+    expect((await teacher.untilParticipant('student-01')).participant).toMatchObject({
+      screenIndex: 5,
+    });
+    expect((await teacher.untilParticipant('student-02')).participant).toMatchObject({
+      screenIndex: 5,
+    });
 
     // a student cannot flip the teacher's screen
     s1.send({ v: 1, type: 'teacher.screen.set', index: 1 });

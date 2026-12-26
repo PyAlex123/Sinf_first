@@ -22,6 +22,7 @@
     stars = 0,
     range,
     frozen = false,
+    interactive = true,
     onScreenDone,
     onNavigate,
   }: {
@@ -44,6 +45,12 @@
      * here too; otherwise the child pages through the lesson behind the curtain.
      */
     frozen?: boolean;
+    /**
+     * `false` — the lesson is only shown, not played: the teacher's panel and the projector show
+     * the class's task, but only the children solve it (author's test, 2026-12-15). Tasks take no
+     * mouse, touch, focus or keys; slides stay as they are, so a tall one still scrolls.
+     */
+    interactive?: boolean;
     onScreenDone?: (index: number, stars: number) => void;
     onNavigate?: (index: number) => void;
   } = $props();
@@ -119,7 +126,11 @@
     </header>
   {/if}
 
-  <main class="stage">
+  <main
+    class="stage"
+    inert={!interactive && !!screen && screen.kind !== 'slide' && screen.kind !== 'step'}
+    data-show-only={interactive ? undefined : ''}
+  >
     {#if screen}
       {#key index}
         {#if screen.kind === 'slide' || screen.kind === 'step'}
@@ -127,12 +138,17 @@
         {:else if screen.kind === 'type'}
           <TypeWord
             {screen}
-            {frozen}
+            frozen={frozen || !interactive}
             done={allDone.has(index) && !win}
             onWin={(s: number) => handleWin({ stars: s })}
           />
         {:else if screen.kind === 'question'}
-          <Question {screen} {frozen} done={allDone.has(index)} onAnswer={handleAnswer} />
+          <Question
+            {screen}
+            frozen={frozen || !interactive}
+            done={allDone.has(index)}
+            onAnswer={handleAnswer}
+          />
         {:else}
           <Game
             {screen}

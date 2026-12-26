@@ -23,17 +23,20 @@ const check = (name, pass, extra = '') => {
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
+  await page.waitForSelector('[data-dashboard]');
+  await page.goto(`${BASE}/teacher/class/class-1a/program`);
   await page.waitForSelector('text=Программа класса');
   check(
-    'на главной блок «Программа класса»',
+    'на странице класса блок «Программа класса»',
     (await page.locator('text=Программа не выбрана').count()) === 1,
   );
 
   // ---------- a programme
-  await page.goto(`${BASE}/teacher/programs`);
+  await page.goto(`${BASE}/teacher/programs/all`);
   await page.fill('input[data-field=program-title]', '1 класс, информатика');
   await page.locator('button:has-text("Создать программу")').click();
   await page.waitForURL(/\/teacher\/programs\/p-[0-9a-f]{32}$/);
+  const programId = page.url().split('/').at(-1);
   await page.waitForSelector('[data-pick="g10"]');
   await page.selectOption('select[data-field=quarter]', '2');
   await page.locator('[data-pick="g10"]').click();
@@ -56,16 +59,11 @@ const check = (name, pass, extra = '') => {
   await page.screenshot({ path: `${S}/w7-program.png` });
 
   // ---------- given to the class
-  await page.goto(`${BASE}/teacher`);
+  await page.goto(`${BASE}/teacher/class/class-1a/program`);
   await page.waitForSelector('text=Программа класса');
+  // The programme is chosen in a window of programmes (STAGE7 R8), not a drop-down.
   await page.locator('button:has-text("Выбрать программу")').click();
-  await page.waitForSelector('select[data-field=class-program] option:nth-child(2)', {
-    state: 'attached',
-  });
-  const value = await page
-    .locator('select[data-field=class-program] option:nth-child(2)')
-    .getAttribute('value');
-  await page.selectOption('select[data-field=class-program]', value);
+  await page.locator(`dialog[open] [data-choose="${programId}"]`).click();
   await page.waitForSelector('[data-next="g10"]');
   check('следующий урок — первый урок программы', true);
   await page.screenshot({ path: `${S}/w7-next.png` });
@@ -73,11 +71,17 @@ const check = (name, pass, extra = '') => {
   // ---------- after the lesson, the next one
   await page.locator('[data-next="g10"] button:has-text("Начать")').click();
   await page.waitForURL(/\/teacher\/session\//);
-  await page.locator('button:has-text("Завершить урок")').click();
+  await page.locator('[data-topbar] button:has-text("Завершить урок")').click();
+  await page.locator('dialog[open] button:has-text("Завершить урок")').click();
   await page.waitForTimeout(500);
-  await page.goto(`${BASE}/teacher`);
+  await page.goto(`${BASE}/teacher/class/class-1a/program`);
   await page.waitForSelector('[data-next="g11"]');
   check('после урока следующий — второй урок программы', true);
+  await page.goto(`${BASE}/teacher`);
+  await page.waitForSelector('[data-dashboard] [data-next="g11"]');
+  check('и на главной следующий — второй урок программы', true);
+  await page.goto(`${BASE}/teacher/class/class-1a/program`);
+  await page.waitForSelector('[data-next="g11"]');
   check(
     '«Пройдено уроков: 1 из 3»',
     (await page.locator('text=Пройдено уроков: 1 из 3').count()) === 1,

@@ -5,8 +5,10 @@
   let {
     tone = 'neutral',
     children,
-  }: { tone?: 'neutral' | 'accent' | 'ok' | 'warn' | 'danger' | 'info'; children: Snippet } =
-    $props();
+  }: {
+    tone?: 'neutral' | 'accent' | 'ok' | 'warn' | 'danger' | 'info' | 'sun';
+    children: Snippet;
+  } = $props();
 </script>
 
 <span class="badge {tone}">{@render children()}</span>
@@ -29,15 +31,20 @@
   }
   .accent {
     background: var(--c-accent-soft);
-    color: var(--c-accent-strong);
+    color: var(--c-accent-ink);
   }
   .ok {
     background: var(--c-ok-soft);
     color: var(--c-ok);
   }
   .warn {
-    background: #fff4e5;
-    color: #8a5a00;
+    background: var(--c-warn-soft);
+    color: var(--c-warn);
+  }
+  /* A count that waits for the teacher: saffron with dark text, as on the menu. */
+  .sun {
+    background: var(--c-sun);
+    color: var(--c-on-sun);
   }
   .danger {
     background: var(--c-danger-soft);

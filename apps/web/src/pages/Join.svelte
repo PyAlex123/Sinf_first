@@ -3,12 +3,17 @@
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
   import { loadPics } from '../lib/content.js';
-  import { platform } from '../lib/platform.js';
+  import { hostSend, platform } from '../lib/platform.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../lib/router.svelte.js';
   import { saveParticipantToken } from '../lib/stores/session.svelte.js';
+  import Avatar from '../lib/ui/Avatar.svelte';
+  import Brand from '../lib/ui/Brand.svelte';
   import Button from '../lib/ui/Button.svelte';
+  import CodePad from '../lib/ui/CodePad.svelte';
+  import Icon from '../lib/ui/Icon.svelte';
   import LangSwitch from '../lib/ui/LangSwitch.svelte';
+  import NamePicker from '../lib/ui/NamePicker.svelte';
   import Notice from '../lib/ui/Notice.svelte';
 
   let { query }: PageProps = $props();
@@ -18,6 +23,8 @@
   const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
 
   type Step = 'waiting' | 'code' | 'name' | 'personal';
+  /** A browser walks three steps: the lesson code, one's name, one's own code (ADR-027). */
+  const STEP_NUMBER: Record<Step, number> = { waiting: 0, code: 1, name: 2, personal: 3 };
 
   /**
    * A student computer in the classroom (stage 3, H2): no lesson code. It waits until the teacher
@@ -35,10 +42,11 @@
   let entered = $state<string[]>([]);
   let error = $state<string | null>(null);
   let busy = $state(false);
+  /** Whether the teacher's computer answered the last question about the room (kiosk only). */
+  let online = $state<boolean | null>(null);
 
   const codeLength = $derived(lookup?.codeKind === 'digits' ? 4 : 2);
   const choices = $derived(lookup?.codeKind === 'digits' ? DIGITS : (lookup?.codePics ?? []));
-  const fullName = (s: JoinStudent): string => `${s.lastName} ${s.firstName}`;
 
   async function lookupCode(): Promise<void> {
     if (codeInput.length !== 4) return;
@@ -81,6 +89,7 @@
     if (!pc || step === 'code') return;
     try {
       const { lesson } = await api.joinRoom(pc);
+      online = true;
       if (!lesson) {
         if (step !== 'waiting') {
           lookup = null;
@@ -105,6 +114,7 @@
         step = 'code';
         return;
       }
+      online = false;
     }
     roomTimer = setTimeout(() => void pollRoom(), ROOM_POLL_MS);
   }
@@ -178,153 +188,226 @@
   });
 </script>
 
-<main class="join">
-  <div class="top">
-    {#if platform.role === 'student'}
-      <!-- A kiosk has no home page to go to (H3). -->
-      <span class="home">{t('app.name')}</span>
-    {:else}
-      <a class="home" href="/">{t('app.name')}</a>
+<div class="join" class:kiosk={!!pc}>
+  <header class="top">
+    <!-- A kiosk has no home page to go to (H3). -->
+    <Brand href={pc ? undefined : '/'} class="home" />
+    {#if pc && lookup && step !== 'waiting'}
+      <span class="where">
+        {t('join.where', { name: lookup.class.name, lesson: lookup.session.lessonTitle })}
+      </span>
     {/if}
-    <!-- On a classroom computer the child sees which one it is (ADR-014): "ПК-05". -->
-    {#if platform.pcName}<span class="pc" title={t('join.pc')}>{platform.pcName}</span>{/if}
     <LangSwitch />
-  </div>
+  </header>
 
-  {#if step === 'waiting'}
-    <div class="waiting" aria-live="polite">
-      <h1>{t('join.waiting')}</h1>
-      <p class="muted">{t('join.waiting.hint')}</p>
-      <Button variant="ghost" onclick={() => (step = 'code')}>{t('join.byCode')}</Button>
-    </div>
-  {:else if step === 'code'}
-    <h1>{t('join.code.title')}</h1>
-    <p class="muted">{t('join.code.hint')}</p>
-    <form
-      class="codeform"
-      onsubmit={(e) => {
-        e.preventDefault();
-        void lookupCode();
-      }}
-    >
-      <input
-        class="code"
-        inputmode="numeric"
-        autocomplete="off"
-        maxlength="4"
-        placeholder="1234"
-        bind:value={codeInput}
-        oninput={() => (codeInput = codeInput.replace(/\D/g, '').slice(0, 4))}
-      />
-      <Button type="submit" size="xl" disabled={codeInput.length !== 4 || busy}>
-        {t('join.code.enter')}
-      </Button>
-    </form>
-  {:else if step === 'name' && lookup}
-    <h1>{t('join.pickName')}</h1>
-    <p class="muted">{lookup.class.name} · {lookup.session.lessonTitle}</p>
-    <div class="names">
-      {#each lookup.students as s (s.id)}
-        <button type="button" onclick={() => pickStudent(s)}>{fullName(s)}</button>
-      {/each}
-    </div>
-  {:else if step === 'personal' && student && lookup}
-    <h1>{t('join.hello', { name: student.firstName })}</h1>
-    <p class="muted">
-      {lookup.codeKind === 'digits' ? t('join.code.digits') : t('join.code.personal')}
-    </p>
-    <div class="slots">
-      {#each Array.from({ length: codeLength }) as _, i (i)}
-        <div class="slot" class:filled={!!entered[i]}>
-          {#if entered[i]}
-            {#if lookup.codeKind === 'digits'}
-              <b>{entered[i]}</b>
-            {:else}
-              {@html pics[entered[i] ?? ''] ?? ''}
-            {/if}
-          {/if}
+  <main class="body">
+    {#if !pc && STEP_NUMBER[step] > 0}
+      <p class="kicker">
+        {[
+          t('join.step', { n: STEP_NUMBER[step], total: 3 }),
+          ...(lookup && step !== 'code' ? [t('join.inClass', { name: lookup.class.name })] : []),
+        ].join(' · ')}
+      </p>
+    {/if}
+
+    {#if step === 'waiting'}
+      <section class="card waiting" aria-live="polite">
+        <span class="badge" aria-hidden="true"><Icon name="clock" size={40} /></span>
+        <h1>{t('join.waiting')}</h1>
+        <p class="muted">{t('join.waiting.hint')}</p>
+        <Button variant="secondary" size="lg" onclick={() => (step = 'code')}>
+          {t('join.byCode')}
+        </Button>
+      </section>
+    {:else if step === 'code'}
+      <section class="card narrow">
+        <h1>{t('join.code.title')}</h1>
+        <p class="muted">{t('join.code.hint')}</p>
+        <form
+          class="codeform"
+          onsubmit={(e) => {
+            e.preventDefault();
+            void lookupCode();
+          }}
+        >
+          <input
+            class="code"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="4"
+            placeholder="1234"
+            aria-label={t('join.code.title')}
+            bind:value={codeInput}
+            oninput={() => (codeInput = codeInput.replace(/\D/g, '').slice(0, 4))}
+          />
+          <Button type="submit" size="xl" block disabled={codeInput.length !== 4 || busy}>
+            {t('join.code.enter')}
+          </Button>
+        </form>
+      </section>
+    {:else if step === 'name' && lookup}
+      <section class="wide">
+        <h1>{t('join.pickName')}</h1>
+        {#if !pc}<p class="muted">{lookup.session.lessonTitle}</p>{/if}
+        <NamePicker students={lookup.students} onpick={pickStudent} hint={t('join.notListed')} />
+      </section>
+    {:else if step === 'personal' && student && lookup}
+      <section class="card pair">
+        <div class="me">
+          <h1>{t('join.hello', { name: student.firstName })}</h1>
+          <Avatar name={`${student.firstName} ${student.lastName}`} size={128} tone="sun" />
+          <p class="full">{student.firstName} {student.lastName}</p>
+          <Button variant="secondary" size="lg" onclick={notMe}>
+            <Icon name="classes" size={20} />
+            {t('join.notMe')}
+          </Button>
         </div>
-      {/each}
-    </div>
-    <div class="choices" class:digits={lookup.codeKind === 'digits'}>
-      {#each choices as key (key)}
-        <button type="button" class="choice" disabled={busy} onclick={() => press(key)}>
-          {#if lookup.codeKind === 'digits'}<b>{key}</b>{:else}{@html pics[key] ?? ''}{/if}
-        </button>
-      {/each}
-    </div>
-    <div class="row">
-      <Button
-        variant="secondary"
-        size="lg"
-        onclick={() => (entered = [])}
-        disabled={entered.length === 0}
-      >
-        {t('join.clear')}
-      </Button>
-      <Button variant="ghost" size="lg" onclick={notMe}>{t('join.notMe')}</Button>
-    </div>
-  {/if}
+        <div class="keys">
+          <h2>
+            {lookup.codeKind === 'digits' ? t('join.code.digits') : t('join.code.personal')}
+          </h2>
+          <CodePad
+            kind={lookup.codeKind}
+            {choices}
+            {pics}
+            {entered}
+            length={codeLength}
+            {busy}
+            onpress={press}
+            onclear={() => (entered = [])}
+          />
+        </div>
+      </section>
+    {/if}
 
-  {#if error}
-    <div class="err"><Notice kind="error">{error}</Notice></div>
+    {#if error}
+      <div class="err"><Notice kind="error">{error}</Notice></div>
+    {/if}
+  </main>
+
+  {#if pc}
+    <!-- A classroom computer says which one it is (ADR-014) and lets the teacher out (CLAUDE.md §8). -->
+    <footer class="bar">
+      <span class="pc" title={t('join.pc')}>{pc}</span>
+      {#if online !== null}
+        <span class="link" class:off={!online}>
+          <i aria-hidden="true"></i>{online ? t('join.online') : t('join.offline')}
+        </span>
+      {/if}
+      <button type="button" class="exit" onclick={() => hostSend({ type: 'exit' })}>
+        <Icon name="logout" size={20} />
+        {t('join.exit')}
+      </button>
+    </footer>
   {/if}
-</main>
+</div>
 
 <style>
-  .waiting {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: var(--space-7);
-    text-align: center;
-  }
-  .pc {
-    margin-left: auto;
-    margin-right: var(--space-3);
-    color: var(--c-muted);
-    font-weight: 600;
-  }
   .join {
     min-height: 100vh;
-    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    background: var(--c-bg);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-5);
+  }
+  .where {
+    margin-left: auto;
+    color: var(--c-text);
+    font-weight: 600;
+    text-align: right;
+  }
+  .top :global(.lang) {
+    margin-left: auto;
+  }
+  .where + :global(.lang) {
+    margin-left: 0;
+  }
+  .body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-5) var(--space-6);
+  }
+  .kicker {
+    align-self: stretch;
+    margin: 0;
+    color: var(--c-muted);
+    font-size: var(--text-sm);
+    font-weight: 700;
     text-align: center;
   }
-  .top {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-5);
-  }
-  .home {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--control-sm);
-    font-weight: 800;
-    color: var(--c-dark);
-    text-decoration: none;
-    font-size: var(--text-lg);
-  }
   h1 {
+    margin: 0;
     font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    text-align: center;
+    text-wrap: balance;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    text-align: center;
   }
   .muted {
+    margin: 0;
     color: var(--c-muted);
     font-size: var(--text-lg);
+    text-align: center;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-6);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-xl);
+    background: var(--c-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .narrow {
+    max-width: 460px;
+  }
+  .waiting {
+    max-width: 640px;
+    margin-top: var(--space-6);
+    padding: var(--space-7) var(--space-6);
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+  }
+  .wide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
   }
   .codeform {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    width: min(100%, 360px);
-    margin-top: var(--space-4);
+    width: 100%;
   }
   .code {
+    width: 100%;
     font-size: 56px;
     font-weight: 800;
     text-align: center;
@@ -335,99 +418,138 @@
     color: var(--c-dark);
     background: var(--c-surface);
   }
-  .names {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: var(--space-3);
-    width: min(100%, 820px);
-    margin-top: var(--space-4);
-  }
-  .names button {
-    min-height: var(--tap);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--c-dark);
-    background: var(--c-surface);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-3) var(--space-4);
-  }
-  .names button:hover {
+  .code:focus {
     border-color: var(--c-accent);
-    background: var(--c-accent-soft);
   }
-  .slots {
-    display: flex;
-    gap: var(--space-3);
-    margin: var(--space-4) 0;
+
+  /* The child's own code: who it is on the left, the keys on the right (the canvas, StudentJoin). */
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    max-width: 960px;
   }
-  .slot {
-    width: 110px;
-    height: 84px;
-    border: 3px dashed var(--c-line-strong);
-    border-radius: var(--radius-lg);
-    background: var(--c-surface);
+  .me,
+  .keys {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-5);
   }
-  .slot.filled {
-    border-style: solid;
-    border-color: var(--c-ok);
+  .me {
+    background: var(--c-accent-softer);
+    border-right: 1px solid var(--c-line);
   }
-  .slot :global(svg) {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .slot b {
-    font-size: 48px;
-    color: var(--c-dark);
-  }
-  .choices {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-3);
-    width: min(100%, 560px);
-  }
-  .choices.digits {
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .choice {
-    aspect-ratio: 4 / 3;
-    min-height: var(--tap);
-    border: 1px solid var(--c-field-line);
-    border-radius: var(--radius-lg);
-    background: var(--c-surface);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-1);
-    overflow: hidden;
-  }
-  .choice:hover {
-    border-color: var(--c-accent);
-  }
-  .choice:active {
-    border-color: var(--c-accent);
-    background: var(--c-accent-soft);
-  }
-  .choice :global(svg) {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .choice b {
-    font-size: 40px;
-    color: var(--c-dark);
-  }
-  .row {
-    display: flex;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
+  .full {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 800;
+    text-align: center;
+    line-height: var(--leading-tight);
   }
   .err {
-    margin-top: var(--space-4);
     width: min(100%, 560px);
+  }
+
+  /* The classroom computer's own strip (StudentJoin): which PC, the link, the way out. */
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 72px;
+    padding: var(--space-2) var(--space-5);
+    background: var(--c-forest);
+    color: var(--c-on-forest);
+  }
+  .pc {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    background: var(--c-forest-2);
+    font-weight: 800;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--c-on-forest-2);
+  }
+  .link i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-accent);
+  }
+  .link.off i {
+    background: var(--c-danger);
+  }
+  .exit {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--c-forest-line);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--c-on-forest);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .exit:hover {
+    background: var(--c-forest-2);
+  }
+
+  @media (max-width: 760px) {
+    .top {
+      padding: var(--space-3) var(--space-4);
+    }
+    .body {
+      padding: var(--space-2) var(--space-4) var(--space-5);
+      gap: var(--space-3);
+    }
+    .kicker {
+      text-align: left;
+    }
+    .wide h1,
+    .wide .muted {
+      align-self: flex-start;
+      text-align: left;
+    }
+    .card {
+      padding: var(--space-5) var(--space-4);
+    }
+    .pair {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+    .me {
+      border-right: 0;
+      border-bottom: 1px solid var(--c-line);
+      padding: var(--space-4);
+      gap: var(--space-3);
+    }
+    .me :global(.avatar) {
+      --size: 80px !important;
+    }
+    .keys {
+      padding: var(--space-4) var(--space-3);
+    }
+    .code {
+      font-size: 44px;
+    }
+    .where {
+      display: none;
+    }
+    .bar {
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+    }
   }
 </style>

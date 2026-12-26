@@ -25,7 +25,9 @@
   import { pictureFromFile } from '../../lib/images.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
+  import PageHeader from '../../lib/ui/PageHeader.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import LessonPlayer from '../../player/LessonPlayer.svelte';
   import PracticeTaskEditor from '../../lib/ui/PracticeTaskEditor.svelte';
@@ -207,8 +209,14 @@
     if (JSON.stringify(next) !== JSON.stringify($state.snapshot(doc.practice))) doc.practice = next;
   }
 
-  function removePractice(): void {
-    if (!doc || !confirm(t('editor.practice.removeConfirm'))) return;
+  async function removePractice(): Promise<void> {
+    if (!doc) return;
+    const sure = await dialogs.confirm({
+      title: t('editor.practice.removeConfirm'),
+      confirm: t('own.delete'),
+      danger: true,
+    });
+    if (!sure || !doc) return;
     doc.practice = null;
     special = null;
   }
@@ -503,437 +511,452 @@
 
 <svelte:window onkeydown={closeOnEscape} onbeforeunload={flush} />
 
-<Header back="/teacher" title={title || t('editor.title')}>
-  <span class="status" data-status={status} role="status">
-    {t(`editor.status.${status}`)}
-  </span>
-  {#if doc}
-    <Button size="sm" variant="secondary" onclick={openPreview}>{t('editor.preview')}</Button>
-  {/if}
-</Header>
+<AppShell>
+  <PageHeader
+    crumbs={[
+      { href: '/teacher/lessons', label: t('nav.lessons') },
+      { href: '/teacher/lessons/mine', label: t('own.title') },
+      { label: t('editor.title') },
+    ]}
+    title={title || t('editor.title')}
+  >
+    {#snippet actions()}
+      <span class="status" data-status={status} role="status">
+        {t(`editor.status.${status}`)}
+      </span>
+      {#if doc}
+        <Button variant="secondary" onclick={openPreview}>{t('editor.preview')}</Button>
+      {/if}
+    {/snippet}
+  </PageHeader>
 
-<main class="page editor">
-  {#if error}<Notice kind="error">{error}</Notice>{/if}
-  {#if status === 'conflict'}
-    <Notice kind="error">{t('editor.conflict')}</Notice>
-  {/if}
-  {#if !doc}
-    {#if !error}<p aria-busy="true" class="muted">{t('common.loading')}</p>{/if}
-  {:else}
-    <section class="meta">
-      <label class="wide">
-        <span>{t('own.lessonTitle')}</span>
-        <input bind:value={title} maxlength="120" required data-field="title" />
-      </label>
-      <label>
-        <span>{t('class.create.grade')}</span>
-        <select bind:value={grade}>
-          {#each Array.from({ length: 11 }, (_, i) => i + 1) as g (g)}
-            <option value={g}>{g}</option>
+  <div class="editor">
+    {#if error}<Notice kind="error">{error}</Notice>{/if}
+    {#if status === 'conflict'}
+      <Notice kind="error">{t('editor.conflict')}</Notice>
+    {/if}
+    {#if !doc}
+      {#if !error}<p aria-busy="true" class="muted">{t('common.loading')}</p>{/if}
+    {:else}
+      <section class="meta">
+        <label class="wide">
+          <span>{t('own.lessonTitle')}</span>
+          <input bind:value={title} maxlength="120" required data-field="title" />
+        </label>
+        <label>
+          <span>{t('class.create.grade')}</span>
+          <select bind:value={grade}>
+            {#each Array.from({ length: 11 }, (_, i) => i + 1) as g (g)}
+              <option value={g}>{g}</option>
+            {/each}
+          </select>
+        </label>
+        <label class="wide">
+          <span>{t('editor.topic')}</span>
+          <input bind:value={topic} maxlength="200" />
+        </label>
+        <label>
+          <span>{t('editor.visibility')}</span>
+          <select bind:value={visibility}>
+            <option value="private">{t('own.visibility.private')}</option>
+            <option value="school">{t('own.visibility.school')}</option>
+            <option value="public">{t('own.visibility.public')}</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- The lesson's minutes as a bar: each stage as wide as it is long. -->
+      <section class="timeline" aria-label={t('editor.timeline')}>
+        <div class="bar">
+          {#each doc.stages as s (s.key)}
+            <button
+              type="button"
+              class="seg"
+              class:on={s.key === stage?.key}
+              class:pc={s.place === 'computer'}
+              style="flex: {s.minutes}"
+              data-stage={s.key}
+              onclick={() => pickStage(s.key)}
+            >
+              <b>{s.title}</b>
+              <span>{t('editor.minutes', { count: s.minutes })}</span>
+            </button>
           {/each}
-        </select>
-      </label>
-      <label class="wide">
-        <span>{t('editor.topic')}</span>
-        <input bind:value={topic} maxlength="200" />
-      </label>
-      <label>
-        <span>{t('editor.visibility')}</span>
-        <select bind:value={visibility}>
-          <option value="private">{t('own.visibility.private')}</option>
-          <option value="school">{t('own.visibility.school')}</option>
-          <option value="public">{t('own.visibility.public')}</option>
-        </select>
-      </label>
-    </section>
-
-    <!-- The lesson's minutes as a bar: each stage as wide as it is long. -->
-    <section class="timeline" aria-label={t('editor.timeline')}>
-      <div class="bar">
-        {#each doc.stages as s (s.key)}
-          <button
-            type="button"
-            class="seg"
-            class:on={s.key === stage?.key}
-            class:pc={s.place === 'computer'}
-            style="flex: {s.minutes}"
-            data-stage={s.key}
-            onclick={() => pickStage(s.key)}
-          >
-            <b>{s.title}</b>
-            <span>{t('editor.minutes', { count: s.minutes })}</span>
-          </button>
-        {/each}
-      </div>
-      <p class="total" class:over={total > 45}>
-        {t('editor.total', { minutes: total })}
-        {#if total > 90}· {t('editor.total90')}{:else if total !== 45}· {t('editor.total45')}{/if}
-      </p>
-      <div class="keys">
-        {#each STAGE_KEYS as key (key)}
-          <label class="key">
-            <input
-              type="checkbox"
-              checked={hasStage(key)}
-              onchange={() => toggleStage(key)}
-              data-toggle={key}
-            />
-            {t(`editor.stage.${key}`)}
-          </label>
-        {/each}
-      </div>
-    </section>
-
-    {#if stage}
-      <div class="work">
-        <section class="stagebox">
-          <h2>{t('editor.stageSettings')}</h2>
-          <label>
-            <span>{t('editor.stageTitle')}</span>
-            <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
-          </label>
-          <label>
-            <span>{t('editor.stageMinutes')}</span>
-            <input
-              type="number"
-              min="1"
-              max="90"
-              bind:value={stage.minutes}
-              data-field="stage-minutes"
-            />
-          </label>
-          <label>
-            <span>{t('editor.place')}</span>
-            <select bind:value={stage.place}>
-              <option value="projector">{t('editor.place.projector')}</option>
-              <option value="computer">{t('editor.place.computer')}</option>
-            </select>
-          </label>
-          {#if stage.key === 'practice'}<p class="muted small">{t('editor.practiceHint')}</p>{/if}
-          {#if stage.key === 'reflection'}<p class="muted small">{t('editor.quizHint')}</p>{/if}
-
-          <h2>{t('editor.slides')}</h2>
-          <ol class="blocks">
-            {#each stage.blocks as b, i (b.id)}
-              <li
-                class:on={b.id === blockId}
-                draggable="true"
-                ondragstart={() => (dragging = b.id)}
-                ondragover={(e) => e.preventDefault()}
-                ondrop={() => drop(b.id)}
-                data-block={b.id}
-              >
-                <button
-                  type="button"
-                  class="pick"
-                  onclick={() => {
-                    blockId = b.id;
-                    special = null;
-                  }}
-                >
-                  {i + 1}. {blockLabel(b, i)}
-                </button>
-                <span class="tools">
-                  <button
-                    type="button"
-                    aria-label={t('editor.up')}
-                    title={t('editor.up')}
-                    onclick={() => move(b.id, -1)}
-                    disabled={i === 0}>↑</button
-                  >
-                  <button
-                    type="button"
-                    aria-label={t('editor.down')}
-                    title={t('editor.down')}
-                    onclick={() => move(b.id, 1)}
-                    disabled={i === stage.blocks.length - 1}>↓</button
-                  >
-                </span>
-              </li>
-            {/each}
-          </ol>
-          {#if stage.blocks.length === 0}<p class="muted small">{t('editor.noSlides')}</p>{/if}
-          <div class="row">
-            <Button size="sm" variant="secondary" onclick={addSlide}
-              >+ {t('editor.addSlide')}</Button
-            >
-            <Button size="sm" variant="secondary" onclick={addQuestion}
-              >+ {t('editor.addQuestion')}</Button
-            >
-            <label class="file ghost">
-              {pdfProgress
-                ? t('editor.pdf.progress', {
-                    done: pdfProgress.done,
-                    total: pdfProgress.total || '…',
-                  })
-                : t('editor.pdf.import')}
+        </div>
+        <p class="total" class:over={total > 45}>
+          {t('editor.total', { minutes: total })}
+          {#if total > 90}· {t('editor.total90')}{:else if total !== 45}· {t('editor.total45')}{/if}
+        </p>
+        <div class="keys">
+          {#each STAGE_KEYS as key (key)}
+            <label class="key">
               <input
-                type="file"
-                accept="application/pdf"
-                disabled={!!pdfProgress}
-                onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
-                data-field="pdf"
+                type="checkbox"
+                checked={hasStage(key)}
+                onchange={() => toggleStage(key)}
+                data-toggle={key}
+              />
+              {t(`editor.stage.${key}`)}
+            </label>
+          {/each}
+        </div>
+      </section>
+
+      {#if stage}
+        <div class="work">
+          <section class="stagebox">
+            <h2>{t('editor.stageSettings')}</h2>
+            <label>
+              <span>{t('editor.stageTitle')}</span>
+              <input bind:value={stage.title} maxlength="40" data-field="stage-title" />
+            </label>
+            <label>
+              <span>{t('editor.stageMinutes')}</span>
+              <input
+                type="number"
+                min="1"
+                max="90"
+                bind:value={stage.minutes}
+                data-field="stage-minutes"
               />
             </label>
-            <label class="file ghost">
-              {pptxProgress
-                ? t('editor.pptx.progress', {
-                    done: pptxProgress.done,
-                    total: pptxProgress.total || '…',
-                  })
-                : t('editor.pptx.import')}
-              <input
-                type="file"
-                accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-                disabled={!!pptxProgress}
-                onchange={(e) => void importPptx(e.currentTarget.files?.[0])}
-                data-field="pptx"
-              />
-            </label>
-          </div>
-          <p class="muted small">{t('editor.pdf.hint')}</p>
-          {#if stage.key === 'practice'}
-            <Button
-              size="sm"
-              variant={special === 'practice' ? 'primary' : 'secondary'}
-              onclick={() => (special = 'practice')}
-            >
-              {doc.practice ? t('editor.practice.open') : t('editor.practice.add')}
-            </Button>
-          {/if}
-          {#if stage.key === 'reflection'}
-            <Button
-              size="sm"
-              variant={special === 'quiz' ? 'primary' : 'secondary'}
-              onclick={() => (special = 'quiz')}
-            >
-              {t('editor.quiz.open', { count: doc.quiz?.questions.length ?? 0 })}
-            </Button>
-          {/if}
-        </section>
-
-        <section class="blockbox">
-          {#if special === 'practice'}
-            <h2>{t('editor.practice.title')}</h2>
-            <p class="muted small">{t('editor.practice.hint')}</p>
-            <PracticeTaskEditor initial={doc.practice} onChange={practiceChanged} />
-            {#if doc.practice}
-              <div class="template">
-                <span class="muted small">
-                  {doc.practice.template
-                    ? t('editor.practice.templateSet', { name: doc.practice.fileName })
-                    : t('editor.practice.noTemplate')}
-                </span>
-                <label class="file ghost">
-                  {templateBusy ? t('files.uploading') : t('editor.practice.uploadTemplate')}
-                  <input
-                    type="file"
-                    disabled={templateBusy}
-                    onchange={(e) => void pickTemplate(e.currentTarget.files?.[0])}
-                    data-field="template"
-                  />
-                </label>
-              </div>
-              <label class="check">
-                <input type="checkbox" bind:checked={doc.practice.showChecklist} />
-                {t('editor.practice.checklist')}
-              </label>
-              <Button size="sm" variant="ghost" onclick={removePractice}
-                >{t('editor.practice.remove')}</Button
-              >
-            {/if}
-          {:else if special === 'quiz'}
-            <h2>{t('editor.quiz.title')}</h2>
-            <p class="muted small">{t('editor.quiz.hint')}</p>
-            {#each doc.quiz?.questions ?? [] as q, i (i)}
-              {@const qp = quizQuestionProblem(q)}
-              <div class="quizq" data-quiz={i}>
-                <div class="qhead">
-                  <b>{t('editor.quiz.n', { n: i + 1 })}</b>
-                  <label class="inline">
-                    {t('editor.quiz.seconds')}
-                    <input type="number" min="5" max="120" bind:value={q.limitSec} />
-                  </label>
-                  <button
-                    type="button"
-                    class="x"
-                    aria-label={t('editor.quiz.remove')}
-                    onclick={() => removeQuizQuestion(i)}>×</button
-                  >
-                </div>
-                <input
-                  bind:value={q.text}
-                  maxlength="200"
-                  placeholder={t('editor.quiz.question')}
-                  data-field="quiz-text"
-                />
-                {#each [0, 1, 2, 3] as o (o)}
-                  <div class="option">
-                    <input
-                      type="radio"
-                      name={`quiz-${i}`}
-                      checked={q.correct === o}
-                      onchange={() => (q.correct = o)}
-                      aria-label={t('editor.correct')}
-                      data-quiz-correct={o}
-                    />
-                    <input
-                      value={q.options[o] ?? ''}
-                      oninput={(e) => {
-                        const opts = [...q.options];
-                        while (opts.length <= o) opts.push('');
-                        opts[o] = e.currentTarget.value;
-                        q.options = opts.slice(0, 4);
-                      }}
-                      maxlength="60"
-                      placeholder={t('editor.quiz.option', { n: o + 1 })}
-                      data-quiz-option={o}
-                    />
-                    <span></span>
-                  </div>
-                {/each}
-                {#if qp}<p class="warn">{t(`editor.quiz.problem.${qp}`)}</p>{/if}
-              </div>
-            {/each}
-            {#if (doc.quiz?.questions.length ?? 0) < 20}
-              <Button size="sm" variant="secondary" onclick={addQuizQuestion}
-                >+ {t('editor.quiz.add')}</Button
-              >
-            {/if}
-          {:else if block?.kind === 'slide'}
-            <h2>{t('editor.slide')}</h2>
             <label>
-              <span>{t('editor.slideTitle')}</span>
-              <input bind:value={block.title} maxlength="120" data-field="slide-title" />
-            </label>
-            <label>
-              <span>{t('editor.slideText')}</span>
-              <textarea bind:value={block.text} maxlength="1500" rows="5" data-field="slide-text"
-              ></textarea>
-            </label>
-            <label>
-              <span>{t('editor.slideBullets')}</span>
-              <textarea
-                value={bulletsText}
-                oninput={(e) => setBullets(e.currentTarget.value)}
-                rows="4"
-                data-field="slide-bullets"
-              ></textarea>
-            </label>
-            <div class="image">
-              {#if block.image}
-                <img
-                  src={`/content/_assets/${block.image.sha}.${block.image.ext}`}
-                  alt={t('editor.picture')}
-                  width={block.image.width}
-                  height={block.image.height}
-                />
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onclick={() => block?.kind === 'slide' && (block.image = null)}
-                >
-                  {t('editor.removePicture')}
-                </Button>
-              {/if}
-              <label class="file">
-                {uploading
-                  ? t('files.uploading')
-                  : block.image
-                    ? t('editor.changePicture')
-                    : t('editor.addPicture')}
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  disabled={uploading}
-                  onchange={(e) => void pickImage(e.currentTarget.files?.[0])}
-                  data-field="slide-image"
-                />
-              </label>
-            </div>
-            <div class="row">
-              <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
-                >{t('editor.duplicate')}</Button
-              >
-              <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
-                >{t('editor.removeSlide')}</Button
-              >
-            </div>
-          {:else if block?.kind === 'question'}
-            <h2>{t('editor.question')}</h2>
-            <label>
-              <span>{t('editor.questionText')}</span>
-              <textarea bind:value={block.text} maxlength="300" rows="3" data-field="question-text"
-              ></textarea>
-            </label>
-            <label>
-              <span>{t('editor.questionMode')}</span>
-              <select bind:value={block.mode} data-field="question-mode">
-                <option value="single">{t('editor.mode.single')}</option>
-                <option value="multi">{t('editor.mode.multi')}</option>
-                <option value="input">{t('editor.mode.input')}</option>
+              <span>{t('editor.place')}</span>
+              <select bind:value={stage.place}>
+                <option value="projector">{t('editor.place.projector')}</option>
+                <option value="computer">{t('editor.place.computer')}</option>
               </select>
             </label>
-            {#if block.mode === 'input'}
-              <label>
-                <span>{t('editor.answers')}</span>
-                <textarea
-                  value={answersText}
-                  oninput={(e) => setAnswers(e.currentTarget.value)}
-                  rows="3"
-                  data-field="question-answers"
-                ></textarea>
+            {#if stage.key === 'practice'}<p class="muted small">{t('editor.practiceHint')}</p>{/if}
+            {#if stage.key === 'reflection'}<p class="muted small">{t('editor.quizHint')}</p>{/if}
+
+            <h2>{t('editor.slides')}</h2>
+            <ol class="blocks">
+              {#each stage.blocks as b, i (b.id)}
+                <li
+                  class:on={b.id === blockId}
+                  draggable="true"
+                  ondragstart={() => (dragging = b.id)}
+                  ondragover={(e) => e.preventDefault()}
+                  ondrop={() => drop(b.id)}
+                  data-block={b.id}
+                >
+                  <button
+                    type="button"
+                    class="pick"
+                    onclick={() => {
+                      blockId = b.id;
+                      special = null;
+                    }}
+                  >
+                    {i + 1}. {blockLabel(b, i)}
+                  </button>
+                  <span class="tools">
+                    <button
+                      type="button"
+                      aria-label={t('editor.up')}
+                      title={t('editor.up')}
+                      onclick={() => move(b.id, -1)}
+                      disabled={i === 0}>↑</button
+                    >
+                    <button
+                      type="button"
+                      aria-label={t('editor.down')}
+                      title={t('editor.down')}
+                      onclick={() => move(b.id, 1)}
+                      disabled={i === stage.blocks.length - 1}>↓</button
+                    >
+                  </span>
+                </li>
+              {/each}
+            </ol>
+            {#if stage.blocks.length === 0}<p class="muted small">{t('editor.noSlides')}</p>{/if}
+            <div class="row">
+              <Button size="sm" variant="secondary" onclick={addSlide}
+                >+ {t('editor.addSlide')}</Button
+              >
+              <Button size="sm" variant="secondary" onclick={addQuestion}
+                >+ {t('editor.addQuestion')}</Button
+              >
+              <label class="file ghost">
+                {pdfProgress
+                  ? t('editor.pdf.progress', {
+                      done: pdfProgress.done,
+                      total: pdfProgress.total || '…',
+                    })
+                  : t('editor.pdf.import')}
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  disabled={!!pdfProgress}
+                  onchange={(e) => void importPdf(e.currentTarget.files?.[0])}
+                  data-field="pdf"
+                />
               </label>
-              <p class="muted small">{t('editor.answersHint')}</p>
-            {:else}
-              <div class="options">
-                <span class="muted small">{t('editor.options')}</span>
-                {#each block.options as option, i (i)}
-                  <div class="option">
+              <label class="file ghost">
+                {pptxProgress
+                  ? t('editor.pptx.progress', {
+                      done: pptxProgress.done,
+                      total: pptxProgress.total || '…',
+                    })
+                  : t('editor.pptx.import')}
+                <input
+                  type="file"
+                  accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                  disabled={!!pptxProgress}
+                  onchange={(e) => void importPptx(e.currentTarget.files?.[0])}
+                  data-field="pptx"
+                />
+              </label>
+            </div>
+            <p class="muted small">{t('editor.pdf.hint')}</p>
+            {#if stage.key === 'practice'}
+              <Button
+                size="sm"
+                variant={special === 'practice' ? 'primary' : 'secondary'}
+                onclick={() => (special = 'practice')}
+              >
+                {doc.practice ? t('editor.practice.open') : t('editor.practice.add')}
+              </Button>
+            {/if}
+            {#if stage.key === 'reflection'}
+              <Button
+                size="sm"
+                variant={special === 'quiz' ? 'primary' : 'secondary'}
+                onclick={() => (special = 'quiz')}
+              >
+                {t('editor.quiz.open', { count: doc.quiz?.questions.length ?? 0 })}
+              </Button>
+            {/if}
+          </section>
+
+          <section class="blockbox">
+            {#if special === 'practice'}
+              <h2>{t('editor.practice.title')}</h2>
+              <p class="muted small">{t('editor.practice.hint')}</p>
+              <PracticeTaskEditor initial={doc.practice} onChange={practiceChanged} />
+              {#if doc.practice}
+                <div class="template">
+                  <span class="muted small">
+                    {doc.practice.template
+                      ? t('editor.practice.templateSet', { name: doc.practice.fileName })
+                      : t('editor.practice.noTemplate')}
+                  </span>
+                  <label class="file ghost">
+                    {templateBusy ? t('files.uploading') : t('editor.practice.uploadTemplate')}
                     <input
-                      type={block.mode === 'single' ? 'radio' : 'checkbox'}
-                      name="correct"
-                      checked={option.correct}
-                      onchange={(e) => markCorrect(i, e.currentTarget.checked)}
-                      aria-label={t('editor.correct')}
-                      title={t('editor.correct')}
-                      data-correct={i}
+                      type="file"
+                      disabled={templateBusy}
+                      onchange={(e) => void pickTemplate(e.currentTarget.files?.[0])}
+                      data-field="template"
                     />
-                    <input bind:value={option.text} maxlength="120" data-option={i} />
+                  </label>
+                </div>
+                <label class="check">
+                  <input type="checkbox" bind:checked={doc.practice.showChecklist} />
+                  {t('editor.practice.checklist')}
+                </label>
+                <Button size="sm" variant="ghost" onclick={() => void removePractice()}
+                  >{t('editor.practice.remove')}</Button
+                >
+              {/if}
+            {:else if special === 'quiz'}
+              <h2>{t('editor.quiz.title')}</h2>
+              <p class="muted small">{t('editor.quiz.hint')}</p>
+              {#each doc.quiz?.questions ?? [] as q, i (i)}
+                {@const qp = quizQuestionProblem(q)}
+                <div class="quizq" data-quiz={i}>
+                  <div class="qhead">
+                    <b>{t('editor.quiz.n', { n: i + 1 })}</b>
+                    <label class="inline">
+                      {t('editor.quiz.seconds')}
+                      <input type="number" min="5" max="120" bind:value={q.limitSec} />
+                    </label>
                     <button
                       type="button"
                       class="x"
-                      aria-label={t('editor.removeOption')}
-                      onclick={() => removeOption(i)}>×</button
+                      aria-label={t('editor.quiz.remove')}
+                      onclick={() => removeQuizQuestion(i)}>×</button
                     >
                   </div>
-                {/each}
-                {#if block.options.length < 6}
-                  <Button size="sm" variant="ghost" onclick={addOption}
-                    >+ {t('editor.addOption')}</Button
+                  <input
+                    bind:value={q.text}
+                    maxlength="200"
+                    placeholder={t('editor.quiz.question')}
+                    data-field="quiz-text"
+                  />
+                  {#each [0, 1, 2, 3] as o (o)}
+                    <div class="option">
+                      <input
+                        type="radio"
+                        name={`quiz-${i}`}
+                        checked={q.correct === o}
+                        onchange={() => (q.correct = o)}
+                        aria-label={t('editor.correct')}
+                        data-quiz-correct={o}
+                      />
+                      <input
+                        value={q.options[o] ?? ''}
+                        oninput={(e) => {
+                          const opts = [...q.options];
+                          while (opts.length <= o) opts.push('');
+                          opts[o] = e.currentTarget.value;
+                          q.options = opts.slice(0, 4);
+                        }}
+                        maxlength="60"
+                        placeholder={t('editor.quiz.option', { n: o + 1 })}
+                        data-quiz-option={o}
+                      />
+                      <span></span>
+                    </div>
+                  {/each}
+                  {#if qp}<p class="warn">{t(`editor.quiz.problem.${qp}`)}</p>{/if}
+                </div>
+              {/each}
+              {#if (doc.quiz?.questions.length ?? 0) < 20}
+                <Button size="sm" variant="secondary" onclick={addQuizQuestion}
+                  >+ {t('editor.quiz.add')}</Button
+                >
+              {/if}
+            {:else if block?.kind === 'slide'}
+              <h2>{t('editor.slide')}</h2>
+              <label>
+                <span>{t('editor.slideTitle')}</span>
+                <input bind:value={block.title} maxlength="120" data-field="slide-title" />
+              </label>
+              <label>
+                <span>{t('editor.slideText')}</span>
+                <textarea bind:value={block.text} maxlength="1500" rows="5" data-field="slide-text"
+                ></textarea>
+              </label>
+              <label>
+                <span>{t('editor.slideBullets')}</span>
+                <textarea
+                  value={bulletsText}
+                  oninput={(e) => setBullets(e.currentTarget.value)}
+                  rows="4"
+                  data-field="slide-bullets"
+                ></textarea>
+              </label>
+              <div class="image">
+                {#if block.image}
+                  <img
+                    src={`/content/_assets/${block.image.sha}.${block.image.ext}`}
+                    alt={t('editor.picture')}
+                    width={block.image.width}
+                    height={block.image.height}
+                  />
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onclick={() => block?.kind === 'slide' && (block.image = null)}
                   >
+                    {t('editor.removePicture')}
+                  </Button>
                 {/if}
+                <label class="file">
+                  {uploading
+                    ? t('files.uploading')
+                    : block.image
+                      ? t('editor.changePicture')
+                      : t('editor.addPicture')}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    disabled={uploading}
+                    onchange={(e) => void pickImage(e.currentTarget.files?.[0])}
+                    data-field="slide-image"
+                  />
+                </label>
               </div>
+              <div class="row">
+                <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
+                  >{t('editor.duplicate')}</Button
+                >
+                <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
+                  >{t('editor.removeSlide')}</Button
+                >
+              </div>
+            {:else if block?.kind === 'question'}
+              <h2>{t('editor.question')}</h2>
+              <label>
+                <span>{t('editor.questionText')}</span>
+                <textarea
+                  bind:value={block.text}
+                  maxlength="300"
+                  rows="3"
+                  data-field="question-text"
+                ></textarea>
+              </label>
+              <label>
+                <span>{t('editor.questionMode')}</span>
+                <select bind:value={block.mode} data-field="question-mode">
+                  <option value="single">{t('editor.mode.single')}</option>
+                  <option value="multi">{t('editor.mode.multi')}</option>
+                  <option value="input">{t('editor.mode.input')}</option>
+                </select>
+              </label>
+              {#if block.mode === 'input'}
+                <label>
+                  <span>{t('editor.answers')}</span>
+                  <textarea
+                    value={answersText}
+                    oninput={(e) => setAnswers(e.currentTarget.value)}
+                    rows="3"
+                    data-field="question-answers"
+                  ></textarea>
+                </label>
+                <p class="muted small">{t('editor.answersHint')}</p>
+              {:else}
+                <div class="options">
+                  <span class="muted small">{t('editor.options')}</span>
+                  {#each block.options as option, i (i)}
+                    <div class="option">
+                      <input
+                        type={block.mode === 'single' ? 'radio' : 'checkbox'}
+                        name="correct"
+                        checked={option.correct}
+                        onchange={(e) => markCorrect(i, e.currentTarget.checked)}
+                        aria-label={t('editor.correct')}
+                        title={t('editor.correct')}
+                        data-correct={i}
+                      />
+                      <input bind:value={option.text} maxlength="120" data-option={i} />
+                      <button
+                        type="button"
+                        class="x"
+                        aria-label={t('editor.removeOption')}
+                        onclick={() => removeOption(i)}>×</button
+                      >
+                    </div>
+                  {/each}
+                  {#if block.options.length < 6}
+                    <Button size="sm" variant="ghost" onclick={addOption}
+                      >+ {t('editor.addOption')}</Button
+                    >
+                  {/if}
+                </div>
+              {/if}
+              {#if problem}<p class="warn" data-problem={problem}>
+                  {t(`editor.problem.${problem}`)}
+                </p>{/if}
+              <div class="row">
+                <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
+                  >{t('editor.duplicate')}</Button
+                >
+                <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
+                  >{t('editor.removeQuestion')}</Button
+                >
+              </div>
+            {:else}
+              <p class="muted">{t('editor.pickSlide')}</p>
             {/if}
-            {#if problem}<p class="warn" data-problem={problem}>
-                {t(`editor.problem.${problem}`)}
-              </p>{/if}
-            <div class="row">
-              <Button size="sm" variant="secondary" onclick={() => block && duplicate(block.id)}
-                >{t('editor.duplicate')}</Button
-              >
-              <Button size="sm" variant="ghost" onclick={() => block && removeBlock(block.id)}
-                >{t('editor.removeQuestion')}</Button
-              >
-            </div>
-          {:else}
-            <p class="muted">{t('editor.pickSlide')}</p>
-          {/if}
-        </section>
-      </div>
+          </section>
+        </div>
+      {/if}
     {/if}
-  {/if}
-</main>
+  </div>
+</AppShell>
 
 {#if preview && previewLesson && course}
   <div class="previewer" role="dialog" aria-label={t('editor.preview')}>
@@ -956,6 +979,7 @@
     gap: var(--space-4);
   }
   .status {
+    align-self: center;
     font-size: var(--text-sm);
     color: var(--c-muted);
   }
@@ -1005,7 +1029,7 @@
     cursor: pointer;
   }
   .seg.pc {
-    background: #e2f4ef;
+    background: var(--c-accent-softer);
   }
   .seg.on {
     border-color: var(--c-accent);
@@ -1050,9 +1074,10 @@
     display: grid;
     gap: var(--space-3);
     padding: var(--space-4);
+    border: 1px solid var(--c-line);
     border-radius: var(--radius-lg);
     background: var(--c-surface);
-    box-shadow: var(--shadow-sm, 0 1px 3px rgb(0 0 0 / 0.08));
+    box-shadow: var(--shadow-card);
   }
   h2 {
     margin: 0;
@@ -1118,7 +1143,7 @@
     padding: 0 var(--space-3);
     border-radius: var(--radius-pill);
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     font-weight: 700;
     cursor: pointer;
   }
@@ -1203,8 +1228,8 @@
     padding: 0 var(--space-4);
     border: 0;
     border-radius: var(--radius-pill);
-    background: var(--c-dark);
-    color: #fff;
+    background: var(--c-forest);
+    color: var(--c-on-forest);
     font-weight: 700;
   }
   @media (max-width: 1100px) {

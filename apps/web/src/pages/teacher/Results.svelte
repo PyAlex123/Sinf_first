@@ -8,13 +8,15 @@
   } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
+  import { average } from '../../lib/format.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Badge from '../../lib/ui/Badge.svelte';
+  import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import Table from '../../lib/ui/Table.svelte';
@@ -82,6 +84,51 @@
     results = next;
   }
 
+  /**
+   * The lesson in four numbers above the table (STAGE7 R7): who came, stars, the quiz, and the
+   * grades still waiting — the table below has the details.
+   */
+  const stats = $derived.by(() => {
+    if (!results) return [];
+    const mean = (values: number[]): string =>
+      values.length > 0
+        ? average(values.reduce((a, b) => a + b, 0) / values.length, i18n.locale)
+        : '—';
+    const list = [
+      {
+        id: 'present',
+        value: t('results.of', { value: results.presentCount, max: results.rows.length }),
+        label: t('results.stat.present'),
+      },
+      {
+        id: 'stars',
+        value: `★ ${mean(present.map((r) => r.totalStars))}`,
+        label: t('results.stat.stars'),
+      },
+    ];
+    // Only when the quiz was run: a lesson with a quiz nobody started asked no question.
+    if (hasQuiz && results.maxima.quiz > 0) {
+      const answered = present.filter((r) => r.quizAnswered > 0);
+      list.push({
+        id: 'quiz',
+        value: t('results.of', {
+          value: mean(answered.map((r) => r.quizCorrect)),
+          max: results.maxima.quiz,
+        }),
+        label: t('results.stat.quiz'),
+      });
+    }
+    if (results.class.starsToGrade) {
+      const graded = present.filter((r) => r.gradeConfirmed).length;
+      list.push({
+        id: 'grades',
+        value: t('results.of', { value: graded, max: present.length }),
+        label: t('results.stat.grades'),
+      });
+    }
+    return list;
+  });
+
   const subtitle = $derived.by(() => {
     if (!results) return '';
     const parts = [t('teacher.class', { name: results.class.name }), registerDate(results.date)];
@@ -109,15 +156,20 @@
   });
 </script>
 
-<Header back="/teacher" title={results?.lessonTitle ?? ''} />
-
-<main class="page stack">
+<AppShell>
   {#if error && !results}
     <Notice kind="error">{error}</Notice>
   {:else if !results}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {:else}
-    <PageHeader title={t('results.title')} {subtitle}>
+    <PageHeader
+      crumbs={[
+        { href: '/teacher/calendar', label: t('calendar.title') },
+        { label: t('results.title') },
+      ]}
+      title={results.lessonTitle}
+      {subtitle}
+    >
       {#snippet actions()}
         {#if results?.status === 'active'}
           <Button href={`/teacher/session/${results.sessionId}`}>
@@ -125,10 +177,28 @@
           </Button>
         {/if}
         <Button variant="secondary" href={`/teacher/journal/${results?.class.id}`}>
-          {t('teacher.journal')}
+          <Icon name="journal" />{t('teacher.journal')}
         </Button>
+        {#if results?.practice || hasPractice}
+          <!-- Every child's folder in one ZIP (H12), as in the class's "⋯". -->
+          <Button
+            variant="secondary"
+            href={`/api/classes/${encodeURIComponent(results?.class.id ?? '')}/works.zip`}
+            download
+          >
+            <Icon name="download" />{t('files.collect')}
+          </Button>
+        {/if}
       {/snippet}
     </PageHeader>
+
+    {#if results.status === 'ended'}
+      <ul class="stats" data-results-stats>
+        {#each stats as stat (stat.id)}
+          <li class="stat"><b>{stat.value}</b><span>{stat.label}</span></li>
+        {/each}
+      </ul>
+    {/if}
 
     {#if results.status === 'active'}
       <Notice>{t('results.live')}</Notice>
@@ -330,9 +400,36 @@
       </section>
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .stat b {
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    color: var(--c-dark);
+  }
+  .stat span {
+    color: var(--c-muted);
+    font-size: var(--text-sm);
+  }
   .confirm {
     display: flex;
     align-items: center;
@@ -361,9 +458,9 @@
     color: var(--c-dark);
   }
   .pg.on {
-    background: var(--c-dark);
-    border-color: var(--c-dark);
-    color: #fff;
+    background: var(--c-forest);
+    border-color: var(--c-forest);
+    color: var(--c-on-forest);
   }
   .pg:disabled {
     cursor: progress;

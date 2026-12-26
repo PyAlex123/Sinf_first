@@ -12,7 +12,7 @@ internal sealed class RoleDialog : Form
     private readonly RadioButton student = new() { Text = "Компьютер ученика", AutoSize = true };
     private readonly TextBox name = new() { Width = 160, MaxLength = Core.PcName.MaxLength };
     private readonly Label nameLabel = new() { Text = "Как он называется в кабинете (например, ПК-05):", AutoSize = true };
-    private readonly Label error = new() { AutoSize = true, ForeColor = Color.Firebrick };
+    private readonly Label error = new() { AutoSize = true, ForeColor = Palette.Danger };
 
     public RoleDialog(HostConfig current)
     {

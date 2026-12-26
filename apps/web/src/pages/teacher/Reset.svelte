@@ -3,9 +3,8 @@
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
-  import Card from '../../lib/ui/Card.svelte';
+  import AuthShell from '../../lib/ui/AuthShell.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
 
   /**
@@ -45,44 +44,38 @@
   }
 </script>
 
-<Header back="/teacher/login" />
-<main class="page narrow">
-  <Card>
-    <h1>{t('reset.title')}</h1>
-    <form onsubmit={submit}>
-      <Field label={t('reset.password')} hint={t('register.passwordHint')}>
-        <input
-          type="password"
-          bind:value={password}
-          required
-          minlength="8"
-          autocomplete="new-password"
-          data-field="new-password"
-        />
-      </Field>
-      <Field label={t('reset.again')}>
-        <input
-          type="password"
-          bind:value={again}
-          required
-          minlength="8"
-          autocomplete="new-password"
-          data-field="new-password-again"
-        />
-      </Field>
-      {#if error}<Notice kind="error">{error}</Notice>{/if}
-      <Button type="submit" size="lg" block disabled={busy}>{t('reset.submit')}</Button>
-    </form>
-    {#if error === t('reset.gone')}
-      <p class="small"><a href="/teacher/forgot">{t('reset.askAgain')}</a></p>
-    {/if}
-  </Card>
-</main>
+<AuthShell back="/teacher/login">
+  <h1>{t('reset.title')}</h1>
+  <form onsubmit={submit}>
+    <Field label={t('reset.password')} hint={t('register.passwordHint')}>
+      <input
+        type="password"
+        bind:value={password}
+        required
+        minlength="8"
+        autocomplete="new-password"
+        data-field="new-password"
+      />
+    </Field>
+    <Field label={t('reset.again')}>
+      <input
+        type="password"
+        bind:value={again}
+        required
+        minlength="8"
+        autocomplete="new-password"
+        data-field="new-password-again"
+      />
+    </Field>
+    {#if error}<Notice kind="error">{error}</Notice>{/if}
+    <Button type="submit" size="lg" block disabled={busy}>{t('reset.submit')}</Button>
+  </form>
+  {#if error === t('reset.gone')}
+    <p class="small"><a href="/teacher/forgot">{t('reset.askAgain')}</a></p>
+  {/if}
+</AuthShell>
 
 <style>
-  .page {
-    padding-top: var(--space-6);
-  }
   form {
     display: flex;
     flex-direction: column;

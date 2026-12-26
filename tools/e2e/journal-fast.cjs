@@ -24,7 +24,7 @@ const cellText = (page, cell) =>
   await page.fill('input[type=email]', 'demo@sinf.local');
   await page.fill('input[type=password]', 'demo1234');
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Мои уроки');
+  await page.waitForSelector('[data-dashboard]');
 
   await page.goto(`${BASE}/teacher/journal/class-1a`);
   await page.locator('button:has-text("Столбец без урока")').click();
@@ -97,13 +97,14 @@ const cellText = (page, cell) =>
   await page.waitForSelector('[data-cell="6:0"]');
   check('«Повторить» сохранила оценку', (await cellText(page, '6:0')) === '4');
 
-  await page.goto(`${BASE}/teacher`);
-  await page.click('text=Начать урок >> nth=0');
+  await page.goto(`${BASE}/teacher/lessons`);
+  await page.click('.lcard button:has-text("Начать урок") >> nth=0');
   await page.waitForURL('**/teacher/session/**');
   const sessionUrl = page.url();
 
   // The message field: the arrows move the caret, not the class's slide.
   await page.goto(sessionUrl);
+  await page.click('[data-tool=message]');
   const field = page.locator('textarea[data-field=message]');
   await field.waitFor();
   const before = await page.locator('text=/Экран \\d+ из \\d+/').first().innerText();
@@ -125,9 +126,9 @@ const cellText = (page, cell) =>
   const turned = await page.locator('text=/Экран \\d+ из \\d+/').first().innerText();
   check('стрелка вне поля листает', turned !== before, `${before} → ${turned}`);
 
-  // The main page: a lesson that does not start says so on top, and the page stays.
-  await page.goto(`${BASE}/teacher`);
-  await page.waitForSelector('text=Начать урок');
+  // The lessons page: a lesson that does not start says so on top, and the page stays.
+  await page.goto(`${BASE}/teacher/lessons`);
+  await page.waitForSelector('.lcard');
   await page.route('**/api/sessions', (route) =>
     route.request().method() === 'POST'
       ? route.fulfill({
@@ -137,11 +138,11 @@ const cellText = (page, cell) =>
         })
       : route.continue(),
   );
-  await page.click('text=Начать урок >> nth=0');
-  await page.waitForSelector('[data-dashboard-error]', { timeout: 5000 });
+  await page.click('.lcard button:has-text("Начать урок") >> nth=0');
+  await page.waitForSelector('[data-lessons-error]', { timeout: 5000 });
   check(
-    'ошибка «Начать урок» не стирает главную',
-    (await page.locator('text=Начать урок').count()) > 0,
+    'ошибка «Начать урок» не стирает список уроков',
+    (await page.locator('.lcard').count()) > 0,
   );
   await page.unroute('**/api/sessions');
 

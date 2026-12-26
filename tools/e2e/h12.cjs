@@ -27,7 +27,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
 
   // ---------- a browser lesson: the child saves a drawing into their folder
   const { sessionId, token } = await teacher.evaluate(async () => {
@@ -98,8 +98,17 @@ const check = (name, pass, extra = '') => {
 
   // ---------- the teacher: the child's folder and the class's ZIP
   await teacher.goto(`${BASE}/teacher/class/class-1a`);
-  await teacher.waitForSelector('a:has-text("Собрать работы")');
-  await teacher.locator('tr:has-text("Алиев") a:has-text("Мои работы")').click();
+  // R3: "Собрать работы" behind the page's "⋯", "Мои работы" behind the row's.
+  await teacher.click('button[aria-label^="Ещё: класс"]');
+  check(
+    '«Собрать работы» — в меню класса, файлом',
+    (await teacher.locator('[role=menu] a[download]:has-text("Собрать работы")').count()) === 1,
+  );
+  await teacher.keyboard.press('Escape');
+  await teacher
+    .locator('[data-student-row][data-name^="Алиев"] button[aria-haspopup=menu]')
+    .click();
+  await teacher.click('[role=menu] a:has-text("Мои работы")');
   await teacher.waitForSelector('li:has-text("Рисунок.png")');
   check(
     'учитель видит папку ученика, без кнопок загрузки и удаления',

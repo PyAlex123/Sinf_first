@@ -38,8 +38,12 @@ async function appHeartbeat(token, version) {
   await page.click('button[type=submit]');
   await page.waitForURL('**/teacher');
   await page.waitForSelector('h1');
-  await page.click('a[href^="/school/"]');
+  // «Моя школа» — в меню профиля внизу бокового меню.
+  await page.click('aside button[aria-haspopup=menu]');
+  await page.click('[role=menu] a[href^="/school/"]');
   await page.waitForURL('**/school/**');
+  // Компьютеры — своя вкладка страницы школы (A5); после перезагрузки она остаётся открытой.
+  await page.click('[data-tab=computers]');
   await page.waitForSelector('h2:has-text("Компьютеры школы")');
 
   // директор добавляет компьютер
@@ -92,6 +96,7 @@ async function appHeartbeat(token, version) {
     .locator('tr:has-text("ПК-05")')
     .locator('button:has-text("Отвязать и выдать код")')
     .click();
+  await page.locator('dialog.dialog[open] button:has-text("Отвязать и выдать код")').click();
   await page.waitForSelector('code.pair', { timeout: 10000 });
   const after = await appHeartbeat(token);
   check(
@@ -102,6 +107,7 @@ async function appHeartbeat(token, version) {
 
   // удаление машины
   await page.locator('tr:has-text("ПК-05")').locator('button:has-text("Удалить")').click();
+  await page.locator('dialog.dialog[open] button:has-text("Удалить")').click();
   await page.waitForTimeout(900);
   check('машина удалена из школы', (await page.locator('tr:has-text("ПК-05")').count()) === 0);
 

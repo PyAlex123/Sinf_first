@@ -1,10 +1,18 @@
 <script lang="ts">
+  import { followHeading } from './lib/heading.js';
   import { t } from './lib/i18n/index.svelte.js';
   import { router } from './lib/router.svelte.js';
   import Button from './lib/ui/Button.svelte';
+  import DialogHost from './lib/ui/DialogHost.svelte';
 
   const Page = $derived(router.page);
   const match = $derived(router.current);
+
+  // Each new page: name the tab after its h1 and, on a navigation, move focus there (STAGE7 R1).
+  $effect(() => {
+    if (!match && !router.notFound) return;
+    return followHeading(router.opened > 1);
+  });
 </script>
 
 {#if router.notFound}
@@ -19,6 +27,8 @@
     <p>{t('common.loading')}</p>
   </main>
 {/if}
+
+<DialogHost />
 
 <style>
   .center {

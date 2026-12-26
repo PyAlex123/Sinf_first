@@ -139,6 +139,8 @@ export const MeResponseSchema = z.strictObject({
   pendingSchool: SchoolBriefSchema.nullable(),
   /** Only we see the superadmin area. */
   isSuperadmin: z.boolean(),
+  /** This server is the classroom's teacher computer (ADR-014): the seating lives here (H8). */
+  classroom: z.boolean(),
 });
 export type MeResponse = z.infer<typeof MeResponseSchema>;
 
@@ -430,6 +432,15 @@ export const UpdateStudentSchema = z
   .strictObject({ lastName: studentName.optional(), firstName: studentName.optional() })
   .refine((v) => v.lastName !== undefined || v.firstName !== undefined, 'Nothing to change');
 export type UpdateStudent = z.infer<typeof UpdateStudentSchema>;
+
+/** Moves a child to another class of the same school (STAGE7 R3). */
+export const MoveStudentSchema = z.strictObject({ classId: id });
+export type MoveStudent = z.infer<typeof MoveStudentSchema>;
+/** The class the child left, and whether they got a new code there (a new card to print). */
+export const MoveStudentResponseSchema = ClassDetailsResponseSchema.extend({
+  codeChanged: z.boolean(),
+});
+export type MoveStudentResponse = z.infer<typeof MoveStudentResponseSchema>;
 
 /** Class details plus what the paste did: names already in the class are skipped, not duplicated. */
 export const AddStudentsResponseSchema = ClassDetailsResponseSchema.extend({

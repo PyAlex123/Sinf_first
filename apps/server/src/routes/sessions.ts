@@ -1,13 +1,16 @@
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import {
+  CalendarQuerySchema,
   CreateSessionSchema,
+  type CalendarResponse,
   type SessionResponse,
   type SessionState,
   type Teacher,
 } from '@sinf/shared';
 import { requireClass, requireSessionClass } from '../auth/access.js';
 import { requireTeacher } from '../auth/teacher.js';
+import { teacherCalendar } from '../services/calendar.js';
 import { requireClassroomLesson } from '../services/licenses.js';
 import type { SessionStore } from '../realtime/session-store.js';
 
@@ -16,7 +19,7 @@ const Params = z.object({ id: z.string().min(1) });
 /** Teacher-side session management (STAGE1 S1.7 slice). */
 export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (app, opts, done) => {
   const { store } = opts;
-  const { db } = app.ctx;
+  const { db, content } = app.ctx;
 
   app.post('/sessions', { preHandler: requireTeacher }, (request): SessionResponse => {
     const body = CreateSessionSchema.parse(request.body);
@@ -29,6 +32,13 @@ export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (ap
     }
     const session = store.create({ ...body, teacherId: teacher.id });
     return { session };
+  });
+
+  /** "Calendar of lessons" (STAGE7 R7): this teacher's lessons from one day to another. */
+  app.get('/sessions', { preHandler: requireTeacher }, (request): CalendarResponse => {
+    const { from, to } = CalendarQuerySchema.parse(request.query);
+    const teacher = request.teacher as Teacher;
+    return { lessons: teacherCalendar(db, content, teacher.id, from, to) };
   });
 
   app.get(

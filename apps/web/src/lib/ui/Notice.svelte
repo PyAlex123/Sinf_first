@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  /** A short message about what just happened. Colour carries the meaning, a bar carries the eye. */
+  /** A short message about what just happened: a tinted box, the tint carries the meaning. */
   let { kind = 'info', children }: { kind?: 'info' | 'ok' | 'warn' | 'error'; children: Snippet } =
     $props();
 </script>
@@ -12,25 +12,20 @@
   .notice {
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius);
-    border: 1px solid var(--c-line);
-    border-left: 4px solid var(--c-muted);
     background: var(--c-bg-2);
     color: var(--c-dark);
   }
   .info {
-    border-left-color: var(--c-info);
     background: var(--c-info-soft);
   }
   .ok {
-    border-left-color: var(--c-ok);
     background: var(--c-ok-soft);
   }
   .warn {
-    border-left-color: var(--c-star);
-    background: #fff4e5;
+    background: var(--c-warn-soft);
+    color: var(--c-warn);
   }
   .error {
-    border-left-color: var(--c-danger);
     background: var(--c-danger-soft);
     color: var(--c-danger-strong);
   }

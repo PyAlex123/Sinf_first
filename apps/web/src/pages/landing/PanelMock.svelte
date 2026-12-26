@@ -85,7 +85,7 @@
     align-items: center;
     gap: var(--space-1);
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius);
   }

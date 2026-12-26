@@ -15,7 +15,7 @@
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Field from '../../lib/ui/Field.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
@@ -212,10 +212,12 @@
   });
 </script>
 
-<Header back={`/teacher/journal/${classId}`} title={t('gradesImport.title')} />
-
-<main class="page stack">
+<AppShell>
   <PageHeader
+    crumbs={[
+      { href: `/teacher/journal/${classId}`, label: t('nav.journal') },
+      { label: t('gradesImport.title') },
+    ]}
     title={t('gradesImport.title')}
     subtitle={className ? t('gradesImport.hint', { name: className }) : ''}
   />
@@ -386,7 +388,7 @@
       </Card>
     {/if}
   {/if}
-</main>
+</AppShell>
 
 <style>
   .grid {

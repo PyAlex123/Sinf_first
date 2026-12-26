@@ -16,15 +16,15 @@ internal sealed class ProgramPanel : Form
         StartPosition = FormStartPosition.Manual;
         ShowInTaskbar = false;
         TopMost = true;
-        BackColor = Color.FromArgb(19, 35, 58);
+        BackColor = Palette.Forest;
         Font = new Font("Segoe UI", 11f, FontStyle.Bold);
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;
         Padding = new Padding(8, 4, 8, 4);
 
         var row = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight, WrapContents = false };
-        var back = Pill("← Вернуться к уроку", Color.FromArgb(255, 106, 0));
-        var hand = Pill("✋ Помогите", Color.FromArgb(24, 107, 94));
+        var back = Pill("← Вернуться к уроку", Palette.Accent, Palette.OnForest);
+        var hand = Pill("✋ Помогите", Palette.Sun, Palette.OnSun);
         back.Click += (_, _) => backToLesson();
         hand.Click += (_, _) => help();
         row.Controls.Add(back);
@@ -39,7 +39,7 @@ internal sealed class ProgramPanel : Form
     private readonly Label timer = new()
     {
         AutoSize = true,
-        ForeColor = Color.White,
+        ForeColor = Palette.OnForest,
         Margin = new Padding(10, 9, 10, 4),
         Text = string.Empty,
     };
@@ -109,13 +109,13 @@ internal sealed class ProgramPanel : Form
         Location = new Point(screen.Left + ((screen.Width - Width) / 2), screen.Top);
     }
 
-    private static Button Pill(string text, Color colour) => new()
+    private static Button Pill(string text, Color colour, Color ink) => new()
     {
         Text = text,
         AutoSize = true,
         FlatStyle = FlatStyle.Flat,
         BackColor = colour,
-        ForeColor = Color.White,
+        ForeColor = ink,
         Margin = new Padding(4),
         Padding = new Padding(10, 4, 10, 4),
         // Clicks reach the button without taking the focus from the program.

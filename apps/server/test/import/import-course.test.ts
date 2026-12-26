@@ -3,7 +3,7 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CourseSchema, LessonSchema } from '@sinf/shared';
+import { CourseSchema, LessonPrepSchema, LessonSchema } from '@sinf/shared';
 import { importCourse } from '../../src/import/import-course.js';
 import { authorFiles } from './helpers.js';
 
@@ -67,6 +67,17 @@ describe('importCourse', () => {
     expect(html).not.toContain('data:image');
     expect(g10.media).toHaveLength(1);
     expect(g10.teacherScenario).toBe('/content/test-course/scenarios/g10.html');
+    // The same scenario as data for "Подготовка к уроку" (STAGE7 R4).
+    expect(g10.teacherPrep).toBe('/content/test-course/scenarios/g10.json');
+    const prep = LessonPrepSchema.parse(
+      JSON.parse(await readFile(join(outDir, 'scenarios/g10.json'), 'utf8')),
+    );
+    expect(prep.stages.map((s) => [s.n, s.title, s.minutes, s.range])).toEqual([
+      [1, 'Приветствие', 2, '0–2'],
+      [2, 'Постановка цели', 3, '2–5'],
+    ]);
+    expect(prep.stages[0]?.html).toContain('Здравствуйте!');
+    expect(JSON.stringify(prep)).not.toContain('<script');
 
     const k10 = LessonSchema.parse(
       JSON.parse(await readFile(join(outDir, 'lessons/k10.json'), 'utf8')),

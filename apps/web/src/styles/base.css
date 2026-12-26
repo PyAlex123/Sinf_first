@@ -1,6 +1,30 @@
 @import './tokens.css';
 
 /*
+ * The one font of the platform (ADR-027): Onest, built into the app — no request leaves the
+ * classroom for it. Two variable files cover Russian, Uzbek Latin (oʻ, gʻ) and English; until they
+ * load, the system font shows (swap), so text never waits.
+ */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/onest-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/onest-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
  * Base layer: the few rules every page relies on. Anything that belongs to one screen lives in that
  * screen's component, and anything reused lives in lib/ui (ADR-010).
  */
@@ -40,9 +64,9 @@ h3 {
 }
 
 h1 {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -71,12 +95,12 @@ p:last-child {
 }
 
 a {
-  color: var(--c-accent);
+  color: var(--c-link);
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--c-accent-strong);
+  color: var(--c-accent-ink);
 }
 
 button,
@@ -98,8 +122,26 @@ button {
   border-radius: var(--radius-sm);
 }
 
+/* A heading that took focus after a page change shows no ring: the reader is already there. */
+:is(h1, h2)[tabindex='-1']:focus {
+  outline: none;
+}
+
 .muted {
   color: var(--c-muted);
+}
+
+/* The small uppercase line above a page title: the date, the year, the way back. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-link);
 }
 
 .small {

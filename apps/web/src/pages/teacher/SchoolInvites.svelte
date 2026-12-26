@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { t } from '../../lib/i18n/index.svelte.js';
+  import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import Button from '../../lib/ui/Button.svelte';
   import Card from '../../lib/ui/Card.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
@@ -52,7 +53,14 @@
   }
 
   async function revoke(invite: SchoolInvite): Promise<void> {
-    if (!confirm(t('invite.revokeConfirm'))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('invite.revokeConfirm'),
+        confirm: t('invite.revoke'),
+        danger: true,
+      }))
+    )
+      return;
     try {
       invites = (await api.revokeInvite(schoolId, invite.id)).invites;
       fresh = null;

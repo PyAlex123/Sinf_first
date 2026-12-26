@@ -21,10 +21,10 @@ const check = (name, pass, extra = '') =>
   await demo.fill('input[type=password]', 'demo1234');
   await demo.click('button[type=submit]');
   await demo.waitForURL('**/teacher');
-  await demo.waitForSelector('h2:has-text("Уроки")', { timeout: 10000 });
+  await demo.waitForSelector('[data-dashboard] [data-class-row]', { timeout: 10000 });
   check(
     'демо-учитель видит свой класс',
-    await demo.locator('h1', { hasText: 'Класс 1А' }).isVisible(),
+    await demo.locator('[data-class-row]', { hasText: '1А' }).first().isVisible(),
   );
   const me = await demo.evaluate(async () => (await fetch('/api/me')).json());
   const classId = me.classes[0].id;
@@ -44,10 +44,12 @@ const check = (name, pass, extra = '') =>
   await fresh.click('button[type=submit]');
   await fresh.waitForURL('**/teacher', { timeout: 10000 });
   check('после регистрации учитель попадает в своё пространство', fresh.url().endsWith('/teacher'));
-  await fresh.waitForSelector('h2:has-text("Уроки")', { timeout: 10000 });
+  await fresh.waitForSelector('[data-dashboard] >> text=У вас пока нет классов', {
+    timeout: 10000,
+  });
   check(
     'у нового учителя нет чужих классов',
-    await fresh.locator('h1', { hasText: 'У вас пока нет классов' }).isVisible(),
+    (await fresh.locator('[data-class-row]').count()) === 0,
   );
   check(
     'чужой класс 1А не виден',
@@ -76,8 +78,8 @@ const check = (name, pass, extra = '') =>
   probing = false;
 
   // --- the demo teacher still works: starts a lesson and a student joins
-  await demo.goto(`${BASE}/teacher`);
-  await demo.click('text=Начать урок >> nth=0');
+  await demo.goto(`${BASE}/teacher/lessons`);
+  await demo.click('.lcard button:has-text("Начать урок") >> nth=0');
   await demo.waitForURL('**/teacher/session/**');
   const code = (await demo.locator('text=/Код урока: ?\\d{4}/').first().innerText()).match(
     /[0-9]{4}/,

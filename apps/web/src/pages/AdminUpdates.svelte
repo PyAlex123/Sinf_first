@@ -4,6 +4,7 @@
   import { api, ApiError } from '../lib/api.js';
   import { formatSize } from '../lib/files.js';
   import { i18n, localeTag, t } from '../lib/i18n/index.svelte.js';
+  import { dialogs } from '../lib/ui/dialogs.svelte.js';
   import Button from '../lib/ui/Button.svelte';
   import Card from '../lib/ui/Card.svelte';
   import Notice from '../lib/ui/Notice.svelte';
@@ -69,7 +70,14 @@
   }
 
   async function remove(version: string): Promise<void> {
-    if (!confirm(t('updates.confirmDelete', { version }))) return;
+    if (
+      !(await dialogs.confirm({
+        title: t('updates.confirmDelete', { version }),
+        confirm: t('updates.delete'),
+        danger: true,
+      }))
+    )
+      return;
     await api.deleteUpdate(version);
     await load();
   }

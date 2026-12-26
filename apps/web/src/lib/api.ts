@@ -3,6 +3,8 @@ import type { ApiError as ApiErrorBody } from '@sinf/shared';
 import {
   ApiErrorSchema,
   ClassDetailsResponseSchema,
+  CalendarResponseSchema,
+  ClassesOverviewResponseSchema,
   CourseListResponseSchema,
   JoinClassesResponseSchema,
   JoinLookupResponseSchema,
@@ -49,6 +51,8 @@ import {
   SessionResponseSchema,
   SessionStateSchema,
   StudentCodeResponseSchema,
+  MoveStudentResponseSchema,
+  LessonPrepSchema,
   TeacherSchema,
   type CreateSession,
   type JoinRequest,
@@ -183,6 +187,15 @@ export const api = {
     request('POST', '/api/admin/reset-link', ResetLinkResponseSchema, { email }),
   logout: () => request('DELETE', '/api/auth/teacher', OkSchema),
   me: () => request('GET', '/api/me', MeResponseSchema),
+  /** Every class the teacher sees, at a glance (STAGE7 R2). */
+  classesOverview: () => request('GET', '/api/classes/overview', ClassesOverviewResponseSchema),
+  /** "Calendar of lessons" (STAGE7 R7): the teacher's lessons from one day to another. */
+  calendar: (from: string, to: string) =>
+    request(
+      'GET',
+      `/api/sessions?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+      CalendarResponseSchema,
+    ),
   courses: () => request('GET', '/api/courses', CourseListResponseSchema),
   lesson: (id: string) => request('GET', `/api/lessons/${encodeURIComponent(id)}`, LessonSchema),
   quiz: (id: string) =>
@@ -191,6 +204,8 @@ export const api = {
   practice: (id: string) =>
     request('GET', `/api/lessons/${encodeURIComponent(id)}/practice`, PracticeResponseSchema),
   pics: (url: string) => request('GET', url, PicsSchema),
+  /** The teacher's scenario as data, a file of the course (`lesson.teacherPrep`, STAGE7 R4). */
+  lessonPrep: (url: string) => request('GET', url, LessonPrepSchema),
   /** The course a lesson plays in; a teacher's own lesson has one made for it (ADR-019). */
   lessonCourse: (id: string) =>
     request('GET', `/api/lessons/${encodeURIComponent(id)}/course`, CourseSchema),
@@ -381,6 +396,14 @@ export const api = {
     ),
   removeStudent: (studentId: string) =>
     request('DELETE', `/api/students/${encodeURIComponent(studentId)}`, ClassDetailsResponseSchema),
+  /** To another class of the same school; only a child without lessons here (STAGE7 R3). */
+  moveStudent: (studentId: string, classId: string) =>
+    request(
+      'POST',
+      `/api/students/${encodeURIComponent(studentId)}/move`,
+      MoveStudentResponseSchema,
+      { classId },
+    ),
   reissueCode: (studentId: string) =>
     request(
       'POST',

@@ -4,7 +4,7 @@
   import { t } from '../../lib/i18n/index.svelte.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import FilesPanel from '../../lib/ui/FilesPanel.svelte';
-  import Header from '../../lib/ui/Header.svelte';
+  import AppShell from '../../lib/ui/AppShell.svelte';
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
   /** A child's "Мои работы" as their teacher sees it (H12): to look and to download, not to change. */
@@ -26,13 +26,11 @@
   });
 </script>
 
-<Header back="/teacher" />
-
-<main class="page stack">
+<AppShell>
   <PageHeader title={t('files.title')} subtitle={t('files.teacherHint')} />
   {#if ready}
     {#key studentId}
       <FilesPanel access={{ kind: 'teacher', studentId }} readOnly />
     {/key}
   {/if}
-</main>
+</AppShell>

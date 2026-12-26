@@ -62,12 +62,22 @@ class Router {
   current = $state.raw<Match | undefined>(undefined);
   page = $state.raw<Component<PageProps> | undefined>(undefined);
   notFound = $state(false);
+  /** Pages opened in this visit: the first one is not a "navigation" (STAGE7 R1, focus on h1). */
+  opened = 0;
   private routes: CompiledRoute[] = [];
   private loadId = 0;
+  /** Path and query of the page on screen, to tell a new page from a jump inside this one. */
+  private shown = '';
 
   start(routes: RouteDef[]): void {
     this.routes = routes.map(compile);
-    window.addEventListener('popstate', () => void this.resolve());
+    window.addEventListener('popstate', () => {
+      // A click on "#pricing" fires popstate too. Rendering the page again would scroll it back to
+      // the top and the landing's menu would seem dead (author's test, 2026-12-15): the browser
+      // has already scrolled to the section, so a jump within this page is left to it.
+      if (location.pathname + location.search === this.shown) return;
+      void this.resolve();
+    });
     document.addEventListener('click', (event) => {
       const anchor = (event.target as Element | null)?.closest('a');
       if (
@@ -80,14 +90,24 @@ class Router {
         event.altKey ||
         anchor.target === '_blank' ||
         anchor.hasAttribute('download') ||
-        anchor.origin !== location.origin
+        anchor.origin !== location.origin ||
+        // "#main" and the like on this same page: the browser scrolls, we do not reload the page.
+        (anchor.hash !== '' &&
+          anchor.pathname === location.pathname &&
+          anchor.search === location.search)
       ) {
         return;
       }
       event.preventDefault();
-      this.navigate(anchor.pathname + anchor.search);
+      // The fragment goes along: "/#pilot" from another page opens the landing at the form.
+      this.navigate(anchor.pathname + anchor.search + anchor.hash);
     });
     void this.resolve();
+  }
+
+  /** Whether this site has a page at `path` — the menu shows a section once its page exists. */
+  knows(path: string): boolean {
+    return matchPath(this.routes, path) !== undefined;
   }
 
   navigate(url: string, options: { replace?: boolean } = {}): void {
@@ -114,7 +134,23 @@ class Router {
     this.current = match;
     this.page = mod.default;
     this.notFound = false;
-    window.scrollTo(0, 0);
+    this.opened += 1;
+    this.shown = location.pathname + location.search;
+    const target = location.hash.slice(1);
+    if (target) this.scrollTo(decodeURIComponent(target), id);
+    else window.scrollTo(0, 0);
+  }
+
+  /**
+   * Scrolls to a section of the page just opened. A page may draw it only after its own request
+   * (the landing asks the server what kind of site this is), so it is looked for frame by frame,
+   * up to about two seconds, and given up if another page has been opened meanwhile.
+   */
+  private scrollTo(section: string, loadId: number, frames = 120): void {
+    if (loadId !== this.loadId) return;
+    const element = document.getElementById(section);
+    if (element) element.scrollIntoView();
+    else if (frames > 0) requestAnimationFrame(() => this.scrollTo(section, loadId, frames - 1));
   }
 }
 

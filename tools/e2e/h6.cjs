@@ -22,7 +22,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
-  await teacher.waitForSelector('h2:has-text("Уроки")');
+  await teacher.waitForSelector('[data-dashboard]');
   const details = await teacher.evaluate(async () => (await fetch('/api/classes/class-1a')).json());
   const code = details.students.find((s) => s.lastName === 'Алиев').code;
 
@@ -53,11 +53,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await pc.goto(`${BASE}/join`);
   await pc.waitForSelector('.waiting');
 
+  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })
     .locator('button:has-text("Начать урок")')
     .click();
   await teacher.waitForURL('**/teacher/session/**');
+  await teacher.click('[data-view=screens]');
   await pc.waitForSelector('.names button', { timeout: 6000 });
   await pc.locator('.names button', { hasText: 'Алиев' }).click();
   const room = await pc.evaluate(async () => (await fetch('/api/join/room?pc=x')).json());
@@ -70,7 +73,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check('до практики кнопки Paint нет', (await pc.locator('button.paint').count()) === 0);
 
   for (let i = 0; i < 3; i++) {
-    await teacher.locator('button:has-text("Пропустить")').click();
+    await teacher.locator('[data-stage-skip]').click();
     await wait(250);
   }
   await pc.waitForSelector('button.paint', { timeout: 4000 });
@@ -95,7 +98,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.waitForSelector('.tile .flag.hand', { timeout: 3000 });
   check('«Помогите» с панели над Paint поднимает руку у учителя', true);
 
-  await teacher.locator('button:has-text("Пропустить")').click();
+  await teacher.locator('[data-stage-skip]').click();
   await wait(600);
   const closed = await pc.evaluate(
     // "Close all": the practice is over (a "keep" list is the tiles changing, H15).

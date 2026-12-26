@@ -114,17 +114,17 @@
   }
   .badge.count {
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     font-weight: 700;
   }
   .badge.rest {
-    background: #ede3ff;
-    color: #6a32b0;
+    background: var(--c-rest-soft);
+    color: var(--c-rest);
     font-weight: 700;
   }
   .badge.speed {
     background: var(--c-teal);
-    color: #fff;
+    color: var(--c-on-accent);
   }
   .line {
     display: inline-flex;
