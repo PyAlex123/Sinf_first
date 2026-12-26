@@ -42,7 +42,7 @@ internal sealed class ManualAddressDialog : Form
         };
         layout.Controls.Add(new Label
         {
-            Text = "Адрес написан в синей полосе окна учителя, например 192.168.1.15:3000",
+            Text = "Адрес — в окне учителя: ⚙ «Кабинет» → «Адрес для учеников», например 192.168.1.15:3000",
             AutoSize = true,
             MaximumSize = new Size(420, 0),
         });

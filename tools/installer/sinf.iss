@@ -3,14 +3,18 @@
 ; Puts the Windows package (tools/package-windows.ps1 → out\Sinf) into Program Files, so one
 ; flash drive sets up a whole computer room:
 ;
-;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05 /AUTOSTART=1
-;     [/EXITPASSWORD=…]
+;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05 /ROOM=482193
+;     /AUTOSTART=1 [/EXITPASSWORD=…]
 ;   Sinf-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=teacher
 ;
 ; - /ROLE and /PC are written to {app}\setup.json; Sinf reads it at the first start of each Windows
 ;   user and skips the role window (apps/desktop-core/SetupFile.cs). Without them the wizard asks
 ;   and a silent install leaves the question to Sinf — unless Sinf was installed here before: then
 ;   the role and the name of that install are kept (an update, B6).
+; - /ROOM= (or the wizard's "Код кабинета") is the room code from the teacher's window (ADR-028, K3):
+;   with it the student computer meets only its room's teacher, with no password on each computer.
+;   Six digits; a wrong one stops the wizard and is left out of a silent install's setup.json, so
+;   Sinf asks instead of never finding the teacher. An update keeps it.
 ; - A student computer starts Sinf with Windows for every user (HKLM Run) only when asked: the
 ;   wizard's checkbox or /AUTOSTART=1, off by default. The author's laptop, set up as a student's
 ;   computer to try the kiosk, opened the kiosk at every start of Windows and had to be rescued in
@@ -99,9 +103,11 @@ ru.RoleStudent=Компьютер ученика — экран ученика �
 ru.RoleNeeded=Выберите роль компьютера.
 ru.PcTitle=Имя компьютера
 ru.PcSubtitle=Так компьютер будет называться в рассадке и на плитках учителя.
-ru.PcPrompt=Например, ПК-05. Не больше 20 знаков.
+ru.PcPrompt=Имя — например, ПК-05, не больше 20 знаков. Код кабинета — 6 цифр из окна учителя (⚙ Кабинет → «Кабинет и код»): с ним компьютер сам найдёт учителя своего кабинета, без пароля. Без кода он доверится первому найденному учителю после пароля выхода.
 ru.PcLabel=Имя:
 ru.PcNeeded=Введите имя компьютера, не больше 20 знаков.
+ru.RoomLabel=Код кабинета (6 цифр, можно оставить пустым):
+ru.RoomNeeded=Код кабинета — шесть цифр, например 482 193. Или оставьте поле пустым.
 ru.WebView2=Устанавливается среда WebView2…
 ru.Firewall=Настраивается брандмауэр Windows…
 ru.LaunchSinf=Открыть Sinf
@@ -211,6 +217,38 @@ begin
     Result := '';
 end;
 
+{ Six digits from what was typed ("482 193", "482-193"), or '' when it is not a room code. }
+function NormalRoom(const Value: String): String;
+var
+  I: Integer;
+  C: String;
+begin
+  Result := '';
+  for I := 1 to Length(Value) do
+  begin
+    C := Copy(Value, I, 1);
+    if (C >= '0') and (C <= '9') then
+      Result := Result + C
+    else if (C <> ' ') and (C <> '-') then
+    begin
+      Result := '';
+      Exit;
+    end;
+  end;
+  if Length(Result) <> 6 then
+    Result := '';
+end;
+
+{ The room code (ADR-028): /ROOM=, else what this computer had before (an update keeps it). }
+function RoomParam: String;
+begin
+  Result := NormalRoom(Trim(ExpandConstant('{param:ROOM|}')));
+  if Result = '' then
+    Result := NormalRoom(GetPreviousData('Room', ''));
+  if Result = '' then
+    Result := NormalRoom(InstalledSetupValue('room'));
+end;
+
 function PcParam: String;
 begin
   Result := Trim(ExpandConstant('{param:PC|}'));
@@ -238,6 +276,14 @@ begin
     Result := PcParam
   else
     Result := Trim(PcPage.Values[0]);
+end;
+
+function ChosenRoom: String;
+begin
+  if WizardSilent or (PcPage = nil) then
+    Result := RoomParam
+  else
+    Result := NormalRoom(Trim(PcPage.Values[1]));
 end;
 
 function IsTeacher: Boolean;
@@ -384,6 +430,7 @@ procedure RegisterPreviousData(PreviousDataKey: Integer);
 begin
   SetPreviousData(PreviousDataKey, 'Role', ChosenRole);
   SetPreviousData(PreviousDataKey, 'Pc', ChosenPc);
+  SetPreviousData(PreviousDataKey, 'Room', ChosenRoom);
   if WantsAgent then
     SetPreviousData(PreviousDataKey, 'Agent', '1')
   else
@@ -434,7 +481,9 @@ begin
   PcPage := CreateInputQueryPage(RolePage.ID, CustomMessage('PcTitle'),
     CustomMessage('PcSubtitle'), CustomMessage('PcPrompt'));
   PcPage.Add(CustomMessage('PcLabel'), False);
+  PcPage.Add(CustomMessage('RoomLabel'), False);
   PcPage.Values[0] := PcParam;
+  PcPage.Values[1] := RoomParam;
 
   ExitPage := CreateInputQueryPage(PcPage.ID, CustomMessage('ExitTitle'),
     CustomMessage('ExitSubtitle'), CustomMessage('ExitPrompt'));
@@ -474,6 +523,11 @@ begin
     if (Pc = '') or (Length(Pc) > 20) then
     begin
       MsgBox(CustomMessage('PcNeeded'), mbError, MB_OK);
+      Result := False;
+    end
+    else if (Trim(PcPage.Values[1]) <> '') and (NormalRoom(Trim(PcPage.Values[1])) = '') then
+    begin
+      MsgBox(CustomMessage('RoomNeeded'), mbError, MB_OK);
       Result := False;
     end;
   end;
@@ -554,7 +608,7 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Lines: TArrayOfString;
-  Role: String;
+  Role, Room: String;
 begin
   if CurStep <> ssPostInstall then
     Exit;
@@ -576,10 +630,14 @@ begin
     Exit;
   end;
   SetArrayLength(Lines, 1);
+  { Digits only, or nothing: NormalRoom lets no other character through. }
+  Room := ChosenRoom;
+  if Room <> '' then
+    Room := ',"room":"' + Room + '"';
   if (Role = 'student') and WantsAutostart then
-    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '","autostart":"1"}'
+    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '"' + Room + ',"autostart":"1"}'
   else if Role = 'student' then
-    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '","autostart":"0"}'
+    Lines[0] := '{"role":"student","pc":"' + JsonText(ChosenPc) + '"' + Room + ',"autostart":"0"}'
   else
     Lines[0] := '{"role":"teacher"}';
   SaveStringsToUTF8File(ExpandConstant('{app}\setup.json'), Lines, False);

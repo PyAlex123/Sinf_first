@@ -132,4 +132,45 @@ public class SetupFileTests
         Assert.Equal("teacher", SetupFile.Key(Teacher));
         Assert.Equal("student:ПК-05", SetupFile.Key(Student05));
     }
+
+    [Theory]
+    [InlineData("{\"role\":\"student\",\"pc\":\"ПК-05\",\"room\":\"482193\"}")]
+    [InlineData("{\"role\":\"student\",\"pc\":\"ПК-05\",\"room\":\" 482 193 \"}")]
+    public void A_student_computer_with_its_room_code(string json)
+    {
+        Assert.Equal(new SetupChoice("student", "ПК-05", "482193"), SetupFile.Parse(json));
+    }
+
+    [Fact]
+    public void An_empty_room_code_is_no_code()
+    {
+        Assert.Equal(new SetupChoice("student", "ПК-05"), SetupFile.Parse("{\"role\":\"student\",\"pc\":\"ПК-05\",\"room\":\"\"}"));
+        Assert.Equal(new SetupChoice("teacher", null), SetupFile.Parse("{\"role\":\"teacher\",\"room\":\"482193\"}"));
+    }
+
+    [Theory]
+    [InlineData("48219")]
+    [InlineData("abcdef")]
+    [InlineData("4821933")]
+    public void A_wrong_room_code_asks_rather_than_never_finding_the_teacher(string room)
+    {
+        Assert.Null(SetupFile.Parse($"{{\"role\":\"student\",\"pc\":\"ПК-05\",\"room\":\"{room}\"}}"));
+    }
+
+    [Fact]
+    public void A_computer_moved_to_another_room_meets_its_teacher_anew()
+    {
+        var choice = new SetupChoice("student", "ПК-05", "111111");
+        var moved = SetupFile.Decide(choice, "student", "ПК-05", "student:ПК-05:222222", "222222");
+        Assert.True(moved?.NewRoom);
+        Assert.False(moved?.NewRole);
+        Assert.Equal("111111", moved?.RoomCode);
+        Assert.Equal("student:ПК-05:111111", moved?.AppliedKey);
+
+        // The same file again: nothing to do. A first start: nothing to forget.
+        Assert.Null(SetupFile.Decide(choice, "student", "ПК-05", "student:ПК-05:111111", "111111"));
+        Assert.False(SetupFile.Decide(choice, null, null, null)?.NewRoom);
+        // A code given to a computer that had none: it meets its room's teacher anew, by the code.
+        Assert.True(SetupFile.Decide(choice, "student", "ПК-05", "student:ПК-05", null)?.NewRoom);
+    }
 }

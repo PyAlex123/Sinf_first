@@ -18,6 +18,7 @@ import {
   type Participant,
   type PracticeCheckState,
   type Role,
+  type RoomApp,
   type ServerMessage,
   type SessionEvent,
   type SessionState,
@@ -91,6 +92,12 @@ export class SessionStore {
   /** Tokens of lessons that ended a moment ago, for the last saves only. */
   private readonly closing = new Map<string, { tokens: Map<string, string>; until: number }>();
 
+  /**
+   * The classroom's own programs (K8): on the teacher's computer, read from its window's settings
+   * when a lesson starts; elsewhere none.
+   */
+  roomApps: () => readonly RoomApp[] = () => [];
+
   constructor(
     private readonly db: Db,
     private readonly content: ContentStore,
@@ -148,6 +155,7 @@ export class SessionStore {
       plan,
       // The school's programs (A3): fixed for this lesson.
       allowedApps: settingsForClass(this.db, input.classId).apps,
+      roomApps: this.roomApps(),
     });
     const joinCode = this.freeJoinCode();
     this.db

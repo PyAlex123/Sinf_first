@@ -43,6 +43,9 @@ internal sealed class AppPaths
 
     public string ConfigFile => Path.Combine(Data, "config.json");
 
+    /// <summary>The student computers the teacher's beacon has heard (K2), for "ПК на связи: N из M".</summary>
+    public string ComputersFile => Path.Combine(Data, "computers.json");
+
     /// <summary>
     /// The teacher's computer's private key (H9). Student computers remember its public half, so a new
     /// key means walking round the room with the students' password: it is kept apart from the
@@ -118,7 +121,10 @@ internal sealed record HostConfig(
     string? TeacherUrl = null,
     string? ExitPasswordHash = null,
     string? TeacherKey = null,
-    string? SetupApplied = null)
+    string? SetupApplied = null,
+    string? RoomName = null,
+    string? RoomCode = null,
+    IReadOnlyList<Core.RoomApp>? RoomApps = null)
 {
     public const string TeacherRole = "teacher";
     public const string StudentRole = "student";
@@ -140,6 +146,12 @@ internal sealed record HostConfig(
     /// this key are believed; null until the first teacher is found, and again after `--setup`.
     /// </summary>
     public bool KnowsTeacher => TeacherKey is not null;
+
+    // RoomName, RoomCode (K2, K3; ADR-028): on the teacher's computer, the room it runs and the code it
+    // made for it; on a student's, the code the installer was given (null: the old first meeting).
+
+    // RoomApps (K8, ADR-029): on the teacher's computer, the room's own programs beyond the eight; the
+    // lesson server reads them from this file when a lesson starts.
 
     // SetupApplied: which setup.json this user has taken (SetupFile.Key), so a reinstall as the other
     // kind of computer takes effect, while the same file does not undo a later `--setup` (finding 2).

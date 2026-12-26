@@ -16,6 +16,8 @@ import {
   PROTOCOL_VERSION,
   type ClientMessage,
   type LessonApp,
+  type RoomApp,
+  isRoomAppId,
   type LockTargets,
   type Participant,
   type Role,
@@ -134,6 +136,8 @@ export interface NewSessionInput {
   plan?: LessonPlan;
   /** The programs the class's school allows (A3); absent — every one. */
   allowedApps?: readonly LessonApp[] | null;
+  /** The classroom's own programs (K8), from the teacher's computer; absent — none. */
+  roomApps?: readonly RoomApp[];
 }
 
 export function createSessionState(input: NewSessionInput): SessionState {
@@ -156,6 +160,7 @@ export function createSessionState(input: NewSessionInput): SessionState {
       all: null,
       byParticipant: {},
       allowed: input.allowedApps ? [...input.allowedApps] : null,
+      room: (input.roomApps ?? []).map((a) => ({ ...a })),
     },
     participants: {},
   };
@@ -505,15 +510,20 @@ function command(
     }
     case 'teacher.apps.set': {
       const apps = r.state.apps;
-      // Only what the school allows (A3): anything else is dropped from the teacher's choice.
+      // Only what the school allows (A3) and the classroom's own programs this lesson started
+      // with (K8): anything else is dropped from the teacher's choice.
       const chosen =
-        m.apps === null || apps.allowed === null
-          ? m.apps
-          : m.apps.filter((a) => apps.allowed?.includes(a));
+        m.apps === null
+          ? null
+          : [...new Set(m.apps)].filter((a) =>
+              isRoomAppId(a)
+                ? apps.room.some((r) => r.id === a)
+                : apps.allowed === null || apps.allowed.includes(a),
+            );
       let next: SessionState['apps'];
       if (m.targets === 'all') {
         // For everybody: individual sets give way to it.
-        next = { all: chosen, byParticipant: {}, allowed: apps.allowed };
+        next = { ...apps, all: chosen, byParticipant: {} };
       } else {
         const byParticipant = { ...apps.byParticipant };
         for (const pid of m.targets) {
@@ -521,7 +531,7 @@ function command(
           if (chosen === null) delete byParticipant[pid];
           else byParticipant[pid] = chosen;
         }
-        next = { all: apps.all, byParticipant, allowed: apps.allowed };
+        next = { ...apps, byParticipant };
       }
       r.state = { ...r.state, apps: next };
       r.broadcast.push({ v, type: 'apps.changed', apps: next });

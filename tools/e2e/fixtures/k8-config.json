@@ -1,0 +1,10 @@
+{
+  "SessionSecret": "not-used-by-the-lesson-server",
+  "TeacherPassword": "not-used",
+  "Role": "teacher",
+  "RoomApps": [
+    { "Id": "room-1", "Name": "Кумир", "Exe": "kumir2.exe" },
+    { "Id": "room-2", "Name": "GIMP", "Exe": "gimp-2.10.exe" },
+    { "Id": "room-3", "Name": "Командная строка", "Exe": "cmd.exe" }
+  ]
+}

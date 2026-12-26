@@ -1,6 +1,6 @@
 import {
   lockFor,
-  type LessonApp,
+  type AppId,
   type LockTargets,
   type Participant,
   type ScreenshotReason,
@@ -173,7 +173,7 @@ export class SessionStore {
   }
 
   /** Program tiles for everybody or chosen children; null — the lesson's own (H15). */
-  setApps(targets: 'all' | string[], apps: LessonApp[] | null): void {
+  setApps(targets: 'all' | string[], apps: AppId[] | null): void {
     this.socket?.send({ type: 'teacher.apps.set', targets, apps });
   }
 

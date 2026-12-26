@@ -174,6 +174,8 @@ jobs:
           # The update (B6): the same program without the WebView2 installer inside.
           & $iscc /Qp "/DAppVersion=$env:SINF_VERSION" /DUpdateBuild tools/installer/sinf.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC (обновление): код $LASTEXITCODE" }
+          # For the flash drive (K7): put next to the installer; any name will do.
+          Copy-Item tools/installer/install-student.cmd out/installer/
           Get-ChildItem out/installer | Select-Object Name, @{ Name = 'МБ'; Expression = { '{0:N1}' -f ($_.Length / 1MB) } } | Format-Table -AutoSize
 
       # Installed, reinstalled as the teacher's and removed on the runner, silently, as on a school PC.
@@ -247,7 +249,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Sinf-setup-x64
-          path: out/installer/Sinf-setup-*.exe
+          # With the flash-drive script (K7): it asks for the room code when the teacher's window
+          # did not write it in.
+          path: |
+            out/installer/Sinf-setup-*.exe
+            out/installer/install-student.cmd
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4

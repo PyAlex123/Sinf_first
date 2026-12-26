@@ -5,7 +5,7 @@
   import { hostSend, platform } from '../lib/platform.js';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
-  import type { PageProps } from '../lib/router.svelte.js';
+  import { router, type PageProps } from '../lib/router.svelte.js';
   import { SessionStore } from '../lib/stores/session.svelte.js';
   import { QUIZ_OPTION_LETTERS } from '@sinf/shared';
   import Button from '../lib/ui/Button.svelte';
@@ -33,8 +33,14 @@
   const ended = $derived(endedBefore || session?.status === 'ended' || store?.status === 'ended');
   const participants = $derived(store?.participants ?? []);
   const online = $derived(participants.filter((p) => p.online).length);
+  /**
+   * Where the children go: in the teacher's app the room's address (the page itself is on
+   * 127.0.0.1, which a child's computer or phone cannot reach); in a browser, this site.
+   */
   const joinUrl = $derived(
-    typeof location === 'undefined' ? '' : `${location.origin}/join?code=${joinCode}`,
+    typeof location === 'undefined'
+      ? ''
+      : `${platform.lanUrl ?? location.origin}/join?code=${joinCode}`,
   );
   /** Before anybody joined the projector shows the code and the QR; then the lesson screen. */
   const showCode = $derived(participants.length === 0);
@@ -121,6 +127,13 @@
 
   onMount(() => {
     const id = sessionId;
+    // The projector page in the teacher's panel window (a link, the address bar): it opens in the
+    // projector's own window instead, and the panel goes back to the lesson (finding 2026-12-15).
+    if (platform.window === 'main') {
+      hostSend({ type: 'projector', on: true, sessionId: id });
+      router.navigate(`/teacher/session/${id}`, { replace: true });
+      return;
+    }
     const s = new SessionStore(id, 'projector');
     store = s;
     void (async () => {

@@ -38,4 +38,22 @@ internal static class Palette
 
     /// <summary><c>--c-on-sun</c>: text on saffron.</summary>
     public static readonly Color OnSun = Color.FromArgb(0x10, 0x26, 0x1f);
+
+    /// <summary><c>--c-muted</c>: the second line on a light card (K9).</summary>
+    public static readonly Color Muted = Color.FromArgb(0x56, 0x69, 0x5f);
+
+    /// <summary><c>--c-line</c>: the edge of a card (K9).</summary>
+    public static readonly Color Line = Color.FromArgb(0xd5, 0xe0, 0xdb);
+
+    /// <summary><c>--c-accent-soft</c>: the circle behind the waiting screen's sign (K9).</summary>
+    public static readonly Color AccentSoft = Color.FromArgb(0xdf, 0xf1, 0xe8);
+
+    /// <summary><c>--c-forest-2</c>: the computer's name on the dark bar (K9).</summary>
+    public static readonly Color Forest2 = Color.FromArgb(0x17, 0x51, 0x3f);
+
+    /// <summary><c>--c-forest-line</c>: the edge of a button on the dark bar (K9).</summary>
+    public static readonly Color ForestLine = Color.FromArgb(0x8f, 0xb5, 0xa4);
+
+    /// <summary><c>--c-sun-softer</c>: the check list on the waiting screen (K9).</summary>
+    public static readonly Color SunSofter = Color.FromArgb(0xfd, 0xf7, 0xe6);
 }

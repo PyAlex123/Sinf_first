@@ -17,16 +17,26 @@ internal sealed class MainForm : Form
     private readonly AppPaths paths;
     private readonly WebView2 view = new() { Dock = DockStyle.Fill, Visible = false };
     private readonly Panel bar = new() { Dock = DockStyle.Top, Height = 52, BackColor = Palette.Forest };
-    private readonly Label addressLabel = new() { AutoSize = true, ForeColor = Palette.OnForest };
-    private readonly Label accountLabel = new() { AutoSize = true, ForeColor = Palette.OnForestSoft };
-    private readonly Button copyButton = new() { Text = "Копировать адрес", AutoSize = true };
-    private readonly Button fullScreenButton = new() { Text = "Во весь экран", AutoSize = true };
-    private readonly Button reloadButton = new() { Text = "Обновить", AutoSize = true };
-    private readonly Button schoolButton = new() { Text = "Школа", AutoSize = true };
-    private readonly Button updateButton = new() { Text = "Обновить материалы", AutoSize = true };
-    private readonly Button exitPasswordButton = new() { Text = "Пароль учеников", AutoSize = true };
-    /// <summary>The demo account's password, on request only: the bar is on the projector (review 2026-11-25).</summary>
-    private readonly Button demoPasswordButton = new() { Text = "Пароль демо", AutoSize = true };
+    // The bar is quiet (K2): when the screen is repeated on the projector, the class sees it. The room
+    // and how many of its computers are on the line; everything else is in one menu.
+    private readonly Label titleLabel = new() { AutoSize = true, ForeColor = Palette.OnForest };
+    private readonly Label statusLabel = new() { AutoSize = true, ForeColor = Palette.OnForestSoft };
+    private readonly Button roomButton = new() { Text = "⚙  Кабинет", AutoSize = true };
+    private readonly ContextMenuStrip roomMenu = new();
+    private readonly ToolStripMenuItem addressItem = new("Адрес для учеников") { Enabled = false };
+    private readonly ToolStripMenuItem schoolItem = new("Привязать к школе…");
+    private readonly ToolStripMenuItem updateItem = new("Обновить материалы");
+    private readonly ToolStripMenuItem keyItem = new("Ключ этого компьютера…") { Enabled = false };
+    private readonly ToolStripMenuItem roomItem = new("Кабинет и код…");
+    private readonly ToolStripMenuItem fullScreenItem = new("Во весь экран");
+    /// <summary>Counts the computers on the line every two seconds; the beacon writes them down.</summary>
+    private readonly System.Windows.Forms.Timer statusTimer = new() { Interval = 2000 };
+    private SeenComputers computers = new();
+    private string? lanUrl;
+    /// <summary>Drawn from the room code (ADR-028): the beacon proves it in every answer.</summary>
+    private RoomKey? roomKey;
+    /// <summary>What the platform last said about this computer (unpaired by the school, …).</summary>
+    private string? platformNote;
     private readonly Label splash = new()
     {
         Dock = DockStyle.Fill,
@@ -70,6 +80,12 @@ internal sealed class MainForm : Form
     private CoreWebView2Environment? webEnvironment;
     /// <summary>The projector window while it is open (K1).</summary>
     private ProjectorForm? projector;
+    /// <summary>The small panel over other programs while the class sees this screen (K5).</summary>
+    private TeacherPanel? teacherPanel;
+    /// <summary>Looks twice a second, only while the screen is shown, whether Sinf is behind another program.</summary>
+    private readonly System.Windows.Forms.Timer panelWatch = new() { Interval = 500 };
+    /// <summary>The class is under "Attention!", as the lesson page last said (K5).</summary>
+    private bool attentionOn;
     /// <summary>For the beacon's question to the lesson server; short, the student asks again in 5 s.</summary>
     private readonly HttpClient lockClient = new() { Timeout = TimeSpan.FromMilliseconds(700) };
     private FormWindowState beforeFullScreen = FormWindowState.Maximized;
@@ -79,7 +95,11 @@ internal sealed class MainForm : Form
     {
         this.paths = paths;
         this.config = config;
-        platform = new Platform(message => BeginInvoke(() => accountLabel.Text = message));
+        platform = new Platform(message => BeginInvoke(() =>
+        {
+            platformNote = message;
+            ShowStatus();
+        }));
 
         Text = "Sinf";
         WindowState = FormWindowState.Maximized;
@@ -115,11 +135,13 @@ internal sealed class MainForm : Form
             Padding = new Padding(12, 7, 12, 7),
             WrapContents = false,
         };
-        addressLabel.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
-        // Saffron reads on the dark bar; the emerald of the buttons would not.
-        addressLabel.ForeColor = Palette.Sun;
-        left.Controls.Add(addressLabel);
-        left.Controls.Add(accountLabel);
+        titleLabel.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+        ShowTitle();
+        left.Controls.Add(titleLabel);
+        left.Controls.Add(statusLabel);
+        // "ПК на связи" opens the list of the room's computers (K4).
+        statusLabel.Cursor = Cursors.Hand;
+        statusLabel.Click += (_, _) => ShowComputers();
 
         var right = new FlowLayoutPanel
         {
@@ -129,32 +151,199 @@ internal sealed class MainForm : Form
             Padding = new Padding(8, 10, 12, 10),
             WrapContents = false,
         };
-        foreach (var button in new[] { reloadButton, fullScreenButton, updateButton, schoolButton, exitPasswordButton, demoPasswordButton, copyButton })
+        roomButton.FlatStyle = FlatStyle.Flat;
+        roomButton.BackColor = Palette.Surface;
+        roomButton.ForeColor = Palette.Text;
+        roomButton.FlatAppearance.BorderColor = Palette.Forest;
+        roomButton.Padding = new Padding(10, 4, 10, 4);
+        roomButton.Click += (_, _) => roomMenu.Show(roomButton, new Point(0, roomButton.Height));
+        right.Controls.Add(roomButton);
+
+        roomMenu.Font = new Font("Segoe UI", 10.5f);
+        addressItem.Click += (_, _) => CopyAddress();
+        schoolItem.Click += (_, _) => PairWithSchool();
+        updateItem.Click += async (_, _) => await UpdateContentAsync(manual: true).ConfigureAwait(true);
+        keyItem.Click += (_, _) => ShowKey();
+        roomItem.Click += (_, _) => ShowRoom(firstRun: false);
+        fullScreenItem.Click += (_, _) => ToggleFullScreen();
+        roomMenu.Items.AddRange(
+        [
+            new ToolStripMenuItem("Компьютеры кабинета…", null, (_, _) => ShowComputers()),
+            addressItem,
+            new ToolStripMenuItem("Пароль учеников…", null, (_, _) => SetExitPassword()),
+            new ToolStripMenuItem("Программы кабинета…", null, (_, _) => ShowRoomApps()),
+            roomItem,
+            new ToolStripSeparator(),
+            schoolItem,
+            updateItem,
+            new ToolStripMenuItem("Пароль демо-учётки…", null, (_, _) => ShowDemoPassword()),
+            keyItem,
+            new ToolStripSeparator(),
+            fullScreenItem,
+            new ToolStripMenuItem("Обновить страницу", null, (_, _) => view.CoreWebView2?.Reload()),
+            new ToolStripMenuItem("Журнал работы", null, (_, _) => OpenLog()),
+        ]);
+
+        statusTimer.Tick += (_, _) => ShowStatus();
+        panelWatch.Tick += (_, _) => PlaceTeacherPanel();
+        bar.Controls.Add(left);
+        bar.Controls.Add(right);
+    }
+
+    /// <summary>"Sinf · Кабинет 204": which room this window runs (K2).</summary>
+    private void ShowTitle()
+    {
+        titleLabel.Text = string.IsNullOrWhiteSpace(config.RoomName) ? "Sinf · ПК учителя" : $"Sinf · {config.RoomName}";
+    }
+
+    /// <summary>
+    /// The room's code (ADR-028, K3): made once, at the first start of this version, and kept. A new
+    /// code is made only from the room's window, by the teacher.
+    /// </summary>
+    /// <returns>True when the code was just made: the room's window is shown at this start.</returns>
+    private bool EnsureRoomCode()
+    {
+        var made = false;
+        if (!Core.RoomCode.TryNormalize(config.RoomCode, out _))
         {
-            button.FlatStyle = FlatStyle.Flat;
-            button.BackColor = Palette.Surface;
-            button.ForeColor = Palette.Text;
-            button.FlatAppearance.BorderColor = Palette.Forest;
-            button.Margin = new Padding(6, 0, 0, 0);
-            button.Padding = new Padding(10, 4, 10, 4);
-            right.Controls.Add(button);
+            config = config with { RoomCode = Core.RoomCode.New() };
+            HostConfig.Save(paths, config);
+            made = true;
         }
 
-        copyButton.Click += (_, _) => CopyAddress();
-        reloadButton.Click += (_, _) => view.CoreWebView2?.Reload();
-        fullScreenButton.Click += (_, _) => ToggleFullScreen();
-        schoolButton.Click += (_, _) => PairWithSchool();
-        exitPasswordButton.Click += (_, _) => SetExitPassword();
-        demoPasswordButton.Click += (_, _) => MessageBox.Show(
+        roomKey = RoomKey.From(config.RoomCode);
+        roomItem.Text = $"Кабинет и код: {Core.RoomCode.Format(config.RoomCode!)}…";
+        return made;
+    }
+
+    /// <summary>The room's name and code; at the first start it comes by itself.</summary>
+    private void ShowRoom(bool firstRun)
+    {
+        using var dialog = new RoomWizard(config.RoomName, config.RoomCode!, firstRun);
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        config = config with { RoomName = dialog.RoomName, RoomCode = dialog.RoomCode };
+        HostConfig.Save(paths, config);
+        ShowTitle();
+        EnsureRoomCode();
+    }
+
+    /// <summary>
+    /// "Программы кабинета" (K8, ADR-029): the room's own programs beyond the eight. Saved in this
+    /// computer's settings, where the lesson server reads them at the start of the next lesson.
+    /// </summary>
+    private void ShowRoomApps()
+    {
+        using var dialog = new RoomAppsDialog(config.RoomApps ?? []);
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        config = config with { RoomApps = dialog.Apps };
+        HostConfig.Save(paths, config);
+    }
+
+    /// <summary>
+    /// The second line of the bar: the room's computers on the line (K2), or why students cannot
+    /// reach this one. The beacon writes down who asked; a newcomer is saved for the next run.
+    /// </summary>
+    private void ShowStatus()
+    {
+        string text;
+        var warning = false;
+        if (lanUrl is null)
+        {
+            text = "Сеть не найдена — ученики не смогут подключиться";
+            warning = true;
+        }
+        else if (beacon is null)
+        {
+            text = "Поиск по сети недоступен — ученики вводят адрес (⚙ Кабинет → Адрес)";
+            warning = true;
+        }
+        else
+        {
+            var (online, known) = computers.Count(DateTimeOffset.UtcNow);
+            text = known == 0 ? "ПК учеников ещё не подключались" : $"ПК на связи: {online} из {known}";
+            // The lesson page shows the same in its class block (K6).
+            PostToPanel(new { type = "computers", online, known });
+        }
+
+        if (!string.IsNullOrWhiteSpace(platformNote))
+        {
+            text += $" · {platformNote}";
+        }
+
+        statusLabel.Text = text;
+        statusLabel.ForeColor = warning ? Palette.Sun : Palette.OnForestSoft;
+        if (computers.TakeChanged())
+        {
+            SaveComputers();
+        }
+    }
+
+    private void ShowComputers()
+    {
+        using var dialog = new RoomComputersDialog(computers, config.RoomCode);
+        dialog.ShowDialog(this);
+        ShowStatus();
+    }
+
+    private void LoadComputers()
+    {
+        try
+        {
+            computers = File.Exists(paths.ComputersFile)
+                ? SeenComputers.Parse(File.ReadAllText(paths.ComputersFile))
+                : new SeenComputers();
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            computers = new SeenComputers();
+        }
+    }
+
+    private void SaveComputers()
+    {
+        try
+        {
+            File.WriteAllText(paths.ComputersFile, computers.Serialize());
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            // The count still works; the list is only not kept until the next run.
+        }
+    }
+
+    private void ShowDemoPassword()
+    {
+        MessageBox.Show(
             this,
             $"Демо-учётка: demo@sinf.local\nПароль: {config.TeacherPassword}\n\nВойти ею можно только на этом компьютере.",
             "Sinf",
             MessageBoxButtons.OK,
             MessageBoxIcon.Information);
-        updateButton.Click += async (_, _) => await UpdateContentAsync(manual: true).ConfigureAwait(true);
+    }
 
-        bar.Controls.Add(left);
-        bar.Controls.Add(right);
+    /// <summary>The key a new student computer shows when it meets this one (H9): the two must match.</summary>
+    private void ShowKey()
+    {
+        if (identity is null)
+        {
+            return;
+        }
+
+        MessageBox.Show(
+            this,
+            $"Ключ этого компьютера: {TeacherIdentity.Fingerprint(identity.PublicKey)}\n\n"
+            + "Когда новый ПК ученика находит учителя, он показывает ключ. Если ключи совпадают — это ваш компьютер.",
+            "Sinf",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
     }
 
     private void BuildFailurePanel()
@@ -238,20 +427,15 @@ internal sealed class MainForm : Form
             PlatformUrl: config.IsPaired ? config.PlatformUrl : null));
 
         var lan = LanAddress.Find();
-        var lanUrl = lan is null ? null : $"http://{lan}:{server.Port}";
-        addressLabel.Text = lanUrl is null
-            ? "Сеть не найдена — ученики не смогут подключиться"
-            : $"Ученики заходят: {lanUrl}";
-        // The password is not on the bar any more: the bar is on the projector, and pupils read it for
-        // the address. The teacher signs in only on this computer anyway (auth/local.ts).
-        accountLabel.Text = "Учитель: demo@sinf.local · пароль — кнопка «Пароль демо»";
-        copyButton.Enabled = lanUrl is not null;
+        lanUrl = lan is null ? null : $"http://{lan}:{server.Port}";
+        addressItem.Text = lanUrl is null ? "Адрес для учеников: сети нет" : $"Адрес для учеников: {lanUrl} — копировать";
+        addressItem.Enabled = lanUrl is not null;
+        LoadComputers();
+        var firstRoom = EnsureRoomCode();
         StartBeacon(lanUrl);
-        if (identity is not null)
-        {
-            // Read off this screen and the student's when a student computer meets its teacher (H9).
-            accountLabel.Text += $" · ключ: {TeacherIdentity.Fingerprint(identity.PublicKey)}";
-        }
+        keyItem.Enabled = identity is not null;
+        ShowStatus();
+        statusTimer.Start();
 
         splash.Text = "Открываем панель учителя…";
         try
@@ -274,6 +458,12 @@ internal sealed class MainForm : Form
         bar.Visible = true;
         ShowSchool();
         platform.StartHeartbeat(config);
+        if (firstRoom)
+        {
+            // The code is what the student computers are installed with: the teacher sees it first.
+            ShowRoom(firstRun: true);
+        }
+
         if (!config.HasExitPassword)
         {
             // Without it the student kiosks have no way out for the administrator (H3).
@@ -357,11 +547,13 @@ internal sealed class MainForm : Form
                 Environment.MachineName,
                 identity,
                 () => config.ExitPasswordHash,
-                isLocked: LockedOnServer);
+                isLocked: LockedOnServer,
+                seen: computers,
+                room: () => roomKey);
         }
         catch (System.Net.Sockets.SocketException)
         {
-            accountLabel.Text += " · поиск по сети недоступен: ученики вводят адрес вручную";
+            // The bar says so (ShowStatus): students type the address from the menu.
         }
     }
 
@@ -386,7 +578,7 @@ internal sealed class MainForm : Form
             return;
         }
 
-        updateButton.Enabled = false;
+        updateItem.Enabled = false;
         try
         {
             var sync = new ContentSync(platform.Http, paths);
@@ -424,14 +616,14 @@ internal sealed class MainForm : Form
         }
         finally
         {
-            updateButton.Enabled = true;
+            updateItem.Enabled = true;
         }
     }
 
     /// <summary>Says which school this computer belongs to, or offers to attach it (S2.4).</summary>
     private void ShowSchool()
     {
-        schoolButton.Text = config.IsPaired ? "Школа: привязан" : "Привязать к школе";
+        schoolItem.Text = config.IsPaired ? "Школа: привязан (привязать заново…)" : "Привязать к школе…";
     }
 
     private void PairWithSchool()
@@ -483,6 +675,8 @@ internal sealed class MainForm : Form
             role = "teacher",
             version = typeof(MainForm).Assembly.GetName().Version?.ToString() ?? "0",
             lanUrl,
+            // The panel's window: a projector page opened here goes to the projector's own window.
+            window = "main",
         });
         await core.AddScriptToExecuteOnDocumentCreatedAsync($"window.sinfHost = {host};")
             .ConfigureAwait(true);
@@ -552,6 +746,10 @@ internal sealed class MainForm : Form
                 case "projector":
                     projector?.Close();
                     break;
+                case "attention":
+                    attentionOn = on;
+                    teacherPanel?.ShowAttention(on);
+                    break;
             }
         }
         catch (JsonException)
@@ -575,6 +773,8 @@ internal sealed class MainForm : Form
 
         if (sessionId is null || server is null)
         {
+            panelWatch.Stop();
+            teacherPanel?.Hide();
             return;
         }
 
@@ -585,6 +785,7 @@ internal sealed class MainForm : Form
         {
             await next.StartAsync().ConfigureAwait(true);
             share = next;
+            panelWatch.Start();
         }
         catch (Exception error) when (error is System.Net.WebSockets.WebSocketException or OperationCanceledException)
         {
@@ -614,7 +815,7 @@ internal sealed class MainForm : Form
         var place = ProjectorScreen.Choose(
             Screen.AllScreens.Select(ToArea).ToList(),
             ToArea(Screen.FromControl(this)));
-        var form = new ProjectorForm(webEnvironment, url, place, IsOurs);
+        var form = new ProjectorForm(webEnvironment, url, place, IsOurs, lanUrl);
         form.KeyPressed += key => PostToPanel(new { type = "key", key });
         form.FormClosed += (_, _) =>
         {
@@ -635,6 +836,45 @@ internal sealed class MainForm : Form
             // The focus stays on the panel, where the clicker already turns the lesson.
             Activate();
         }
+    }
+
+    /// <summary>
+    /// The small panel (K5) stands over the program the teacher shows, and goes when Sinf itself is
+    /// in front: its own page has all of it.
+    /// </summary>
+    private void PlaceTeacherPanel()
+    {
+        if (share is null)
+        {
+            panelWatch.Stop();
+            teacherPanel?.Hide();
+            return;
+        }
+
+        if (AppLauncher.OurWindowInFront() && WindowState != FormWindowState.Minimized)
+        {
+            teacherPanel?.Hide();
+            return;
+        }
+
+        teacherPanel ??= new TeacherPanel(
+            attentionToggle: () => PostToPanel(new { type = "key", key = "attention" }),
+            next: () => PostToPanel(new { type = "key", key = "next" }),
+            stopShow: () => PostToPanel(new { type = "stopShare" }),
+            backToLesson: BackToLesson);
+        teacherPanel.ShowAttention(attentionOn);
+        teacherPanel.ShowOn(Screen.FromControl(this));
+    }
+
+    private void BackToLesson()
+    {
+        if (WindowState == FormWindowState.Minimized)
+        {
+            WindowState = FormWindowState.Maximized;
+        }
+
+        Activate();
+        teacherPanel?.Hide();
     }
 
     private static ScreenArea ToArea(Screen screen) =>
@@ -658,10 +898,14 @@ internal sealed class MainForm : Form
 
     private void CopyAddress()
     {
-        var text = addressLabel.Text.Split(": ", 2) is [_, var url] ? url : addressLabel.Text;
+        if (lanUrl is null)
+        {
+            return;
+        }
+
         try
         {
-            Clipboard.SetText(text);
+            Clipboard.SetText(lanUrl);
         }
         catch (ExternalException)
         {
@@ -678,13 +922,13 @@ internal sealed class MainForm : Form
             FormBorderStyle = FormBorderStyle.None;
             WindowState = FormWindowState.Normal;
             WindowState = FormWindowState.Maximized;
-            fullScreenButton.Text = "Выйти из полного экрана";
+            fullScreenItem.Text = "Выйти из полного экрана";
         }
         else
         {
             FormBorderStyle = FormBorderStyle.Sizable;
             WindowState = beforeFullScreen;
-            fullScreenButton.Text = "Во весь экран";
+            fullScreenItem.Text = "Во весь экран";
         }
     }
 
@@ -749,6 +993,9 @@ internal sealed class MainForm : Form
         e.Cancel = true;
         projector?.Close();
         projector = null;
+        panelWatch.Stop();
+        teacherPanel?.Close();
+        teacherPanel = null;
         var stopping = server;
         server = null;
         view.Visible = false;
@@ -761,7 +1008,9 @@ internal sealed class MainForm : Form
             share = null;
         }
 
+        statusTimer.Stop();
         beacon?.Dispose();
+        SaveComputers();
         lockClient.Dispose();
         beacon = null;
         beat?.Dispose();

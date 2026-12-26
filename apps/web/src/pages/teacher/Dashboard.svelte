@@ -5,7 +5,7 @@
   import { address, longDay, partOfDay, roman, sameDay, shortDay } from '../../lib/format.js';
   import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
-  import { platform } from '../../lib/platform.js';
+  import { hostSend, platform } from '../../lib/platform.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
   import { me } from '../../lib/stores/me.svelte.js';
   import AppShell from '../../lib/ui/AppShell.svelte';
@@ -178,9 +178,24 @@
           <Button size="sm" href={`/teacher/session/${c.open?.sessionId}`}
             >{t('teacher.session.continue')}</Button
           >
-          <Button size="sm" variant="secondary" href={`/present/${c.open?.sessionId}`}
-            >{t('session.projector')}</Button
-          >
+          {#if platform.window === 'main'}
+            <!-- In the teacher's app the projector is a window of its own (K1). -->
+            <Button
+              size="sm"
+              variant="secondary"
+              data-dash-projector
+              onclick={() =>
+                c.open && hostSend({ type: 'projector', on: true, sessionId: c.open.sessionId })}
+              >{t('session.projector')}</Button
+            >
+          {:else}
+            <Button
+              size="sm"
+              variant="secondary"
+              href={`/present/${c.open?.sessionId}`}
+              target="_blank">{t('session.projector')} ↗</Button
+            >
+          {/if}
         </div>
       {/each}
 

@@ -12,7 +12,16 @@ internal sealed class RoleDialog : Form
     private readonly RadioButton student = new() { Text = "Компьютер ученика", AutoSize = true };
     private readonly TextBox name = new() { Width = 160, MaxLength = Core.PcName.MaxLength };
     private readonly Label nameLabel = new() { Text = "Как он называется в кабинете (например, ПК-05):", AutoSize = true };
-    private readonly Label error = new() { AutoSize = true, ForeColor = Palette.Danger };
+    private readonly TextBox room = new() { Width = 160, MaxLength = 11 };
+    private readonly Label roomLabel = new()
+    {
+        Text = "Код кабинета — 6 цифр из окна учителя (⚙ Кабинет → «Кабинет и код»). Без кода ПК "
+            + "доверится первому найденному учителю, если пароль выхода задан при установке — после "
+            + "подтверждения администратором:",
+        AutoSize = true,
+        MaximumSize = new Size(440, 0),
+    };
+    private readonly Label error = new() { AutoSize = true, ForeColor = Palette.Danger, MaximumSize = new Size(440, 0) };
 
     public RoleDialog(HostConfig current)
     {
@@ -31,6 +40,7 @@ internal sealed class RoleDialog : Form
         teacher.Checked = !current.IsStudent;
         student.Checked = current.IsStudent;
         name.Text = current.PcName ?? string.Empty;
+        room.Text = current.IsStudent && current.RoomCode is { } code ? Core.RoomCode.Format(code) : string.Empty;
 
         var ok = new Button { Text = "Готово", AutoSize = true, DialogResult = DialogResult.None };
         var cancel = new Button { Text = "Отмена", AutoSize = true, DialogResult = DialogResult.Cancel };
@@ -54,6 +64,8 @@ internal sealed class RoleDialog : Form
         layout.Controls.Add(student);
         layout.Controls.Add(nameLabel);
         layout.Controls.Add(name);
+        layout.Controls.Add(roomLabel);
+        layout.Controls.Add(room);
         layout.Controls.Add(error);
         layout.Controls.Add(buttons);
         Controls.Add(layout);
@@ -66,10 +78,15 @@ internal sealed class RoleDialog : Form
 
     public string? PcName { get; private set; }
 
+    /// <summary>The room code typed for a student computer (ADR-028); null when left empty.</summary>
+    public string? RoomCode { get; private set; }
+
     private void ShowName()
     {
         nameLabel.Enabled = student.Checked;
         name.Enabled = student.Checked;
+        roomLabel.Enabled = student.Checked;
+        room.Enabled = student.Checked;
     }
 
     private void Confirm()
@@ -89,8 +106,17 @@ internal sealed class RoleDialog : Form
             return;
         }
 
+        string? code = null;
+        if (!string.IsNullOrWhiteSpace(room.Text) && !Core.RoomCode.TryNormalize(room.Text, out code))
+        {
+            error.Text = "Код кабинета — шесть цифр, например 482 193. Или оставьте поле пустым.";
+            room.Focus();
+            return;
+        }
+
         Role = HostConfig.StudentRole;
         PcName = normalized;
+        RoomCode = string.IsNullOrEmpty(code) ? null : code;
         DialogResult = DialogResult.OK;
     }
 }

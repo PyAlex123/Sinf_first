@@ -46,7 +46,7 @@ public class AppCatalogTests
         Assert.Equal(["paint"], AppCatalog.ToClose([], ["paint", "unknown"]).Select(a => a.Id));
     }
 
-    private sealed class FakeComputer(params string[] files) : IAppEnvironment
+    internal sealed class FakeComputer(params string[] files) : IAppEnvironment
     {
         public Dictionary<string, string> AppPaths { get; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -68,10 +68,19 @@ public class AppCatalogTests
         {
             var prefix = pattern.TrimEnd('*');
             return files
-                .Select(f => Path.GetDirectoryName(f.Replace('\\', '/'))?.Replace('/', '\\') ?? "")
+                .SelectMany(Ancestors)
                 .Where(d => d.StartsWith(parent + "\\" + prefix, StringComparison.OrdinalIgnoreCase)
                     && !d[(parent.Length + 1)..].Contains('\\'))
-                .Distinct();
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+        }
+    }
+
+    /// <summary>Every folder above a file: "C:\\a\\b\\f.exe" → "C:\\a\\b", "C:\\a".</summary>
+    private static IEnumerable<string> Ancestors(string file)
+    {
+        for (var cut = file.LastIndexOf('\\'); cut > 0; cut = file.LastIndexOf('\\', cut - 1))
+        {
+            yield return file[..cut];
         }
     }
 

@@ -4,7 +4,9 @@
 >
 > «Sinf» (узб. «класс») — временное название. Перед публичным запуском проверить, что имя свободно.
 >
-> **Сейчас — этап 7, `STAGE7.md`** (ветка `claude/stage7-design`): новый вид кабинета по макетам холста и новые функции — «Мои классы», «Подготовка к уроку», «Календарь уроков», «Помощь» (ADR-027). Всё оформление — только через токены `apps/web/src/styles/tokens.css`; цвета вне токенов и `confirm`/`prompt` браузера ловит `tools/design-lint.mjs`. **Шаги R0–R10 сделаны, PR `claude/stage7-design` → `claude/stage6`; ждём проверки автора** (в браузере — галерея «было — стало», на ПК класса — `docs/pc-test.md`, раздел 10). Окно Windows берёт цвета из `apps/desktop/Palette.cs`, тест `apps/web/test/palette-sync.test.ts` сверяет его с `tokens.css`.
+> **Сейчас — этап 8, `STAGE8.md`** (ветка `claude/stage8-classroom` от `claude/stage7-design`): кабинет за 30 минут и удобство учителя — проектор своим окном (K1, уже в PR этапа 7), тихая полоса окна учителя, код кабинета (ADR-028), «Компьютеры кабинета», мини-панель поверх программ, панель урока в кабинете, `docs/classroom-setup.md` и флешка, программы кабинета (K8, ADR-029), новый экран поиска учителя (K9). **Шаги K2–K9 сделаны, PR `claude/stage8-classroom` → `claude/stage7-design`; ждём проверки автора** (`docs/pc-test.md`, раздел 11).
+>
+> **Этап 7, `STAGE7.md`** (ветка `claude/stage7-design`): новый вид кабинета по макетам холста и новые функции — «Мои классы», «Подготовка к уроку», «Календарь уроков», «Помощь» (ADR-027). Всё оформление — только через токены `apps/web/src/styles/tokens.css`; цвета вне токенов и `confirm`/`prompt` браузера ловит `tools/design-lint.mjs`. **Шаги R0–R10 сделаны, PR `claude/stage7-design` → `claude/stage6`; ждём проверки автора** (в браузере — галерея «было — стало», на ПК класса — `docs/pc-test.md`, раздел 10). Окно Windows берёт цвета из `apps/desktop/Palette.cs`, тест `apps/web/test/palette-sync.test.ts` сверяет его с `tokens.css`.
 >
 > **Сейчас — тест этапов 3–6 автором по `docs/test-plan.md`** (ноутбук и один ПК; агент — позже). Сообщения автора «что не так» записывай в `docs/test-results.md` и исправляй в ветке `claude/stage6`: сначала блокеры, каждое исправление — отдельный коммит. PostgreSQL — вариант 2 из ADR-025, после теста.
 >
@@ -452,7 +454,7 @@ Windows 10/11 x64 Pro · 4 ГБ ОЗУ · старый двухъядерный 
 
 ## 9. Правила работы для Claude Code
 
-1. Работаем по активному плану (сейчас `STAGE7.md`; затем `PLAN.md`) **по одному шагу**. Перед шагом прочитай его целиком. После шага:
+1. Работаем по активному плану (сейчас `STAGE8.md`; затем `PLAN.md`) **по одному шагу**. Перед шагом прочитай его целиком. После шага:
    - отметь `[x]`;
    - добавь строку в журнал этого плана;
    - перечисли автору, что ему нужно проверить руками;
@@ -521,7 +523,7 @@ dotnet publish apps/agent/Sinf.Agent.csproj -c Release -r win-x64
 
 Тест на ПК после этапа 6 (сайт на ноутбуке, установка, урок онлайн и офлайн, обновление, агент) — `docs/pc-test.md`.
 
-Установщик (Inno Setup, ADR-018) собирается там же, после комплекта: `iscc tools/installer/sinf.iss` (артефакт `Sinf-setup-x64`); тихая установка — `Sinf-setup-….exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05` (или `/ROLE=teacher`); у ученика `/AUTOSTART=1` — запускать с Windows (по умолчанию нет), `/EXITPASSWORD=…` — пароль выхода (попадает в журнал установщика). CI ставит, переставляет и удаляет его на раннере (`tools/installer/smoke.ps1`) и запускает сервер установленной программы так же, как окно учителя: `Sinf.exe --selftest` (код 0 — сервер ответил; итог — `%LOCALAPPDATA%\Sinf\logs\selftest.log`).
+Установщик (Inno Setup, ADR-018) собирается там же, после комплекта: `iscc tools/installer/sinf.iss` (артефакт `Sinf-setup-x64`); тихая установка — `Sinf-setup-….exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /ROLE=student /PC=ПК-05 /ROOM=482193` (или `/ROLE=teacher`); `/ROOM=` — код кабинета из окна учителя (⚙ Кабинет → «Кабинет и код», ADR-028): с ним ПК ученика сам находит учителя своего кабинета, без пароля; у ученика `/AUTOSTART=1` — запускать с Windows (по умолчанию нет), `/EXITPASSWORD=…` — пароль выхода (попадает в журнал установщика). Флешка для ПК учеников (K7): рядом с установщиком — `tools/installer/install-student.cmd` (его же с вписанным кодом пишет окно учителя: «Кабинет и код» → «Подготовить флешку…», текст — `apps/desktop-core/StudentInstallScript.cs`, тест сверяет их); он спрашивает номер ПК и ставит тихо. Как поставить кабинет целиком — `docs/classroom-setup.md`. CI ставит, переставляет и удаляет его на раннере (`tools/installer/smoke.ps1`, в том числе через `install-student.cmd`) и запускает сервер установленной программы так же, как окно учителя: `Sinf.exe --selftest` (код 0 — сервер ответил; итог — `%LOCALAPPDATA%\Sinf\logs\selftest.log`).
 
 Автообновление (ADR-023): CI собирает ещё `Sinf-update-…exe` (без WebView2) и, если есть секрет `SINF_UPDATE_KEY`, подписывает его (`tools/sign-update.mjs`, артефакт `Sinf-update-x64`); пара ключей — `node tools/update-key.mjs`, открытый ключ — переменная GitHub `SINF_UPDATE_PUBLIC_KEY` (вшивается в `apps/updater`). Суперадмин загружает обновление в `/admin`, ПК учителя копирует его с сайта, `Sinf.Updater.exe` (задача SYSTEM) ставит его вне урока; путь обновления проверяет `tools/installer/update-smoke.ps1`.
 

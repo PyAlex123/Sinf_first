@@ -249,7 +249,7 @@ describe('program tiles (H15)', () => {
     };
     let r = joined(base(), 'a', 1);
     r = joined(r.state, 'b', 2);
-    expect(r.state.apps).toEqual({ all: null, byParticipant: {}, allowed: null });
+    expect(r.state.apps).toEqual({ all: null, byParticipant: {}, allowed: null, room: [] });
     const set = (state: SessionState, message: ClientMessage) =>
       reduce(
         state,
@@ -258,9 +258,13 @@ describe('program tiles (H15)', () => {
       );
 
     r = set(r.state, { v: 1, type: 'teacher.apps.set', targets: 'all', apps: ['word'] });
-    expect(r.state.apps).toEqual({ all: ['word'], byParticipant: {}, allowed: null });
+    expect(r.state.apps).toEqual({ all: ['word'], byParticipant: {}, allowed: null, room: [] });
     expect(r.broadcast).toEqual([
-      { v: 1, type: 'apps.changed', apps: { all: ['word'], byParticipant: {}, allowed: null } },
+      {
+        v: 1,
+        type: 'apps.changed',
+        apps: { all: ['word'], byParticipant: {}, allowed: null, room: [] },
+      },
     ]);
     r = set(r.state, {
       v: 1,
@@ -272,6 +276,7 @@ describe('program tiles (H15)', () => {
       all: ['word'],
       byParticipant: { a: ['paint', 'notepad'] },
       allowed: null,
+      room: [],
     });
     r = set(r.state, { v: 1, type: 'teacher.apps.set', targets: ['a'], apps: null });
     expect(r.state.apps.byParticipant).toEqual({});
@@ -283,7 +288,7 @@ describe('program tiles (H15)', () => {
     ).toEqual(r.state.apps);
     // The next stage brings the lesson's own back.
     r = set(r.state, { v: 1, type: 'teacher.stage.skip' });
-    expect(r.state.apps).toEqual({ all: null, byParticipant: {}, allowed: null });
+    expect(r.state.apps).toEqual({ all: null, byParticipant: {}, allowed: null, room: [] });
     expect(r.broadcast.some((m) => m.type === 'apps.changed')).toBe(true);
   });
 
@@ -303,7 +308,12 @@ describe('program tiles (H15)', () => {
       targets: 'all',
       apps: ['word', 'excel'],
     });
-    expect(r.state.apps).toEqual({ all: ['word'], byParticipant: {}, allowed: ['paint', 'word'] });
+    expect(r.state.apps).toEqual({
+      all: ['word'],
+      byParticipant: {},
+      allowed: ['paint', 'word'],
+      room: [],
+    });
     r = teacher(r.state, {
       v: 1,
       type: 'teacher.apps.set',
@@ -318,6 +328,37 @@ describe('program tiles (H15)', () => {
     const old = JSON.parse(JSON.stringify(base())) as { apps: Record<string, unknown> };
     delete old.apps['allowed'];
     expect(SessionStateSchema.parse(old).apps.allowed).toBeNull();
+  });
+
+  it("show the classroom's own programs the lesson started with (K8)", () => {
+    const room = createSessionState({
+      id: 's1',
+      lessonId: 'g10',
+      classId: 'class-1a',
+      screenCount: 5,
+      now: 1000,
+      allowedApps: ['paint'],
+      roomApps: [{ id: 'room-1', name: 'Кумир', exe: 'kumir2.exe' }],
+    });
+    let r = joined(room, 'a', 1);
+    r = teacher(r.state, {
+      v: 1,
+      type: 'teacher.apps.set',
+      targets: 'all',
+      // room-2 is not this classroom's; the school's list does not cover room programs.
+      apps: ['room-1', 'room-2', 'word', 'paint', 'room-1'],
+    });
+    expect(r.state.apps.all).toEqual(['room-1', 'paint']);
+    expect(r.state.apps.room).toEqual([{ id: 'room-1', name: 'Кумир', exe: 'kumir2.exe' }]);
+    r = teacher(r.state, { v: 1, type: 'teacher.apps.set', targets: ['a'], apps: ['room-1'] });
+    expect(r.state.apps.byParticipant).toEqual({ a: ['room-1'] });
+    // A new stage keeps the classroom's list.
+    r = teacher(r.state, { v: 1, type: 'teacher.stage.skip' });
+    expect(r.state.apps.room).toHaveLength(1);
+    // A lesson saved before K8 has none.
+    const old = JSON.parse(JSON.stringify(base())) as { apps: Record<string, unknown> };
+    delete old.apps['room'];
+    expect(SessionStateSchema.parse(old).apps.room).toEqual([]);
   });
 });
 

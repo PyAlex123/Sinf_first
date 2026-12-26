@@ -5,7 +5,9 @@
 .DESCRIPTION
   Run on a Windows runner (administrator) after the installer was built. Fails on the first thing
   that is not as it should be:
-    1. a student computer, silently: files, setup.json with the role and the name, no start with
+    1. a student computer, silently: files, setup.json with the role, the name and the room code
+       (ADR-028; kept by an update, a wrong one left out), the same from a flash drive with
+       «Установить ученику.cmd» (K7), no start with
        Windows unless asked (finding 5), then with /AUTOSTART=1 — for every user, and kept by an
        update; the exit password's hash in HKLM, which users may read and not change (finding 4);
        the firewall rule for Sinf.exe and none for the server;
@@ -82,12 +84,13 @@ function SelfTest([string]$When) {
 }
 
 Write-Host '1. Компьютер ученика, тихо'
-Install @('/ROLE=student', '/PC=ПК-05') 'student.log'
+Install @('/ROLE=student', '/PC=ПК-05', '/ROOM=482-193') 'student.log'
 Expect (Test-Path (Join-Path $app 'Sinf.exe')) 'Sinf.exe на месте'
 Expect (Test-Path (Join-Path $app 'server/node.exe')) 'сервер на месте'
 Expect (Test-Path (Join-Path $app 'content')) 'уроки на месте'
 $setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Expect ($setupJson.role -eq 'student' -and $setupJson.pc -eq 'ПК-05') "setup.json: $($setupJson | ConvertTo-Json -Compress)"
+Expect ($setupJson.room -eq '482193') "код кабинета в setup.json: $($setupJson.room)"
 Expect (-not (Autostart)) 'без /AUTOSTART с Windows не запускается'
 Expect (Test-Path (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'Sinf.lnk')) 'значок на рабочем столе — открывать вручную'
 Expect (Rule 'Sinf') 'брандмауэр пускает Sinf.exe'
@@ -113,6 +116,52 @@ $writers = (Get-Acl 'HKLM:\SOFTWARE\Sinf').Access | Where-Object {
 Expect (-not $writers) 'пользователи не могут менять пароль выхода'
 Install @('/UPDATE=1') 'student-update.log'
 Expect ((Autostart) -eq "`"$app\Sinf.exe`"") 'обновление сохранило запуск с Windows'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.room -eq '482193') "обновление сохранило код кабинета: $($setupJson.room)"
+Install @('/ROLE=student', '/PC=ПК-05', '/ROOM=12345') 'student-badroom.log'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.room -eq '482193') "неверный /ROOM не заменил код: $($setupJson.room)"
+
+Write-Host '1в. С флешки: «Установить ученику.cmd» рядом с установщиком (K7)'
+# The answers as arguments (number, 1 or 2 for "with Windows", the room code when not written in):
+# the questions themselves (set /p) need a console and are checked by hand (pc-test.md 11.6). Should
+# the script ask anyway, set /p finds no input and twenty empty answers end it — no hanging runner.
+function FromFlash([string]$Script, [string]$Arguments, [string]$Name, [int]$Expected = 0) {
+    $flash = Join-Path $env:TEMP "sinf-flash-$Name"
+    Remove-Item -Recurse -Force $flash -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Path $flash | Out-Null
+    Copy-Item $Setup $flash
+    $cmd = Join-Path $flash 'Установить ученику.cmd'
+    [IO.File]::WriteAllText($cmd, $Script, (New-Object Text.UTF8Encoding($false)))
+    $out = Join-Path $logs "flash-$Name.txt"
+    $line = "/d /c `"`"$cmd`" $Arguments < nul > `"$out`" 2>&1`""
+    $p = Start-Process -FilePath 'cmd.exe' -ArgumentList $line -WorkingDirectory $flash -NoNewWindow -PassThru
+    if (-not $p.WaitForExit(600000)) {
+        $p.Kill($true)
+        Get-Process -Name 'Sinf-setup*' -ErrorAction SilentlyContinue | Stop-Process -Force
+        if (Test-Path $out) { Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" } }
+        throw "«Установить ученику.cmd» не закончил за 10 минут: $Name"
+    }
+    Get-Content $out -Encoding UTF8 | ForEach-Object { Write-Host "  | $_" }
+    if ($p.ExitCode -ne $Expected) { throw "«Установить ученику.cmd»: код $($p.ExitCode), а не $Expected ($Name)" }
+}
+Write-Host "  кодовая страница консоли: $((& cmd.exe /d /c chcp) -join ' ')"
+$template = Get-Content 'tools/installer/install-student.cmd' -Raw -Encoding UTF8
+# The teacher's window fills in the line at the top (StudentInstallScript.Build); the indented one stays.
+$withRoom = [regex]::new('(?m)^set "ROOM="(?=\r?$)').Replace($template, 'set "ROOM=731004"', 1)
+Expect ($withRoom -ne $template) 'окно учителя вписывает код в шаблон'
+FromFlash $withRoom '07' 'room'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.pc -eq 'ПК-07' -and $setupJson.room -eq '731004') "с флешки: $($setupJson | ConvertTo-Json -Compress)"
+Expect ((Autostart) -eq "`"$app\Sinf.exe`"") 'без ответа про Windows — запускать вместе с Windows'
+# The repository's file takes the code too; a wrong one installs nothing.
+FromFlash $template '08 2 12345' 'badroom' 2
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.pc -eq 'ПК-07') "неверный код — ничего не поставлено: $($setupJson | ConvertTo-Json -Compress)"
+FromFlash $template '08 2 "482 193"' 'ask'
+$setupJson = Get-Content (Join-Path $app 'setup.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Expect ($setupJson.pc -eq 'ПК-08' -and $setupJson.room -eq '482193') "код из параметра: $($setupJson | ConvertTo-Json -Compress)"
+Expect (-not (Autostart)) '«2» — без запуска с Windows'
 
 Write-Host '2. Тот же компьютер — учителя'
 Install @('/ROLE=teacher') 'teacher.log'
