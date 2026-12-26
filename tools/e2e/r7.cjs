@@ -105,9 +105,12 @@ const check = (name, pass, extra = '') => {
     'под заголовком — «2 урока за неделю»',
     (await teacher.locator('.head').innerText()).includes('2 урока за неделю'),
   );
+  // The school's day is Tashkent's (UTC+5), and Sunday is shown only when something happened on
+  // it: run on a Tashkent Sunday, the lesson just held is on the seventh day.
+  const onSunday = new Date(Date.now() + 5 * 3_600_000).getUTCDay() === 0;
   check(
-    'неделя Пн–Сб: шесть дней',
-    (await teacher.locator('[data-calendar] > .day').count()) === 6,
+    onSunday ? 'неделя Пн–Вс: урок прошёл в воскресенье, семь дней' : 'неделя Пн–Сб: шесть дней',
+    (await teacher.locator('[data-calendar] > .day').count()) === (onSunday ? 7 : 6),
   );
   check('нет прокрутки вбок', (await overflow(teacher)) <= 0);
   await teacher.screenshot({ path: `${S}/r7-calendar.png` });

@@ -286,6 +286,15 @@
     }),
   );
   let programsOpen = $state(false);
+  /**
+   * The warm-up of the waiting room (STAGE10 S8): opened by the child, closed with the room — a
+   * lesson put aside and taken up again starts with the card, not with the game.
+   */
+  let warmupOpen = $state(false);
+  let grade = $state<number | null>(null);
+  $effect(() => {
+    if (!session?.lobby) warmupOpen = false;
+  });
 
   /**
    * The live quiz (S1.12). While it is on, it is the whole screen: the lesson waits, and the child
@@ -448,6 +457,7 @@
           });
           return;
         }
+        grade = info.grade;
         bundle = await loadLessonBundle(info.lessonId);
         if (inClassroomApp) start();
       } catch (e) {
@@ -514,26 +524,39 @@
   {:else if session?.lobby && !lock}
     <!-- The waiting room (stage 9, L7): the child is in; the lesson opens when the teacher starts it. -->
     <main class="center" data-lobby-wait>
-      <section class="endcard">
-        <Brand />
-        <h1>{t('lobby.child.title')}</h1>
-        <p class="muted">
-          {myName ? t('lobby.child.name', { name: myName }) : ''}
-          {t('lobby.child.text')}
-        </p>
-        <p class="muted" data-lobby-here>
-          {t('lobby.child.here', {
-            n: (store?.participants ?? []).filter((p) => p.online).length,
-          })}
-        </p>
-      </section>
-      {#if programs.length > 0}
-        <!-- "Мои программы" (STAGE10 S7): what this lesson will open, seen before it starts. -->
-        <section class="lobbyprograms" data-lobby-programs>
-          <h2>{t('programs.title')}</h2>
-          <p class="muted">{t(inClassroomApp ? 'programs.text' : 'programs.browser')}</p>
-          <MyPrograms {programs} room={session?.apps.room} onOpen={launch} />
+      {#if warmupOpen}
+        <!-- The warm-up (STAGE10 S8): loaded when asked for, gone the moment the lesson starts. -->
+        {#await import('./student/Warmup.svelte') then { default: Warmup }}
+          <Warmup {grade} onClose={() => (warmupOpen = false)} />
+        {/await}
+      {:else}
+        <section class="endcard">
+          <Brand />
+          <h1>{t('lobby.child.title')}</h1>
+          <p class="muted">
+            {myName ? t('lobby.child.name', { name: myName }) : ''}
+            {t('lobby.child.text')}
+          </p>
+          <p class="muted" data-lobby-here>
+            {t('lobby.child.here', {
+              n: (store?.participants ?? []).filter((p) => p.online).length,
+            })}
+          </p>
+          <div class="warm">
+            <Button size="lg" data-warmup-open onclick={() => (warmupOpen = true)}>
+              <Icon name="target" size={20} />{t('warmup.open')}
+            </Button>
+            <span class="muted">{t('warmup.hint')}</span>
+          </div>
         </section>
+        {#if programs.length > 0}
+          <!-- "Мои программы" (STAGE10 S7): what this lesson will open, seen before it starts. -->
+          <section class="lobbyprograms" data-lobby-programs>
+            <h2>{t('programs.title')}</h2>
+            <p class="muted">{t(inClassroomApp ? 'programs.text' : 'programs.browser')}</p>
+            <MyPrograms {programs} room={session?.apps.room} onOpen={launch} />
+          </section>
+        {/if}
       {/if}
     </main>
   {:else}
@@ -1110,6 +1133,12 @@
   }
   .programsbody .muted {
     margin: 0;
+  }
+  /* "Разминка" in the waiting room's card (S8): the button and a line of what it is. */
+  .warm {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
   }
   /* "Мои программы" in the waiting room (S7): under the card, the same width. */
   .lobbyprograms {

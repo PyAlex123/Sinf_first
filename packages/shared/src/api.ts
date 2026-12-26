@@ -392,6 +392,11 @@ export const JoinSessionResponseSchema = z.strictObject({
   status: SessionStatusSchema,
   /** Lesson code, so a student without a token can be sent back to /join. */
   joinCode: z.string(),
+  /**
+   * The class's year, 1–11 (STAGE10 S8): how hard the warm-up of the waiting room is. Null when
+   * the answer comes from a server that does not tell it.
+   */
+  grade: z.number().int().min(1).max(11).nullable().default(null),
 });
 export type JoinSessionResponse = z.infer<typeof JoinSessionResponseSchema>;
 
