@@ -8,6 +8,9 @@ import { TEACHER_PASSWORD, testApp, type TestApp } from './helpers.js';
  * logged in. Now it follows the request's protocol, and behind Caddy (TRUST_PROXY) the forwarded
  * protocol and address count.
  */
+/** A site: production, with a password of its own (it refuses the example's — stage 12, Z2). */
+const SITE = { NODE_ENV: 'production', DEMO_TEACHER_PASSWORD: 'own-password-77' };
+
 let t: TestApp | null = null;
 afterEach(async () => {
   await t?.close();
@@ -27,7 +30,7 @@ const loginCookie = (res: Awaited<ReturnType<typeof login>>) =>
 
 describe('the login cookie', () => {
   it('is not Secure over plain http, even in production, and keeps the teacher logged in', async () => {
-    t = await testApp({ NODE_ENV: 'production' });
+    t = await testApp({ ...SITE });
     const res = await login();
     expect(res.statusCode).toBe(200);
     const cookie = loginCookie(res);
@@ -41,12 +44,12 @@ describe('the login cookie', () => {
   });
 
   it('is Secure over HTTPS behind the proxy', async () => {
-    t = await testApp({ NODE_ENV: 'production', TRUST_PROXY: '1' });
+    t = await testApp({ ...SITE, TRUST_PROXY: '1' });
     expect(loginCookie(await login({ 'x-forwarded-proto': 'https' }))?.secure).toBe(true);
   });
 
   it('does not believe a forwarded protocol without TRUST_PROXY', async () => {
-    t = await testApp({ NODE_ENV: 'production' });
+    t = await testApp({ ...SITE });
     expect(loginCookie(await login({ 'x-forwarded-proto': 'https' }))?.secure).toBeFalsy();
   });
 

@@ -21,6 +21,7 @@ export * from './files.js';
 export * from './practice.js';
 export * from './screen.js';
 export * from './authored.js';
+export * from './backup.js';
 export * from './programs.js';
 export * from './library.js';
 export * from './ktp.js';

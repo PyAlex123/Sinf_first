@@ -43,6 +43,7 @@ import { practiceRoutes } from './routes/practice.js';
 import { ensureHomeCodes } from './services/student-files.js';
 import { clearUploadLeftovers } from './sync/files.js';
 import { SyncWorker } from './sync/worker.js';
+import { backupRoutes } from './routes/backup.js';
 import { updateRoutes } from './routes/updates.js';
 import { siteRoutes } from './routes/site.js';
 import { VirtualStudents } from './services/virtual-students.js';
@@ -221,6 +222,7 @@ export async function buildApp(
   await app.register(fileRoutes, { prefix: '/api', store });
   await app.register(practiceRoutes, { prefix: '/api' });
   await app.register(updateRoutes, { prefix: '/api' });
+  await app.register(backupRoutes, { prefix: '/api' });
   await app.register(siteRoutes, { prefix: '/api' });
   await app.register(realtimePlugin, { store, demo });
 

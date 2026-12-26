@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadConfig, readRoomApps } from '../src/config.js';
@@ -37,6 +37,36 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ SESSION_SECRET: required.SESSION_SECRET }, '/x')).toThrow(
       /DEMO_TEACHER_PASSWORD/,
     );
+  });
+
+  describe('a site does not start with the secrets of .env.example', () => {
+    const example = Object.fromEntries(
+      readFileSync(join(import.meta.dirname, '../../../.env.example'), 'utf8')
+        .split('\n')
+        .filter((line) => /^(SESSION_SECRET|DEMO_TEACHER_PASSWORD)=/.test(line))
+        .map((line) => line.split(/=(.*)/s).slice(0, 2)),
+    ) as Record<string, string>;
+    const own = { SESSION_SECRET: 'f3a9'.repeat(16), DEMO_TEACHER_PASSWORD: 'own-password-77' };
+
+    it('names every one that was left', () => {
+      expect(() => loadConfig({ ...example, NODE_ENV: 'production' }, '/x')).toThrow(
+        /SESSION_SECRET, DEMO_TEACHER_PASSWORD/,
+      );
+      expect(() =>
+        loadConfig(
+          { ...own, SESSION_SECRET: example['SESSION_SECRET'], NODE_ENV: 'production' },
+          '/x',
+        ),
+      ).toThrow(/SESSION_SECRET still/);
+      expect(loadConfig({ ...own, NODE_ENV: 'production' }, '/x').env).toBe('production');
+    });
+
+    it('a developer and a school computer are not asked', () => {
+      expect(loadConfig(example, '/x').env).toBe('development');
+      expect(
+        loadConfig({ ...example, NODE_ENV: 'production', CLASSROOM_MODE: '1' }, '/x').classroom,
+      ).toBe(true);
+    });
   });
 });
 

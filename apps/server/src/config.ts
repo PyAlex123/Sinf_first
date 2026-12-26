@@ -129,6 +129,16 @@ export function loadConfig(
     throw new Error(`Invalid environment: ${problems}`);
   }
   const e = parsed.data;
+  // A site on the internet, not a school computer (its app makes up both values itself) and not a
+  // developer's machine: the example's secrets are public, so with them anybody is the teacher.
+  if (e.NODE_ENV === 'production' && e.CLASSROOM_MODE !== '1') {
+    const left = exampleSecrets(e.SESSION_SECRET, e.DEMO_TEACHER_PASSWORD);
+    if (left.length > 0) {
+      throw new Error(
+        `Invalid environment: ${left.join(', ')} still as in .env.example — set your own (docs/deploy.md, section 2.2)`,
+      );
+    }
+  }
   const abs = (p: string): string => (isAbsolute(p) ? p : resolve(base, p));
   return {
     env: e.NODE_ENV,
@@ -161,6 +171,14 @@ export function loadConfig(
     hostToken: e.HOST_TOKEN.length >= 16 ? e.HOST_TOKEN : null,
     updatePublicKey: e.UPDATE_PUBLIC_KEY?.trim() || null,
   };
+}
+
+/** Which of the two secrets are the ones printed in `.env.example`; deploy/update.sh asks the same. */
+function exampleSecrets(sessionSecret: string, demoPassword: string): string[] {
+  return [
+    ...(sessionSecret.startsWith('change-me') ? ['SESSION_SECRET'] : []),
+    ...(demoPassword === 'demo1234' ? ['DEMO_TEACHER_PASSWORD'] : []),
+  ];
 }
 
 /** "sinf.uz", "https://sinf.uz/" and "https://sinf.uz" mean the same thing (as in the app). */

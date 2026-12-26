@@ -1,5 +1,6 @@
 <script lang="ts">
   import AdminLicense from './AdminLicense.svelte';
+  import AdminBackup from './AdminBackup.svelte';
   import AdminFeedback from './AdminFeedback.svelte';
   import AdminReports from './AdminReports.svelte';
   import AdminUpdates from './AdminUpdates.svelte';
@@ -125,6 +126,8 @@
     />
 
     {#if tab === 'schools'}
+      <!-- Is the site's data being copied (stage 12, Z3). -->
+      <AdminBackup />
       <Card>
         <h2>{t('admin.create')}</h2>
         <form onsubmit={create}>

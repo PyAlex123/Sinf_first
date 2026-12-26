@@ -18,6 +18,7 @@
     stepScreens,
     questionScreens,
     showStars,
+    screensOffered = false,
     lockText,
     onZoom,
   }: {
@@ -30,6 +31,8 @@
     questionScreens: readonly number[];
     /** The Paint practice is on: stars for the drawing right on the tile (S1.11). */
     showStars: boolean;
+    /** A practice in a real program: a child in a browser is offered to show their screen (S1.14). */
+    screensOffered?: boolean;
     /** What "Внимание!" says on the child's screen. */
     lockText: string;
     onZoom: (id: string) => void;
@@ -129,7 +132,11 @@
             {#if p.escapes > 0}<span class="flag away"
                 >{t('session.escapes', { count: p.escapes })}</span
               >{/if}
-            {#if !p.online}<span class="flag">{t('session.offline')}</span>{/if}
+            {#if !p.online}<span class="flag">{t('session.offline')}</span>
+            {:else if screensOffered && !p.pc && !p.virtual && !p.sharing}<span
+                class="flag"
+                data-no-screen>{t('session.noScreen')}</span
+              >{/if}
           </span>
         </button>
         <div class="acts">

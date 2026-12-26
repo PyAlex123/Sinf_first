@@ -166,6 +166,11 @@
     bundle ? bundle.lesson.screens.flatMap((screen, i) => (screen.kind === 'step' ? [i] : [])) : [],
   );
   const practiceStage = $derived(stages.findIndex((stage) => stage.key === 'practice'));
+  /** The class is in a practice held in a real program: children in browsers may show it (S1.14). */
+  const programPractice = $derived(
+    stages[session?.stage.index ?? 0]?.key === 'practice' &&
+      (stepScreens.length > 0 || !!bundle?.practice),
+  );
   /** Questions of a teacher's test (W4): how far each child is (PLAN.md 4.4). */
   const questionScreens = $derived(
     bundle
@@ -621,6 +626,7 @@
               {stepScreens}
               {questionScreens}
               {showStars}
+              screensOffered={programPractice}
               lockText={lockWords}
               onZoom={zoom}
             />

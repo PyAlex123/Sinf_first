@@ -69,11 +69,19 @@ jobs:
       - name: Build the image
         run: docker build -f deploy/Dockerfile -t sinf:ci .
 
+      # A site with the secrets of .env.example is open to anybody: it must not start (stage 12, Z2).
+      - name: It refuses the example's secrets
+        run: |
+          if docker run --rm -e SESSION_SECRET=change-me-to-a-long-random-string \
+            -e DEMO_TEACHER_PASSWORD=demo1234 sinf:ci > refused.log 2>&1; then exit 1; fi
+          cat refused.log
+          grep -q 'SESSION_SECRET, DEMO_TEACHER_PASSWORD' refused.log
+
       - name: Run it and ask
         run: |
           docker run -d --name sinf -p 3000:3000 \
             -e SESSION_SECRET=ci-secret-at-least-16-chars \
-            -e DEMO_TEACHER_PASSWORD=demo1234 \
+            -e DEMO_TEACHER_PASSWORD=ci-own-password \
             sinf:ci
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/health && break; sleep 1; done
           curl -sf http://127.0.0.1:3000/health | grep -q '"ok"'
@@ -82,7 +90,7 @@ jobs:
           # By plain http, as on a server reached by its IP: the login cookie must come back
           # (review 2026-11-25: a production server used to set it Secure, and the browser dropped it).
           curl -sf -c jar.txt -H 'content-type: application/json' \
-            -d '{"email":"demo@sinf.local","password":"demo1234"}' \
+            -d '{"email":"demo@sinf.local","password":"ci-own-password"}' \
             http://127.0.0.1:3000/api/auth/teacher | grep -q 'user-demo-teacher'
           # curl keeps no Secure cookie from plain http, so /api/me answers only if it was not Secure.
           curl -sf -b jar.txt http://127.0.0.1:3000/api/me | grep -q 'demo@sinf.local'
@@ -91,6 +99,19 @@ jobs:
       - name: Container log
         if: always()
         run: docker logs sinf || true
+
+  # Stage 12, Z3 (ADR-038): the site's data is copied, lost and brought back — with the very compose
+  # file and restore.sh of a server, to its own disk and to an S3 storage.
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy, lose, restore
+        run: ./deploy/backup/test.sh
+      - name: Logs
+        if: always()
+        run: docker compose -f deploy/docker-compose.yml logs app backup || true
 
   # Stage 3 (ADR-014): the Windows app's own logic is tested on Linux, and the app itself must compile
   # here too (EnableWindowsTargeting) — compile errors surface before anyone downloads an archive.

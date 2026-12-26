@@ -18,7 +18,7 @@ on:
       branch:
         description: 'Ветка для сервера'
         required: true
-        default: 'claude/stage10-sim'
+        default: 'main'
 
 concurrency:
   group: deploy
