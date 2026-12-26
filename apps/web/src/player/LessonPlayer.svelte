@@ -11,6 +11,8 @@
   import Task from './screens/Task.svelte';
   import { provideShow, type ShowLink } from './lib/show.svelte.js';
   import type { WinInfo } from './lib/types.js';
+  import type { PointerAt } from '../lib/ui/pointer.js';
+  import PointerTrail from '../lib/ui/PointerTrail.svelte';
   import WinDialog from './WinDialog.svelte';
   import { turnsSlide } from '../lib/keys.js';
 
@@ -27,6 +29,7 @@
     frozen = false,
     interactive = true,
     holdAt = [],
+    pointer,
     onScreenDone,
     onNavigate,
     onMiss,
@@ -71,6 +74,8 @@
     holdAt?: readonly number[];
     onScreenDone?: (index: number, stars: number) => void;
     onNavigate?: (index: number) => void;
+    /** The teacher's pointer over this slide (S1.17); null when nobody is pointing. */
+    pointer?: PointerAt | null;
     /** A wrong try on a task that knows one (STAGE10 S5). */
     onMiss?: (index: number) => void;
     /** Mixes the cards of a task (stage 11, E2): the child's number, so neighbours differ. */
@@ -260,6 +265,9 @@
         {/if}
       {/key}
     {/if}
+    {#if pointer !== undefined}
+      <PointerTrail point={pointer} clearKey={index} />
+    {/if}
   </main>
 
   {#if navigation === 'free'}
@@ -353,6 +361,11 @@
     color: var(--c-muted);
     font-size: var(--text-sm);
     font-weight: 600;
+  }
+  /* One hint per word (S1.17): once it is spent the button has to look spent. */
+  .lesson-root :global(.hintb:disabled) {
+    opacity: 0.45;
+    cursor: default;
   }
   .lesson-root :global(.win .box) {
     border-radius: var(--radius-lg);

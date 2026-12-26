@@ -645,6 +645,7 @@
               doneScreens={me?.doneScreens ?? []}
               stars={me?.stars ?? 0}
               {holdAt}
+              pointer={store?.pointer ?? null}
               onNavigate={(i: number) => store?.setScreen(i)}
               onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
               onMiss={(i: number) => store?.screenMiss(i)}

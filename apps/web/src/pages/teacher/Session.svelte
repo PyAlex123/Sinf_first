@@ -24,6 +24,7 @@
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
+  import type { PointerAt } from '../../lib/ui/pointer.js';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import { resumeError } from '../../lib/start-lesson.js';
   import { LessonNotes } from '../../lib/stores/notes.svelte.js';
@@ -179,6 +180,45 @@
   /** The live quiz (S1.12): it starts with its stage, and these buttons move it along. */
   const quiz = $derived(session?.quiz ?? null);
   const hasQuiz = $derived(!!bundle?.quiz);
+
+  /**
+   * The pointer (S1.17). While it is on, the teacher's mouse over the slide draws a fading trail
+   * here, on the projector and on every child's screen. Positions are a fraction of the stage, so
+   * the same point lands in the same place whatever the screen; they are sent at most every 40 ms,
+   * which is smooth to the eye and about 25 tiny messages a second.
+   */
+  let pointerOn = $state(false);
+  let myPointer = $state<PointerAt | null>(null);
+  let sentAt = 0;
+  const SEND_EVERY_MS = 40;
+
+  function pointerMove(event: PointerEvent): void {
+    if (!pointerOn) return;
+    const stage = (event.currentTarget as HTMLElement).querySelector('.stage');
+    if (!stage) return;
+    const r = stage.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+    const x = (event.clientX - r.left) / r.width;
+    const y = (event.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    myPointer = { x, y, on: true, at: Date.now() };
+    const now = performance.now();
+    if (now - sentAt < SEND_EVERY_MS) return;
+    sentAt = now;
+    store?.movePointer(x, y, true);
+  }
+
+  /** Takes the pointer off every screen: the mouse left the slide, or the teacher switched it off. */
+  function pointerAway(): void {
+    if (!myPointer) return;
+    myPointer = null;
+    store?.movePointer(0, 0, false);
+  }
+
+  function togglePointer(): void {
+    pointerOn = !pointerOn;
+    if (!pointerOn) pointerAway();
+  }
   const question = $derived(
     quiz && bundle?.quiz ? (bundle.quiz.questions[quiz.questionIndex] ?? null) : null,
   );
@@ -651,7 +691,15 @@
               </section>
             {:else}
               <section class="card slide">
-                <div class="player" class:brief={shownScreen?.kind === 'poll'}>
+                <!-- svelte-ignore a11y_no_static_element_interactions -->
+                <div
+                  class="player"
+                  class:brief={shownScreen?.kind === 'poll'}
+                  class:pointing={pointerOn}
+                  data-pointer-surface
+                  onpointermove={pointerMove}
+                  onpointerleave={pointerAway}
+                >
                   <LessonPlayer
                     lesson={bundle.lesson}
                     course={bundle.course}
@@ -661,6 +709,7 @@
                     header={false}
                     interactive={false}
                     pollShown={session.pollShown}
+                    pointer={myPointer}
                   />
                 </div>
                 <div class="bar" data-slidebar data-practising={practising ? '' : undefined}>
@@ -703,6 +752,17 @@
                       onclick={() => session && store?.screenEveryone(session.screenIndex)}
                       >{t('session.openForAll')}</Button
                     >
+                  {/if}
+                  {#if !practising}
+                    <Button
+                      variant={pointerOn ? 'secondary' : 'ghost'}
+                      aria-pressed={pointerOn}
+                      title={t('session.pointer.hint')}
+                      data-pointer
+                      onclick={togglePointer}
+                    >
+                      {t('session.pointer')}
+                    </Button>
                   {/if}
                   {#if canShareMine}
                     <Button variant="ghost" onclick={toggleProjector} data-projector>
@@ -951,6 +1011,10 @@
   .player {
     height: max(360px, calc(100vh - 236px));
     min-height: 0;
+  }
+  /* While the pointer is on, the slide is a pointing surface and says so (S1.17). */
+  .player.pointing {
+    cursor: crosshair;
   }
   /* A reflection is a question and little else: its answers below must be in sight (E4). */
   .player.brief {

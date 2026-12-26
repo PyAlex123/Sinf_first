@@ -296,6 +296,7 @@
         interactive={false}
         pollShown={session.pollShown}
         {pollCount}
+        pointer={store?.pointer ?? null}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />

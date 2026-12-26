@@ -164,6 +164,18 @@ export const realtimePlugin: FastifyPluginAsync<{ store: SessionStore; demo: Dem
         request.log.debug({ raw }, 'ignored unknown ws message');
         return;
       }
+      // The pointer is the one thing that is not state: it goes straight to the room (S1.17).
+      if (message.type === 'teacher.pointer') {
+        if (role !== 'teacher') return;
+        store.relay(sessionId, socket, {
+          v: PROTOCOL_VERSION,
+          type: 'pointer.moved',
+          x: message.x,
+          y: message.y,
+          on: message.on,
+        });
+        return;
+      }
       store.dispatch(sessionId, socket, {
         kind: 'command',
         role,
