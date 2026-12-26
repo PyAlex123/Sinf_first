@@ -6,6 +6,7 @@ set -eu
 . "$(dirname "$0")/lib.sh"
 [ -n "${1:-}" ] || { echo "restore.sh <copy id | latest>"; exit 2; }
 use_repository
+take_turn
 open_repository || { [ $? = 10 ] && echo 'there are no copies here'; exit 1; }
 
 OUT="$BACKUPS/restore"
