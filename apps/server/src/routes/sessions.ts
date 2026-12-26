@@ -16,6 +16,7 @@ import { requireTeacher } from '../auth/teacher.js';
 import { schema } from '../db/index.js';
 import { notFound } from '../errors.js';
 import { teacherCalendar } from '../services/calendar.js';
+import { plannedLessons } from '../services/ktp.js';
 import { requireClassroomLesson } from '../services/licenses.js';
 import { isPrepared } from '../services/teaching.js';
 import type { SessionStore } from '../realtime/session-store.js';
@@ -49,7 +50,11 @@ export const sessionRoutes: FastifyPluginCallback<{ store: SessionStore }> = (ap
   app.get('/sessions', { preHandler: requireTeacher }, (request): CalendarResponse => {
     const { from, to } = CalendarQuerySchema.parse(request.query);
     const teacher = request.teacher as Teacher;
-    return { lessons: teacherCalendar(db, content, teacher.id, from, to) };
+    return {
+      lessons: teacherCalendar(db, content, teacher.id, from, to),
+      // A plan of the year lives on the website (ADR-020): a school computer has none to show.
+      planned: app.sync?.link() != null ? [] : plannedLessons(db, content, teacher.id, from, to),
+    };
   });
 
   app.get(

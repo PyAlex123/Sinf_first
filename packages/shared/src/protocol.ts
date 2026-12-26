@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { PracticeCheckStateSchema } from './practice.js';
+import { PollAnswerSchema, PollSummarySchema, PollValueSchema } from './polls.js';
 
 /**
  * Realtime protocol between the server and the lesson clients (teacher, student, projector) — ADR-006,
@@ -115,6 +116,11 @@ export const ParticipantSchema = z.strictObject({
    * required tasks go in order. A key of a stage, so it ends with that stage by itself.
    */
   released: z.string().nullable().default(null),
+  /**
+   * Reflections this child has answered, by screen number (stage 11, E1). Only that they answered:
+   * what they said is in the lesson's `polls`, which a child's computer never receives.
+   */
+  polled: z.array(screenIndex).default([]),
   lastSeenAt: serverTime,
 });
 export type Participant = z.infer<typeof ParticipantSchema>;
@@ -346,9 +352,22 @@ export const SessionStateSchema = z.strictObject({
    * teacher starts the lesson. A lesson saved before this, or started without it, has none.
    */
   lobby: z.boolean().default(false),
+  /**
+   * Answers to the lesson's reflections, by screen number (stage 11, E1; ADR-032). They name the
+   * child and carry their words, so they go to the teacher only: `publicState` takes them out of
+   * what a child's computer and the projector receive.
+   */
+  polls: z.record(z.string(), z.array(PollAnswerSchema)).default({}),
+  /** The summary the teacher is showing to the class now: counts and words, no names. */
+  pollShown: PollSummarySchema.nullable().default(null),
   participants: z.record(id, ParticipantSchema),
 });
 export type SessionState = z.infer<typeof SessionStateSchema>;
+
+/** The lesson as a child's computer and the projector may know it: without anybody's answers. */
+export function publicState(state: SessionState): SessionState {
+  return Object.keys(state.polls).length === 0 ? state : { ...state, polls: {} };
+}
 
 // ---------- client → server
 
@@ -418,6 +437,26 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
       .array(AppIdSchema)
       .max(LESSON_APPS.length + ROOM_APPS_MAX)
       .nullable(),
+  }),
+  /**
+   * The reflection's summary on the screens of the class (stage 11, E1): this screen's, or none.
+   * Pressed again, it takes in the words that came since.
+   */
+  z.strictObject({ v, type: z.literal('teacher.poll.show'), index: screenIndex.nullable() }),
+  /** Take a child's words out of what the class sees, or put them back. */
+  z.strictObject({
+    v,
+    type: z.literal('teacher.poll.hide'),
+    index: screenIndex,
+    participantId: id,
+    hidden: z.boolean(),
+  }),
+  /** A child's answer to a reflection; one per child per screen. */
+  z.strictObject({
+    v,
+    type: z.literal('student.poll.answer'),
+    index: screenIndex,
+    value: PollValueSchema,
   }),
   z.strictObject({ v, type: z.literal('student.screen.set'), index: screenIndex }),
   /** A wrong try on a task of the practice (S5): three of them open the way on. */
@@ -513,6 +552,15 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
     serverNow: serverTime,
   }),
   z.strictObject({ v, type: z.literal('participant.updated'), participant: ParticipantSchema }),
+  /** The answers to one reflection, as they stand — to teachers only (stage 11, E1). */
+  z.strictObject({
+    v,
+    type: z.literal('poll.answers'),
+    index: screenIndex,
+    answers: z.array(PollAnswerSchema),
+  }),
+  /** What the class sees of a reflection now; null — nothing. */
+  z.strictObject({ v, type: z.literal('poll.shown'), shown: PollSummarySchema.nullable() }),
   /** A screen broadcast started, changed or stopped (H14); the frames come as binary messages. */
   z.strictObject({ v, type: z.literal('demo.changed'), demo: DemoStateSchema.nullable() }),
   z.strictObject({ v, type: z.literal('apps.changed'), apps: AppsStateSchema }),

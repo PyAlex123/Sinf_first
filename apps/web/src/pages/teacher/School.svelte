@@ -24,6 +24,7 @@
   import Tabs from '../../lib/ui/Tabs.svelte';
   import SchoolInvites from './SchoolInvites.svelte';
   import SchoolReports from './SchoolReports.svelte';
+  import SchoolCalendarEditor from './SchoolCalendarEditor.svelte';
   import SchoolSettings from './SchoolSettings.svelte';
 
   /**
@@ -47,9 +48,18 @@
 
   const isAdmin = $derived(data?.role === 'admin');
 
-  type Tab = 'overview' | 'teachers' | 'classes' | 'computers' | 'reports' | 'rules';
-  const ADMIN_TABS: Tab[] = ['overview', 'teachers', 'classes', 'computers', 'reports', 'rules'];
-  const TEACHER_TABS: Tab[] = ['teachers', 'classes'];
+  type Tab = 'overview' | 'teachers' | 'classes' | 'computers' | 'reports' | 'rules' | 'calendar';
+  const ADMIN_TABS: Tab[] = [
+    'overview',
+    'teachers',
+    'classes',
+    'computers',
+    'reports',
+    'rules',
+    'calendar',
+  ];
+  // A teacher reads the school's calendar (stage 11, Y1): the dates of their year plans come from it.
+  const TEACHER_TABS: Tab[] = ['teachers', 'classes', 'calendar'];
   const tabs = $derived(isAdmin ? ADMIN_TABS : TEACHER_TABS);
   /** Kept in the address (`#computers`), so a link or a reload opens the same tab. */
   let wanted = $state<string>(typeof location === 'undefined' ? '' : location.hash.slice(1));
@@ -537,6 +547,10 @@
     {#if tab === 'reports' && isAdmin}
       <!-- Attendance, grades and the KTP by class and parallel (PLAN.md 8.2, B1). -->
       <SchoolReports {schoolId} />
+    {/if}
+
+    {#if tab === 'calendar'}
+      <SchoolCalendarEditor {schoolId} />
     {/if}
 
     {#if tab === 'rules' && isAdmin}

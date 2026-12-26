@@ -35,8 +35,27 @@ export const CalendarLessonSchema = z.strictObject({
 });
 export type CalendarLesson = z.infer<typeof CalendarLessonSchema>;
 
+/**
+ * A lesson of a plan of the year that falls on a day and has not been held yet (stage 11, Y4): the
+ * calendar shows what is coming, not only what was.
+ */
+export const CalendarPlannedSchema = z.strictObject({
+  planId: id,
+  rowId: id,
+  classId: id,
+  className: z.string().min(1),
+  date: day,
+  /** The lesson's number in the year. */
+  number: z.number().int().positive(),
+  topic: z.string().min(1),
+  /** The ready lesson of the topic; null — a topic in words. */
+  lessonId: id.nullable(),
+});
+export type CalendarPlanned = z.infer<typeof CalendarPlannedSchema>;
+
 export const CalendarResponseSchema = z.strictObject({
   lessons: z.array(CalendarLessonSchema),
+  planned: z.array(CalendarPlannedSchema).default([]),
 });
 export type CalendarResponse = z.infer<typeof CalendarResponseSchema>;
 

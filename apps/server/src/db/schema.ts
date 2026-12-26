@@ -9,10 +9,13 @@ import {
 } from 'drizzle-orm/sqlite-core';
 import type {
   AuthoredLessonDoc,
+  PollValue,
   CheckReport,
   ClassSettings,
   PracticeMarks,
   ProgramItem,
+  SchoolCalendar,
+  WeekSlot,
 } from '@sinf/shared';
 
 /**
@@ -621,6 +624,22 @@ export const ktpPlans = sqliteTable(
       .references(() => classes.id),
     title: text('title').notNull(),
     sourceFile: text('source_file').notNull().default(''),
+    /**
+     * `built` (stage 11, Y2; ADR-031): put together on the board from tiles of lessons, not
+     * imported. Then the plan has its school year, the lessons of each quarter and the weekdays of
+     * the class; the dates of its rows are counted from the calendar, not kept.
+     */
+    kind: text('kind', { enum: ['file', 'built'] })
+      .notNull()
+      .default('file'),
+    subject: text('subject', { enum: ['gos', 'krujok'] })
+      .notNull()
+      .default('gos'),
+    year: text('year'),
+    hours: text('hours', { mode: 'json' }).$type<number[]>(),
+    week: text('week', { mode: 'json' }).$type<WeekSlot[]>(),
+    /** Grows with every save of the board: a stale board is refused. */
+    version: integer('version').notNull().default(1),
     createdAt: timestamp('created_at').notNull(),
     updatedAt: timestamp('updated_at').notNull(),
   },
@@ -654,6 +673,9 @@ export const ktpRows = sqliteTable(
     isDone: integer('is_done', { mode: 'boolean' }).notNull().default(false),
     doneAt: timestamp('done_at'),
     deletedAt: timestamp('deleted_at'),
+    /** In a built plan (Y2): the quarter, 1–4, and what the lesson counts as. */
+    quarter: integer('quarter'),
+    group: text('lesson_group', { enum: ['gos', 'krujok', 'own'] }),
   },
   (t) => [index('ktp_rows_plan_idx').on(t.planId, t.position)],
 );
@@ -772,41 +794,6 @@ export const pilotRequests = sqliteTable(
   (t) => [index('pilot_requests_created_idx').on(t.createdAt)],
 );
 
-/** Tables in a foreign-key-safe deletion order (children first). */
-export const TABLES_FOR_RESET = [
-  pilotRequests,
-  licenses,
-  passwordResets,
-  schoolInvites,
-  emaktabMarks,
-  ktpRows,
-  ktpPlans,
-  journalColumns,
-  libraryReports,
-  programs,
-  authoredLessons,
-  practiceChecks,
-  studentFiles,
-  screenshots,
-  seats,
-  roomComputers,
-  grades,
-  quizAttempts,
-  practiceResults,
-  screenResults,
-  activityEvents,
-  attendance,
-  sessions,
-  students,
-  classTeachers,
-  classes,
-  devices,
-  schoolJoinRequests,
-  schoolMembers,
-  users,
-  schools,
-] as const;
-
 /**
  * How far a teacher has read "Подготовка к уроку" of a lesson (stage 9, L2): the steps they opened.
  * The lesson is one of `content/` or a teacher's own, so there is no foreign key to it.
@@ -885,3 +872,96 @@ export const lessonMoods = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
 );
+
+/**
+ * Answers to a lesson's reflections (stage 11, E4; ADR-032): a traffic light, a mood, a sentence, a
+ * cloud of words. Written when the lesson ends, from the lesson's state; one per child per screen.
+ * A child's own words, so the teacher of the class sees them and nobody else.
+ */
+export const pollAnswers = sqliteTable(
+  'poll_answers',
+  {
+    sessionId: text('session_id')
+      .notNull()
+      .references(() => sessions.id),
+    studentId: text('student_id')
+      .notNull()
+      .references(() => students.id),
+    screen: integer('screen').notNull(),
+    mode: text('mode', { enum: ['light', 'mood', 'sentence', 'cloud'] }).notNull(),
+    question: text('question').notNull().default(''),
+    value: text('value', { mode: 'json' }).$type<PollValue>().notNull(),
+    hidden: integer('hidden', { mode: 'boolean' }).notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.sessionId, t.studentId, t.screen] })],
+);
+
+/**
+ * A school year's calendar (stage 11, Y1; ADR-031): the quarters and the days without lessons. One
+ * per school and year, set by the school's administrator; or a teacher's own, for classes without a
+ * school — then `owner_id` is set and `school_id` is not. Lives on the platform only, as the KTP.
+ */
+export const schoolCalendars = sqliteTable(
+  'school_calendars',
+  {
+    id: id(),
+    schoolId: text('school_id').references(() => schools.id),
+    ownerId: text('owner_id').references(() => users.id),
+    /** `2026-2027`. */
+    year: text('year').notNull(),
+    data: text('data', { mode: 'json' }).$type<SchoolCalendar>().notNull(),
+    updatedBy: text('updated_by')
+      .notNull()
+      .references(() => users.id),
+    updatedAt: timestamp('updated_at').notNull(),
+  },
+  (t) => [
+    uniqueIndex('school_calendars_school_idx').on(t.schoolId, t.year),
+    uniqueIndex('school_calendars_owner_idx').on(t.ownerId, t.year),
+  ],
+);
+
+/**
+ * Tables in a foreign-key-safe deletion order (children first), for `pnpm seed --reset`. Every table
+ * that points at another one is here (`schema-reset.test.ts` checks it); it stays at the end of the
+ * file so a new table can be named in it.
+ */
+export const TABLES_FOR_RESET = [
+  schoolCalendars,
+  pollAnswers,
+  lessonMoods,
+  lessonFeedback,
+  screenNotes,
+  lessonPrep,
+  pilotRequests,
+  licenses,
+  passwordResets,
+  schoolInvites,
+  emaktabMarks,
+  ktpRows,
+  ktpPlans,
+  journalColumns,
+  libraryReports,
+  programs,
+  authoredLessons,
+  practiceChecks,
+  studentFiles,
+  screenshots,
+  seats,
+  roomComputers,
+  grades,
+  quizAttempts,
+  practiceResults,
+  screenResults,
+  activityEvents,
+  attendance,
+  sessions,
+  students,
+  classTeachers,
+  classes,
+  devices,
+  schoolJoinRequests,
+  schoolMembers,
+  users,
+  schools,
+] as const;

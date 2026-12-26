@@ -30,6 +30,13 @@
   let index = $state(0);
 
   const session = $derived(store?.state ?? null);
+  /** "Ответили 12 из 20" under a reflection (stage 11, E2): who answered is known to everybody. */
+  function pollCount(screen: number): { n: number; of: number } | null {
+    if (!session) return null;
+    const here = Object.values(session.participants).filter((p) => p.online);
+    return { n: here.filter((p) => p.polled.includes(screen)).length, of: here.length };
+  }
+
   const ended = $derived(endedBefore || session?.status === 'ended' || store?.status === 'ended');
   const participants = $derived(store?.participants ?? []);
   const online = $derived(participants.filter((p) => p.online).length);
@@ -278,6 +285,8 @@
         navigation="locked"
         header={false}
         interactive={false}
+        pollShown={session.pollShown}
+        {pollCount}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />

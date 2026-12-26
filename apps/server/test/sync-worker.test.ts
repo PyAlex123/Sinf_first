@@ -10,6 +10,7 @@ import {
   PREP_STEPS,
   PrepStateSchema,
   SessionFeedbackSchema,
+  SessionPollsSchema,
   ClassProgramSchema,
   AssetUploadResponseSchema,
   AuthoredLessonListResponseSchema,
@@ -1054,6 +1055,18 @@ describe('what a teacher keeps for themself, both ways (stage 9, ADR-030)', () =
     online = true;
     // The lesson is on the platform already when the child and the teacher answer.
     expect(await worker.push()).toBe(1);
+    schoolDb.db
+      .insert(schema.pollAnswers)
+      .values({
+        sessionId: session.id,
+        studentId: 'student-01',
+        screen: 2,
+        mode: 'sentence',
+        question: 'Сегодня я узнал…',
+        value: 'как рисовать круг',
+        hidden: false,
+      })
+      .run();
     await school.inject({
       method: 'POST',
       url: `/api/sessions/${session.id}/mood`,
@@ -1077,6 +1090,17 @@ describe('what a teacher keeps for themself, both ways (stage 9, ADR-030)', () =
       SessionResultsSchema.parse((await home.get(`/api/sessions/${session.id}/results`)).json())
         .prepared,
     ).toBe(true);
+    // Answers to the lesson's reflections came with it (stage 11, E4; ADR-032).
+    expect(
+      SessionPollsSchema.parse((await home.get(`/api/sessions/${session.id}/polls`)).json()).polls,
+    ).toEqual([
+      {
+        screen: 2,
+        mode: 'sentence',
+        question: 'Сегодня я узнал…',
+        answers: [{ name: 'Алиев Тимур', value: 'как рисовать круг', hidden: false }],
+      },
+    ]);
     // Sent, and nothing waits.
     expect(await worker.push()).toBe(0);
   });

@@ -28,6 +28,7 @@ import { buildContentManifest } from './content/manifest.js';
 import { contentSyncRoutes } from './routes/content-sync.js';
 import { deviceRoutes } from './routes/devices.js';
 import { healthRoutes } from './routes/health.js';
+import { schoolCalendarRoutes } from './routes/school-calendar.js';
 import { schoolRoutes } from './routes/schools.js';
 import { joinRoutes } from './routes/join.js';
 import { resultRoutes } from './routes/results.js';
@@ -205,6 +206,7 @@ export async function buildApp(
   await app.register(demoRoutes, { prefix: '/api', store, virtual });
   await app.register(classRoutes, { prefix: '/api' });
   await app.register(schoolRoutes, { prefix: '/api' });
+  await app.register(schoolCalendarRoutes, { prefix: '/api' });
   await app.register(deviceRoutes, { prefix: '/api' });
   await app.register(contentSyncRoutes, {
     prefix: '/api',

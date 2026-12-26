@@ -9,7 +9,7 @@ import type { Participant } from './protocol.js';
 export interface BoardRow {
   /** Screen number in the lesson, from 0. */
   screen: number;
-  kind: 'step' | 'type' | 'game';
+  kind: 'step' | 'type' | 'game' | 'task';
   /** The task's own number among its kind: "Шаг 3", "Задание 5". */
   n: number | null;
   /** What the task says, in plain text; empty when the screen has no words of its own. */
@@ -70,6 +70,9 @@ function taskOf(screen: Screen, index: number): Task | null {
         title: screen.level.say,
         extra: screen.level.stars > 1,
       };
+    case 'task':
+      // A consolidation task of a teacher's lesson (stage 11, E1): for everybody.
+      return { screen: index, kind: 'task', n: screen.n, title: screen.prompt, extra: false };
     default:
       return null;
   }

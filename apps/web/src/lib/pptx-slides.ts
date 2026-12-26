@@ -24,6 +24,8 @@ export class PptxProblem extends Error {
 
 export interface ImportedSlide {
   title: string;
+  /** The paragraphs as they were written, for the rules that give slides their roles (P1). */
+  paragraphs: string[];
   text: string;
   bullets: string[];
   picture: SlidePicture | null;
@@ -81,6 +83,7 @@ export async function pptxToSlides(
   for (const [i, slide] of read.entries()) {
     slides.push({
       title: clip(slide.title, TITLE),
+      paragraphs: slide.paragraphs,
       ...arrangeText(slide.paragraphs),
       picture: slide.picture ? await picture(slide.picture.bytes, slide.picture.ext) : null,
     });

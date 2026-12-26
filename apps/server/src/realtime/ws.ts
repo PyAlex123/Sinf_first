@@ -2,7 +2,13 @@ import fastifyWebsocket from '@fastify/websocket';
 import type { FastifyPluginAsync } from 'fastify';
 import type { RawData, WebSocket } from 'ws';
 import { z } from 'zod';
-import { parseClientMessage, PROTOCOL_VERSION, RoleSchema, type ServerMessage } from '@sinf/shared';
+import {
+  parseClientMessage,
+  PROTOCOL_VERSION,
+  publicState,
+  RoleSchema,
+  type ServerMessage,
+} from '@sinf/shared';
 import { requireSessionClass } from '../auth/access.js';
 import { isLocalRequest } from '../auth/local.js';
 import { ApiHttpError } from '../errors.js';
@@ -130,7 +136,8 @@ export const realtimePlugin: FastifyPluginAsync<{ store: SessionStore; demo: Dem
     send(socket, {
       v: PROTOCOL_VERSION,
       type: 'state.snapshot',
-      state: current,
+      // Children's answers to reflections are for the teacher only (stage 11, E1; ADR-032).
+      state: role === 'teacher' ? current : publicState(current),
       serverNow: Date.now(),
       you: { role, participantId: connection.participantId, participantToken },
     });

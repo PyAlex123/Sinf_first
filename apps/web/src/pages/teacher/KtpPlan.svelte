@@ -172,6 +172,9 @@
       subtitle={t('ktp.meta', { count: plan.rows, done: plan.done })}
     >
       {#snippet actions()}
+        {#if plan?.kind === 'built'}
+          <Button href={`/teacher/ktp/${plan.id}/build`} data-board>{t('ktp.openBoard')}</Button>
+        {/if}
         <Button
           variant="secondary"
           download
@@ -218,7 +221,7 @@
           </p>
         {/if}
         <p class="small" class:over={ktpChangesOver(plan.changes)} data-changes>
-          {t('ktp.changes', {
+          {t(plan.kind === 'built' ? 'ktp.changes.built' : 'ktp.changes', {
             changed: plan.changes.changed,
             base: plan.changes.base,
             percent: changedPercent,
@@ -269,11 +272,14 @@
                         inputmode="decimal"
                         placeholder={t('ktp.field.hours')}
                       />
+                      <!-- A built plan's dates come from the calendar (stage 11, Y4). -->
                       <input
                         class="date"
                         bind:value={draft.weekOrDate}
                         maxlength="40"
                         placeholder={t('ktp.field.weekOrDate')}
+                        disabled={plan.kind === 'built'}
+                        title={plan.kind === 'built' ? t('ktp.dateByCalendar') : undefined}
                       />
                       <input
                         class="grow"
@@ -394,12 +400,14 @@
           placeholder={t('ktp.row.newTopic')}
           data-field="ktp-new-topic"
         />
-        <input
-          class="date"
-          bind:value={newDate}
-          maxlength="40"
-          placeholder={t('ktp.field.weekOrDate')}
-        />
+        {#if plan.kind !== 'built'}
+          <input
+            class="date"
+            bind:value={newDate}
+            maxlength="40"
+            placeholder={t('ktp.field.weekOrDate')}
+          />
+        {/if}
         <Button size="sm" variant="secondary" type="submit" disabled={busy || !newTopic.trim()}>
           {t('ktp.row.add')}
         </Button>

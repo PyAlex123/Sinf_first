@@ -40,10 +40,18 @@ export const ClassOverviewSchema = z.strictObject({
    * Where the next lesson comes from: the class's programme, or — with none chosen — the state
    * programme of the class's grade from the imported lessons; `none` when there is neither.
    */
-  source: z.enum(['program', 'state', 'none']),
+  source: z.enum(['program', 'state', 'none', 'plan']),
   program: z
     .strictObject({ id: ProgramIdSchema, title: z.string().min(1), mine: z.boolean() })
     .nullable(),
+  /**
+   * The teacher's plan of the year for the class (stage 11, Y4), when the next lesson comes from
+   * it: a plan put together on the board goes before the class's programme.
+   */
+  plan: z
+    .strictObject({ id: z.string().min(1), title: z.string().min(1) })
+    .nullable()
+    .default(null),
   /** The course of the state programme ("1 класс · II четверть") when `source` is `state`. */
   courseTitle: z.string().nullable(),
   next: OverviewNextSchema.nullable(),
@@ -97,4 +105,10 @@ export function courseGrade(courseId: string): number | null {
   const found = /^(\d{1,2})-klass\b/.exec(courseId);
   const grade = found ? Number(found[1]) : NaN;
   return grade >= 1 && grade <= 11 ? grade : null;
+}
+
+/** The quarter an author's course is of, from its id: `1-klass-2-chetvert` → 2; null where it says none. */
+export function courseQuarter(courseId: string): number | null {
+  const found = /(?:^|-)([1-4])-chetvert(?:-|$)/.exec(courseId);
+  return found ? Number(found[1]) : null;
 }

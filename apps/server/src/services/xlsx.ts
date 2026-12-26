@@ -8,7 +8,8 @@ import { strToU8, zipSync } from 'fflate';
  */
 
 /** `muted` is grey and wraps: lesson topics under the dates. */
-export type CellStyle = 'bold' | 'center' | 'boldCenter' | 'muted';
+/** `wrap` keeps a cell's own line breaks in sight and its text at the top (a lesson template). */
+export type CellStyle = 'bold' | 'center' | 'boldCenter' | 'muted' | 'wrap';
 export type CellValue = string | number | null;
 export type Cell = CellValue | { value: CellValue; style?: CellStyle };
 
@@ -22,7 +23,13 @@ export interface SheetSpec {
 }
 
 /** Style ids as laid out in `styles.xml` below. */
-const STYLE_ID: Record<CellStyle, number> = { bold: 1, center: 2, boldCenter: 3, muted: 4 };
+const STYLE_ID: Record<CellStyle, number> = {
+  bold: 1,
+  center: 2,
+  boldCenter: 3,
+  muted: 4,
+  wrap: 5,
+};
 
 const MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -96,11 +103,12 @@ const STYLES = `${HEAD}<styleSheet xmlns="${MAIN}">\
 <fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>\
 <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>\
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>\
-<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>\
+<cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>\
 <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>\
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center"/></xf>\
 <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" wrapText="1"/></xf>\
-<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>\
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>\
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>\
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>\
 </styleSheet>`;
 

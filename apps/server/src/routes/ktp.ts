@@ -4,9 +4,11 @@ import { FileProblem, readTables } from '@sinf/checkers';
 import { eq } from 'drizzle-orm';
 import {
   AddKtpRowSchema,
+  CreateBuiltKtpSchema,
   CreateKtpSchema,
   LinkKtpRowsSchema,
   LocaleSchema,
+  SaveBuiltKtpSchema,
   UpdateKtpRowSchema,
   type KtpLessonsResponse,
   type KtpListResponse,
@@ -21,6 +23,7 @@ import { schema } from '../db/index.js';
 import { ApiHttpError, notFound } from '../errors.js';
 import {
   addKtpRow,
+  createBuiltKtp,
   createKtp,
   deleteKtp,
   deleteKtpRow,
@@ -30,6 +33,7 @@ import {
   linkKtpRows,
   listKtp,
   ownPlan,
+  saveBuiltKtp,
   sessionKtp,
   updateKtpRow,
 } from '../services/ktp.js';
@@ -45,7 +49,11 @@ import { attachmentHeader } from './results.js';
 /** A KTP file is a few dozen kilobytes; a big one is a whole year of pictures. */
 const MAX_KTP_FILE_BYTES = 5 * 1024 * 1024;
 
-const ParseQuery = z.object({ name: z.string().min(1).max(200) });
+const ParseQuery = z.object({
+  name: z.string().min(1).max(200),
+  /** Keep the lines of a cell apart (a lesson template, stage 11, T2). */
+  lines: z.enum(['0', '1']).optional(),
+});
 const IdParams = z.object({ id: z.string().min(1) });
 const RowParams = z.object({ id: z.string().min(1), rowId: z.string().min(1) });
 const ExportQuery = z.object({ lang: LocaleSchema.optional() });
@@ -65,13 +73,15 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
 
   /** Tables of an Excel or Word file, for the KTP (W10) and the grades (W13) wizards. */
   const parse = (request: FastifyRequest): ParsedTables => {
-    const { name } = ParseQuery.parse(request.query);
+    const { name, lines } = ParseQuery.parse(request.query);
     const body = request.body;
     if (!Buffer.isBuffer(body)) {
       throw new ApiHttpError(415, 'bytes_expected', 'Send the file as application/octet-stream');
     }
     try {
-      const tables = readTables(new Uint8Array(body), name).filter((t) => t.rows.length > 0);
+      const tables = readTables(new Uint8Array(body), name, { lines: lines === '1' }).filter(
+        (t) => t.rows.length > 0,
+      );
       request.log.info({ name, size: body.byteLength, tables: tables.length }, 'tables read');
       return { tables };
     } catch (error) {
@@ -104,6 +114,31 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
     requireClass(db, teacher, input.classId);
     const id = createKtp(db, teacher.id, input);
     request.log.info({ ktpId: id, rows: input.rows.length }, 'ktp imported');
+    return ktpPlan(db, content, ownPlan(db, teacher.id, id));
+  });
+
+  /**
+   * A plan of the year put together on the board (stage 11, Y2; ADR-031): the lessons of each
+   * quarter, the weekdays of the class, and what the board holds so far — or the topics of an
+   * imported KTP of the same teacher to start from.
+   */
+  app.post('/ktp/built', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const teacher = request.teacher as Teacher;
+    const input = CreateBuiltKtpSchema.parse(request.body);
+    const cls = requireClass(db, teacher, input.classId);
+    const id = createBuiltKtp(db, content, teacher.id, cls, input);
+    request.log.info({ ktpId: id, classId: cls.id }, 'year plan created');
+    return ktpPlan(db, content, ownPlan(db, teacher.id, id));
+  });
+
+  /** The whole board at once; a board older than the plan gets 409 `version_conflict`. */
+  app.put('/ktp/:id/built', { preHandler: requireTeacher }, (request): KtpPlan => {
+    platformOnly();
+    const { id } = IdParams.parse(request.params);
+    const teacher = request.teacher as Teacher;
+    const own = ownPlan(db, teacher.id, id);
+    saveBuiltKtp(db, content, own, SaveBuiltKtpSchema.parse(request.body));
     return ktpPlan(db, content, ownPlan(db, teacher.id, id));
   });
 

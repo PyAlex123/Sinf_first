@@ -5,6 +5,7 @@ import {
   authoredToLesson,
   escapeHtml,
   lessonAssetFiles,
+  lessonGaps,
   LessonSchema,
   standardLessonDoc,
 } from '../src/index.js';
@@ -92,5 +93,50 @@ describe('a teacher’s lesson in the author’s format', () => {
     const screen = authoredToLesson({ id, title: 'PDF', topic: '', doc }).screens[0];
     expect(screen?.kind === 'slide' && screen.html).toContain('viewBox="0 0 1600 900"');
     expect(screen?.kind === 'slide' && screen.html).not.toContain('<h1>');
+  });
+});
+
+describe('what a lesson lacks (stage 11, E3)', () => {
+  it('the 45-minute template lacks a goal and a reflection, and something to consolidate with', () => {
+    expect(lessonGaps(standardLessonDoc('Урок'))).toEqual(['goal', 'practice', 'reflection']);
+  });
+
+  it('a goal is a goal stage with a block, or a slide that speaks of it', () => {
+    const doc = standardLessonDoc('Урок');
+    const slide = {
+      id: 'g',
+      kind: 'slide' as const,
+      title: 'Цель урока',
+      text: '',
+      bullets: [],
+      image: null,
+    };
+    const theory = structuredClone(doc);
+    theory.stages[0]?.blocks.push(slide);
+    expect(lessonGaps(theory)).not.toContain('goal');
+    const staged = structuredClone(doc);
+    staged.stages.unshift({
+      key: 'goal',
+      title: 'Цель',
+      minutes: 2,
+      place: 'projector',
+      blocks: [{ ...slide, title: 'Сегодня' }],
+    });
+    expect(lessonGaps(staged)).not.toContain('goal');
+  });
+
+  it('a task or a live quiz consolidates; a reflection is a poll block', () => {
+    const doc = standardLessonDoc('Урок');
+    doc.stages[1]?.blocks.push({
+      id: 't',
+      kind: 'task',
+      prompt: '',
+      task: { type: 'order', steps: [] },
+    });
+    doc.stages[2]?.blocks.push({ id: 'p', kind: 'poll', mode: 'light', text: '' });
+    expect(lessonGaps(doc)).toEqual(['goal']);
+    const quiz = standardLessonDoc('Урок');
+    quiz.quiz = { questions: [{ text: 'а?', options: ['да', 'нет'], correct: 0, limitSec: 20 }] };
+    expect(lessonGaps(quiz)).not.toContain('practice');
   });
 });

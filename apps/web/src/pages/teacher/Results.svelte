@@ -21,6 +21,7 @@
   import PageHeader from '../../lib/ui/PageHeader.svelte';
   import Table from '../../lib/ui/Table.svelte';
   import FeedbackCard from './FeedbackCard.svelte';
+  import PollReport from './PollReport.svelte';
   import KtpSessionBox from './KtpSessionBox.svelte';
   import PracticeWorks from './PracticeWorks.svelte';
 
@@ -211,6 +212,8 @@
       {#if results.status === 'ended'}
         <!-- How the children answered, and the teacher's own word (stage 9, L5). -->
         <FeedbackCard sessionId={results.sessionId} />
+        <!-- What the class said in the lesson's reflections (stage 11, E4). -->
+        <PollReport sessionId={results.sessionId} />
       {/if}
     {/if}
     {#if error}<Notice kind="error">{error}</Notice>{/if}
