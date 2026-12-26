@@ -353,7 +353,7 @@ export const screenshots = sqliteTable(
     studentId: text('student_id')
       .notNull()
       .references(() => students.id),
-    kind: text('kind', { enum: ['manual', 'before_end', 'stage_end'] }).notNull(),
+    kind: text('kind', { enum: ['manual', 'before_end', 'stage_end', 'done'] }).notNull(),
     takenAt: timestamp('taken_at').notNull(),
     /** Path under `DATA_DIR`, e.g. `screenshots/<sessionId>/<id>.jpg`. */
     fileKey: text('file_key').notNull(),

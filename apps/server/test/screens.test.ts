@@ -1,9 +1,11 @@
+import { randomUUID } from 'node:crypto';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   JoinResponseSchema,
   PROTOCOL_VERSION,
   SessionResponseSchema,
   SessionResultsSchema,
+  type ClientMessage,
   type ServerMessage,
 } from '@sinf/shared';
 import { buildApp } from '../src/app.js';
@@ -90,6 +92,37 @@ const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(
 
 const of = (s: { got: ServerMessage[] }, type: ServerMessage['type']) =>
   s.got.filter((m) => m.type === type);
+
+describe('a screen shown from a browser (S1.14)', () => {
+  it('reaches the teacher only after the child began to show it, and not after they stopped', async () => {
+    const { app, db, sessionId } = await server(false);
+    const token = await joinChild(app, db, sessionId, 'student-01');
+    const child = socket();
+    const teacher = socket();
+    app.sessions.attach(sessionId, child, 'student', token);
+    app.sessions.attach(sessionId, teacher, 'teacher', null);
+    const say = (message: ClientMessage) =>
+      app.sessions.dispatch(sessionId, child, {
+        kind: 'command',
+        role: 'student',
+        participantId: 'student-01',
+        message,
+        now: Date.now(),
+      });
+    const sharing = () => app.sessions.getState(sessionId)?.participants['student-01']?.sharing;
+
+    say({ v: 1, type: 'student.thumb', jpeg: 'AAAA' });
+    expect(of(teacher, 'thumb')).toHaveLength(0);
+    say({ v: 1, type: 'student.share', on: true });
+    expect(sharing()).toBe(true);
+    say({ v: 1, type: 'student.thumb', jpeg: 'BBBB' });
+    expect(of(teacher, 'thumb')).toHaveLength(1);
+
+    // A page opened anew has asked for nothing yet.
+    app.sessions.attach(sessionId, socket(), 'student', token);
+    expect(sharing()).toBe(false);
+  });
+});
 
 describe('thumbnails', () => {
   it('are wanted only while a teacher watches, and reach teachers only', async () => {
@@ -219,16 +252,37 @@ describe('screenshots', () => {
     expect((await send({ 'x-participant-token': token })).statusCode).toBe(429);
   });
 
-  it('are not taken on the platform', async () => {
-    const { app, db, sessionId } = await server(false);
+  it('are taken on the site from a browser (S1.14): by the token, up to a limit, until the end', async () => {
+    const { app, db, cookie, sessionId } = await server(false);
     const token = await joinChild(app, db, sessionId, 'student-01');
-    const res = await app.inject({
+    const send = (as: string) =>
+      app.inject({
+        method: 'POST',
+        url: `/api/sessions/${sessionId}/screenshots`,
+        headers: { 'x-participant-token': as },
+        payload: { jpeg: JPEG, width: 100, height: 100, reason: 'done' },
+      });
+    expect((await send('somebody-else')).statusCode).toBe(401);
+    expect((await send(token)).statusCode).toBe(200);
+    const [row] = db.select().from(schema.screenshots).all();
+    expect(row).toMatchObject({ studentId: 'student-01', kind: 'done' });
+
+    // Nineteen more as if sent through the lesson: the twentieth place is taken, the next is refused.
+    const second = await joinChild(app, db, sessionId, 'student-02');
+    for (let i = 0; i < 20; i++) {
+      db.insert(schema.screenshots)
+        .values({ ...row!, id: randomUUID(), studentId: 'student-02' })
+        .run();
+    }
+    expect((await send(second)).json()).toMatchObject({ error: 'too_many' });
+
+    await app.inject({
       method: 'POST',
-      url: `/api/sessions/${sessionId}/screenshots`,
-      headers: { 'x-participant-token': token },
-      payload: { jpeg: JPEG, width: 100, height: 100, reason: 'manual' },
+      url: `/api/sessions/${sessionId}/end`,
+      headers: { cookie },
     });
-    expect(res.statusCode).toBe(404);
+    const third = await send(token);
+    expect(third.statusCode).toBe(401);
   });
 
   it('are shown to nobody but a teacher of the class', async () => {

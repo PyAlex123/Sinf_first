@@ -53,11 +53,11 @@ say "copies on the server itself"
 round A1
 
 say "copies in a storage"
-docker run -d --name minio --network deploy_default -v ci-minio:/data \
-  -e MINIO_ROOT_USER=sinf -e MINIO_ROOT_PASSWORD=sinf-minio-pass \
-  minio/minio server /data > /dev/null
-printf '%s\n' 'BACKUP_S3_URL=http://minio:9000/sinf' 'BACKUP_S3_KEY=sinf' \
-  'BACKUP_S3_SECRET=sinf-minio-pass' 'BACKUP_PASSWORD=ci-backup-password' >> .env
+# rclone speaking S3 over a plain folder: small, still published, and its files can be looked into.
+docker run -d --name storage --network deploy_default -v ci-storage:/data \
+  rclone/rclone:1.74 serve s3 --addr :9000 --auth-key sinf,sinf-storage-pass /data > /dev/null
+printf '%s\n' 'BACKUP_S3_URL=http://storage:9000/sinf' 'BACKUP_S3_KEY=sinf' \
+  'BACKUP_S3_SECRET=sinf-storage-pass' 'BACKUP_PASSWORD=ci-backup-password' >> .env
 "${compose[@]}" up -d app backup
 round B1
 
@@ -70,7 +70,8 @@ healthy
 expect "a new server has the data" "$(class_name)" C1
 
 say "the copies are encrypted, and another password does not open them"
-found=0; docker run --rm -v ci-minio:/data alpine grep -rq class-1a /data || found=$?
+expect "there are copies in the storage" "$(docker run --rm -v ci-storage:/data alpine sh -c 'ls /data/sinf/snapshots | wc -l' | sed 's/^0$/none/;s/^[1-9].*/some/')" some
+found=0; docker run --rm -v ci-storage:/data alpine grep -rq class-1a /data || found=$?
 expect "nothing readable in the storage" "$found" 1
 sed -i 's/^BACKUP_PASSWORD=.*/BACKUP_PASSWORD=another/' .env
 "${compose[@]}" up -d backup

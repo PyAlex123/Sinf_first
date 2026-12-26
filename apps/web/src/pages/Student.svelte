@@ -6,6 +6,7 @@
   import { t } from '../lib/i18n/index.svelte.js';
   import { appName } from '../lib/apps.js';
   import { myPrograms } from '../lib/my-programs.js';
+  import { canShareScreen } from '../lib/screen-share.js';
   import { hostSend, onHostEvent, platform } from '../lib/platform.js';
   import { router, type PageProps } from '../lib/router.svelte.js';
   import { readParticipantToken, SessionStore } from '../lib/stores/session.svelte.js';
@@ -251,6 +252,17 @@
   /** The lesson's own programs, whatever the stage: Paint of a club lesson, the task's program. */
   const ownApps = $derived<LessonApp[]>(paintLesson ? ['paint'] : taskApp ? [taskApp] : []);
   const lessonApps = $derived<LessonApp[]>(inPractice ? ownApps : []);
+  /**
+   * "Показать экран учителю" (S1.14, ADR-039): in a browser on a computer, over HTTPS, while the
+   * practice is held in a real program — in the lesson's own screens the teacher sees it all anyway.
+   */
+  const offerScreen = $derived(
+    inPractice &&
+      !ended &&
+      platform.role !== 'student' &&
+      (paintLesson || !!task) &&
+      canShareScreen(),
+  );
   /** The program opens the practice's file from the lesson's working folder (H15). */
   function launch(app: AppId): void {
     hostSend(
@@ -583,6 +595,14 @@
             {t('common.close')}
           </Button>
         </div>
+      {/if}
+
+      {#if offerScreen && store}
+        <!-- The child's screen from a browser (S1.14): asked for, shown and stopped by the child. It
+             stays mounted under "Attention!" and the rest, or the showing would break off. -->
+        {#await import('./student/ShareScreen.svelte') then { default: ShareScreen }}
+          <ShareScreen {store} {sessionId} />
+        {/await}
       {/if}
 
       <div class="main" class:withtask={taskShown}>

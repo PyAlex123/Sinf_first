@@ -166,7 +166,9 @@ export interface ActivityRecord {
     | 'release'
     | 'poll_answer'
     | 'poll_show'
-    | 'task_show';
+    | 'task_show'
+    | 'share_start'
+    | 'share_stop';
   participantId: string | null;
   data?: Record<string, unknown>;
 }
@@ -301,7 +303,10 @@ function postpone(r: ReduceResult, now: number): ReduceResult {
     // Taken up again, the lesson waits for the children to come back in (L7).
     lobby: true,
     participants: Object.fromEntries(
-      Object.entries(s.participants).map(([key, p]) => [key, { ...p, online: false, hand: false }]),
+      Object.entries(s.participants).map(([key, p]) => [
+        key,
+        { ...p, online: false, hand: false, sharing: false },
+      ]),
     ),
   };
   r.broadcast.push({ v, type: 'session.postponed' });
@@ -516,6 +521,8 @@ function join(
         lastSeenAt: e.now,
         // A child who logs in again from another computer is now at that one.
         ...(e.pc !== undefined ? { pc: e.pc } : {}),
+        // A page opened anew shows nothing until the child allows it again (S1.14).
+        sharing: false,
       }
     : {
         id: e.participantId,
@@ -534,6 +541,7 @@ function join(
         escapes: 0,
         virtual: e.virtual ?? false,
         pc: e.pc ?? null,
+        sharing: false,
         check: null,
         misses: {},
         released: null,
@@ -553,7 +561,7 @@ function leave(
   }
   return updateParticipant(
     r,
-    { ...existing, online: false, hand: false, lastSeenAt: e.now },
+    { ...existing, online: false, hand: false, sharing: false, lastSeenAt: e.now },
     { type: 'leave', participantId: existing.id },
   );
 }
@@ -858,6 +866,7 @@ function command(
     case 'student.quiz.answer':
     case 'student.poll.answer':
     case 'student.hand':
+    case 'student.share':
     case 'student.visibility':
     case 'student.thumb':
       return studentCommand(r, e, m, plan);
@@ -960,6 +969,14 @@ function studentCommand(
         m.up ? { type: 'hand_raise', participantId: p.id } : undefined,
       );
     }
+    case 'student.share':
+      // A classroom computer's screen is seen without asking; a browser's only by the child's word.
+      if (p.pc || m.on === p.sharing) return r;
+      return updateParticipant(
+        r,
+        { ...p, sharing: m.on, lastSeenAt: e.now },
+        { type: m.on ? 'share_start' : 'share_stop', participantId: p.id },
+      );
     case 'student.visibility': {
       if (m.hidden === p.hidden && m.fullscreen === p.fullscreen) return r;
       const activity: ActivityRecord | undefined =

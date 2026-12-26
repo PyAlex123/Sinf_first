@@ -543,7 +543,9 @@ export class SessionStore {
 
   /** A thumbnail goes to the teachers' screens only, at most one per child in three seconds (H5). */
   private relayThumb(session: LiveSession, participantId: string | null, jpeg: string): void {
-    if (!participantId || !session.state.participants[participantId]) return;
+    const child = participantId ? session.state.participants[participantId] : undefined;
+    // A classroom computer, or a browser whose child agreed to show it (S1.14).
+    if (!participantId || !child || (!child.pc && !child.sharing)) return;
     const now = this.now();
     const last = session.thumbAt.get(participantId) ?? 0;
     if (now - last < THUMB_MIN_INTERVAL_MS) return;

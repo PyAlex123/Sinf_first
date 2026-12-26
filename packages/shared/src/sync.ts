@@ -221,7 +221,7 @@ export const ScreenshotSyncSchema = z.strictObject({
   id: z.string().uuid(),
   sessionId: id,
   studentId: id,
-  kind: z.enum(['manual', 'before_end', 'stage_end']),
+  kind: z.enum(['manual', 'before_end', 'stage_end', 'done']),
   takenAt: at,
   width: z.number().int().min(1).max(4096),
   height: z.number().int().min(1).max(4096),

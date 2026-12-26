@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { eq } from 'drizzle-orm';
+import { and, count, eq } from 'drizzle-orm';
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import { ScreenshotUploadSchema, type ScreenshotUploadResponse, type Teacher } from '@sinf/shared';
@@ -19,12 +19,15 @@ const JPEG_MAGIC = [0xff, 0xd8, 0xff];
 const MAX_JPEG_BYTES = 420 * 1024;
 /** One photograph per child in five seconds is plenty; more is a stuck loop or mischief. */
 const MIN_INTERVAL_MS = 5000;
+/** On the site, from a browser (S1.14): the lesson's own two or three, the child's and the teacher's. */
+const MAX_PER_CHILD_ON_SITE = 20;
 
 /**
- * Screenshots of classroom computers (stage 3, H5; CLAUDE.md §4.8). The classroom app uploads them to
- * the teacher's computer with the child's lesson token; the teacher sees them in the results gallery.
- * Only on the teacher's computer (`CLASSROOM_MODE`): a browser cannot photograph its screen, and the
- * platform gets them later together with the lesson (ADR-011).
+ * Screenshots (stage 3, H5; CLAUDE.md §4.8), uploaded with the child's lesson token; the teacher sees
+ * them in the results gallery. The classroom app sends them to the teacher's computer, and the
+ * platform gets them later together with the lesson (ADR-011). A browser sends them to the site
+ * itself, only when the child is showing their screen (S1.14, ADR-039): the token is good only while
+ * the lesson runs, and there is a limit, since the site faces everybody.
  */
 export const screenshotRoutes: FastifyPluginCallback<{ store: SessionStore }> = (
   app,
@@ -39,7 +42,6 @@ export const screenshotRoutes: FastifyPluginCallback<{ store: SessionStore }> = 
     '/sessions/:id/screenshots',
     { bodyLimit: 1024 * 1024 },
     (request): ScreenshotUploadResponse => {
-      if (!config.classroom) throw notFound('Not a classroom computer');
       const { id: sessionId } = SessionParams.parse(request.params);
       const token = request.headers['x-participant-token'];
       const participantId =
@@ -57,6 +59,21 @@ export const screenshotRoutes: FastifyPluginCallback<{ store: SessionStore }> = 
       const now = Date.now();
       if (now - (lastAt.get(key) ?? 0) < MIN_INTERVAL_MS) {
         throw new ApiHttpError(429, 'too_often', 'One screenshot in five seconds');
+      }
+      if (!config.classroom) {
+        const kept = db
+          .select({ n: count() })
+          .from(schema.screenshots)
+          .where(
+            and(
+              eq(schema.screenshots.sessionId, sessionId),
+              eq(schema.screenshots.studentId, studentId),
+            ),
+          )
+          .get();
+        if ((kept?.n ?? 0) >= MAX_PER_CHILD_ON_SITE) {
+          throw new ApiHttpError(429, 'too_many', 'Enough screenshots for one lesson');
+        }
       }
       lastAt.set(key, now);
 

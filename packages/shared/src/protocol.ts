@@ -101,6 +101,11 @@ export const ParticipantSchema = z.strictObject({
    */
   pc: z.string().nullable().default(null),
   /**
+   * The child is showing their screen to the teacher from a browser (S1.14, ADR-039): their own
+   * press and the browser's own question. A classroom computer (`pc`) shows it by itself.
+   */
+  sharing: z.boolean().default(false),
+  /**
    * The child's practice file as last checked (H16): the tile shows "3/5", the child their
    * check-list. Null until the first save of a lesson with a practice task.
    */
@@ -519,7 +524,9 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
     optionIndex: z.number().int().nonnegative(),
   }),
   z.strictObject({ v, type: z.literal('student.hand'), up: z.boolean() }),
-  /** A thumbnail of this classroom computer's screen, only while a teacher watches (H5). */
+  /** The child began or stopped showing their screen from a browser (S1.14). */
+  z.strictObject({ v, type: z.literal('student.share'), on: z.boolean() }),
+  /** A thumbnail of this child's screen, only while a teacher watches (H5; S1.14). */
   z.strictObject({
     v,
     type: z.literal('student.thumb'),

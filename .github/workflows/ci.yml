@@ -101,7 +101,7 @@ jobs:
         run: docker logs sinf || true
 
   # Stage 12, Z3 (ADR-038): the site's data is copied, lost and brought back — with the very compose
-  # file and restore.sh of a server, to its own disk and to an S3 storage (MinIO).
+  # file and restore.sh of a server, to its own disk and to an S3 storage.
   backup:
     runs-on: ubuntu-latest
     steps:

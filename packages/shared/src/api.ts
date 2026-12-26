@@ -504,7 +504,8 @@ export const ScreenshotUploadSchema = z.strictObject({
   jpeg: z.string().min(1).max(MAX_SCREENSHOT_BASE64),
   width: z.number().int().min(1).max(4096),
   height: z.number().int().min(1).max(4096),
-  reason: z.enum(['manual', 'before_end', 'stage_end']),
+  /** `done` — the child's own "Я закончил" in a browser (S1.14); the rest are asked for. */
+  reason: z.enum(['manual', 'before_end', 'stage_end', 'done']),
 });
 export type ScreenshotUpload = z.infer<typeof ScreenshotUploadSchema>;
 export const ScreenshotUploadResponseSchema = z.strictObject({ id });

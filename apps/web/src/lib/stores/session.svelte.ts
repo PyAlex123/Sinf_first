@@ -227,7 +227,12 @@ export class SessionStore {
     this.socket?.send({ type: 'teacher.screenshot', targets });
   }
 
-  /** Student: a thumbnail of this screen, base64 JPEG from the classroom app. */
+  /** Student: this browser shows its screen to the teacher, or no longer (S1.14). */
+  share(on: boolean): void {
+    this.socket?.send({ type: 'student.share', on });
+  }
+
+  /** Student: a thumbnail of this screen, base64 JPEG from the classroom app or the browser. */
   sendThumb(jpeg: string): void {
     this.socket?.send({ type: 'student.thumb', jpeg });
   }
@@ -355,6 +360,12 @@ export class SessionStore {
         if (this.state) this.state = { ...this.state, quiz: m.quiz };
         return;
       case 'participant.updated':
+        // The child stopped showing their screen (S1.14): the last picture of it goes too.
+        if (this.state?.participants[m.participant.id]?.sharing && !m.participant.sharing) {
+          this.thumbs = Object.fromEntries(
+            Object.entries(this.thumbs).filter(([id]) => id !== m.participant.id),
+          );
+        }
         if (this.state) {
           this.state = {
             ...this.state,
