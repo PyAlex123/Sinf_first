@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Brings the site on this server to the newest commit of a branch (stage 10, S1).
 #   ./deploy/update.sh                      # the branch the server is on now
-#   ./deploy/update.sh claude/stage10-sim   # another branch
+#   ./deploy/update.sh main                 # another branch
 # Run from anywhere inside the checkout. The database and files live in the Docker volume
 # `sinf-data` and are kept. A local change to a tracked file stops the update instead of being
 # thrown away: the server's checkout is meant to hold nothing but `.env`.
@@ -24,6 +24,13 @@ fi
 
 if [[ ! -f .env ]]; then
   echo "Нет .env: скопируйте .env.example в .env и заполните (docs/deploy.md, раздел 2)." >&2
+  exit 2
+fi
+# The secrets printed in .env.example are public. The new version would refuse to start with them
+# (apps/server/src/config.ts), so it is asked here, while the old one still works.
+if grep -qE '^SESSION_SECRET=["'"'"']?change-me' .env || grep -qE '^DEMO_TEACHER_PASSWORD=["'"'"']?demo1234["'"'"']?[[:space:]]*$' .env; then
+  echo "В .env остались SESSION_SECRET или DEMO_TEACHER_PASSWORD из примера: они всем известны." >&2
+  echo "Впишите свои (docs/deploy.md, раздел 2.2) и запустите снова. Сайт не тронут." >&2
   exit 2
 fi
 # The domain Caddy serves, from .env: read by hand, since .env is not a shell script.

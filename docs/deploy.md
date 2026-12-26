@@ -110,6 +110,10 @@ cp .env.example .env
 - `DEMO_TEACHER_PASSWORD` — пароль демо-учителя;
 - `SESSION_SECRET` — случайная строка, её даст `openssl rand -hex 32`.
 
+Сайт **не запустится**, пока `DEMO_TEACHER_PASSWORD` и `SESSION_SECRET` те же, что в `.env.example`:
+они всем известны. Пароль демо-учителя берётся из `.env` один раз, когда создаётся база; потом его
+меняют на сайте — «Забыли пароль?» или ссылка для пароля из `/admin`.
+
 И остальное по таблице:
 
 | Переменная | Зачем | Пример |
@@ -124,7 +128,7 @@ cp .env.example .env
 Запуск нужной ветки:
 
 ```bash
-./deploy/update.sh claude/stage10-sim
+./deploy/update.sh main
 ```
 
 Скрипт берёт свежую версию ветки, собирает и запускает сайт и ждёт, пока он ответит. Первый раз сборка
@@ -158,7 +162,7 @@ ssh-keygen -t ed25519 -N "" -C github-deploy -f sinf_deploy
 
 Файл `sinf_deploy` после этого удалите с компьютера: он нужен только GitHub.
 
-Дальше обновление: **Actions → Deploy → Run workflow**, ветка (например `claude/stage10-sim`) → **Run
+Дальше обновление: **Actions → Deploy → Run workflow**, ветка `main` → **Run
 workflow**. Через 3–10 минут на сервере новая версия. То же руками на сервере:
 `cd ~/sinf && ./deploy/update.sh` (та же ветка) или `./deploy/update.sh <другая ветка>`.
 
