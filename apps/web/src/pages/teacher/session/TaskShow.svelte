@@ -6,6 +6,7 @@
   import Button from '../../../lib/ui/Button.svelte';
   import Icon from '../../../lib/ui/Icon.svelte';
   import Modal from '../../../lib/ui/Modal.svelte';
+  import { Pointing } from '../../../lib/ui/pointing.svelte.js';
   import LessonPlayer from '../../../player/LessonPlayer.svelte';
 
   /**
@@ -27,9 +28,13 @@
   } = $props();
 
   let open = $state(true);
+  /** The pointer (S1.17) over the task: seen wherever the showing is. */
+  const pointing = new Pointing(() => store);
   // Esc, the cross or the button: the showing ends for everybody.
   $effect(() => {
-    if (!open) store.showStop();
+    if (open) return;
+    pointing.away();
+    store.showStop();
   });
 </script>
 
@@ -56,6 +61,16 @@
       </button>
     </div>
     <Button
+      variant={pointing.on ? 'primary' : 'ghost'}
+      size="sm"
+      aria-pressed={pointing.on}
+      title={t('session.pointer.hint')}
+      data-pointer
+      onclick={() => pointing.toggle()}
+    >
+      <Icon name="target" size={16} />{t('session.pointer')}
+    </Button>
+    <Button
       variant="secondary"
       size="sm"
       data-show-again
@@ -66,7 +81,13 @@
     <Button size="sm" data-show-close onclick={() => (open = false)}>{t('show.close')}</Button>
   </div>
   <p class="note">{show.to === 'all' ? t('show.to.all.hint') : t('show.note')}</p>
-  <div class="player">
+  <!-- Only watched, never handled: the task under the mouse works as before. -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div
+    class="player"
+    onpointermove={(event) => pointing.move(event)}
+    onpointerleave={() => pointing.away()}
+  >
     {#key show.run}
       <LessonPlayer
         lesson={bundle.lesson}
@@ -75,6 +96,7 @@
         index={show.index}
         navigation="locked"
         header={false}
+        pointer={pointing.at}
         show={{
           role: 'lead',
           send: (state: { won: boolean; task: unknown }) => store.showState(state),

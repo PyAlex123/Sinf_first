@@ -23,6 +23,7 @@
   import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import { Pointing } from '../../lib/ui/pointing.svelte.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import { resumeError } from '../../lib/start-lesson.js';
@@ -241,6 +242,11 @@
    * gone; a task is shown from the board, and the practice ends with its own button.
    */
   const practising = $derived(alone && !!board);
+  /** The teacher's pointer over the slide (S1.17); it is put away when each child goes alone. */
+  const pointing = new Pointing(() => store);
+  $effect(() => {
+    if (alone && pointing.on) pointing.toggle();
+  });
   const usual = $derived<View>(practising ? 'tasks' : alone ? 'screens' : 'lesson');
   const view = $derived<View>(
     choice && session && choice.mode === session.mode && choice.quiz === !!quiz
@@ -657,7 +663,14 @@
               </section>
             {:else}
               <section class="card slide">
-                <div class="player" class:brief={shownScreen?.kind === 'poll'}>
+                <!-- svelte-ignore a11y_no_static_element_interactions -->
+                <div
+                  class="player"
+                  class:brief={shownScreen?.kind === 'poll'}
+                  class:pointing={pointing.on}
+                  onpointermove={(event) => pointing.move(event)}
+                  onpointerleave={() => pointing.away()}
+                >
                   <LessonPlayer
                     lesson={bundle.lesson}
                     course={bundle.course}
@@ -667,6 +680,7 @@
                     header={false}
                     interactive={false}
                     pollShown={session.pollShown}
+                    pointer={pointing.at}
                   />
                 </div>
                 <div class="bar" data-slidebar data-practising={practising ? '' : undefined}>
@@ -702,6 +716,19 @@
                       {/if}
                     </span>
                   </div>
+                  {#if !alone}
+                    <!-- The pointer (S1.17): while the class looks at one slide. In the practice each
+                         child has their own screen; there it is in the window of a shown task. -->
+                    <Button
+                      variant={pointing.on ? 'primary' : 'ghost'}
+                      aria-pressed={pointing.on}
+                      title={t('session.pointer.hint')}
+                      data-pointer
+                      onclick={() => pointing.toggle()}
+                    >
+                      <Icon name="target" size={16} />{t('session.pointer')}
+                    </Button>
+                  {/if}
                   {#if session.mode === 'free'}
                     <!-- Free mode: each child has their own screen; this sends them all to the teacher's (W6). -->
                     <Button
@@ -954,13 +981,23 @@
     flex-direction: column;
     overflow: hidden;
   }
+  /* The column scrolls; it must not squeeze what is in it instead. It did once the notes came, and
+     half of the slide and the stage's scenario were cut off. */
+  .scroll > :global(*) {
+    flex-shrink: 0;
+  }
+  /* The slide as large as it can be with the notes still showing under it. */
   .player {
-    height: max(360px, calc(100vh - 236px));
+    height: max(360px, calc(100vh - 420px));
     min-height: 0;
   }
   /* A reflection is a question and little else: its answers below must be in sight (E4). */
   .player.brief {
     height: 240px;
+  }
+  /* While the pointer is on, the slide is a pointing surface and says so. */
+  .player.pointing {
+    cursor: crosshair;
   }
   .bar {
     display: flex;
