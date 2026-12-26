@@ -151,7 +151,8 @@ describe('sessions API', () => {
     const body = JoinClassesResponseSchema.parse(classes.json());
     expect(body.classes[0]?.activeSession).toMatchObject({ id: second, lessonId: 'k10' });
     const ended = await t.app.inject({ method: 'GET', url: `/api/join/session/${first}` });
-    expect(ended.json()).toMatchObject({ status: 'ended' });
+    // The class's year comes along, for the warm-up of the waiting room (STAGE10 S8).
+    expect(ended.json()).toMatchObject({ status: 'ended', grade: 1 });
 
     const end = await t.app.inject({
       method: 'POST',

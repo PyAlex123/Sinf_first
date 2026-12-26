@@ -20,6 +20,8 @@ const check = (name, pass, extra = '') => {
     await browser.newContext({ viewport: { width: 1366, height: 768 } })
   ).newPage();
   teacher.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  // The results page asks about the lesson first (fix_bug F1); this scenario is about the marks.
+  await require('./lib/prep.cjs').startAnyway(teacher);
   await teacher.goto(`${BASE}/teacher/login`);
   await teacher.fill('input[type=email]', 'demo@sinf.local');
   await teacher.fill('input[type=password]', 'demo1234');

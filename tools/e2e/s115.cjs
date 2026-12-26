@@ -87,6 +87,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await wait(250);
   }
   await wait(25000);
+  // On the practice the board of tasks is in front (STAGE10 S6); the tiles are one tab away.
+  await teacher.click('[data-view=screens]');
+  await teacher.waitForSelector('.tile');
   const stars = await teacher.locator('.tile .tmeta .stars').allInnerTexts();
   const counts = stars.map((s) => Number((s.match(/\d+/) ?? ['0'])[0]));
   const withStars = counts.filter((n) => n > 0).length;

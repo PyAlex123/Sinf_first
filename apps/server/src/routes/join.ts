@@ -70,11 +70,17 @@ export const joinRoutes: FastifyPluginCallback<{ store: SessionStore; guard?: At
     const { id } = Params.parse(request.params);
     const session = store.summary(id);
     if (!session) throw notFound('Session not found');
+    const cls = db
+      .select({ grade: schema.classes.grade })
+      .from(schema.classes)
+      .where(eq(schema.classes.id, session.classId))
+      .get();
     return {
       id: session.id,
       lessonId: session.lessonId,
       status: session.status,
       joinCode: session.joinCode,
+      grade: cls?.grade ?? null,
     };
   });
 

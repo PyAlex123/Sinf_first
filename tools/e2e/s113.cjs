@@ -195,6 +195,8 @@ const check = (name, pass, extra = '') => {
     await teacher.waitForTimeout(250);
   }
   await teacher.waitForTimeout(500);
+  // On the practice the board of tasks is in front (STAGE10 S6); the tiles are one tab away.
+  await teacher.click('[data-view=screens]');
   for (const [i, stars] of [
     [0, 3],
     [1, 2],

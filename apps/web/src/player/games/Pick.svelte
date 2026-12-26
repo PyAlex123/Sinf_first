@@ -4,6 +4,14 @@
   import { createGame, pick, type PickGame } from '../lib/games.js';
   import { beep } from '../lib/sounds.js';
   import Letter from './Letter.svelte';
+  import { z } from 'zod';
+  import { showSync } from '../lib/show.svelte.js';
+
+  const ShownPick = z.object({
+    chosen: z.number().int().nonnegative().nullable(),
+    wrong: z.number().int().nonnegative(),
+    done: z.boolean(),
+  });
 
   let {
     level,
@@ -29,6 +37,17 @@
   // svelte-ignore state_referenced_locally
   let game = $state(createGame(level) as PickGame);
   let chosen = $state<number | null>(null);
+
+  // A showing (S6): the picture the teacher chose, on every screen.
+  showSync(
+    () => ({ chosen, wrong: game.wrong, done: game.done }),
+    (state) => {
+      const got = ShownPick.safeParse(state);
+      if (!got.success || (got.data.chosen ?? 0) >= level.opts.length) return;
+      game = { ...game, wrong: got.data.wrong, done: got.data.done };
+      chosen = got.data.chosen;
+    },
+  );
 
   function choose(i: number, el: HTMLElement): void {
     const r = pick(game, i);

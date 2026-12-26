@@ -10,7 +10,10 @@ import {
   type SessionState,
   type You,
 } from '@sinf/shared';
+import { z } from 'zod';
 import { SessionSocket, type ConnectionStatus } from '../ws.js';
+
+const JsonSchema = z.json();
 
 /**
  * Reactive mirror of the server's session state for one page (teacher panel, student screen, projector).
@@ -178,6 +181,23 @@ export class SessionStore {
 
   demoStop(): void {
     this.socket?.send({ type: 'teacher.demo.stop' });
+  }
+
+  /** "Показать, как выполнять" (S6): the teacher does a task for the class to see. */
+  showStart(index: number, to: 'projector' | 'all'): void {
+    this.socket?.send({ type: 'teacher.show.start', index, to });
+  }
+  /** The task on the teacher's screen after a move. */
+  showState(state: { won: boolean; task: unknown }): void {
+    // The state is plain data by now (`$state.snapshot`); what is not JSON never leaves.
+    const sent = JsonSchema.safeParse(state);
+    if (sent.success) this.socket?.send({ type: 'teacher.show.state', state: sent.data });
+  }
+  showTo(to: 'projector' | 'all'): void {
+    this.socket?.send({ type: 'teacher.show.to', to });
+  }
+  showStop(): void {
+    this.socket?.send({ type: 'teacher.show.stop' });
   }
 
   /** Program tiles for everybody or chosen children; null — the lesson's own (H15). */
@@ -376,6 +396,9 @@ export class SessionStore {
         return;
       case 'demo.changed':
         if (this.state) this.state = { ...this.state, demo: m.demo };
+        return;
+      case 'show.changed':
+        if (this.state) this.state = { ...this.state, show: m.show };
         return;
       case 'student.moved':
         this.moveCount += 1;

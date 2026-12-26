@@ -187,6 +187,31 @@ export const DemoStateSchema = z.strictObject({
 });
 export type DemoState = z.infer<typeof DemoStateSchema>;
 
+/** The most a task's state may weigh on the wire: a move is a few hundred bytes. */
+export const SHOW_STATE_MAX = 8192;
+
+/**
+ * The teacher shows how a task is done (STAGE10 S6; ADR-037). Not a picture of a screen and never
+ * markup: the state of the task as its own screen keeps it — which card lies where, what is typed.
+ * The projector, and the children when asked, draw it with the same screens of the lesson.
+ */
+export const ShowSchema = z.strictObject({
+  /** The screen of the lesson that is shown. */
+  index: screenIndex,
+  /** The projector alone, or every child's screen too. */
+  to: z.enum(['projector', 'all']),
+  /** A new number for every showing, so a screen starts it from the beginning. */
+  run: z.number().int().nonnegative(),
+  /** The task's state; null until the teacher's screen has sent the first one. */
+  state: z
+    .json()
+    .refine((value) => JSON.stringify(value).length <= SHOW_STATE_MAX, {
+      message: 'a task state is small',
+    })
+    .nullable(),
+});
+export type Show = z.infer<typeof ShowSchema>;
+
 /**
  * Programs a classroom computer may open (H15): only ids travel, a student computer finds the
  * program itself and opens nothing else (apps/desktop-core/AppCatalog.cs).
@@ -345,6 +370,8 @@ export const SessionStateSchema = z.strictObject({
   quiz: QuizStateSchema.nullable().default(null),
   /** A screen broadcast, while it is on (H14). */
   demo: DemoStateSchema.nullable().default(null),
+  /** A task the teacher is showing how to do, while it is shown (S6). */
+  show: ShowSchema.nullable().default(null),
   /** Program tiles set by the teacher (H15); by default the lesson's own. */
   apps: AppsStateSchema.default({ all: null, byParticipant: {}, allowed: null, room: [] }),
   /**
@@ -428,6 +455,17 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
     source: z.union([z.literal('teacher'), id]),
   }),
   z.strictObject({ v, type: z.literal('teacher.demo.stop') }),
+  /** "Показать, как выполнять" (S6): the teacher does a task of the lesson for the class to see. */
+  z.strictObject({
+    v,
+    type: z.literal('teacher.show.start'),
+    index: screenIndex,
+    to: ShowSchema.shape.to,
+  }),
+  /** The task as it stands on the teacher's screen after a move. */
+  z.strictObject({ v, type: z.literal('teacher.show.state'), state: ShowSchema.shape.state }),
+  z.strictObject({ v, type: z.literal('teacher.show.to'), to: ShowSchema.shape.to }),
+  z.strictObject({ v, type: z.literal('teacher.show.stop') }),
   /** Program tiles for everybody or chosen children; null brings back the lesson's own (H15). */
   z.strictObject({
     v,
@@ -563,6 +601,8 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
   z.strictObject({ v, type: z.literal('poll.shown'), shown: PollSummarySchema.nullable() }),
   /** A screen broadcast started, changed or stopped (H14); the frames come as binary messages. */
   z.strictObject({ v, type: z.literal('demo.changed'), demo: DemoStateSchema.nullable() }),
+  /** A task is shown, its state changed, or the showing is over (S6). */
+  z.strictObject({ v, type: z.literal('show.changed'), show: ShowSchema.nullable() }),
   z.strictObject({ v, type: z.literal('apps.changed'), apps: AppsStateSchema }),
   z.strictObject({ v, type: z.literal('session.ended') }),
   /** The teacher put the lesson aside (stage 9, L1): everybody leaves, it goes on later. */

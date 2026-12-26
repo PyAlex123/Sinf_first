@@ -290,4 +290,62 @@ describe('tasks and reflections of a teacher’s lesson', () => {
       ]),
     );
   });
+
+  it('a task shown by the teacher reaches the projector and the children, move by move (S6)', async () => {
+    // One lesson at a time for a class: the one of the test above is over.
+    for (const id of t.app.sessions.liveSessionIds()) t.app.sessions.end(id);
+    const lesson = await lessonWithBlocks();
+    const started = await t.app.inject({
+      method: 'POST',
+      url: '/api/sessions',
+      headers: { cookie },
+      payload: { classId: 'class-1a', lessonId: lesson.id },
+    });
+    const sessionId = SessionResponseSchema.parse(started.json()).session.id;
+    const student = t.database.db
+      .select()
+      .from(schema.students)
+      .all()
+      .find((s) => s.classId === 'class-1a');
+    if (!student) throw new Error('a student is needed');
+
+    const teacher = new Wire(wsUrl(sessionId, 'teacher'), { cookie });
+    const child = new Wire(wsUrl(sessionId, 'student', await join(sessionId, student.id)));
+    const projector = new Wire(wsUrl(sessionId, 'projector'));
+    await Promise.all([teacher.open, child.open, projector.open]);
+    await child.until('state.snapshot');
+
+    // A child cannot show a task, nor move the teacher's one.
+    child.send({ v: 1, type: 'teacher.show.start', index: 1, to: 'all' });
+    await settle();
+    expect(projector.text).not.toContain('show.changed');
+
+    teacher.send({ v: 1, type: 'teacher.show.start', index: 1, to: 'projector' });
+    const opened = (await projector.until('show.changed'))['show'] as { run: number };
+    const move = { won: false, task: { at: [2, -1, 0], selected: null } };
+    teacher.send({ v: 1, type: 'teacher.show.state', state: move });
+    teacher.send({ v: 1, type: 'teacher.show.to', to: 'all' });
+    await settle();
+    child.send({ v: 1, type: 'teacher.show.state', state: { won: true, task: 'forged' } });
+    await settle();
+
+    const shown = { index: 1, to: 'all', run: opened.run, state: move };
+    expect((await projector.until('show.changed'))['show']).toEqual(shown);
+    expect((await child.until('show.changed'))['show']).toEqual(shown);
+    expect(child.text + projector.text).not.toContain('forged');
+
+    // Who comes in the middle of a showing sees it as it stands.
+    const late = new Wire(wsUrl(sessionId, 'projector'));
+    await late.open;
+    const snapshot = (await late.until('state.snapshot'))['state'] as { show: unknown };
+    expect(snapshot.show).toEqual(shown);
+
+    teacher.send({ v: 1, type: 'teacher.show.stop' });
+    await settle();
+    expect((await child.until('show.changed'))['show']).toBeNull();
+    // A showing is not a child's work: no star came of it.
+    const state = t.app.sessions.getState(sessionId);
+    expect(Object.values(state?.participants ?? {}).map((p) => p.stars)).toEqual([0]);
+    for (const wire of [teacher, child, projector, late]) wire.socket.close();
+  });
 });

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Course, Lesson, Pics, PollSummary, PollValue } from '@sinf/shared';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { mediaUrls, preload } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import Game from './screens/Game.svelte';
@@ -9,6 +9,7 @@
   import Poll from './screens/Poll.svelte';
   import Question from './screens/Question.svelte';
   import Task from './screens/Task.svelte';
+  import { provideShow, type ShowLink } from './lib/show.svelte.js';
   import type { WinInfo } from './lib/types.js';
   import WinDialog from './WinDialog.svelte';
   import { turnsSlide } from '../lib/keys.js';
@@ -35,6 +36,7 @@
     pollShown = null,
     pollCount = null,
     onPoll,
+    show = null,
   }: {
     lesson: Lesson;
     course: Course;
@@ -82,6 +84,14 @@
     /** How many children answered the reflection on a screen, for screens that only show. */
     pollCount?: ((index: number) => { n: number; of: number } | null) | null;
     onPoll?: (index: number, value: PollValue) => void;
+    /**
+     * A task the teacher shows how to do (STAGE10 S6; ADR-037). `lead` — this player is the
+     * teacher's: every move is told. `follow` — it draws the teacher's task as `state` has it.
+     */
+    show?:
+      | { role: 'lead'; send: (state: { won: boolean; task: unknown }) => void }
+      | { role: 'follow'; state: unknown }
+      | null;
   } = $props();
 
   const count = $derived(lesson.screens.length);
@@ -93,6 +103,37 @@
   let localStars = $state(0);
   const allDone = $derived(new Set([...doneScreens, ...localDone]));
   const totalStars = $derived(stars + localStars);
+  /** The task on the teacher's screen as its screen last told it (S6). */
+  let ledTask: unknown = null;
+  function tell(): void {
+    if (show?.role === 'lead') show.send({ won: allDone.has(index), task: ledTask });
+  }
+  /** What a following screen is given: the task's own part of the state. */
+  const followed = $derived.by((): { won: boolean; task: unknown } | null => {
+    if (show?.role !== 'follow') return null;
+    const state = show.state;
+    if (typeof state !== 'object' || state === null || Array.isArray(state)) return null;
+    const { won, task } = state as { won?: unknown; task?: unknown };
+    return { won: won === true, task: task ?? null };
+  });
+  provideShow((): ShowLink | null =>
+    show
+      ? {
+          role: show.role,
+          state: () => followed?.task ?? null,
+          send: (task) => {
+            ledTask = task;
+            tell();
+          },
+        }
+      : null,
+  );
+  // The task is done on the teacher's screen: the others show it done too.
+  $effect(() => {
+    void allDone.has(index);
+    untrack(tell);
+  });
+
   /** The furthest screen the child may go to now: the first required task not done, at most. */
   const reach = $derived.by(() => {
     const open = holdAt.find((s) => s >= first && s <= last && !allDone.has(s));
@@ -175,7 +216,7 @@
           <TypeWord
             {screen}
             frozen={frozen || !interactive}
-            done={allDone.has(index) && !win}
+            done={(allDone.has(index) && !win) || !!followed?.won}
             onWin={(s: number) => handleWin({ stars: s })}
             onMiss={() => onMiss?.(index)}
           />
@@ -212,7 +253,7 @@
             {pics}
             abc={course.abc}
             abcColors={course.abcColors}
-            done={allDone.has(index) && !win}
+            done={(allDone.has(index) && !win) || !!followed?.won}
             onWin={handleWin}
             onMiss={() => onMiss?.(index)}
           />

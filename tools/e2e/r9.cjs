@@ -116,7 +116,8 @@ async function overflow(page) {
   await page.waitForSelector('[role=tablist] [data-tab=overview][aria-selected=true]');
   check(
     'школа: вкладки — общий список вкладок, обзор открыт',
-    (await page.locator('[role=tablist] [role=tab]').count()) === 6 &&
+    // Seven since stage 11: «Календарь» (the school year, ADR-033) joined the six.
+    (await page.locator('[role=tablist] [role=tab]').count()) === 7 &&
       (await page.locator('[data-overview]').count()) === 1,
   );
   await page.locator('[data-tab=overview]').focus();

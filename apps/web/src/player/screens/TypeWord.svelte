@@ -6,7 +6,16 @@
   import { fitZoom } from '../lib/fit.js';
   import { beep } from '../lib/sounds.js';
   import { speak } from '../lib/speech.js';
+  import { z } from 'zod';
+  import { showSync } from '../lib/show.svelte.js';
   import { charFromKey, checkWord } from '../lib/typing.js';
+
+  const ShownWord = z.object({
+    typed: z.array(z.string().max(2)).max(40),
+    hint: z.number().int().min(-1).max(40),
+    solved: z.boolean(),
+    result: z.array(z.boolean()).max(40).nullable(),
+  });
 
   let {
     screen,
@@ -32,6 +41,16 @@
   let result = $state<boolean[] | null>(null);
   let boxes = $state<HTMLDivElement | null>(null);
   let checkTimer: ReturnType<typeof setTimeout> | null = null;
+
+  // A showing (S6): the letters the teacher typed, on every screen.
+  showSync(
+    () => ({ typed, hint, solved, result }),
+    (state) => {
+      const got = ShownWord.safeParse(state);
+      if (!got.success || got.data.typed.length > letters.length) return;
+      ({ typed, hint, solved, result } = got.data);
+    },
+  );
 
   function check(): void {
     if (typed.length < letters.length) {

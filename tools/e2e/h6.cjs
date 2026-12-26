@@ -96,6 +96,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // "Помогите" pressed on the strip over Paint raises the hand on the teacher's tile.
   await pc.evaluate(() => window.__emit({ type: 'hand' }));
+  // On the practice the board of tasks is in front (STAGE10 S6); the tiles are one tab away.
+  await teacher.click('[data-view=screens]');
   await teacher.waitForSelector('.tile .flag.hand', { timeout: 3000 });
   check('«Помогите» с панели над Paint поднимает руку у учителя', true);
 

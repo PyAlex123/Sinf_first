@@ -17,6 +17,7 @@
   import RestScreen from '../lib/ui/RestScreen.svelte';
   import StageTimer from '../lib/ui/StageTimer.svelte';
   import LessonPlayer from '../player/LessonPlayer.svelte';
+  import ShownTask from '../player/ShownTask.svelte';
 
   let { params }: PageProps = $props();
   const sessionId = $derived(params['id'] ?? '');
@@ -49,8 +50,11 @@
       ? ''
       : `${platform.lanUrl ?? location.origin}/join?code=${joinCode}`,
   );
-  /** Before anybody joined the projector shows the code and the QR; then the lesson screen. */
-  const showCode = $derived(participants.length === 0 || !!session?.lobby);
+  /**
+   * Before anybody joined the projector shows the code and the QR; then the lesson screen. A task
+   * the teacher shows (S6) is what the projector is asked for, so it comes before the code.
+   */
+  const showCode = $derived((participants.length === 0 || !!session?.lobby) && !session?.show);
 
   /**
    * The live quiz (S1.12). On the projector it is the whole screen: question, time, four colours —
@@ -276,6 +280,11 @@
           </div>
         {/if}
       </main>
+    {:else if session.show}
+      <!-- The teacher shows how a task is done (STAGE10 S6): the task, move by move. -->
+      <div class="shown" data-task-shown={session.show.index}>
+        <ShownTask {bundle} show={session.show} />
+      </div>
     {:else}
       <LessonPlayer
         lesson={bundle.lesson}
@@ -362,6 +371,9 @@
   }
   .present {
     height: 100vh;
+  }
+  .shown {
+    height: 100%;
   }
   .center {
     min-height: 100vh;
