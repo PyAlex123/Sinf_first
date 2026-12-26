@@ -50,6 +50,9 @@ export type ScreenshotReason = z.infer<typeof ScreenshotReasonSchema>;
  */
 export const MAX_THUMB_BASE64 = 48_000;
 
+/** Where on the lesson stage the pointer's element is; short, since a mouse sends it 25 times a second. */
+const PointerPathSchema = z.array(z.number().int().min(0).max(999)).max(16).default([]);
+
 const LockTextSchema = z.string().max(200);
 
 export const LockStateSchema = z.strictObject({
@@ -451,6 +454,23 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
   /** One step onwards: question → answer → leaderboard → next question (or the podium). */
   z.strictObject({ v, type: z.literal('teacher.quiz.next') }),
   z.strictObject({ v, type: z.literal('teacher.quiz.finish') }),
+  /**
+   * The teacher's pointer (the laser they circle a slide with). A slide is laid out anew for every
+   * screen, so a place on it is said by what is there: `path` leads from the lesson stage to an
+   * element (its number among the children, level by level), and x, y are a fraction of that
+   * element. `on: false` puts the pointer away.
+   *
+   * This message never reaches the session engine: the server passes it straight to the room
+   * (ADR-006 keeps state in the reducer, and a mouse moving is not state).
+   */
+  z.strictObject({
+    v,
+    type: z.literal('teacher.pointer'),
+    path: PointerPathSchema,
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    on: z.boolean(),
+  }),
   z.strictObject({ v, type: z.literal('teacher.session.end') }),
   /** Show the teacher's screen, or a child's, to the class (H14). */
   z.strictObject({
@@ -589,6 +609,15 @@ export const ServerMessageSchema = z.discriminatedUnion('type', [
   }),
   z.strictObject({ v, type: z.literal('demoSpeed.changed'), speed: z.number().int().positive() }),
   z.strictObject({ v, type: z.literal('lock.changed'), lock: LockStateSchema }),
+  /** Where the teacher's pointer is now; nothing is stored and nothing is replayed (S1.17). */
+  z.strictObject({
+    v,
+    type: z.literal('pointer.moved'),
+    path: PointerPathSchema,
+    x: z.number().min(0).max(1),
+    y: z.number().min(0).max(1),
+    on: z.boolean(),
+  }),
   /** The whole quiz block at once, the way `stage.changed` carries the whole stage. */
   z.strictObject({
     v,

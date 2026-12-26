@@ -673,6 +673,7 @@
               polled={me?.polled ?? []}
               pollShown={session?.pollShown ?? null}
               onPoll={(i: number, value: PollValue) => store?.pollAnswer(i, value)}
+              pointer={free ? undefined : (store?.pointer ?? null)}
             />
           {/if}
           {#if shownToAll && !lock && !resting}
@@ -683,7 +684,9 @@
                 <Icon name="screen" size={18} /><b>{t('show.child')}</b>
                 <span>{t('show.child.text')}</span>
               </p>
-              <div class="showbody"><ShownTask {bundle} show={shownToAll} /></div>
+              <div class="showbody">
+                <ShownTask {bundle} show={shownToAll} pointer={store?.pointer ?? null} />
+              </div>
             </div>
           {/if}
         </div>

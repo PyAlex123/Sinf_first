@@ -283,7 +283,7 @@
     {:else if session.show}
       <!-- The teacher shows how a task is done (STAGE10 S6): the task, move by move. -->
       <div class="shown" data-task-shown={session.show.index}>
-        <ShownTask {bundle} show={session.show} />
+        <ShownTask {bundle} show={session.show} pointer={store?.pointer ?? null} />
       </div>
     {:else}
       <LessonPlayer
@@ -296,6 +296,7 @@
         interactive={false}
         pollShown={session.pollShown}
         {pollCount}
+        pointer={store?.pointer ?? null}
       />
       {#if session.stage.part === 'rest'}
         <RestScreen />

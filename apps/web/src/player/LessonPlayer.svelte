@@ -11,6 +11,8 @@
   import Task from './screens/Task.svelte';
   import { provideShow, type ShowLink } from './lib/show.svelte.js';
   import type { WinInfo } from './lib/types.js';
+  import type { PointerAt } from '../lib/ui/pointer.js';
+  import PointerTrail from '../lib/ui/PointerTrail.svelte';
   import WinDialog from './WinDialog.svelte';
   import { turnsSlide } from '../lib/keys.js';
 
@@ -36,6 +38,7 @@
     pollShown = null,
     pollCount = null,
     onPoll,
+    pointer,
     show = null,
   }: {
     lesson: Lesson;
@@ -84,6 +87,8 @@
     /** How many children answered the reflection on a screen, for screens that only show. */
     pollCount?: ((index: number) => { n: number; of: number } | null) | null;
     onPoll?: (index: number, value: PollValue) => void;
+    /** The teacher's pointer over this slide (S1.17); left out where nobody can point. */
+    pointer?: PointerAt | null | undefined;
     /**
      * A task the teacher shows how to do (STAGE10 S6; ADR-037). `lead` — this player is the
      * teacher's: every move is told. `follow` — it draws the teacher's task as `state` has it.
@@ -260,6 +265,9 @@
         {/if}
       {/key}
     {/if}
+    {#if pointer !== undefined}
+      <PointerTrail point={pointer} clearKey={index} />
+    {/if}
   </main>
 
   {#if navigation === 'free'}
@@ -347,6 +355,11 @@
     padding: 0 var(--space-5);
     border-radius: var(--radius-lg);
     font-size: var(--text-lg);
+  }
+  /* One hint per word (S1.17): once it is spent the button has to look spent. */
+  .lesson-root :global(.hintb:disabled) {
+    opacity: 0.45;
+    cursor: default;
   }
   /* "Сначала выполни задание" (STAGE10 S5): beside the waiting "Дальше", calm, not a warning. */
   .hold {

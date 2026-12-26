@@ -11,6 +11,7 @@ import {
   type You,
 } from '@sinf/shared';
 import { z } from 'zod';
+import type { PointerAt, PointerPlace } from '../ui/pointer.js';
 import { SessionSocket, type ConnectionStatus } from '../ws.js';
 
 const JsonSchema = z.json();
@@ -198,6 +199,17 @@ export class SessionStore {
   }
   showStop(): void {
     this.socket?.send({ type: 'teacher.show.stop' });
+  }
+
+  /**
+   * Where the teacher is pointing right now (S1.17, ADR-040). Not part of the session state: the
+   * server passes it straight through, and a screen that joins later simply starts empty.
+   */
+  pointer = $state.raw<PointerAt | null>(null);
+
+  /** One position of the teacher's pointer; `on: false` puts it away on every screen. */
+  movePointer(place: PointerPlace, on: boolean): void {
+    this.socket?.send({ type: 'teacher.pointer', ...place, on });
   }
 
   /** Program tiles for everybody or chosen children; null — the lesson's own (H15). */
@@ -407,6 +419,9 @@ export class SessionStore {
         return;
       case 'demo.changed':
         if (this.state) this.state = { ...this.state, demo: m.demo };
+        return;
+      case 'pointer.moved':
+        this.pointer = { path: m.path, x: m.x, y: m.y, on: m.on, at: Date.now() };
         return;
       case 'show.changed':
         if (this.state) this.state = { ...this.state, show: m.show };

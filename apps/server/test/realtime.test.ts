@@ -409,6 +409,46 @@ describe('websocket room', () => {
     await teacher.closed;
   });
 
+  it('passes the teacher pointer to the room without touching the session (S1.17)', async () => {
+    const sessionId = await startSession('g10');
+    const teacher = new Client(wsUrl(sessionId, 'teacher'), { cookie });
+    await teacher.until('state.snapshot');
+    const token = await joinStudent(sessionId, 'student-01');
+    const student = new Client(wsUrl(sessionId, 'student', token));
+    await student.until('state.snapshot');
+    await teacher.untilParticipant('student-01');
+
+    teacher.send({ v: 1, type: 'teacher.pointer', path: [0, 2], x: 0.25, y: 0.75, on: true });
+    expect(await student.until('pointer.moved')).toEqual({
+      v: 1,
+      type: 'pointer.moved',
+      path: [0, 2],
+      x: 0.25,
+      y: 0.75,
+      on: true,
+    });
+    teacher.send({ v: 1, type: 'teacher.pointer', path: [], x: 0, y: 0, on: false });
+    expect(await student.until('pointer.moved')).toMatchObject({ on: false });
+
+    // A child cannot point on everybody else's screen.
+    student.send({ v: 1, type: 'teacher.pointer', path: [], x: 0.5, y: 0.5, on: true });
+    teacher.send({ v: 1, type: 'teacher.screen.set', index: 3 });
+    // The next thing the teacher hears is the screen change, not a pointer from the class.
+    expect(await teacher.until('screen.changed')).toMatchObject({ index: 3 });
+
+    // Nothing of the pointer reached the stored state.
+    const api = await t.app.inject({
+      method: 'GET',
+      url: `/api/sessions/${sessionId}`,
+      headers: { cookie },
+    });
+    expect(api.body).not.toContain('pointer');
+
+    teacher.send({ v: 1, type: 'teacher.session.end' });
+    await student.closed;
+    await teacher.closed;
+  });
+
   it("refuses another teacher's socket on a lesson of a class they cannot see", async () => {
     const sessionId = await startSession('g11');
     const stranger = await registerTeacher(t.app, 'stranger@example.com');

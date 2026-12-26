@@ -13,6 +13,7 @@
   const ShownWord = z.object({
     typed: z.array(z.string().max(2)).max(40),
     hint: z.number().int().min(-1).max(40),
+    hintUsed: z.boolean(),
     solved: z.boolean(),
     result: z.array(z.boolean()).max(40).nullable(),
   });
@@ -36,6 +37,13 @@
   const letters = $derived([...screen.word]);
   let typed = $state<string[]>([]);
   let hint = $state(-1);
+  /**
+   * One hint per word (S1.17). The button used to show the next letter as often as it was pressed,
+   * so a child could spell out the whole word with it and still take the star. One letter is a
+   * nudge; the rest of the word is theirs. The component is rebuilt for every screen, so the hint
+   * comes back with the next word.
+   */
+  let hintUsed = $state(false);
   let solved = $state(false);
   let layoutHint = $state(false);
   let result = $state<boolean[] | null>(null);
@@ -44,11 +52,11 @@
 
   // A showing (S6): the letters the teacher typed, on every screen.
   showSync(
-    () => ({ typed, hint, solved, result }),
+    () => ({ typed, hint, hintUsed, solved, result }),
     (state) => {
       const got = ShownWord.safeParse(state);
       if (!got.success || got.data.typed.length > letters.length) return;
-      ({ typed, hint, solved, result } = got.data);
+      ({ typed, hint, hintUsed, solved, result } = got.data);
     },
   );
 
@@ -138,9 +146,19 @@
     <div class="keys">
       <span>{t('player.backspace')}</span>
       <span>{t('player.enter')}</span>
-      <button class="hintb" type="button" onclick={() => (hint = typed.length)}
-        >💡 {t('player.hint')}</button
+      <button
+        class="hintb"
+        type="button"
+        disabled={hintUsed || solved || typed.length === letters.length}
+        title={hintUsed ? t('player.hint.used') : t('player.hint')}
+        onclick={() => {
+          if (hintUsed) return;
+          hint = typed.length;
+          hintUsed = true;
+        }}
       >
+        💡 {hintUsed ? t('player.hint.used') : t('player.hint')}
+      </button>
     </div>
     <div class="lay" class:on={layoutHint}>{t('player.layout')}</div>
   </div>
