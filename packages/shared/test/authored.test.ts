@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   AuthoredLessonDocSchema,
   authoredCounts,
+  authoredPlanFilled,
+  authoredPrep,
+  LessonPrepSchema,
+  ownPrepUrl,
   authoredToLesson,
   escapeHtml,
   lessonAssetFiles,
@@ -138,5 +142,58 @@ describe('what a lesson lacks (stage 11, E3)', () => {
     const quiz = standardLessonDoc('Урок');
     quiz.quiz = { questions: [{ text: 'а?', options: ['да', 'нет'], correct: 0, limitSec: 20 }] };
     expect(lessonGaps(quiz)).not.toContain('practice');
+  });
+});
+
+/** fix_bug F6: the lesson plan in the lesson (ADR-031). */
+describe('a teacher’s lesson plan', () => {
+  const labels = {
+    goals: { edu: 'Образовательная', dev: 'Развивающая', upbr: 'Воспитательная' },
+    lessonType: 'Тип урока',
+    methods: 'Методы',
+    outcomes: 'Результаты',
+    teacher: 'Учитель',
+    students: 'Ученики',
+    homework: 'Домашнее задание',
+  };
+
+  it('keeps an old document valid, and a lesson without a plan has no preparation', () => {
+    const doc = AuthoredLessonDocSchema.parse(standardLessonDoc('Урок'));
+    expect(doc.plan).toBeUndefined();
+    expect(authoredPlanFilled(doc)).toBe(false);
+    expect(authoredToLesson({ id, title: 'Урок', topic: '', doc }).teacherPrep).toBeNull();
+  });
+
+  it('gives the preparation the goals, the things to get ready and what each stage does', () => {
+    const base = standardLessonDoc('Урок');
+    const doc = AuthoredLessonDocSchema.parse({
+      ...base,
+      plan: {
+        goals: { edu: 'Знать <мышь>' },
+        equipment: '- Проектор\n\n• Карточки',
+        homework: 'С. 12',
+      },
+      stages: base.stages.map((s, i) =>
+        i === 0 ? { ...s, teacher: 'Показывает', students: 'Смотрят' } : s,
+      ),
+    });
+    expect(authoredPlanFilled(doc)).toBe(true);
+    const source = { id, title: 'Урок', topic: 'Мышь', doc };
+    expect(LessonSchema.parse(authoredToLesson(source)).teacherPrep).toBe(ownPrepUrl(id));
+    const prep = LessonPrepSchema.parse(authoredPrep(source, labels));
+    expect(prep.goal).toContain('Знать &lt;мышь&gt;');
+    expect(prep.goal).not.toContain('Развивающая');
+    expect(prep.before).toEqual(['Проектор', 'Карточки']);
+    expect(prep.stages[0]?.html).toContain('<b>Учитель:</b>');
+    expect(prep.stages[0]?.html).toContain('Смотрят');
+    expect(prep.stages[1]?.html).toBe('');
+    expect(prep.stages.at(-1)?.range).toBe('42–45');
+    expect(prep.grading).toContain('С. 12');
+    expect(prep.facts).toEqual([]);
+  });
+
+  it('refuses a plan too long to read', () => {
+    const doc = { ...standardLessonDoc('Урок'), plan: { homework: 'x'.repeat(601) } };
+    expect(AuthoredLessonDocSchema.safeParse(doc).success).toBe(false);
   });
 });

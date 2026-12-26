@@ -153,7 +153,7 @@
   {:else if !cls}
     <p aria-busy="true" class="muted">{t('common.loading')}</p>
   {:else}
-    <ClassHeader {classId} {cls} tab="students">
+    <ClassHeader {classId} {cls} tab="students" onchanged={() => void load()}>
       {#snippet actions()}
         <Button onclick={openAdd}><Icon name="plus" />{t('class.add.title')}</Button>
       {/snippet}

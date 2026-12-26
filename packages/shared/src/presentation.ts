@@ -13,7 +13,7 @@ import type { PollMode } from './polls.js';
 import { TASK_LIMITS } from './tasks.js';
 
 /**
- * A lesson from a presentation, by rules (stage 11, P1; ADR-034). No AI: the rules look at the
+ * A lesson from a presentation, by rules (stage 11, P1; ADR-036). No AI: the rules look at the
  * words of each slide and at its place, say which stage of the lesson it belongs to and why, and
  * offer to make more of a slide that looks like a question, a list of steps, a list of pairs or a
  * reflection. The teacher confirms: every guess is shown with its reason and can be changed.

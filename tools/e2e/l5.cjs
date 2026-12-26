@@ -112,28 +112,47 @@ const flat = (text) => text.replace(/\s+/g, ' ').trim();
   );
   check(
     'и кому было трудно — по имени',
-    /Каримова/.test(await card.locator('[data-feedback-hard]').innerText()),
-    flat(await card.locator('[data-feedback-hard]').innerText()),
+    /Каримова/.test(await teacher.locator('[data-feedback-hard]').innerText()),
+    flat(await teacher.locator('[data-feedback-hard]').innerText()),
   );
+  // The teacher's own word is asked in a window, once, by itself (fix_bug F1).
+  const form = teacher.locator('dialog[open] [data-feedback-form]');
+  await form.waitFor();
+  check('окно «Как прошёл урок?» открылось само', true);
+  await teacher.screenshot({ path: `${S}/l5-window.png` });
   check(
     'без оценки «Сохранить отзыв» не нажать',
-    await card.locator('button:has-text("Сохранить отзыв")').isDisabled(),
+    await form.locator('button:has-text("Сохранить отзыв")').isDisabled(),
   );
-  await card.locator('[data-rating="4"]').click();
-  await card.locator('[data-tag="time"]').click();
-  await card.locator('textarea').fill('Не успели итог: практика заняла 25 минут');
-  await card.locator('button:has-text("Сохранить отзыв")').click();
-  await teacher.waitForSelector('[data-feedback-state="saved"]');
-  check('оценка 4, метка и комментарий сохраняются: «Спасибо, отзыв сохранён»', true);
+  await form.locator('[data-rating="4"]').click();
+  await form.locator('[data-tag="time"]').click();
+  await form.locator('textarea').fill('Не успели итог: практика заняла 25 минут');
+  await form.locator('button:has-text("Сохранить отзыв")').click();
+  await form.waitFor({ state: 'detached' });
+  check(
+    'после «Сохранить отзыв» окно закрывается, на странице — «Ваша оценка» 4 из 5',
+    (await card.locator('[data-feedback-mine="4"]').count()) === 1 &&
+      /Спасибо, отзыв сохранён/.test(await teacher.locator('body').innerText()),
+  );
   await teacher.screenshot({ path: `${S}/l5-results.png`, fullPage: true });
   await teacher.reload();
   await card.waitFor();
+  await teacher.waitForTimeout(1000);
   check(
-    'после перезагрузки отзыв на месте',
-    (await card.locator('[data-rating].on').count()) === 4 &&
-      (await card.locator('[data-tag="time"]').getAttribute('aria-pressed')) === 'true' &&
-      (await card.locator('textarea').inputValue()).includes('Не успели итог'),
+    'после перезагрузки окно само не открывается, оценка на месте',
+    (await teacher.locator('dialog[open] [data-feedback-form]').count()) === 0 &&
+      (await card.locator('[data-feedback-mine="4"]').count()) === 1,
   );
+  await card.locator('[data-feedback-open]').click();
+  await form.waitFor();
+  check(
+    '«изменить» открывает окно с сохранённым отзывом',
+    (await form.locator('[data-rating].on').count()) === 4 &&
+      (await form.locator('[data-tag="time"]').getAttribute('aria-pressed')) === 'true' &&
+      (await form.locator('textarea').inputValue()).includes('Не успели итог'),
+  );
+  await form.locator('button:has-text("Позже")').click();
+  await form.waitFor({ state: 'detached' });
   // The late child answers: the card catches up by itself.
   await ivanov.locator('[data-mood="liked"]').click();
   await teacher.waitForFunction(

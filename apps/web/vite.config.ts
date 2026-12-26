@@ -1,7 +1,13 @@
+import { fileURLToPath } from 'node:url';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import { defaultClientConditions, defineConfig } from 'vite';
+import { defaultClientConditions, defineConfig, loadEnv } from 'vite';
 
-const SERVER = process.env['SINF_SERVER_URL'] ?? 'http://localhost:3000';
+// The dev proxy follows the server's own port from the repository's `.env` (`PORT`), so plain
+// `pnpm dev` works with any port there; SINF_SERVER_URL still overrides it.
+const ROOT_ENV = loadEnv('development', fileURLToPath(new URL('../..', import.meta.url)), '');
+const SERVER =
+  process.env['SINF_SERVER_URL'] ??
+  `http://localhost:${process.env['PORT'] ?? ROOT_ENV['PORT'] ?? '3000'}`;
 
 export default defineConfig({
   plugins: [svelte()],

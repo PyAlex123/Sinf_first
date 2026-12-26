@@ -43,7 +43,8 @@ const check = (name, pass, extra = '') => {
   // ---------- the practice task in the constructor
   await teacher.goto(`${BASE}/teacher/lessons/${lessonId}/edit`);
   await teacher.locator('.seg[data-stage=practice]').click();
-  await teacher.locator('button:has-text("+ Задание практики")').click();
+  // The task is a tab of the practice stage (fix_bug F5).
+  await teacher.locator('[role=tab]:has-text("Задание практики")').click();
   await teacher.waitForSelector('.practice-editor');
   await teacher.locator('.practice-editor button:has-text("Добавить проверку")').click();
   await teacher.locator('.practice-editor button:has-text("Добавить ручной критерий")').click();
@@ -57,7 +58,7 @@ const check = (name, pass, extra = '') => {
 
   // ---------- the live quiz
   await teacher.locator('.seg[data-stage=reflection]').click();
-  await teacher.locator('button:has-text("Живая викторина")').click();
+  await teacher.locator('[role=tab]:has-text("Живая викторина")').click();
   await teacher.locator('button:has-text("+ Вопрос викторины")').click();
   await teacher.fill(
     '[data-quiz="0"] input[data-field=quiz-text]',

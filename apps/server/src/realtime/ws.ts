@@ -136,7 +136,7 @@ export const realtimePlugin: FastifyPluginAsync<{ store: SessionStore; demo: Dem
     send(socket, {
       v: PROTOCOL_VERSION,
       type: 'state.snapshot',
-      // Children's answers to reflections are for the teacher only (stage 11, E1; ADR-032).
+      // Children's answers to reflections are for the teacher only (stage 11, E1; ADR-034).
       state: role === 'teacher' ? current : publicState(current),
       serverNow: Date.now(),
       you: { role, participantId: connection.participantId, participantToken },

@@ -137,7 +137,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL(`**/teacher/session/${sessionId}/results`, { timeout: 10000 });
   await teacher.waitForSelector('tbody tr');
-  const header = (await teacher.locator('.head').innerText()).replace(/\s+/g, ' ');
+  const header = (await teacher.locator('.head:not(.modal .head)').innerText()).replace(
+    /\s+/g,
+    ' ',
+  );
   check('итоги: 20 пришли, настоящие 20 — отсутствуют', /пришли 20 из 40/.test(header), header);
   const virtRows = await teacher.locator('tbody tr', { hasText: 'вирт.' }).count();
   check('итоги: 20 строк со значком', virtRows === 20, `строк: ${virtRows}`);

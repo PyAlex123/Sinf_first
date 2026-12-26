@@ -158,6 +158,11 @@ export const classes = sqliteTable(
     homeCode: text('home_code'),
     /** The programme the class follows (stage 4, W7); it says which lesson comes next. */
     programId: text('program_id'),
+    /**
+     * A class the teacher deleted (fix_bug F7, ADR-032): out of every list, the license and the
+     * school computers' roster; its lessons, grades and works stay for the school's history.
+     */
+    deletedAt: timestamp('deleted_at'),
   },
   (t) => [
     index('classes_school_idx').on(t.schoolId),
@@ -251,7 +256,8 @@ export const attendance = sqliteTable(
     studentId: text('student_id')
       .notNull()
       .references(() => students.id),
-    status: text('status', { enum: ['present', 'absent'] }).notNull(),
+    /** Who logged in, and what the teacher put over it: "о" late, "у" excused (fix_bug F9). */
+    status: text('status', { enum: ['present', 'absent', 'late', 'excused'] }).notNull(),
     joinedAt: timestamp('joined_at'),
   },
   (t) => [primaryKey({ columns: [t.sessionId, t.studentId] })],
@@ -419,6 +425,11 @@ export const grades = sqliteTable(
     columnId: text('column_id'),
     /** "н" in a column without a lesson: the child was not there (W9). */
     absent: integer('absent', { mode: 'boolean' }).notNull().default(false),
+    /**
+     * Н, О or У in a column without a lesson (fix_bug F9, ADR-032). `absent` stays true for Н and У,
+     * so a computer from before F9 still reads "н".
+     */
+    attendance: text('attendance', { enum: ['absent', 'late', 'excused'] }),
     /** For a grade in a teacher's column: when it last changed, and when the platform took it. */
     updatedAt: timestamp('updated_at'),
     syncedAt: timestamp('synced_at'),
@@ -625,7 +636,7 @@ export const ktpPlans = sqliteTable(
     title: text('title').notNull(),
     sourceFile: text('source_file').notNull().default(''),
     /**
-     * `built` (stage 11, Y2; ADR-031): put together on the board from tiles of lessons, not
+     * `built` (stage 11, Y2; ADR-033): put together on the board from tiles of lessons, not
      * imported. Then the plan has its school year, the lessons of each quarter and the weekdays of
      * the class; the dates of its rows are counted from the calendar, not kept.
      */
@@ -874,7 +885,7 @@ export const lessonMoods = sqliteTable(
 );
 
 /**
- * Answers to a lesson's reflections (stage 11, E4; ADR-032): a traffic light, a mood, a sentence, a
+ * Answers to a lesson's reflections (stage 11, E4; ADR-034): a traffic light, a mood, a sentence, a
  * cloud of words. Written when the lesson ends, from the lesson's state; one per child per screen.
  * A child's own words, so the teacher of the class sees them and nobody else.
  */
@@ -897,7 +908,7 @@ export const pollAnswers = sqliteTable(
 );
 
 /**
- * A school year's calendar (stage 11, Y1; ADR-031): the quarters and the days without lessons. One
+ * A school year's calendar (stage 11, Y1; ADR-033): the quarters and the days without lessons. One
  * per school and year, set by the school's administrator; or a teacher's own, for classes without a
  * school — then `owner_id` is set and `school_id` is not. Lives on the platform only, as the KTP.
  */

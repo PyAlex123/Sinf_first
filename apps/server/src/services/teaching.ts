@@ -325,7 +325,7 @@ export function feedbackList(db: Db, titleOf: (lessonId: string) => string): Fee
 }
 
 /**
- * The reflections of a lesson held, for its results page (stage 11, E4; ADR-032): each screen's
+ * The reflections of a lesson held, for its results page (stage 11, E4; ADR-034): each screen's
  * question and who said what. For the teachers of the class: the route checks that.
  */
 export function sessionPolls(db: Db, sessionId: string): SessionPolls {

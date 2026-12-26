@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
-  import { t } from '../../lib/i18n/index.svelte.js';
+  import { i18n, t } from '../../lib/i18n/index.svelte.js';
   import { licenseError } from '../../lib/license.js';
   import { startLesson } from '../../lib/start-lesson.js';
   import { router, type PageProps } from '../../lib/router.svelte.js';
@@ -118,6 +118,8 @@
       : '',
   );
   const storageKey = $derived(`sinf.prep.${lessonId}`);
+  /** Without a scenario: a teacher's own lesson gets one from its lesson plan (ADR-031). */
+  const noPrep = $derived(lesson?.group === 'own' ? t('prep.noPlan') : t('prep.noScenario'));
 
   onMount(() => {
     void me.load().then(
@@ -138,7 +140,12 @@
         bundle = b;
         if (b.lesson.teacherPrep) {
           // Without the scenario the page still stands on the lesson's own stages.
-          prep = await api.lessonPrep(b.lesson.teacherPrep).catch(() => null);
+          // A teacher's own lesson plan is laid out in the teacher's language (ADR-031).
+          const url =
+            b.lesson.group === 'own'
+              ? `${b.lesson.teacherPrep}?lang=${i18n.locale}`
+              : b.lesson.teacherPrep;
+          prep = await api.lessonPrep(url).catch(() => null);
         }
       },
       (e: unknown) => {
@@ -320,7 +327,7 @@
               </section>
             {/if}
           </div>
-          {#if !prep}<Notice kind="info">{t('prep.noScenario')}</Notice>{/if}
+          {#if !prep}<Notice kind="info">{noPrep}</Notice>{/if}
         {:else if step === 'scenario'}
           <nav class="jump" aria-label={t('prep.stages.jump')}>
             {#each stages as s (s.n)}
@@ -340,7 +347,7 @@
               </section>
             {/each}
           </div>
-          {#if !prep}<Notice kind="info">{t('prep.noScenario')}</Notice>{/if}
+          {#if !prep}<Notice kind="info">{noPrep}</Notice>{/if}
         {:else if step === 'screens'}
           <p class="muted small">{t('prep.screens.hint')}</p>
           <div class="player">
@@ -395,7 +402,7 @@
               </section>
             {/if}
           {:else}
-            <EmptyState icon="star" title={t('prep.grading.none')} text={t('prep.noScenario')} />
+            <EmptyState icon="star" title={t('prep.grading.none')} text={noPrep} />
           {/if}
         {/if}
       </main>

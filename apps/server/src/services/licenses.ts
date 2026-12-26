@@ -66,7 +66,8 @@ export function schoolClassCount(db: Db, schoolId: string): number {
     db
       .select({ n: count() })
       .from(schema.classes)
-      .where(eq(schema.classes.schoolId, schoolId))
+      // A deleted class gives its place back (ADR-032).
+      .where(and(eq(schema.classes.schoolId, schoolId), isNull(schema.classes.deletedAt)))
       .get()?.n ?? 0
   );
 }
@@ -104,7 +105,13 @@ export function requirePersonalSeat(db: Db, teacherId: string): void {
     db
       .select({ n: count() })
       .from(schema.classes)
-      .where(and(eq(schema.classes.ownerId, teacherId), isNull(schema.classes.schoolId)))
+      .where(
+        and(
+          eq(schema.classes.ownerId, teacherId),
+          isNull(schema.classes.schoolId),
+          isNull(schema.classes.deletedAt),
+        ),
+      )
       .get()?.n ?? 0;
   if (owned >= FREE_PERSONAL_CLASSES) {
     throw new ApiHttpError(409, 'free_limit', 'A teacher has one personal class for free');

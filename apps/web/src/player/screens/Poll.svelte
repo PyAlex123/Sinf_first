@@ -13,7 +13,7 @@
   import PollResult from '../PollResult.svelte';
 
   /**
-   * A reflection (stage 11, E2; ADR-032): a traffic light, a mood, a sentence to finish, a cloud of
+   * A reflection (stage 11, E2; ADR-034): a traffic light, a mood, a sentence to finish, a cloud of
    * words. One answer; it goes to the teacher. What the class said appears here only when the
    * teacher shows it — as counts and words, without names.
    */

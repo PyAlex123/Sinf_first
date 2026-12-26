@@ -98,7 +98,7 @@ export function buildLessonBundle(db: Db, sessionId: string): LessonSyncBundle |
         }
       : null,
     moods: moods.map((m) => ({ studentId: m.studentId, mood: m.mood, at: m.at })),
-    // Answers to the lesson's reflections (stage 11, E4; ADR-032).
+    // Answers to the lesson's reflections (stage 11, E4; ADR-034).
     polls: polls.map((p) => ({
       studentId: p.studentId,
       screen: p.screen,

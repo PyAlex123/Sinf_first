@@ -1090,7 +1090,7 @@ describe('what a teacher keeps for themself, both ways (stage 9, ADR-030)', () =
       SessionResultsSchema.parse((await home.get(`/api/sessions/${session.id}/results`)).json())
         .prepared,
     ).toBe(true);
-    // Answers to the lesson's reflections came with it (stage 11, E4; ADR-032).
+    // Answers to the lesson's reflections came with it (stage 11, E4; ADR-034).
     expect(
       SessionPollsSchema.parse((await home.get(`/api/sessions/${session.id}/polls`)).json()).polls,
     ).toEqual([

@@ -54,6 +54,13 @@ Write-Host '2. ПК ученика с агентом (/AGENT=1)'
 $setup = (Get-ChildItem 'out/installer/Sinf-setup-*.exe' | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
 $p = Start-Process -FilePath $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/ROLE=student', '/PC=ПК-09', '/AGENT=1', "/LOG=$(Join-Path $logs 'agent.log')" -Wait -PassThru
 if ($p.ExitCode -ne 0) { throw "Установка: код $($p.ExitCode)" }
+# The installer starts the service and returns; on a busy machine the service is still starting
+# ("StartPending") for a moment. It is given half a minute to come up before it is asked.
+for ($i = 0; $i -lt 30; $i++) {
+    $svc = Get-Service SinfAgent -ErrorAction SilentlyContinue
+    if ($null -ne $svc -and $svc.Status -eq 'Running') { break }
+    Start-Sleep -Seconds 1
+}
 $status = & (Join-Path $app 'Sinf.Agent.exe') status | Out-String
 Write-Host "--- Sinf.Agent.exe status`n$status"
 Expect ($status -match 'enabled: True') 'агент включён'

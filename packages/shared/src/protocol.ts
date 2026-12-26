@@ -353,7 +353,7 @@ export const SessionStateSchema = z.strictObject({
    */
   lobby: z.boolean().default(false),
   /**
-   * Answers to the lesson's reflections, by screen number (stage 11, E1; ADR-032). They name the
+   * Answers to the lesson's reflections, by screen number (stage 11, E1; ADR-034). They name the
    * child and carry their words, so they go to the teacher only: `publicState` takes them out of
    * what a child's computer and the projector receive.
    */

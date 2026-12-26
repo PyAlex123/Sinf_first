@@ -35,7 +35,7 @@
   import YearPlanSettings from './YearPlanSettings.svelte';
 
   /**
-   * The board of a plan of the year (stage 11, Y3; ADR-031): four quarters with the lessons of each
+   * The board of a plan of the year (stage 11, Y3; ADR-033): four quarters with the lessons of each
    * and their dates, and a palette of ready lessons to drag in — the state programme, the club, the
    * teacher's own, the school's, the library. Every change is saved by itself; what is not of the
    * state programme is counted against what the school allows.

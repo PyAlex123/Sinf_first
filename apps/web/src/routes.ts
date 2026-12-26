@@ -8,6 +8,10 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/forgot', load: () => import('./pages/teacher/Forgot.svelte') },
   { pattern: '/teacher/reset/:token', load: () => import('./pages/teacher/Reset.svelte') },
   { pattern: '/teacher', load: () => import('./pages/teacher/Dashboard.svelte') },
+  {
+    pattern: '/teacher/classes/import',
+    load: () => import('./pages/teacher/StudentsImport.svelte'),
+  },
   { pattern: '/teacher/classes', load: () => import('./pages/teacher/Classes.svelte') },
   { pattern: '/teacher/lessons', load: () => import('./pages/teacher/Lessons.svelte') },
   { pattern: '/teacher/lessons/mine', load: () => import('./pages/teacher/MyLessons.svelte') },
@@ -35,8 +39,10 @@ export const routes: RouteDef[] = [
   { pattern: '/teacher/library', load: () => import('./pages/teacher/Library.svelte') },
   { pattern: '/teacher/ktp', load: () => import('./pages/teacher/Ktp.svelte') },
   { pattern: '/teacher/ktp/import', load: () => import('./pages/teacher/KtpImport.svelte') },
+  { pattern: '/teacher/ktp/new', load: () => import('./pages/teacher/KtpNew.svelte') },
+  // The plan of the year (stage 11): its own address, beside "Создать КТП" of fix_bug.
   {
-    pattern: '/teacher/ktp/new',
+    pattern: '/teacher/ktp/year',
     load: () => import('./pages/teacher/yearplan/YearPlanNew.svelte'),
   },
   {

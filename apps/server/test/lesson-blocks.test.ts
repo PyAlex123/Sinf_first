@@ -15,7 +15,7 @@ import { buildLessonBundle } from '../src/sync/outbox.js';
 import { loginTeacher, registerTeacher, testApp, type TestApp } from './helpers.js';
 
 /**
- * Stage 11, E1 (ADR-032): consolidation tasks and reflections in a teacher's lesson, over real
+ * Stage 11, E1 (ADR-034): consolidation tasks and reflections in a teacher's lesson, over real
  * sockets. The point checked hardest: what a child writes reaches the teacher's screen and nobody
  * else's, until the teacher shows it.
  */
@@ -275,7 +275,7 @@ describe('tasks and reflections of a teacher’s lesson', () => {
     });
     expect(refused.statusCode).toBeGreaterThanOrEqual(403);
 
-    // The lesson's package for the platform carries them (ADR-030, ADR-032).
+    // The lesson's package for the platform carries them (ADR-030, ADR-034).
     const bundle = buildLessonBundle(t.database.db, sessionId);
     expect(bundle?.polls).toEqual(
       expect.arrayContaining([

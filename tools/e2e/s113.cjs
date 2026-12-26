@@ -157,7 +157,10 @@ const check = (name, pass, extra = '') => {
   const tEnd = Date.now();
   await endLesson(g10.sessionId);
   check('после «Завершить урок» сразу открылись итоги', true, `${Date.now() - tEnd} мс до таблицы`);
-  const header1 = (await teacher.locator('.head').innerText()).replace(/\s+/g, ' ');
+  const header1 = (await teacher.locator('.head:not(.modal .head)').innerText()).replace(
+    /\s+/g,
+    ' ',
+  );
   check('итоги: пришли 4 из 20', /пришли 4 из 20/.test(header1), header1);
   const rows1 = await teacher.locator('tbody tr').count();
   check('итоги: весь класс на одном экране', rows1 === 20, `строк: ${rows1}`);

@@ -17,7 +17,7 @@ import {
 } from '../src/index.js';
 
 /**
- * Stage 11, E1 (ADR-032): a reflection's answers name the child and carry their words. They go to
+ * Stage 11, E1 (ADR-034): a reflection's answers name the child and carry their words. They go to
  * the teacher only; the class sees a summary without names, and only when the teacher shows it.
  */
 

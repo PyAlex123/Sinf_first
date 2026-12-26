@@ -635,7 +635,7 @@ export class SessionStore {
     if (sender) {
       for (const message of result.reply) this.send(sender, message);
     }
-    // What children wrote goes to the teachers' screens only (stage 11, E1; ADR-032).
+    // What children wrote goes to the teachers' screens only (stage 11, E1; ADR-034).
     if (result.teachers.length > 0) {
       for (const [socket, connection] of session.sockets) {
         if (connection.role !== 'teacher') continue;
@@ -911,7 +911,7 @@ export class SessionStore {
 
   /**
    * The answers to the lesson's reflections go to their own table when the lesson ends (stage 11,
-   * E4; ADR-032): the results page and the platform read them from there. A child without a row in
+   * E4; ADR-034): the results page and the platform read them from there. A child without a row in
    * the class (an anonymous participant) is left out.
    */
   private keepPolls(id: string, session: LiveSession): void {

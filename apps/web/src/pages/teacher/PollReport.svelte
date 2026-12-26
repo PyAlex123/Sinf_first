@@ -7,7 +7,7 @@
   import { shortName } from './session/names.js';
 
   /**
-   * "Рефлексия" on the results page (stage 11, E4; ADR-032): each reflection of the lesson held —
+   * "Рефлексия" on the results page (stage 11, E4; ADR-034): each reflection of the lesson held —
    * the counts, and who said what. Shown only when the lesson had reflections with answers.
    */
   let { sessionId }: { sessionId: string } = $props();

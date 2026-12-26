@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { and, count, eq, inArray } from 'drizzle-orm';
+import { and, count, eq, inArray, isNull } from 'drizzle-orm';
 import type { FastifyPluginCallback } from 'fastify';
 import { z } from 'zod';
 import {
@@ -70,7 +70,7 @@ export const schoolRoutes: FastifyPluginCallback = (app, _opts, done) => {
     const rows = db
       .select()
       .from(schema.classes)
-      .where(eq(schema.classes.schoolId, schoolId))
+      .where(and(eq(schema.classes.schoolId, schoolId), isNull(schema.classes.deletedAt)))
       .orderBy(schema.classes.grade, schema.classes.name)
       .all();
     if (rows.length === 0) return [];

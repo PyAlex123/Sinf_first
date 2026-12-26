@@ -1,5 +1,12 @@
 <script lang="ts">
-  import { emaktabDue, registerDate, type Journal, type JournalCell } from '@sinf/shared';
+  import {
+    attendedWith,
+    emaktabDue,
+    registerDate,
+    type AttendanceStatus,
+    type Journal,
+    type JournalCell,
+  } from '@sinf/shared';
   import { untrack } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { i18n, t } from '../../lib/i18n/index.svelte.js';
@@ -24,6 +31,9 @@
    * By hand, from the keyboard (PLAN.md 5.1): type 2–5 on a cell; "н" marks absent in a column
    * without a lesson; Backspace clears; arrows and Enter move; "к" (or "c") writes a note. With the
    * mouse or a finger: a click opens the cell's menu (review 2026-11-25).
+   *
+   * Attendance (fix_bug F9, ADR-032): "н" not there, "о" late, "у" excused — in every column, keys
+   * н/n/y, о/o/k, у/u/s; "был" in the menu takes the mark away. "о" keeps the grade, "н" and "у" not.
    *
    * Saving (review 2026-11-25): a change shows at once and is saved in turn, one request at a time
    * (each answer is the whole journal, so two in flight could undo a grade, and a change that came
@@ -57,7 +67,12 @@
     if (next.class.id === classId) journal = next;
   }
 
-  type Change = { value?: number | null; absent?: boolean; comment?: string | null };
+  type Change = {
+    value?: number | null;
+    absent?: boolean;
+    attendance?: AttendanceStatus;
+    comment?: string | null;
+  };
   /** A cell changed here and not yet confirmed: shown at once; `failed` — the server said no. */
   interface Pending {
     change: Change;
@@ -179,16 +194,33 @@
     const p = pending[cellKey(studentId, l)];
     if (!p) return cell;
     const c = p.change;
+    const status: AttendanceStatus | undefined =
+      c.attendance ?? (c.absent === undefined ? undefined : c.absent ? 'absent' : 'present');
+    const present = status !== undefined ? attendedWith(status) : cell.present;
     return {
       ...cell,
-      present: c.absent === true ? false : c.absent === false ? true : cell.present,
-      grade: c.value !== undefined ? c.value : cell.grade,
+      present,
+      mark: status !== undefined ? (status === 'present' ? null : status) : cell.mark,
+      grade: !present ? null : c.value !== undefined ? c.value : cell.grade,
       confirmed: c.value !== undefined ? true : cell.confirmed,
       comment: c.comment !== undefined ? c.comment : cell.comment,
     };
   }
 
-  /** The keyboard of a cell: 2–5, "н", Backspace, a note, and the arrows. */
+  /** Н, О, У from the keyboard, Cyrillic and Latin (yo‘q, kechikdi, sababli). */
+  const MARK_KEYS: Partial<Record<string, AttendanceStatus>> = {
+    н: 'absent',
+    n: 'absent',
+    y: 'absent',
+    о: 'late',
+    o: 'late',
+    k: 'late',
+    у: 'excused',
+    u: 'excused',
+    s: 'excused',
+  };
+
+  /** The keyboard of a cell: 2–5, Н/О/У, Backspace, a note, and the arrows. */
   function onCellKey(event: KeyboardEvent, row: number, col: number): void {
     if (!journal) return;
     // Typing on a cell is the keyboard way: the mouse's menu steps aside.
@@ -201,16 +233,16 @@
       event.preventDefault();
       setCell(student.id, l, { value: Number(key) });
       focusCell(row + 1, col);
-    } else if ((key === 'н' || key === 'n' || key === 'y') && l.kind === 'manual') {
+    } else if (MARK_KEYS[key]) {
       event.preventDefault();
-      setCell(student.id, l, { absent: true });
+      setCell(student.id, l, { attendance: MARK_KEYS[key] });
       focusCell(row + 1, col);
     } else if (key === 'backspace' || key === 'delete') {
       event.preventDefault();
       setCell(
         student.id,
         l,
-        l.kind === 'manual' ? { value: null, absent: false } : { value: null },
+        l.kind === 'manual' ? { value: null, attendance: 'present' } : { value: null },
       );
     } else if (key === 'к' || key === 'c') {
       event.preventDefault();
@@ -307,8 +339,15 @@
   const shortDate = (date: string): string => registerDate(date).slice(0, 5);
 
   function cellText(cell: JournalCell): string {
-    if (!cell.present) return t('journal.absent');
+    // eMaktab knows "н" only: "у" is "н" there, "о" is there (ADR-032).
+    if (!cell.present)
+      return eView || cell.mark !== 'excused' ? t('journal.absent') : t('journal.excused');
     if (eView) return cell.grade !== null && cell.confirmed ? String(cell.grade) : '';
+    if (cell.mark === 'late') {
+      return cell.grade !== null
+        ? t('journal.lateGrade', { grade: cell.grade })
+        : t('journal.late');
+    }
     return cell.grade !== null ? String(cell.grade) : `★ ${cell.stars}`;
   }
 
@@ -525,6 +564,7 @@
                     <td
                       class="cell"
                       class:absent={cell && !cell.present}
+                      class:late={cell?.mark === 'late'}
                       class:grade={cell?.present && cell.grade !== null}
                       class:offered={!eView &&
                         cell?.present &&
@@ -583,16 +623,29 @@
           {#each [5, 4, 3, 2] as value (value)}
             <button type="button" class="grade" onclick={() => pick({ value })}>{value}</button>
           {/each}
-          {#if l.kind === 'manual'}
-            <button type="button" onclick={() => pick({ absent: true })}
-              >{t('journal.absent')}</button
+          {#each ['absent', 'late', 'excused'] as const as mark (mark)}
+            <button
+              type="button"
+              class="mark"
+              title={t(`journal.mark.${mark}`)}
+              onclick={() => pick({ attendance: mark })}
+              data-mark={mark}>{t(`journal.${mark}`)}</button
+            >
+          {/each}
+          {#if shown(student.cells[menu.col] as JournalCell, student.id, l).mark}
+            <button
+              type="button"
+              onclick={() => pick({ attendance: 'present' }, false)}
+              data-mark="present">{t('journal.mark.present')}</button
             >
           {/if}
           <button
             type="button"
             onclick={() =>
-              pick(l.kind === 'manual' ? { value: null, absent: false } : { value: null }, false)}
-            >{t('journal.clear')}</button
+              pick(
+                l.kind === 'manual' ? { value: null, attendance: 'present' } : { value: null },
+                false,
+              )}>{t('journal.clear')}</button
           >
           <button type="button" onclick={pickNote}>{t('journal.comment')}</button>
         </div>
@@ -669,6 +722,9 @@
   .cell.absent {
     color: var(--c-danger);
   }
+  .cell.late {
+    color: var(--c-sun-ink);
+  }
   /* Bold, not bigger: every row keeps one height, so the eye runs along it. */
   .cell.offered {
     /* Calculated, not yet confirmed by the teacher (H10). */
@@ -736,6 +792,9 @@
     font: inherit;
     color: var(--c-dark);
     cursor: pointer;
+  }
+  .pick button.mark {
+    font-weight: 700;
   }
   .pick button.grade {
     font-weight: 700;

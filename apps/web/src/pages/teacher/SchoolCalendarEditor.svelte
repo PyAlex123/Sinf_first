@@ -16,7 +16,7 @@
   import Notice from '../../lib/ui/Notice.svelte';
 
   /**
-   * The school year's calendar (stage 11, Y1; ADR-031): four quarters and the days without lessons.
+   * The school year's calendar (stage 11, Y1; ADR-033): four quarters and the days without lessons.
    * A school's is set by its administrator and read by its teachers; without `schoolId` it is the
    * teacher's own, for classes that have no school. The dates of a year's plan are counted from it.
    */

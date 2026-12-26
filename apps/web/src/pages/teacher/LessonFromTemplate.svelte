@@ -21,7 +21,7 @@
   import PageHeader from '../../lib/ui/PageHeader.svelte';
 
   /**
-   * "Урок из шаблона" (stage 11, T3; ADR-033): the template to download, the filled file to upload,
+   * "Урок из шаблона" (stage 11, T3; ADR-035): the template to download, the filled file to upload,
    * and the lesson it makes — its stages and blocks with the notes on what was not understood —
    * before the lesson is created. The file is read on the server into rows of text; the lesson is
    * made of them here, by the same function the tests check.

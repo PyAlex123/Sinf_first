@@ -17,7 +17,7 @@ import { XLSX_MIME } from '../src/services/xlsx.js';
 import { loginTeacher, testApp, type TestApp } from './helpers.js';
 
 /**
- * Stage 11, T1–T3 (ADR-033): the lesson template as a file, and a filled file as a lesson — through
+ * Stage 11, T1–T3 (ADR-035): the lesson template as a file, and a filled file as a lesson — through
  * the platform's own writers and through files made by other programs.
  */
 

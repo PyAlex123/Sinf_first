@@ -1,13 +1,17 @@
 import { randomUUID } from 'node:crypto';
 import { and, eq, inArray, isNull } from 'drizzle-orm';
 import {
+  attendedWith,
   emaktabDue,
+  type AttendanceMark,
+  type AttendanceStatus,
   type CreateJournalColumn,
   type EmaktabReminder,
   type ImportGrades,
   type Journal,
   type JournalSync,
   type SetEmaktab,
+  type SessionResults,
   type SetJournalCell,
 } from '@sinf/shared';
 import type { ContentStore } from '../content/index.js';
@@ -94,16 +98,25 @@ export function setCell(
       eq(schema.grades.studentId, student.id),
     );
     const existing = db.select().from(schema.grades).where(where).get();
-    const absent = input.absent ?? existing?.absent ?? false;
-    // "н" and a grade do not go together: the newer of the two stands.
-    const value = input.absent
-      ? null
-      : input.value !== undefined
-        ? input.value
-        : (existing?.value ?? null);
+    const asked =
+      input.attendance ??
+      (input.absent === undefined ? undefined : input.absent ? 'absent' : 'present');
+    let mark: AttendanceMark | null =
+      asked !== undefined
+        ? asked === 'present'
+          ? null
+          : asked
+        : existing
+          ? gradeMark(existing)
+          : null;
+    // "н" and "у" do not go with a grade (F9): the newer of the two stands; "о" keeps its grade.
+    let value = input.value !== undefined ? input.value : (existing?.value ?? null);
+    if (asked === 'absent' || asked === 'excused') value = null;
+    else if (input.value != null && (mark === 'absent' || mark === 'excused')) mark = null;
     const next = {
       value,
-      absent: input.value != null ? false : absent,
+      absent: mark === 'absent' || mark === 'excused',
+      attendance: mark,
       comment: input.comment !== undefined ? input.comment || null : (existing?.comment ?? null),
       updatedAt: at,
       syncedAt: null,
@@ -135,6 +148,9 @@ export function setCell(
   if (!results || results.class.id !== classId) throw notFound('Lesson');
   if (input.absent !== undefined) {
     throw new ApiHttpError(400, 'absent_from_lesson', 'A lesson knows who came by itself');
+  }
+  if (input.attendance !== undefined) {
+    setLessonAttendance(db, sessionId, results, student.id, input.attendance);
   }
   if (input.value !== undefined) {
     setSessionGrades(
@@ -183,6 +199,56 @@ export function setCell(
   }
 }
 
+/** The mark a grade row of a teacher's column holds: a row from before F9 has only `absent`. */
+function gradeMark(g: {
+  attendance: AttendanceMark | null;
+  absent: boolean;
+}): AttendanceMark | null {
+  return g.attendance ?? (g.absent ? 'absent' : null);
+}
+
+/**
+ * Н, О, У or "был" over who logged in (fix_bug F9, ADR-032; CLAUDE.md §4.1: the teacher corrects
+ * attendance). Н and У take the grade away, the note stays; the lesson goes to the platform again.
+ */
+function setLessonAttendance(
+  db: Db,
+  sessionId: string,
+  results: SessionResults,
+  studentId: string,
+  status: AttendanceStatus,
+): void {
+  if (results.status !== 'ended') {
+    throw new ApiHttpError(409, 'lesson_running', 'Attendance is marked when the lesson is over');
+  }
+  db.transaction((tx) => {
+    tx.insert(schema.attendance)
+      .values({ sessionId, studentId, status })
+      .onConflictDoUpdate({
+        target: [schema.attendance.sessionId, schema.attendance.studentId],
+        set: { status },
+      })
+      .run();
+    if (!attendedWith(status)) {
+      const where = and(
+        eq(schema.grades.sessionId, sessionId),
+        eq(schema.grades.studentId, studentId),
+      );
+      const kept = tx
+        .select({ comment: schema.grades.comment })
+        .from(schema.grades)
+        .where(where)
+        .get();
+      if (kept?.comment) tx.update(schema.grades).set({ value: null }).where(where).run();
+      else tx.delete(schema.grades).where(where).run();
+    }
+    tx.update(schema.sessions)
+      .set({ syncedAt: null })
+      .where(eq(schema.sessions.id, sessionId))
+      .run();
+  });
+}
+
 // ---------- the exchange of the teacher's columns (ADR-011, W9)
 
 /** What this computer has to send: columns and grades changed since the platform last took them. */
@@ -214,6 +280,7 @@ export function pendingJournal(db: Db): JournalSync {
       studentId: g.studentId,
       value: g.value,
       absent: g.absent,
+      attendance: gradeMark(g),
       comment: g.comment,
       updatedAt: g.updatedAt ?? g.createdAt,
     })),
@@ -281,6 +348,7 @@ export function journalOfClasses(db: Db, classIds: string[]): JournalSync {
       studentId: g.studentId,
       value: g.value,
       absent: g.absent,
+      attendance: gradeMark(g),
       comment: g.comment,
       updatedAt: g.updatedAt ?? g.createdAt,
     })),
@@ -344,9 +412,12 @@ export function applyJournal(
         .from(schema.journalColumns)
         .where(eq(schema.journalColumns.id, g.columnId))
         .get();
+      // A computer from before F9 sends no mark: its "н" is `absent`.
+      const attendance = g.attendance !== undefined ? g.attendance : g.absent ? 'absent' : null;
       const set = {
         value: g.value,
-        absent: g.absent,
+        absent: attendance === 'absent' || attendance === 'excused',
+        attendance,
         comment: g.comment,
         updatedAt: g.updatedAt,
         syncedAt,
@@ -489,6 +560,7 @@ export function importGrades(
             stars: 0,
             value: cell.absent ? null : cell.value,
             absent: cell.absent,
+            attendance: cell.absent ? ('absent' as const) : null,
             source: 'manual',
             comment: null,
             createdAt: at,

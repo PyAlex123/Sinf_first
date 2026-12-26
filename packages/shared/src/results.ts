@@ -10,6 +10,22 @@ import { screenMaxStars, type Lesson } from './lesson.js';
  * out in the classroom and in the cloud.
  */
 
+// ---------- attendance
+
+/**
+ * Attendance as schools mark it (fix_bug F9, ADR-032): "н" — not there, "о" — late, "у" — away for
+ * a good reason. Late is there: it counts as present and takes a grade; "н" and "у" take none.
+ */
+export const ATTENDANCE_MARKS = ['absent', 'late', 'excused'] as const;
+export const AttendanceMarkSchema = z.enum(ATTENDANCE_MARKS);
+export type AttendanceMark = z.infer<typeof AttendanceMarkSchema>;
+/** What a lesson's attendance row says, and what the teacher sets: the marks and "был". */
+export const AttendanceStatusSchema = z.enum(['present', ...ATTENDANCE_MARKS]);
+export type AttendanceStatus = z.infer<typeof AttendanceStatusSchema>;
+/** Whether a child with this status was at the lesson. */
+export const attendedWith = (status: AttendanceStatus): boolean =>
+  status === 'present' || status === 'late';
+
 // ---------- stars → 2–5
 
 const percent = z.number().int().min(0).max(100);
@@ -170,6 +186,8 @@ export const ResultRowSchema = z.strictObject({
   /** A demo student played by the server (S1.15). */
   isVirtual: z.boolean(),
   present: z.boolean(),
+  /** "о" or "у" the teacher put, "н" for a child who did not come; null — there (F9). */
+  mark: AttendanceMarkSchema.nullable().default(null),
   trainerStars: count,
   /** Trainer screens finished. */
   screensDone: count,
@@ -225,6 +243,8 @@ export type SessionResults = z.infer<typeof SessionResultsSchema>;
 
 export const JournalCellSchema = z.strictObject({
   present: z.boolean(),
+  /** The mark of the cell; null — there, on time (or nothing known). */
+  mark: AttendanceMarkSchema.nullable().default(null),
   stars: count,
   grade: GradeValueSchema.nullable(),
   /** False while `grade` is only the calculated suggestion (H10). */
@@ -307,7 +327,10 @@ export const SetJournalCellSchema = z.strictObject({
   ]),
   studentId: id,
   value: GradeValueSchema.nullable().optional(),
+  /** The old way of "н" in a column without a lesson; `attendance` says the same and more. */
   absent: z.boolean().optional(),
+  /** Н, О, У or "был" (F9): in a lesson's column too, over who logged in. */
+  attendance: AttendanceStatusSchema.optional(),
   comment: z.string().trim().max(200).nullable().optional(),
 });
 export type SetJournalCell = z.infer<typeof SetJournalCellSchema>;

@@ -4,6 +4,7 @@ import {
   AuthoredLessonListResponseSchema,
   AuthoredLessonSchema,
   CourseSchema,
+  LessonPrepSchema,
   LessonSchema,
   SessionResponseSchema,
   type AuthoredLesson,
@@ -11,6 +12,7 @@ import {
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { JoinResponseSchema, QuizResponseSchema, StudentFilesResponseSchema } from '@sinf/shared';
+import { loadDocx } from '@sinf/checkers';
 import { REPO_ROOT } from '../src/config.js';
 import { schema } from '../src/db/index.js';
 import { loginTeacher, testApp, type TestApp } from './helpers.js';
@@ -375,5 +377,86 @@ describe('the quiz and the practice of a teacher’s lesson (W5)', () => {
       passed: 1,
       total: 1,
     });
+  });
+});
+
+/** fix_bug F6: the lesson plan as a Word file and as "Подготовка к уроку" (ADR-031). */
+describe('the lesson plan of a teacher’s lesson', () => {
+  it('is a Word file with the plan and the stages, and the preparation reads it', async () => {
+    const lesson = await create('Мышь');
+    const stages = lesson.doc.stages.map((s, i) =>
+      i === 0 ? { ...s, teacher: 'Показывает мышь', students: 'Повторяют' } : s,
+    );
+    const saved = await save(lesson, {
+      topic: 'Кнопки мыши',
+      doc: {
+        ...lesson.doc,
+        stages,
+        plan: {
+          goals: { edu: 'Знать кнопки мыши', dev: '', upbr: '' },
+          lessonType: 'Новый материал',
+          methods: '',
+          equipment: 'Проектор\nМыши',
+          outcomes: '',
+          grading: '',
+          homework: 'Нарисовать мышь',
+        },
+      },
+    });
+    expect(saved.statusCode).toBe(200);
+
+    const res = await t.app.inject({
+      method: 'GET',
+      url: `/api/authored-lessons/${lesson.id}/plan.docx?lang=ru`,
+      headers: { cookie },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toContain('wordprocessingml');
+    expect(String(res.headers['content-disposition'])).toContain('.docx');
+    const model = loadDocx(new Uint8Array(res.rawPayload));
+    const text = model.paragraphs.map((p) => p.runs.map((r) => r.text).join('')).join('\n');
+    expect(text).toContain('Поурочный план');
+    expect(text).toContain('Мышь — Кнопки мыши');
+    expect(text).toContain('Знать кнопки мыши');
+    expect(text).toContain('Показывает мышь');
+    expect(text).toContain('Нарисовать мышь');
+    expect(model.tables[0]).toEqual({ rows: lesson.doc.stages.length + 1, cols: 5 });
+    expect(model.paragraphs.some((p) => p.heading === 2)).toBe(true);
+
+    const played = LessonSchema.parse(
+      (await t.app.inject({ method: 'GET', url: `/api/lessons/${lesson.id}` })).json(),
+    );
+    expect(played.teacherPrep).toBe(`/content/_own/${lesson.id}/prep.json`);
+    const prep = await t.app.inject({
+      method: 'GET',
+      url: `${played.teacherPrep}?lang=uz`,
+      headers: { cookie },
+    });
+    expect(prep.statusCode).toBe(200);
+    const read = LessonPrepSchema.parse(prep.json());
+    expect(read.before).toEqual(['Проектор', 'Мыши']);
+    expect(read.facts).toEqual([{ label: 'Dars turi', value: 'Новый материал' }]);
+    expect(read.stages[0]?.html).toContain('Показывает мышь');
+
+    // The plan is the teacher's: a stranger and a child get nothing.
+    const other = await otherTeacher();
+    for (const headers of [{ cookie: other }, {}]) {
+      const peek = await t.app.inject({ method: 'GET', url: played.teacherPrep ?? '', headers });
+      expect([401, 404]).toContain(peek.statusCode);
+    }
+  });
+
+  it('prints an empty plan with lines to write on', async () => {
+    const lesson = await create('Пустой');
+    const res = await t.app.inject({
+      method: 'GET',
+      url: `/api/authored-lessons/${lesson.id}/plan.docx?lang=uz`,
+      headers: { cookie },
+    });
+    expect(res.statusCode).toBe(200);
+    const model = loadDocx(new Uint8Array(res.rawPayload));
+    const text = model.paragraphs.map((p) => p.runs.map((r) => r.text).join('')).join('\n');
+    expect(text).toContain('Dars ishlanmasi');
+    expect(text).toContain('____');
   });
 });

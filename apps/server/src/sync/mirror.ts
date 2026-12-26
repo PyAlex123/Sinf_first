@@ -1,4 +1,4 @@
-import { eq, inArray, notInArray, and } from 'drizzle-orm';
+import { and, eq, inArray, isNull, notInArray } from 'drizzle-orm';
 import type { SchoolSnapshot } from '@sinf/shared';
 import { schema, type Db } from '../db/index.js';
 import { mirrorLicense } from '../services/licenses.js';
@@ -131,6 +131,7 @@ export function applySchoolSnapshot(db: Db, snapshot: SchoolSnapshot): MirrorRes
           createdAt: now,
           homeCode: cls.homeCode ?? null,
           programId: cls.programId ?? null,
+          deletedAt: null,
         })
         .onConflictDoUpdate({
           target: schema.classes.id,
@@ -141,6 +142,7 @@ export function applySchoolSnapshot(db: Db, snapshot: SchoolSnapshot): MirrorRes
             grade: cls.grade,
             academicYear: cls.academicYear,
             settings: cls.settings,
+            deletedAt: null,
             // The platform's code is the one on the cards; an older platform sends none.
             ...(cls.homeCode !== undefined ? { homeCode: cls.homeCode } : {}),
             ...(cls.programId !== undefined ? { programId: cls.programId } : {}),
@@ -197,6 +199,17 @@ export function applySchoolSnapshot(db: Db, snapshot: SchoolSnapshot): MirrorRes
 
     // A student the school removed stops being offered at login but keeps their past lessons.
     const classIds = snapshot.classes.map((c) => c.id);
+    // So does a class deleted on the platform (ADR-032): it leaves the lists, its lessons stay.
+    tx.update(schema.classes)
+      .set({ deletedAt: now })
+      .where(
+        and(
+          eq(schema.classes.schoolId, snapshot.school.id),
+          isNull(schema.classes.deletedAt),
+          ...(classIds.length > 0 ? [notInArray(schema.classes.id, classIds)] : []),
+        ),
+      )
+      .run();
     const studentIds = snapshot.students.map((s) => s.id);
     if (classIds.length > 0) {
       const stale = tx

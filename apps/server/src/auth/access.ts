@@ -1,4 +1,4 @@
-import { and, eq, inArray, or, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import type { Teacher } from '@sinf/shared';
 import { schema, type Db } from '../db/index.js';
 import { verifySecret } from './password.js';
@@ -150,8 +150,8 @@ export function visibleClassWhere(db: Db, userId: string): SQL {
   if (taught.length > 0) {
     conditions.push(inArray(schema.classes.id, taught));
   }
-  // `or` of a non-empty list is always defined.
-  return or(...conditions) as SQL;
+  // `or` of a non-empty list is always defined. A deleted class is nobody's (ADR-032).
+  return and(isNull(schema.classes.deletedAt), or(...conditions)) as SQL;
 }
 
 /** The class, or 404 when it does not exist or belongs to somebody else. */

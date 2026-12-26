@@ -343,7 +343,7 @@ export class SessionStore {
         }
         return;
       case 'poll.answers':
-        // Only a teacher's socket is ever sent this (ADR-032).
+        // Only a teacher's socket is ever sent this (ADR-034).
         if (this.state) {
           this.state = {
             ...this.state,
