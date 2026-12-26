@@ -26,6 +26,13 @@ use_repository() {
   export RESTIC_CACHE_DIR="$BACKUPS/cache"
 }
 
+# One at a time: a copy by the clock and one by hand (or a restore) use the same working folder, and
+# two that begin in an empty storage would each make it anew and spoil it for good.
+take_turn() {
+  exec 9> "$BACKUPS/lock"
+  flock 9
+}
+
 # Is there a set of copies at the repository, and does it open? 0 — yes; 10 — none yet; 1 — no, and
 # it says why. restic by itself goes on trying a storage that does not answer for a quarter of an
 # hour without a word, and a mistake in the address would look like a copy being made.

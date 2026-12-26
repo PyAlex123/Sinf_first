@@ -53,7 +53,9 @@ tidy() {
   echo "$day" > "$BACKUPS/tidied"
 }
 
-once() {
+# In a shell of its own, so its turn ends with it.
+once() (
+  take_turn
   if ! problem=$(use_repository 2>&1); then
     use_repository > /dev/null 2>&1
     say_status failed "$problem"
@@ -69,7 +71,7 @@ once() {
   fi
   say_status ok ''
   echo "backup: $(now) copied to $PLACE"
-}
+)
 
 case "${1:-loop}" in
   once) once ;;
