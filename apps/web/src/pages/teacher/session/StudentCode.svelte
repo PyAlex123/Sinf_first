@@ -2,6 +2,7 @@
   import type { Pics } from '@sinf/shared';
   import type { CodedStudent } from './coded-student.js';
   import { faceName } from './names.js';
+  import { loadPics } from '../../../lib/content.js';
   import { t } from '../../../lib/i18n/index.svelte.js';
   import Avatar from '../../../lib/ui/Avatar.svelte';
   import Modal from '../../../lib/ui/Modal.svelte';
@@ -13,12 +14,21 @@
    */
   let {
     student = $bindable(null),
-    pics,
   }: {
     /** Whose code is shown; null — the window is closed. */
     student?: CodedStudent | null;
-    pics: Pics;
   } = $props();
+
+  // The pictures of the cards and of the way in, not the lesson's: every course has its own set, and
+  // only the base course has all the pictures of the codes.
+  let pics = $state.raw<Pics>({});
+  $effect(() => {
+    if (student?.codeKind !== 'pics') return;
+    loadPics().then(
+      (loaded) => (pics = loaded),
+      () => undefined, // no connection: the next opening tries again
+    );
+  });
 
   // Opens with a child; Esc or the cross close it and let the child go.
   let open = $derived(student !== null);

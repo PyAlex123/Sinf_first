@@ -871,7 +871,7 @@
         />
       </aside>
     </div>
-    <StudentCode bind:student={codeOf} pics={bundle.pics} />
+    <StudentCode bind:student={codeOf} />
     <StudentDialog
       {store}
       {session}
