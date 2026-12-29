@@ -111,7 +111,7 @@ const check = (name, pass, extra = '') => {
   await teacher.evaluate((id) => fetch(`/api/sessions/${id}/end`, { method: 'POST' }), sessionId);
 
   // ---------- «Всё равно начать», and the lesson remembers it
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('[data-prep-mark]');
   const row = teacher.locator('.lcard', { has: teacher.locator('[data-prep-mark="k10"]') });
   check(
@@ -145,7 +145,7 @@ const check = (name, pass, extra = '') => {
   );
 
   // Held once: the same lesson starts without a question now.
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('[data-prep-mark="k10"]');
   await teacher
     .locator('.lcard', { has: teacher.locator('[data-prep-mark="k10"]') })

@@ -1,5 +1,11 @@
 <script lang="ts">
-  import type { AuthoredLessonSummary, LessonVisibility, Program, ProgramItem } from '@sinf/shared';
+  import {
+    courseGrade,
+    type AuthoredLessonSummary,
+    type LessonVisibility,
+    type Program,
+    type ProgramItem,
+  } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadCourses } from '../../lib/content.js';
@@ -23,6 +29,8 @@
     id: string;
     title: string;
     group: string;
+    /** Grade of the author's course; own lessons have none here. */
+    grade: number | null;
   }
 
   let program = $state<Program | null>(null);
@@ -37,8 +45,10 @@
   let error = $state<string | null>(null);
   let status = $state<'saved' | 'dirty' | 'saving' | 'conflict'>('saved');
 
+  // The lessons of the programme's grade; another grade's are a search away.
   const found = $derived(
     catalog
+      .filter((l) => l.grade === null || l.grade === grade || search.trim() !== '')
       .filter((l) => !search.trim() || l.title.toLowerCase().includes(search.trim().toLowerCase()))
       .slice(0, 40),
   );
@@ -63,14 +73,21 @@
             id: l.id,
             title: l.title,
             group: 'own',
+            grade: null,
           })),
           ...school.lessons.map((l: AuthoredLessonSummary) => ({
             id: l.id,
             title: l.title,
             group: 'school',
+            grade: null,
           })),
           ...courses.flatMap((c) =>
-            c.lessons.map((l) => ({ id: l.id, title: `${l.num}. ${l.title}`, group: l.group })),
+            c.lessons.map((l) => ({
+              id: l.id,
+              title: `${l.num}. ${l.title}`,
+              group: l.group,
+              grade: courseGrade(c.id),
+            })),
           ),
         ];
       } catch (e) {
@@ -240,7 +257,12 @@
               <li>
                 <button type="button" onclick={() => add(pick)} data-pick={pick.id}>
                   + {pick.title}
-                  <small>{t(`programs.group.${pick.group}`)}</small>
+                  <small
+                    >{t(
+                      `programs.group.${pick.group}`,
+                    )}{#if pick.grade !== null && pick.grade !== grade}
+                      · {t('classes.grade', { grade: pick.grade })}{/if}</small
+                  >
                 </button>
               </li>
             {/each}

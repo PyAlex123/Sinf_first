@@ -79,7 +79,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await pc.goto(`${BASE}/join`);
   await pc.waitForSelector('.waiting');
 
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })

@@ -21,7 +21,7 @@ const check = (name, pass, extra = '') =>
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
   await teacher.waitForURL('**/teacher', { timeout: 10000 });
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.click('.lcard button:has-text("Начать урок") >> nth=0');
   await teacher.waitForURL('**/teacher/session/**', { timeout: 10000 });
   await teacher.click('[data-view=screens]');

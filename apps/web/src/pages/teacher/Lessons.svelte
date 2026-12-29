@@ -1,5 +1,12 @@
 <script lang="ts">
-  import type { Course, LessonSummary, PrepListResponse } from '@sinf/shared';
+  import {
+    courseGrade,
+    courseQuarter,
+    quarterOn,
+    type Course,
+    type LessonSummary,
+    type PrepListResponse,
+  } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadCourses } from '../../lib/content.js';
@@ -27,6 +34,7 @@
    */
   let { query, tab = 'course' }: PageProps & { tab?: 'course' | 'mine' } = $props();
 
+  const ROMAN = ['I', 'II', 'III', 'IV'] as const;
   let courses = $state<Course[] | null>(null);
   let error = $state<string | null>(null);
   let actionError = $state<string | null>(null);
@@ -39,21 +47,61 @@
     classes.find((c) => c.id === (chosen ?? query.get('class'))) ?? classes[0] ?? null,
   );
 
-  /** Lesson rows as in the author's KTP grid: lesson number → state programme / club lesson. */
+  /**
+   * The author's lessons are nine grades long (stage 13): one grade and one quarter at a time. The
+   * choice is in the address (`?course=`), so "Назад" from a lesson comes back to it.
+   */
+  const grades = $derived(
+    [...new Set((courses ?? []).map((c) => courseGrade(c.id)))]
+      .filter((g): g is number => g !== null)
+      .sort((a, b) => a - b),
+  );
+  /** Courses of no grade: the sample of a practice in a real program. */
+  const samples = $derived((courses ?? []).filter((c) => courseGrade(c.id) === null));
+  const quarters = (g: number | null): Course[] =>
+    (courses ?? [])
+      .filter((c) => g !== null && courseGrade(c.id) === g)
+      .sort((a, b) => (courseQuarter(a.id) ?? 0) - (courseQuarter(b.id) ?? 0));
+  const now = quarterOn(new Date().toISOString().slice(0, 10));
+  /** The course of a grade to begin with: the quarter that goes on, else the last there is. */
+  const current = (g: number | null): Course | null =>
+    quarters(g).find((c) => (courseQuarter(c.id) ?? 0) >= now) ?? quarters(g).at(-1) ?? null;
+
+  // svelte-ignore state_referenced_locally
+  let coursePicked = $state<string | null>(query.get('course'));
+  /** The course picked here, else that of the class's grade, else of the first grade there is. */
+  const course = $derived(
+    courses?.find((c) => c.id === coursePicked) ??
+      current(cls?.grade ?? null) ??
+      current(grades[0] ?? null),
+  );
+  const grade = $derived(course ? courseGrade(course.id) : null);
+
+  function pick(id: string | null): void {
+    coursePicked = id;
+    if (id) history.replaceState(null, '', `/teacher/lessons?course=${id}`);
+  }
+
+  interface Row {
+    num: number;
+    gos?: LessonSummary;
+    krujok?: LessonSummary;
+  }
+  /**
+   * Lesson rows as in the author's KTP grid: lesson number → state programme / club lesson. Two
+   * lessons may share a number (two versions of one): each has a row then.
+   */
   const rows = $derived.by(() => {
-    // A temporary index built inside a derived; not reactive state itself.
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const byNum = new Map<number, { gos?: LessonSummary; krujok?: LessonSummary }>();
-    for (const course of courses ?? []) {
-      for (const lesson of course.lessons) {
-        if (lesson.group === 'own') continue;
-        const row = byNum.get(lesson.num) ?? {};
-        row[lesson.group] = lesson;
-        byNum.set(lesson.num, row);
-      }
+    const list: Row[] = [];
+    for (const lesson of course?.lessons ?? []) {
+      if (lesson.group === 'own') continue;
+      const row = list.find((r) => r.num === lesson.num && !r[lesson.group as 'gos' | 'krujok']);
+      if (row) row[lesson.group] = lesson;
+      else list.push({ num: lesson.num, [lesson.group]: lesson });
     }
-    return [...byNum.entries()].sort(([a], [b]) => a - b);
+    return list.sort((a, b) => a.num - b.num);
   });
+  const hasClub = $derived(rows.some((r) => r.krujok));
 
   /** What this teacher has read of the lessons' preparation (stage 9, L2). */
   let prepStates = $state<PrepListResponse['lessons'] | null>(null);
@@ -100,7 +148,11 @@
             label={t('lessons.forClass')}
             size="sm"
             selected={cls?.id ?? null}
-            onselect={(id: string) => (chosen = id)}
+            onselect={(id: string) => {
+              chosen = id;
+              // The lessons of the class: whatever was picked for another one is over.
+              pick(current(classes.find((c) => c.id === id)?.grade ?? null)?.id ?? null);
+            }}
             items={classes.map((c) => ({ id: c.id, label: c.name }))}
           />
         </div>
@@ -131,17 +183,43 @@
   {:else}
     <section class="ktp" aria-labelledby="course-lessons">
       <h2 id="course-lessons">{t('lessons.course')}</h2>
-      <div class="khead" aria-hidden="true">
-        <span></span>
-        <div class="kh">{t('teacher.group.gos')}</div>
-        <div class="kh kr">{t('teacher.group.krujok')}</div>
+      <div class="pickers">
+        <Chips
+          label={t('class.create.grade')}
+          size="sm"
+          selected={grade === null ? (course?.id ?? null) : String(grade)}
+          onselect={(id: string) => pick(current(Number(id))?.id ?? id)}
+          items={[
+            ...grades.map((g) => ({ id: String(g), label: t('classes.grade', { grade: g }) })),
+            ...samples.map((c) => ({ id: c.id, label: c.title })),
+          ]}
+        />
+        {#if grade !== null}
+          <Chips
+            label={t('programs.quarterOf')}
+            size="sm"
+            selected={course?.id ?? null}
+            onselect={pick}
+            items={quarters(grade).map((c) => ({
+              id: c.id,
+              label: t('programs.quarter', { n: ROMAN[(courseQuarter(c.id) ?? 1) - 1] ?? '' }),
+            }))}
+          />
+        {/if}
       </div>
-      {#each rows as [num, row] (num)}
-        <div class="krow">
+      {#if hasClub}
+        <div class="khead" aria-hidden="true">
+          <span></span>
+          <div class="kh">{t('teacher.group.gos')}</div>
+          <div class="kh kr">{t('teacher.group.krujok')}</div>
+        </div>
+      {/if}
+      {#each rows as row, n (n)}
+        <div class="krow" class:one={!hasClub}>
           <div class="knum">
-            <small>{t('teacher.lesson.number', { num: '' }).trim()}</small>{num}
+            <small>{t('teacher.lesson.number', { num: '' }).trim()}</small>{row.num}
           </div>
-          {#each [row.gos, row.krujok] as lesson, i (i)}
+          {#each hasClub ? [row.gos, row.krujok] : [row.gos] as lesson, i (i)}
             {#if lesson}
               <Card padded={false}>
                 <div class="lcard" class:kr={lesson.group === 'krujok'}>
@@ -221,6 +299,15 @@
     gap: var(--space-3);
     align-items: stretch;
   }
+  /* Without club lessons there is one column, and a card needs no more than its text. */
+  .krow.one {
+    grid-template-columns: 56px minmax(0, 760px);
+  }
+  .pickers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
   .kh {
     font-size: var(--text-sm);
     font-weight: 700;
@@ -299,7 +386,8 @@
   }
   @media (max-width: 760px) {
     .khead,
-    .krow {
+    .krow,
+    .krow.one {
       grid-template-columns: 1fr;
     }
     .khead {

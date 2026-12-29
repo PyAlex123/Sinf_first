@@ -170,7 +170,7 @@ const PASTE =
 
   // урок для нового класса + вход ученика
   // У 5Б нет программы — урок начинаем из раздела «Уроки».
-  await page.goto(`${BASE}/teacher/lessons`);
+  await page.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await page.waitForSelector('.lcard');
   await page.click('.lcard button:has-text("Начать урок") >> nth=0');
   await page.waitForURL('**/teacher/session/**', { timeout: 10000 });

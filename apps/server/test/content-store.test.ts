@@ -7,9 +7,12 @@ import { loadContent } from '../src/content/index.js';
 import { testContent } from './helpers.js';
 
 describe('loadContent', () => {
-  it('loads the imported course with 14 lessons, and the sample practice', () => {
+  it('loads the imported courses, and the sample practice', () => {
     const content = testContent();
-    expect(content.courses.map((c) => c.id)).toEqual(['1-klass-2-chetvert', 'proba-praktiki']);
+    // Which courses there are, `lessons-content.test.ts` says.
+    const ids = content.courses.map((c) => c.id);
+    expect(ids).toEqual([...ids].sort());
+    expect(ids).toEqual(expect.arrayContaining(['1-klass-2-chetvert', 'proba-praktiki']));
     // The sample practice of H16: a Word task with its template, checked at startup.
     expect(content.getPractice('proba-dokument')?.app).toBe('word');
     expect(content.templatePath('proba-dokument')).toMatch(/oformi-dokument\.docx$/);

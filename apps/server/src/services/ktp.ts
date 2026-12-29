@@ -4,6 +4,7 @@ import {
   AcademicYearSchema,
   academicYearOf,
   builtChanges,
+  courseGrade,
   ktpDueDate,
   ktpPlanned,
   lessonDays,
@@ -241,10 +242,20 @@ function changesOf(db: Db, plan: PlanRow, view: BuiltView | null, topics: TopicR
 }
 
 /**
- * Lessons a topic can be taught with: the author's, the teacher's own and their school's shared
- * ones (ADR-019).
+ * Lessons a topic of the plan can be taught with: the author's for the grade of its class, the
+ * teacher's own and their school's shared ones (ADR-019).
  */
-export function lessonCatalog(db: Db, content: ContentStore, teacherId: string): KtpLessonRef[] {
+export function lessonCatalog(
+  db: Db,
+  content: ContentStore,
+  plan: Pick<PlanRow, 'teacherId' | 'classId'>,
+): KtpLessonRef[] {
+  const { teacherId } = plan;
+  const grade = db
+    .select({ grade: schema.classes.grade })
+    .from(schema.classes)
+    .where(eq(schema.classes.id, plan.classId))
+    .get()?.grade;
   const authored = db
     .select({ id: schema.authoredLessons.id, title: schema.authoredLessons.title })
     .from(schema.authoredLessons)
@@ -262,9 +273,16 @@ export function lessonCatalog(db: Db, content: ContentStore, teacherId: string):
       ),
     )
     .all();
-  const author = content.courses.flatMap((c) =>
-    c.lessons.map((l) => ({ id: l.id, title: l.title })),
-  );
+  const lessons = content.courses
+    .filter((c) => courseGrade(c.id) === grade)
+    .flatMap((c) => c.lessons);
+  // The page finds a lesson by its title, and a year has more than one "Контрольная работа".
+  const author = lessons.map((l) => ({
+    id: l.id,
+    title: lessons.some((other) => other !== l && other.title === l.title)
+      ? `${l.title} (${l.num})`
+      : l.title,
+  }));
   return [...authored, ...author];
 }
 
@@ -285,7 +303,7 @@ export function ktpPlan(db: Db, content: ContentStore, plan: PlanRow, today = ne
   const topics = topicsOf(db, plan.id);
   const view = builtView(db, plan, topics, today);
   const held = heldDays(db, plan.classId);
-  const catalog = lessonCatalog(db, content, plan.teacherId);
+  const catalog = lessonCatalog(db, content, plan);
   // A lesson already used for a topic is not offered for another.
   const used = new Set(topics.flatMap((t) => (t.lessonId ? [t.lessonId] : [])));
   const free = catalog.filter((l) => !used.has(l.id));

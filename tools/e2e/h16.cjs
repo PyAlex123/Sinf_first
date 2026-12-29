@@ -36,7 +36,7 @@ const check = (name, pass, extra = '') => {
   await teacher.fill('input[type=password]', 'demo1234');
   await teacher.click('button[type=submit]');
   await teacher.waitForSelector('[data-dashboard]');
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=proba-praktiki`);
   await teacher.waitForSelector('.lcard');
   check(
     'урок-образец есть в списке уроков',

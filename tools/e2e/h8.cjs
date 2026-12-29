@@ -86,7 +86,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   }
 
   // ---------- a lesson seats two children
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })
@@ -183,7 +183,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await teacher.locator('dialog[open] button:has-text("Завершить урок")').click();
   await teacher.waitForURL('**/results');
   await pc12.waitForSelector('.waiting', { timeout: 10000 });
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Предыдущий — последующий' })

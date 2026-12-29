@@ -33,7 +33,7 @@ const fixture = (path, name, mimeType) => ({
   await page.click('button[type=submit]');
   await page.waitForSelector('[data-dashboard]');
   // «Задания практики» — вкладка раздела «Уроки».
-  await page.goto(`${BASE}/teacher/lessons`);
+  await page.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await page.locator('nav.tabs a:has-text("Практика")').click();
   await page.waitForSelector('.crit');
   check(

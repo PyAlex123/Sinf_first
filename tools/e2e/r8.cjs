@@ -63,7 +63,7 @@ const check = (name, pass, extra = '') => {
     );
 
   // ---------- «Уроки»: four tabs
-  await page.goto(`${BASE}/teacher/lessons`);
+  await page.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await page.waitForSelector('.lcard');
   const tabs = await page.locator('main nav.tabs a').allInnerTexts();
   check(

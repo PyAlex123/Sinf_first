@@ -25,7 +25,7 @@ const HOW_MANY = 4;
   await teacher.waitForSelector('[data-dashboard]', { timeout: 15000 });
 
   // урок кружка: «Радуга», 16 шагов практики
-  await teacher.goto(`${BASE}/teacher/lessons`);
+  await teacher.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await teacher.waitForSelector('.lcard');
   await teacher
     .locator('.lcard', { hasText: 'Радуга' })

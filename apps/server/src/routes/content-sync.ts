@@ -2,7 +2,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import type { FastifyPluginCallback, FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import type { ContentManifest } from '@sinf/shared';
+import type { ContentManifest, ContentManifestFile } from '@sinf/shared';
 import { requireContentAccess } from '../auth/access.js';
 import { notFound } from '../errors.js';
 
@@ -15,17 +15,27 @@ const FileQuery = z.object({ path: z.string().min(1).max(300) });
  *
  * Both routes go through `requireContentAccess`, the single place a licence check will go (ADR-009).
  */
-export const contentSyncRoutes: FastifyPluginCallback<{ manifest: ContentManifest }> = (
-  app,
-  opts,
-  done,
-) => {
+export const contentSyncRoutes: FastifyPluginCallback<{
+  manifest: () => Promise<ContentManifest>;
+}> = (app, opts, done) => {
   const { db, config } = app.ctx;
-  const { manifest } = opts;
-  // Only paths the manifest knows are served: nothing else can be asked for, whatever the request says.
-  const known = new Map(
-    manifest.courses.flatMap((course) => course.files.map((file) => [file.path, file] as const)),
-  );
+  interface Index {
+    manifest: ContentManifest;
+    /** Only paths the manifest knows are served: nothing else can be asked for, whatever the request says. */
+    known: ReadonlyMap<string, ContentManifestFile>;
+  }
+  let index: Promise<Index> | null = null;
+  const indexed = (): Promise<Index> =>
+    (index ??= opts.manifest().then(
+      (manifest) => ({
+        manifest,
+        known: new Map(manifest.courses.flatMap((c) => c.files.map((file) => [file.path, file]))),
+      }),
+      (error: unknown) => {
+        index = null; // the next computer tries again
+        throw error;
+      },
+    ));
 
   const guard = async (request: FastifyRequest): Promise<void> => {
     await requireContentAccess(db, request.teacher ?? null, request.headers.authorization);
@@ -33,13 +43,13 @@ export const contentSyncRoutes: FastifyPluginCallback<{ manifest: ContentManifes
 
   app.get('/content/manifest', async (request): Promise<ContentManifest> => {
     await guard(request);
-    return manifest;
+    return (await indexed()).manifest;
   });
 
   app.get('/content/file', async (request, reply: FastifyReply) => {
     await guard(request);
     const { path } = FileQuery.parse(request.query);
-    const file = known.get(path);
+    const file = (await indexed()).known.get(path);
     if (!file) throw notFound('File');
     const full = join(config.contentDir, ...path.split(posix.sep));
     if (!existsSync(full)) throw notFound('File');

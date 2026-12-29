@@ -79,7 +79,7 @@ const check = (name, pass, extra = '') =>
   probing = false;
 
   // --- the demo teacher still works: starts a lesson and a student joins
-  await demo.goto(`${BASE}/teacher/lessons`);
+  await demo.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await demo.click('.lcard button:has-text("Начать урок") >> nth=0');
   await demo.waitForURL('**/teacher/session/**');
   const code = (await demo.locator('text=/Код урока: ?\\d{4}/').first().innerText()).match(

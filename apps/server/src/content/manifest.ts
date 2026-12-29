@@ -1,12 +1,14 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join, posix, relative, sep } from 'node:path';
 import type { ContentManifest, ContentManifestCourse, ContentManifestFile } from '@sinf/shared';
 
 /**
  * The list of everything a school computer needs to hold a lesson without the internet (S2.5): every
- * file of every course with its hash and size. Built once at startup — about 240 files, and recounting
- * them on each request would buy nothing.
+ * file of every course with its hash and size. Built once, when the first computer asks: nine grades
+ * are over a hundred megabytes to read (stage 13), and a teacher's computer that starts in the
+ * morning is never asked at all.
  *
  * Media files are already named by their content hash (ADR-005), so a name never changes meaning: a
  * computer only ever has to fetch what it is missing.
@@ -31,7 +33,7 @@ function walk(root: string, dir: string, out: string[]): void {
 
 const sha256 = (data: Buffer): string => createHash('sha256').update(data).digest('hex');
 
-export function buildContentManifest(contentDir: string): ContentManifest {
+export async function buildContentManifest(contentDir: string): Promise<ContentManifest> {
   const courses: ContentManifestCourse[] = [];
   for (const entry of readdirSync(contentDir, { withFileTypes: true }).sort((a, b) =>
     a.name.localeCompare(b.name),
@@ -40,14 +42,12 @@ export function buildContentManifest(contentDir: string): ContentManifest {
     const courseDir = join(contentDir, entry.name);
     const names: string[] = [];
     walk(courseDir, courseDir, names);
-    const files: ContentManifestFile[] = names.map((name) => {
-      const full = join(courseDir, ...name.split(posix.sep));
-      return {
-        path: `${entry.name}/${name}`,
-        sha256: sha256(readFileSync(full)),
-        size: statSync(full).size,
-      };
-    });
+    const files: ContentManifestFile[] = [];
+    // One after another: the lessons of the platform go on meanwhile.
+    for (const name of names) {
+      const bytes = await readFile(join(courseDir, ...name.split(posix.sep)));
+      files.push({ path: `${entry.name}/${name}`, sha256: sha256(bytes), size: bytes.length });
+    }
     if (files.length === 0) continue;
     courses.push({
       id: entry.name,

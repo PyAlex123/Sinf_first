@@ -98,7 +98,7 @@ const cellText = (page, cell) =>
   await page.waitForSelector('[data-cell="6:0"]');
   check('«Повторить» сохранила оценку', (await cellText(page, '6:0')) === '4');
 
-  await page.goto(`${BASE}/teacher/lessons`);
+  await page.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await page.click('.lcard button:has-text("Начать урок") >> nth=0');
   await page.waitForURL('**/teacher/session/**');
   const sessionUrl = page.url();
@@ -128,7 +128,7 @@ const cellText = (page, cell) =>
   check('стрелка вне поля листает', turned !== before, `${before} → ${turned}`);
 
   // The lessons page: a lesson that does not start says so on top, and the page stays.
-  await page.goto(`${BASE}/teacher/lessons`);
+  await page.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await page.waitForSelector('.lcard');
   await page.route('**/api/sessions', (route) =>
     route.request().method() === 'POST'

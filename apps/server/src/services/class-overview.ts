@@ -1,6 +1,8 @@
 import { and, avg, count, desc, eq, isNotNull, isNull, max } from 'drizzle-orm';
 import {
   courseGrade,
+  courseQuarter,
+  quarterOn,
   SessionStateSchema,
   type ClassOverview,
   type OverviewNext,
@@ -19,13 +21,14 @@ import { classJournal } from './results.js';
  * the classes page instead of one per class.
  */
 
-/** Lessons the class has had (started at least once): a programme's "done". */
+/** Lessons the class has had (started at least once), in the order it had them: a programme's "done". */
 export function heldLessons(db: Db, classId: string): Set<string> {
   return new Set(
     db
       .select({ lessonId: schema.sessions.lessonId })
       .from(schema.sessions)
       .where(eq(schema.sessions.classId, classId))
+      .orderBy(schema.sessions.startedAt)
       .all()
       .map((s) => s.lessonId),
   );
@@ -65,6 +68,7 @@ function progressOf(
   teacherId: string,
   cls: { id: string; grade: number; programId: string | null },
   held: ReadonlySet<string>,
+  now: Date,
 ): Progress {
   // A plan of the year the teacher put together for this class goes first (stage 11, Y4) — when
   // it has ready lessons at all: a plan of topics in words gives the home page nothing to start.
@@ -132,7 +136,17 @@ function progressOf(
       total: 0,
     };
   }
-  const first = lessons.find(({ lesson }) => !held.has(lesson.id));
+  // A class goes on from the lesson it had last, and one that has had none begins with the quarter
+  // of the year: whoever joins in November is not sent back to September.
+  const last = [...held].findLast((id) => lessons.some(({ lesson }) => lesson.id === id));
+  const quarter = quarterOn(now.toISOString().slice(0, 10));
+  const from = last
+    ? lessons.findIndex(({ lesson }) => lesson.id === last) + 1
+    : Math.max(
+        0,
+        lessons.findIndex(({ course }) => (courseQuarter(course.id) ?? 0) >= quarter),
+      );
+  const first = lessons.slice(from).find(({ lesson }) => !held.has(lesson.id));
   return {
     source: 'state',
     program: null,
@@ -172,7 +186,7 @@ export function classesOverview(
 
   return classes.map((cls) => {
     const held = heldLessons(db, cls.id);
-    const progress = progressOf(db, content, teacherId, cls, held);
+    const progress = progressOf(db, content, teacherId, cls, held, options.now ?? new Date());
 
     const mean = db
       .select({ value: avg(schema.grades.value) })

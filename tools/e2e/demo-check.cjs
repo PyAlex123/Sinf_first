@@ -23,7 +23,7 @@ require('node:fs').mkdirSync(S, { recursive: true });
   const pics = await p.locator('[data-student-row] .pic svg').count();
   console.log(`✅ в демо-классе ${rows} учеников, картинок кода ${pics}`);
   await p.screenshot({ path: `${S}/s22-class.png`, fullPage: false });
-  await p.goto(`${BASE}/teacher/lessons`);
+  await p.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await p.click('.lcard button:has-text("Начать урок") >> nth=0');
   await p.waitForURL('**/teacher/session/**');
   console.log('✅ урок демо-класса запускается');

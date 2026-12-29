@@ -151,6 +151,15 @@ export function defaultCalendar(
   };
 }
 
+/**
+ * The quarter (1–4) a teacher prepares for on this day, by the usual dates: the one that goes on, in
+ * the holidays the next one, in summer the first.
+ */
+export function quarterOn(date: string): number {
+  const at = defaultCalendar(academicYearOf(date)).quarters.findIndex((q) => date <= q.to);
+  return at < 0 ? 1 : at + 1;
+}
+
 // ---------- the days of a class's lessons
 
 /** Lessons a class has on one day of the week: 1 — Monday … 7 — Sunday. */

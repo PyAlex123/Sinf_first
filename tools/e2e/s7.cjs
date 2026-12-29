@@ -46,7 +46,7 @@ const until = async (fn, ms = 10000) => {
 
   // The club lesson with Paint in its practice.
   const tf = teacherFrame();
-  await tf.goto(`${BASE}/teacher/lessons`);
+  await tf.goto(`${BASE}/teacher/lessons?course=1-klass-2-chetvert`);
   await tf
     .locator('.lcard', { hasText: 'Радуга' })
     .locator('button:has-text("Начать урок")')

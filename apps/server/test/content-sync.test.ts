@@ -6,7 +6,7 @@ import { ContentManifestSchema, DeviceSchema, PairDeviceResponseSchema } from '@
 import { z } from 'zod';
 import { REPO_ROOT } from '../src/config.js';
 import { DEMO } from '../src/db/seed.js';
-import { loginTeacher, testApp, type TestApp } from './helpers.js';
+import { loginTeacher, testApp, testContent, type TestApp } from './helpers.js';
 
 /**
  * S2.5: a school computer asks what lesson material exists and fetches what it lacks. Everything here
@@ -50,11 +50,10 @@ describe('the manifest', () => {
     const res = await manifest({ cookie });
     expect(res.statusCode).toBe(200);
     const body = ContentManifestSchema.parse(res.json());
-    expect(body.courses.map((c) => c.id)).toEqual(['1-klass-2-chetvert', 'proba-praktiki']);
+    expect(body.courses.map((c) => c.id)).toEqual(testContent().courses.map((c) => c.id));
 
-    const course = body.courses[0];
+    const course = body.courses.find((c) => c.id === '1-klass-2-chetvert');
     if (!course) throw new Error('no course');
-    expect(course.id).toBe('1-klass-2-chetvert');
     expect(course.version).toMatch(/^[0-9a-f]{16}$/);
     expect(body.totalBytes).toBeGreaterThan(1_000_000);
 
@@ -129,7 +128,9 @@ describe('who may download the material', () => {
     const token = await pairedDevice();
     const res = await manifest({ authorization: `Device ${token}` });
     expect(res.statusCode).toBe(200);
-    expect(ContentManifestSchema.parse(res.json()).courses).toHaveLength(2);
+    expect(ContentManifestSchema.parse(res.json()).courses).toHaveLength(
+      testContent().courses.length,
+    );
   });
 
   it('shuts the door on a computer the school unpaired', async () => {

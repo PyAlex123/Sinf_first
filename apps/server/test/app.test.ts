@@ -159,7 +159,7 @@ describe('content API', () => {
     const courses = await t.app.inject({ method: 'GET', url: '/api/courses' });
     expect(courses.statusCode).toBe(200);
     const body = CourseListResponseSchema.parse(courses.json());
-    expect(body.courses[0]?.lessons).toHaveLength(14);
+    expect(body.courses.find((c) => c.id === '1-klass-2-chetvert')?.lessons).toHaveLength(14);
 
     const lesson = await t.app.inject({ method: 'GET', url: '/api/lessons/g10' });
     expect(lesson.statusCode).toBe(200);

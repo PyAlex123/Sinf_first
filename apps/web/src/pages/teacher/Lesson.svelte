@@ -82,7 +82,9 @@
 
 <div class="screen">
   <FocusBar
-    back={bundle?.lesson.group === 'own' ? '/teacher/lessons/mine' : '/teacher/lessons'}
+    back={bundle?.lesson.group === 'own'
+      ? '/teacher/lessons/mine'
+      : `/teacher/lessons${bundle ? `?course=${bundle.course.id}` : ''}`}
     eyebrow={t('lesson.preview')}
     {title}
     sub={bundle ? t('teacher.lesson.screens', { count: bundle.lesson.screens.length }) : undefined}

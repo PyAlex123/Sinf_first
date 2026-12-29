@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ClassesOverviewResponseSchema,
   courseGrade,
@@ -13,6 +13,8 @@ let t: TestApp;
 let demo: string;
 
 beforeEach(async () => {
+  // November: the second quarter goes on.
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-20T08:00:00Z') });
   t = await testApp();
   demo = await loginTeacher(t.app);
 });
@@ -20,6 +22,7 @@ beforeEach(async () => {
 afterEach(async () => {
   for (const id of t.app.sessions.liveSessionIds()) t.app.sessions.end(id);
   await t.close();
+  vi.useRealTimers();
 });
 
 const call = async (
@@ -70,6 +73,20 @@ describe('classes at a glance', () => {
     expect(during?.lastLessonAt).toBeTruthy();
   });
 
+  it('goes on from the lesson the class had last, whatever the calendar says', async () => {
+    const next = async () =>
+      (await overview(demo)).find((c) => c.id === 'class-1a')?.next?.lessonId;
+    vi.setSystemTime(new Date('2027-01-20T08:00:00Z'));
+    expect(await next()).toBe('1-g17');
+    await call(demo, 'POST', '/api/sessions', { classId: 'class-1a', lessonId: 'g12' });
+    expect(await next()).toBe('g13');
+    // The last lesson of the quarter is followed by the first of the next one.
+    for (const id of t.app.sessions.liveSessionIds()) t.app.sessions.end(id);
+    vi.setSystemTime(new Date('2027-01-21T08:00:00Z'));
+    await call(demo, 'POST', '/api/sessions', { classId: 'class-1a', lessonId: 'g16' });
+    expect(await next()).toBe('1-g17');
+  });
+
   it('follows the class’s programme once there is one', async () => {
     const made = ProgramSchema.parse(
       (await call(demo, 'POST', '/api/programs', { title: 'Мой 1 класс', grade: 1 })).json(),
@@ -99,7 +116,7 @@ describe('classes at a glance', () => {
 
   it('shows a teacher their own classes only, with their average', async () => {
     const other = await registerTeacher(t.app);
-    const created = await call(other, 'POST', '/api/classes', { name: '5Б', grade: 5 });
+    const created = await call(other, 'POST', '/api/classes', { name: '10Б', grade: 10 });
     expect(created.statusCode).toBe(200);
     const classId = created.json<{ class: { id: string } }>().class.id;
     await call(other, 'POST', `/api/classes/${classId}/students`, {
@@ -111,9 +128,9 @@ describe('classes at a glance', () => {
 
     let mine = await overview(other);
     expect(mine.map((c) => c.id)).toEqual([classId]);
-    // No imported lessons for grade 5 and no programme: nothing to suggest yet.
+    // No imported lessons for grade 10 and no programme: nothing to suggest yet.
     expect(mine[0]).toMatchObject({
-      name: '5Б',
+      name: '10Б',
       studentCount: 2,
       source: 'none',
       next: null,

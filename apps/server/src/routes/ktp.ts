@@ -222,7 +222,7 @@ export const ktpRoutes: FastifyPluginCallback = (app, _opts, done) => {
 
   app.get('/ktp/:id/lessons', { preHandler: requireTeacher }, (request): KtpLessonsResponse => {
     const own = plan(request);
-    return { lessons: lessonCatalog(db, content, own.teacherId) };
+    return { lessons: lessonCatalog(db, content, own) };
   });
 
   /** After a lesson: which KTP topic to mark done (W11). */
