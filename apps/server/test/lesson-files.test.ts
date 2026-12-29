@@ -113,6 +113,32 @@ describe('/content', () => {
     }
   });
 
+  it('keeps scenarios and finished works for a signed-in teacher, however the address is spelled', async () => {
+    const mine = [
+      '/content/7-klass-1-chetvert/files/teacher/08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/scenarios/7-g1.json',
+      '/content/1-klass-2-chetvert/scenarios/g10.json',
+    ];
+    for (const url of mine) {
+      expect((await get(url)).statusCode, url).toBe(404);
+      expect(
+        (await t.app.inject({ method: 'GET', url, headers: { cookie } })).statusCode,
+        url,
+      ).toBe(200);
+    }
+    for (const url of [
+      '/content/7-klass-1-chetvert/FILES/Teacher/08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/files/%74eacher/08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/files%2Fteacher%2F08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/files%5Cteacher%5C08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/files//teacher/08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/files/./teacher/08_Primer_bukleta.docx',
+      '/content/7-klass-1-chetvert/media/../files/teacher/08_Primer_bukleta.docx',
+    ]) {
+      expect((await get(url)).statusCode, url).not.toBe(200);
+    }
+  });
+
   it('shuts the author’s pages in a sandbox, wherever they are opened', async () => {
     const frame = await get('/content/1-klass-1-chetvert/frames/lessons.html');
     expect(frame.statusCode).toBe(200);

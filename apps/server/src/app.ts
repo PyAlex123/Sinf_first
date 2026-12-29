@@ -75,6 +75,7 @@ declare module 'fastify' {
 }
 
 const YEAR_SECONDS = 365 * 24 * 60 * 60;
+const TEACHERS_ONLY = /[/\\](scenarios|files[/\\]+teacher)[/\\]/i;
 
 export async function buildApp(
   given: AppContext,
@@ -184,6 +185,9 @@ export async function buildApp(
     etag: true,
     index: false,
     list: false,
+    // Scenarios with their answers and finished works are the teacher's: a child who guesses the
+    // address gets the same 404 as for a file that is not there.
+    allowedPath: (path, _root, request) => request.teacher !== null || !TEACHERS_ONLY.test(path),
     setHeaders(res, path) {
       const immutable = /[/\\]media[/\\][0-9a-f]+\.webp$/.test(path);
       void res.header(
