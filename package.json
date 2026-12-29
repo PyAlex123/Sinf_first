@@ -13,9 +13,10 @@
     "start": "node apps/server/dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . && prettier --check . && node tools/design-lint.mjs",
+    "lint": "eslint . && prettier --check . && node tools/design-lint.mjs && node tools/quest/check.mjs",
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck",
+    "quest": "node tools/quest/serve.mjs",
     "seed": "pnpm --filter @sinf/server seed",
     "import:html": "pnpm --filter @sinf/server import:html",
     "import:year": "pnpm --filter @sinf/server import:year"
