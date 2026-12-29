@@ -1,0 +1,78 @@
+{
+  "lead": "Учебник «Информатика», 4 класс, 2026, с. 54–56. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 8 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Сократите рефлексию и заключение до 4 минут вместе, цель урока до 2 минут. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Сложение данных, конвейер и база «Мой класс» придуманы нами. Задания учебника: таблица синоптиков, три города и таблица с ошибками со с. 55."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок различает текстовый, числовой и логический тип, находит в таблице записи не того типа, исправляет их и объясняет, зачем в столбце один тип.</p>",
+  "words": [],
+  "before": [
+    "Детям понадобятся тетрадь и ручка."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начинаем</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/02dd7488527e2cc4.webp\" alt=\"Экран: Начинаем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Все ли данные в таблице одинаковые? Сегодня разберёмся.</i></blockquote></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Сегодня тема «Типы данных». Все ли данные в таблице одинаковые?</i></blockquote><p>Попросите двоих ответить на вопрос без подсказок. К ответу вернёмся в конце урока.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "5–13",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Что можно сложить?</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/6b100a4f870352fd.webp\" alt=\"Экран: Что можно сложить?\"></figure><p class=\"note\">Учебник, с. 54, вопросы в начале урока</p><blockquote class=\"say\"><span>Учитель:</span> <i>Выбираем два данных. Компьютер попробует их сложить. Что получится у 10 и 9? А у 10 и «девять»?</i></blockquote><p class=\"kids\"><span>Дети:</span> 19. А со словом ошибка.</p><p><b>Для компьютера «девять» — это слово, а не число. Данные бывают разных типов.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три типа</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/6b59acfbc76b2d9d.webp\" alt=\"Экран: Три типа\"></figure><p class=\"note\">Учебник, с. 54</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие бывают типы данных? Назовите свой пример к каждому.</i></blockquote><p>Логический тип проверяйте вопросом: «Можно ответить только да или нет?»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Зачем нужен тип</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/b090896de6380fcb.webp\" alt=\"Экран: Зачем нужен тип\"></figure><p class=\"note\">Учебник, с. 55–56</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что компьютер может сделать с числами? А с текстом?</i></blockquote><p><b>Записываем в тетрадь: «В одном столбце — один тип данных».</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "13–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 13–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает, программа подсказывает. Если задание нужно пропустить, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>По трём группам</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/f9b67b8d8948d82c.webp\" alt=\"Экран: По трём группам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Одна карточка с хитростью. Найдите её.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Текст: Самарканд, Азиза, снег с дождём, пятьдесят. Числа: 25, −7, 3&nbsp;400, 1991. Логический: да, нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Таблица с ошибками</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/c7dd36ba2e68a5df.webp\" alt=\"Экран: Таблица с ошибками\"></figure><p class=\"note\">Учебник, с. 55, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Все ли данные в столбцах записаны одинаково? Найдите ошибки и исправьте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Джасур: «–» → нет. Азиза: «девять» → 9, «есть» → да. Умида: «одиннадцать» → 11, «+» → да.</p><p>В учебнике не сказано, что значит чёрточка у Джасура. На экране есть пояснение: питомца нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Столбцы синоптиков</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/e40ea6452e414802.webp\" alt=\"Экран: Столбцы синоптиков\"></figure><p class=\"note\">Учебник, с. 54, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой тип подходит каждому столбцу?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Город — текст. Температура — число. Осадки — да/нет. Скорость ветра — число. Вид облаков — текст.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Погода в трёх городах</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/2efc431d6b963361.webp\" alt=\"Экран: Погода в трёх городах\"></figure><p class=\"note\">Учебник, с. 54, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите три города и придумайте погоду. Следите за типом в каждом столбце.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пример: Ташкент, 8, нет, 3, перистые.</p><p>Температура и ветер только цифрами, единицы уже в заголовке. Программа подскажет, если тип не тот. Облака: перистые, кучевые, слоистые.</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/65df4759fa598241.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений: бабочка 40 секунд, моргаем 20, палец и окно 40, круги руками 40, «сова спит» 60. Полоска показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 27–37</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился. Быстрые после последней звезды берут задания для быстрых.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Конвейер</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/a6ccae4ed05321b5.webp\" alt=\"Экран: Конвейер\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Определяйте тип быстро, но внимательно. Можно нажимать клавиши 1, 2, 3.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Текст: Ташкент, сто, 4 «Б», облачно, Джасур. Числа: +16, 2026, 0, 36,6, −114. Логический: да, нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>База класса</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/683afda1f693f84c.webp\" alt=\"Экран: База класса\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Исправьте неверный тип, добавьте новую ученицу и ответьте на вопросы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зара: 10. Лола, 10, нет, рисование. Питомцы у 5. Джасур и Умида: 22 года. Азиза.</p><p>Если при добавлении написать «десять», база не примет запись и объяснит почему.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Думай как компьютер</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/69045b4e6993fee4.webp\" alt=\"Экран: Думай как компьютер\"></figure><p class=\"note\">Учебник, с. 55, задание 2, вопросы 4 и 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте, что вы компьютер. Что вы ответите?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет, ошибка. 11. Логический. Текстовый.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Почему один тип</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/775669240ea43731.webp\" alt=\"Экран: Почему один тип\"></figure><p class=\"note\">Учебник, с. 55, задание 2, вопрос 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Объясните своими словами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Иначе данные нельзя сложить, сравнить и расставить по порядку, компьютер ошибётся.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопрос и ответ</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/854f237194014f7e.webp\" alt=\"Экран: Вопрос и ответ\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Соедините вопрос и ответ. Назовите тип каждого ответа.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 10 — число, Акмаль — текст, нет — логический, −3 — число, Бухара — текст.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мои друзья</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/fa7b5a39de61ec98.webp\" alt=\"Экран: Мои друзья\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Заполните таблицу о друзьях. Можно придумать героев.</i></blockquote><p>Открытое задание. Проверяются типы.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/7f0a0513072c43e6.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, были затруднения или сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка рассказывают: что получилось? где ошиблись и как исправили?</p><p>Посмотрите дипломы на экранах, поставьте отметки по звёздам.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие три типа данных вы знаете? К какому типу относится «нет»? Почему «девять» — это не число для компьютера?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Текстовый, числовой, логический». «К логическому». «Это слово, его нельзя сложить».</p><p><b>Дома:</b> составить таблицу о трёх членах семьи: имя, возраст, любит ли плов (да или нет). Подписать тип каждого столбца.</p><p><b>В следующий раз:</b> урок 14.</p>"
+    }
+  ],
+  "grading": "<p>★ выполнено 4 задания и больше: отметка 3<br>★★ выполнено 6 заданий и больше: отметка 4<br>★★★ выполнены все 8: отметка 5</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Относит «сто» к числам</td><td>«Записано цифрами или буквами? Компьютер видит буквы».</td></tr><tr><td>Пишет в базу «десять»</td><td>Программа объяснит. Попросите прочитать красную строку вслух.</td></tr><tr><td>Путает текст и логический тип</td><td>«На вопрос можно ответить только да или нет?»</td></tr><tr><td>Ответ своими словами верный, а программа не принимает</td><td>Она ищет главные слова. Прочитайте ответ сами. Если он верный, скажите дописать слово из подсказки.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

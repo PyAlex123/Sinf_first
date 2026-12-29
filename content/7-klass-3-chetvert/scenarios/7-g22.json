@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Таблица, которую легко читать</b>. Ученик оформляет таблицу так, чтобы её было легко читать.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 80–84, занятия 6.1–6.4"
+    },
+    {
+      "label": "Программа",
+      "value": "Excel"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 22: функцию пишут один раз и берут много раз, формат ячейки тоже можно скопировать кисточкой."
+    }
+  ],
+  "goal": "<p>Ученик оформляет таблицу так, чтобы её было легко читать.</p>",
+  "words": [
+    "объединение ячеек",
+    "заливка",
+    "границы",
+    "выравнивание"
+  ],
+  "before": [
+    "Своя таблица «Лига» с урока 18.",
+    "Кого не было: 22_Vysshaya_liga.xlsx."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Таблица турнира считает верно, но смотреть на неё скучно. Сегодня вы дизайнеры. Мышку берём по команде. Аналитики, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему важные слова в учебнике жирные?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы их сразу увидеть.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если весь текст жирный и красный?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Тогда ничего не видно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поэтому выделяем только заголовок и итоги.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: сделать заголовок по центру; добавить цвет и границы; выделить только главное.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Найди за 3 секунды» — 4 мин</h4><p>Учитель рисует на доске две таблицы: одну ровную, другую с рамкой и жирным итогом.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где итог в первой таблице?»</i></blockquote><p class=\"kids\"><span>Дети:</span> ищут глазами.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А во второй?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Сразу видно, он жирный и в рамке.</p><h4>Учебник, с. 80–82 — 6 мин</h4><p>Найдите четыре способа оформить ячейку.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какие способы нашли?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шрифт, цвет, границы, выравнивание.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Меняет ли цвет ответ формулы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, меняется только вид.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько цветов взять?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один или два.</p><p class=\"note\">В учебнике кнопка подписана «Marge &amp; Center». Правильно Merge &amp; Center, по-русски «Объединить и поместить в центре».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><div class=\"two\"><svg viewBox=\"0 0 440 370\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"440\" height=\"370\" href=\"/content/7-klass-3-chetvert/media/2a4caf796b334ff2.webp\"></image></svg><svg viewBox=\"0 0 440 370\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"440\" height=\"370\" href=\"/content/7-klass-3-chetvert/media/2f91918c906acd3a.webp\"></image></svg></div></div></div><figcaption><b>Рисунок 1.</b> Было и стало</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Аналитики, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-sel\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Заголовок по центру</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте таблицу «Лига». Название стоит сбоку. Поставим его над всей таблицей.»</i></blockquote><ol class=\"do\"><li>Выделить A1:B1.</li><li>«Объединить и поместить в центре».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-3-chetvert/media/eb8ad388058b2108.webp\"></image><rect class=\"hl\" x=\"35\" y=\"164\" width=\"395\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"435\" cy=\"161\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"435\" y=\"164.8\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"411\" y=\"57\" width=\"28\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"444\" cy=\"54\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"444\" y=\"58.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 6.1: выделить (1) и объединить (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-fnt\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Крупный заголовок</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Заголовок должен быть заметнее всего остального.»</i></blockquote><ol class=\"do\"><li>«Ж» и размер 16.</li><li>Не помещается — сделать столбцы шире.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-3-chetvert/media/e44c2fd650d53b88.webp\"></image><rect class=\"hl\" x=\"103\" y=\"57\" width=\"26\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"134\" cy=\"54\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"134\" y=\"58.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"35\" y=\"164\" width=\"395\" height=\"47\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"435\" cy=\"161\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"435\" y=\"164.8\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 6.1: «Ж» (1) и заголовок (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-fil\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Заливка</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Выберите светлый цвет. Текст на нём должен легко читаться.»</i></blockquote><ol class=\"do\"><li>Стрелка у ведёрка → цвет.</li><li>Тёмный фон — только с белым текстом.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-3-chetvert/media/79e2fbd5200859f5.webp\"></image><rect class=\"hl\" x=\"217\" y=\"57\" width=\"40\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 6.2: кнопка «Цвет заливки»</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: обведите взглядом рамку окна, доски и двери.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Границы»: рисуем руками большую рамку: вверх, вправо, вниз, влево, 5 раз.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-brd\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Границы</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Серые линии на экране не печатаются. Настоящие границы ставим сами.»</i></blockquote><ol class=\"do\"><li>Выделить A3:B5, «Границы» → «Все границы».</li><li>То же для A9:B10 и A13:B15.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 360\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"360\" href=\"/content/7-klass-3-chetvert/media/e7c24dcae6773f35.webp\"></image><rect class=\"hl\" x=\"182\" y=\"57\" width=\"40\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"227\" cy=\"54\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"227\" y=\"58.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"186\" y=\"224\" width=\"226\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"417\" cy=\"221\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"417\" y=\"225.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 6.3: «Границы» (1), «Все границы» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-res\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Итоги</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Итоги — самое важное. Выделите их жирным и толстой рамкой.»</i></blockquote><ol class=\"do\"><li>Выделить A13:B15, нажать «Ж».</li><li>«Границы» → «Толстые внешние границы».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 455\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"455\" href=\"/content/7-klass-3-chetvert/media/231a8331cc40437f.webp\"></image><rect class=\"hl\" x=\"35\" y=\"367\" width=\"395\" height=\"88\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Занятие 6.3: итоги жирные</figcaption></figure></div><div class=\"stepcard\" id=\"step-prs\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Лист «Приставка»</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сделайте второй лист похожим на первый: тот же цвет заголовка, такие же границы.»</i></blockquote><ol class=\"do\"><li>Быстрый способ: «Формат по образцу» (кисточка).</li><li>Попросить соседа найти, сколько недель копить. Нашёл за 3 секунды — отлично.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проверь</th><th>Да?</th></tr><tr><td>Заголовок виден сразу</td><td></td></tr><tr><td>Один или два цвета</td><td></td></tr><tr><td>Итог жирный</td><td></td></tr><tr><td>Все числа помещаются</td><td></td></tr></tbody></table></div></div><figcaption><b>Рисунок 8.</b> Занятие 6.4: что проверить</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 22, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Отойдите на два шага. Видно ли прибыль?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы убрали, потому что было слишком ярко?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что выделяем в таблице?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Заголовок и итоги.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Меняется ли от цвета ответ?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А в следующий раз цвет будет меняться сам: прибыль зелёная, убыток красный.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Лист «Приставка» оформить дома.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Заголовок объединён, жирный, с заливкой.</td></tr><tr><td class=\"stars\">★★</td><td>У таблицы есть границы, итоги выделены.</td></tr><tr><td class=\"stars\">★★★</td><td>Лист «Приставка» оформлен в том же стиле.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Объединяет ячейки с числами.</td><td>Объединяем только заголовок. Иначе часть чисел пропадёт.</td></tr><tr><td>Каждая строка своего цвета.</td><td>Оставьте один цвет для заголовка и один для итогов.</td></tr><tr><td>Границы не видны.</td><td>Сначала выделите ячейки, потом выберите «Все границы».</td></tr></tbody></table>"
+}

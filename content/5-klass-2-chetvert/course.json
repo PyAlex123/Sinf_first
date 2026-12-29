@@ -1,0 +1,90 @@
+{
+  "id": "5-klass-2-chetvert",
+  "title": "5 класс · II четверть",
+  "lessons": [
+    {
+      "id": "5-g10",
+      "group": "gos",
+      "num": 10,
+      "title": "Работа с изображениями. Использование инструмента Line",
+      "sub": "Рисуем линиями: квадрат и флаг",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M35 115L165 35\" stroke=\"#1f2a37\" stroke-width=\"8\" stroke-linecap=\"round\"></path></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g11",
+      "group": "gos",
+      "num": 11,
+      "title": "Использование инструментов Pencil и Brush",
+      "sub": "Карандаш и волшебные кисти",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g12",
+      "group": "gos",
+      "num": 12,
+      "title": "Изменение толщины и цвета линии. Рисование фигур",
+      "sub": "Толстые, тонкие, цветные",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g13",
+      "group": "gos",
+      "num": 13,
+      "title": "Копирование, вырезание или вставка частей изображения",
+      "sub": "Из одной пчелы — три",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g14",
+      "group": "gos",
+      "num": 14,
+      "title": "Инструмент Eraser. Сохранение изображения",
+      "sub": "Строим дом и сохраняем",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g15",
+      "group": "gos",
+      "num": 15,
+      "title": "Практическое занятие. Проектная работа: «Колобок»",
+      "sub": "Проект: герой и его копия",
+      "icon": "<svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\"></image></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g16",
+      "group": "gos",
+      "num": 16,
+      "title": "Контрольная работа",
+      "sub": "Контрольная и любимый персонаж",
+      "icon": "<svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\"></image></svg>",
+      "screens": 19
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "",
+  "styles": "/content/5-klass-2-chetvert/lesson.css",
+  "pics": "/content/5-klass-2-chetvert/pics.json"
+}

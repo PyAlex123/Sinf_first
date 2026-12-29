@@ -1,0 +1,380 @@
+{
+  "id": "6-g1",
+  "group": "gos",
+  "num": 1,
+  "title": "Добавление, редактирование и перемещение текста",
+  "sub": "Правим готовый рассказ",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 1</div><h1 class=\"h5\">Добавление, редактирование и перемещение текста</h1><p>Правим готовый рассказ</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>дописать текст в документ</li><li>исправить и удалить лишнее</li><li>перенести предложение на другое место</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 7</div><h2>Курсор</h2><p class=\"s-big\">Новый текст появится там, где он мигает</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 8</div><h2>Выделить</h2><p class=\"s-big\">Два щелчка — слово, протянул мышкой — предложение</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"36\" y=\"50\" width=\"128\" height=\"50\" fill=\"#a9c9f5\"></rect><text x=\"100\" y=\"86\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">море</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 8</div><h2>Перенести</h2><p class=\"s-big\">Вырезать → поставить курсор → Вставить</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Ctrl + X</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Ctrl + V</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Мигающая чёрточка в тексте",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg>",
+      "word": "КУРСОР",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Слова в документе",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"36\" y=\"50\" width=\"128\" height=\"50\" fill=\"#a9c9f5\"></rect><text x=\"100\" y=\"86\" font-size=\"34\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">море</text></svg>",
+      "word": "ТЕКСТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Клавиша Delete помогает это сделать",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✏️</text></svg>",
+      "word": "УДАЛИТЬ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Допечатай три предложения после слов «при отеле»</h2><p class=\"s-hint\">Щёлкни в конце строки, нажми Enter</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"620\" href=\"/content/6-klass-1-chetvert/media/e21302712679ca69.webp\"></image><rect class=\"hl\" x=\"420\" y=\"433\" width=\"658\" height=\"57\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Найди повтор слова и предложение не по теме</h2><p class=\"s-hint\">Двойной щелчок выделяет слово</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"620\" href=\"/content/6-klass-1-chetvert/media/3e7e20eeb43275f9.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Замени «Берег» на «Солнце и Море»</h2><p class=\"s-hint\">Кавычки оставь</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"620\" href=\"/content/6-klass-1-chetvert/media/20691bf737715571.webp\"></image><rect class=\"hl\" x=\"964\" y=\"274\" width=\"80\" height=\"31\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Перенеси абзац «Мы приехали…» под заголовок</h2><p class=\"s-hint\">Вырезать → курсор → Вставить</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"620\" href=\"/content/6-klass-1-chetvert/media/e549fa795b36f6e6.webp\"></image><image x=\"16\" y=\"195\" width=\"110\" height=\"35\" href=\"/content/6-klass-1-chetvert/media/5495de6a1c829c4d.webp\"></image><rect x=\"16\" y=\"195\" width=\"110\" height=\"35\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"138\" y=\"220\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Вырезать</text><image x=\"16\" y=\"268\" width=\"61\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/808d52cb221aa9a3.webp\"></image><rect x=\"16\" y=\"268\" width=\"61\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"89\" y=\"316\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">2. Вставить</text><rect class=\"hl\" x=\"60\" y=\"67\" width=\"70\" height=\"22\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"14\" y=\"66\" width=\"48\" height=\"63\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"420\" y=\"336\" width=\"624\" height=\"57\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"134\" cy=\"64\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"134\" y=\"70\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"66\" cy=\"63\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"66\" y=\"68\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text><circle cx=\"1047\" cy=\"333\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1047\" y=\"338\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Сохрани под именем «Каникулы Фамилия»</h2><p class=\"s-hint\">Клавиша F12</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"620\" href=\"/content/6-klass-1-chetvert/media/58d915a0c9ce0721.webp\"></image><image x=\"16\" y=\"172\" width=\"77\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/2033a52a0fb1e8a9.webp\"></image><rect x=\"16\" y=\"172\" width=\"77\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"105\" y=\"220\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">Сохранить</text><rect class=\"hl\" x=\"153\" y=\"8\" width=\"23\" height=\"24\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Поставь три предложения по порядку</h2><p class=\"s-hint\">Перетащи выделенное мышкой</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 700\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"700\" href=\"/content/6-klass-1-chetvert/media/b7df8fd3776234d9.webp\"></image><rect class=\"hl\" x=\"420\" y=\"495\" width=\"332\" height=\"101\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 7,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 7</div><span class=\"stars\">свободное</span><h2>Напиши три предложения о своём лете</h2><p class=\"s-hint\">Enter — новый абзац</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p style=\"font-size:1.5em;line-height:1.6;font-weight:700;margin:.4em\">Летом я был …<br>Мне понравилось …<br>Я научился …</p></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Где появится новая буква?",
+        "kid": "Где появится новая буква?",
+        "show": [
+          "cur"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в начале строки"
+          ],
+          [
+            "txt",
+            "где мигает курсор"
+          ],
+          [
+            "txt",
+            "где стрелка мышки"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как быстро выделить одно слово?",
+        "kid": "Как быстро выделить одно слово?",
+        "show": [
+          "selw"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "щёлкнуть дважды"
+          ],
+          [
+            "txt",
+            "нажать Enter"
+          ],
+          [
+            "txt",
+            "щёлкнуть один раз"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Удалил нужное предложение. Что нажать?",
+        "kid": "Удалил нужное предложение. Что нажать?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Ctrl + S"
+          ],
+          [
+            "txt",
+            "Ctrl + P"
+          ],
+          [
+            "txt",
+            "Ctrl + Z"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как перенести предложение?",
+        "kid": "Как перенести предложение?",
+        "type": "story",
+        "cards": [
+          "s53",
+          "s54",
+          "s55",
+          "s56"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Что сделает команда?",
+        "kid": "Что сделает команда?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Уберёт текст",
+            "color": "#e53935",
+            "keys": [
+              "c57_0",
+              "c58_1",
+              "c59_2"
+            ]
+          },
+          {
+            "lab": "Добавит текст",
+            "color": "#2e9d55",
+            "keys": [
+              "c60_0",
+              "c61_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: показывает место в тексте",
+        "kid": "Собери слово: показывает место в тексте",
+        "pic": "cur",
+        "type": "word",
+        "letters": [
+          "К",
+          "Р",
+          "Р",
+          "С",
+          "О",
+          "У"
+        ],
+        "word": "КУРСОР"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Текст дописан, лишнее удалено, название гостиницы заменено.</li><li><span class=\"stars\">★★</span> Предложение перенесено в начало рассказа, документ сохранён под своим именем.</li><li><span class=\"stars\">★★★</span> День на море стоит по порядку: утро, день, вечер.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"20\" y=\"88\" font-size=\"32\" font-weight=\"700\" fill=\"#1f2a37\">Мы были</text><rect x=\"182\" y=\"54\" width=\"5\" height=\"44\" fill=\"#e53935\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Изменение типа, размера и цвета шрифта. Выравнивание текста</h2><p class=\"s-big\">Шрифт для детей и для взрослых</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><text x=\"100\" y=\"70\" font-size=\"44\" text-anchor=\"middle\" fill=\"#e53935\" font-family=\"Comic Sans MS,Comic Relief,cursive\" font-weight=\"700\">Меню</text><text x=\"100\" y=\"110\" font-size=\"24\" text-anchor=\"middle\" fill=\"#0070c0\" font-family=\"Comic Sans MS,Comic Relief,cursive\">для ребят</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-1-chetvert/scenarios/6-g1.json",
+  "media": [
+    "/content/6-klass-1-chetvert/media/e21302712679ca69.webp",
+    "/content/6-klass-1-chetvert/media/3e7e20eeb43275f9.webp",
+    "/content/6-klass-1-chetvert/media/20691bf737715571.webp",
+    "/content/6-klass-1-chetvert/media/e549fa795b36f6e6.webp",
+    "/content/6-klass-1-chetvert/media/5495de6a1c829c4d.webp",
+    "/content/6-klass-1-chetvert/media/808d52cb221aa9a3.webp",
+    "/content/6-klass-1-chetvert/media/58d915a0c9ce0721.webp",
+    "/content/6-klass-1-chetvert/media/2033a52a0fb1e8a9.webp",
+    "/content/6-klass-1-chetvert/media/b7df8fd3776234d9.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "Holiday_Memories.docx",
+      "url": "/content/6-klass-1-chetvert/files/Holiday_Memories.docx",
+      "size": 37228,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

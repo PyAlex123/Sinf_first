@@ -1,0 +1,221 @@
+{
+  "id": "8-g6",
+  "group": "gos",
+  "num": 6,
+  "title": "Ввод, получение и валидация данных. Программа про возраст",
+  "sub": "Робот проверяет возраст",
+  "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 6</div><h1 class=\"h5\">Ввод, получение и валидация данных. Программа про возраст</h1><p>Робот проверяет возраст</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/9a3f51808cc6087f.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>задавать вопрос и получать ответ</li><li>сохранять ответ в переменной</li><li>проверять данные</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/9a3f51808cc6087f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 26</div><h2>Спросить и получить</h2><p class=\"s-big\">Ответ попадает в блок «ответ»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 355.47503662109375 135.1374969482422\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"355.47503662109375\" height=\"135.1374969482422\" href=\"/content/8-klass-1-chetvert/media/5a760770f170d778.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 27</div><h2>Валидация</h2><p class=\"s-big\">Проверяем, что данные разумные</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 401.375 162.13751220703125\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"401.375\" height=\"162.13751220703125\" href=\"/content/8-klass-1-chetvert/media/d6639f9afbdf1a34.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на четыре вопроса",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Спросить имя и ответить «Привет, …»</h2><p class=\"s-hint\">«Сенсоры» → «спросить … и ждать»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1189.7250366210938 472\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"683.7250366210938\" height=\"472\" viewBox=\"0 48 683.7250366210938 472\"><image x=\"0\" y=\"48\" width=\"683.7250366210938\" height=\"472\" href=\"/content/8-klass-1-chetvert/media/7bc5c0537bcdd507.webp\"></image><rect x=\"3\" y=\"338\" width=\"61\" height=\"53\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"64\" cy=\"338\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"64\" y=\"343\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"154\" width=\"216\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"545\" cy=\"154\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"545\" y=\"159\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"532\" y=\"192\" width=\"55\" height=\"33\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"586\" cy=\"192\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"586\" y=\"197\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg><rect x=\"0\" y=\"0\" width=\"683.7250366210938\" height=\"472\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"695.7250366210938\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"926 48 494 412\"><image x=\"926\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/74e83dc8938b349d.webp\"></image></svg><rect x=\"695.7250366210938\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Сохрани ответ в переменной «Имя»</h2><p class=\"s-hint\">Следующий вопрос сотрёт старый ответ</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 864.9750366210938 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"358.97503662109375\" height=\"346\" viewBox=\"318 94 358.97503662109375 346\"><image x=\"318\" y=\"94\" width=\"358.97503662109375\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/d2a08a7fa6fcfe99.webp\"></image><rect x=\"329\" y=\"186\" width=\"216\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"545\" cy=\"186\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"545\" y=\"191\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"389\" y=\"221\" width=\"194\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"582\" cy=\"221\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"582\" y=\"226\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"358.97503662109375\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"370.97503662109375\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/ccb8bd0836ece0dc.webp\"></image></svg><rect x=\"370.97503662109375\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Второй вопрос и переменная «Возраст»</h2><p class=\"s-hint\">Попробуй ввести 239</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 915.6000366210938 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"409.60003662109375\" height=\"346\" viewBox=\"318 94 409.60003662109375 346\"><image x=\"318\" y=\"94\" width=\"409.60003662109375\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/2e6f951ea0b4ecea.webp\"></image><rect x=\"329\" y=\"256\" width=\"231\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"561\" cy=\"256\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"561\" y=\"261\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"289\" width=\"237\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"566\" cy=\"289\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"566\" y=\"294\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"409.60003662109375\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"421.60003662109375\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/47d92f24e06ac3b7.webp\"></image></svg><rect x=\"421.60003662109375\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/9a3f51808cc6087f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Возраст больше 4 и меньше 100, иначе «Это не ваш реальный возраст»</h2><p class=\"s-hint\">Два условия соединяет «и»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 926.4000244140625 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"420.4000244140625\" height=\"410.1875\" viewBox=\"318 94 420.4000244140625 410.1875\"><image x=\"318\" y=\"94\" width=\"420.4000244140625\" height=\"410.1875\" href=\"/content/8-klass-1-chetvert/media/226a6e5c7362f17f.webp\"></image><rect x=\"329\" y=\"321\" width=\"396\" height=\"168\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"724\" cy=\"321\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"724\" y=\"326\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"366\" y=\"324\" width=\"322\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"688\" cy=\"324\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"688\" y=\"329\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"420.4000244140625\" height=\"410.1875\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"432.4000244140625\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1026 48 494 412\"><image x=\"1026\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/d34b80d3a45a7408.webp\"></image></svg><rect x=\"432.4000244140625\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>«повторять пока не»: спрашивать снова</h2><p class=\"s-hint\">Условие то же самое</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 966.9000244140625 420.9875183105469\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"460.9000244140625\" height=\"420.9875183105469\" viewBox=\"318 94 460.9000244140625 420.9875183105469\"><image x=\"318\" y=\"94\" width=\"460.9000244140625\" height=\"420.9875183105469\" href=\"/content/8-klass-1-chetvert/media/63a0e7245a2656a1.webp\"></image><rect x=\"329\" y=\"321\" width=\"437\" height=\"141\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"765\" cy=\"321\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"765\" y=\"326\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"340\" y=\"397\" width=\"237\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"577\" cy=\"397\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"577\" y=\"402\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"460.9000244140625\" height=\"420.9875183105469\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"472.9000244140625\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1146 48 494 412\"><image x=\"1146\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/bf105bd083e69bad.webp\"></image></svg><rect x=\"472.9000244140625\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Скажи, сколько лет будет через 10 лет</h2><p class=\"s-hint\">«Операторы»: сложение</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1019.5499877929688 464.1875\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"513.5499877929688\" height=\"464.1875\" viewBox=\"318 94 513.5499877929688 464.1875\"><image x=\"318\" y=\"94\" width=\"513.5499877929688\" height=\"464.1875\" href=\"/content/8-klass-1-chetvert/media/0937e6c50588e764.webp\"></image><rect x=\"615\" y=\"494\" width=\"119\" height=\"38\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"513.5499877929688\" height=\"464.1875\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"525.5499877929688\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1146 48 494 412\"><image x=\"1146\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/48889020d89be5af.webp\"></image></svg><rect x=\"525.5499877929688\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Пройдёт или нет?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Почини цикл",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Форма записи в кружок просит номер телефона. Какие проверки должна сделать программа? Напиши две.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Робот здоровается по имени и спрашивает возраст.</li><li><span class=\"stars\">★★</span> Неверный возраст не проходит, робот спрашивает снова.</li><li><span class=\"stars\">★★★</span> Робот считает возраст через 10 лет.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/9a3f51808cc6087f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Работа со временем</h2><p class=\"s-big\">Анимация и таймер</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/1b0d98c8164e1f59.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-1-chetvert/scenarios/8-g6.json",
+  "media": [
+    "/content/8-klass-1-chetvert/media/9a3f51808cc6087f.webp",
+    "/content/8-klass-1-chetvert/media/5a760770f170d778.webp",
+    "/content/8-klass-1-chetvert/media/d6639f9afbdf1a34.webp",
+    "/content/8-klass-1-chetvert/media/7bc5c0537bcdd507.webp",
+    "/content/8-klass-1-chetvert/media/74e83dc8938b349d.webp",
+    "/content/8-klass-1-chetvert/media/d2a08a7fa6fcfe99.webp",
+    "/content/8-klass-1-chetvert/media/ccb8bd0836ece0dc.webp",
+    "/content/8-klass-1-chetvert/media/2e6f951ea0b4ecea.webp",
+    "/content/8-klass-1-chetvert/media/47d92f24e06ac3b7.webp",
+    "/content/8-klass-1-chetvert/media/226a6e5c7362f17f.webp",
+    "/content/8-klass-1-chetvert/media/d34b80d3a45a7408.webp",
+    "/content/8-klass-1-chetvert/media/63a0e7245a2656a1.webp",
+    "/content/8-klass-1-chetvert/media/bf105bd083e69bad.webp",
+    "/content/8-klass-1-chetvert/media/0937e6c50588e764.webp",
+    "/content/8-klass-1-chetvert/media/48889020d89be5af.webp",
+    "/content/8-klass-1-chetvert/media/1b0d98c8164e1f59.webp"
+  ],
+  "frame": "/content/8-klass-1-chetvert/frames/8-g6.html",
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "6_Robot_vozrast.sb3",
+      "url": "/content/8-klass-1-chetvert/files/teacher/6_Robot_vozrast.sb3",
+      "size": 57045,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

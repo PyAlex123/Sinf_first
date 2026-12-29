@@ -1,0 +1,89 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 79–81. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Чем ещё можно ввести информацию?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "LEGO WeDo: циклы и ожидание."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, зачем нужна клавиатура, показывает пять групп клавиш и знает правила работы с ней.</p>",
+  "words": [
+    "устройство ввода",
+    "клавиатура",
+    "клавиша",
+    "Shift",
+    "Enter",
+    "пробел"
+  ],
+  "before": [
+    "Каждому клавиатура. Проверьте, что включена русская раскладка."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/8e80ed4f10841c1e.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Компьютер отвечает нам через монитор. А как мы скажем ему слово? Руки готовим!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9a794ff2bd302a6d.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Много кнопок, буквы есть. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Клавиатура!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/da9e7c175428fcc1.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 79</p><blockquote class=\"say\"><span>Учитель:</span> <i>Для чего клавиатура? Как называются её кнопки?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Для ввода информации. Клавиши».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Устройства ввода</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/86e6884bbb49f1c4.webp\" alt=\"Экран: Устройства ввода\"></figure><p class=\"note\">Учебник, с. 79</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как ещё мы сообщаем компьютеру информацию?</i></blockquote><p class=\"kids\"><span>Дети:</span> Стилус, джойстик, микрофон.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Группы клавиш</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/a29775af20576f59.webp\" alt=\"Экран: Группы клавиш\"></figure><p class=\"note\">Учебник, с. 80</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие клавиши голубые? Зелёные? Найдите такие же на своей клавиатуре.</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети показывают на настоящей клавиатуре.</p><p>Настоящие клавиатуры бывают немного разные: в ноутбуке цифрового блока справа может не быть.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шесть НЕ</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/773b5e76255a9f10.webp\" alt=\"Экран: Шесть НЕ\"></figure><p class=\"note\">Учебник, с. 81</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем хором: НЕ… Почему?</i></blockquote><p class=\"kids\"><span>Дети:</span> Вода и крошки портят клавиши.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди клавишу по группе</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/874b659a2d5f82a6.webp\" alt=\"Экран: Найди клавишу по группе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Цвет и номер группы написаны внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) любая зелёная; 2) любая жёлтая; 3) любая коричневая (F1–F12); 4) любая розовая</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай на настоящей клавиатуре</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/43ef29a71d1da8f4.webp\" alt=\"Экран: Напечатай на настоящей клавиатуре\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> КЛАВИША, БУКВА, ПРОБЕЛ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что делает клавиша?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/93547faa3b95c00a.webp\" alt=\"Экран: Что делает клавиша?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Соедините клавишу и её работу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пробел — место между словами; Shift — большая буква; Enter — новая строка; Backspace — стереть букву</p><p>Попробуйте эти клавиши в Блокноте на экране учителя.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди клавишу без подсказки цветом</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/ab64210490a2548b.webp\" alt=\"Экран: Найди клавишу без подсказки цветом\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите нужную клавишу на рисунке, потом на своей клавиатуре.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Ш; 2) Пробел; 3) Enter; 4) ↑; 5) Shift</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди, что можно делать</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9444bff58701aa16.webp\" alt=\"Экран: Найди, что можно делать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нажимать легко, печатать чистыми руками, позвать взрослого, если сломалась</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/faf49fc78e9ea500.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай название устройства</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2e6378e4876cb397.webp\" alt=\"Экран: Напечатай название устройства\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ДЖОЙСТИК, СТИЛУС, МИКРОФОН. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ввод или вывод?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c4bca78144159de4.webp\" alt=\"Экран: Ввод или вывод?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ввод — от нас к компьютеру. Вывод — от компьютера к нам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>ввод: клавиатура, микрофон, стилус, джойстик<br>вывод: монитор, колонки, принтер, проектор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Компьютер и телефон</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9019bcf3e0f97895.webp\" alt=\"Экран: Компьютер и телефон\"></figure><p class=\"note\">Учебник, с. 80, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Одинаково ли стоят клавиши? Сравните.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) почти одинаково; 2) F1–F12; 3) она появляется на экране</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Клавиатурный шифр</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2dbf1cc1e043df75.webp\" alt=\"Экран: Клавиатурный шифр\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите на свою клавиатуру, она подскажет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) КОТ; 2) Й Ц У; 3) Аня</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/f6a1e05953c53552.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> КЛАВИАТУРА, ПРОБЕЛ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди слова в буквах</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/eeaa788a6811f468.webp\" alt=\"Экран: Найди слова в буквах\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на первую букву слова и ведите до последней.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БУКВА, ВВОД, ТЕКСТ, СТИЛУС, ЦИФРА, КНОПКА</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй клавиатуру для котов</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0cd82b11cc4ddefb.webp\" alt=\"Экран: Нарисуй клавиатуру для котов\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/17d7f95e0633cd9b.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какую клавишу вы сегодня узнали? Что она делает?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Для чего нужна клавиатура? Какие группы клавиш вы знаете? Какие правила безопасности?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Для ввода информации». «Алфавитно-цифровые, перемещения, управления, функциональные, цифровые».</p><p><b>Дома:</b> с. 81, задание 2: ответить на вопросы. Найти дома клавиатуру и показать пять групп.</p><p><b>В следующий раз:</b> урок 31, «Компьютерная мышь».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Долго держит клавишу, буквы бегут</td><td>«Нажал и сразу отпустил, как горячую картошку».</td></tr><tr><td>Не находит букву</td><td>«Подумай: она вверху, в середине или внизу?» Верхний ряд начинается с ЙЦУКЕН.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

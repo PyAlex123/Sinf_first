@@ -1,0 +1,245 @@
+{
+  "id": "1-g32",
+  "group": "gos",
+  "num": 32,
+  "title": "Оптимальный вариант",
+  "sub": "Выбираем самое подходящее",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(4 4) scale(6)\"><g fill=\"none\"><path fill=\"#ca0b4a\" d=\"M16.09 3.59a3.42 3.42 0 1 0 0 6.84a3.42 3.42 0 0 0 0-6.84m-4.92 3.42a4.92 4.92 0 1 1 9.84 0a4.92 4.92 0 0 1-9.84 0\"></path><path fill=\"#f8312f\" d=\"M23.35 30H8.74A3.74 3.74 0 0 1 5 26.26V16.11c0-6.1 4.95-11.05 11.05-11.05S27.1 10.01 27.1 16.11v10.15A3.756 3.756 0 0 1 23.35 30\"></path><path fill=\"#ca0b4a\" d=\"M8 25.57c0-4.78 3.58-8.65 8-8.65s8 3.87 8 8.65v-.87c0-4.78-3.58-8.65-8-8.65s-8 3.87-8 8.65z\"></path><path fill=\"#fcd53f\" d=\"M8.366 11.578a.5.5 0 0 1-.922-.387l.001-.002l.002-.005l.006-.014a3 3 0 0 1 .106-.221c.074-.146.184-.35.337-.591a9.3 9.3 0 0 1 1.45-1.77c1.353-1.291 3.516-2.572 6.732-2.572s5.336 1.282 6.646 2.579a8.8 8.8 0 0 1 1.386 1.774a7 7 0 0 1 .393.766q.014.03.02.05l.006.014l.002.005v.001l.001.002a.5.5 0 0 1-.934.356l-.003-.007l-.007-.018l-.006-.014l-.061-.136a6 6 0 0 0-.272-.51c-.252-.428-.65-1-1.229-1.573c-1.149-1.137-3.023-2.29-5.942-2.29s-4.844 1.154-6.043 2.297a8.3 8.3 0 0 0-1.293 1.578a7 7 0 0 0-.373.681z\"></path><path fill=\"#fcd53f\" d=\"M17.85 12.09h-3.6a1.207 1.207 0 0 1-1.21-1.21v-.6c0-.67.54-1.21 1.21-1.21h3.59c.67 0 1.21.54 1.21 1.21v.6c.004.255-.072.492-.205.687a1.2 1.2 0 0 1-.995.523m-9.811 11.5c.39 0 .72.29.77.67l.27 1.86c.06.46-.3.88-.77.88h-.53a.77.77 0 0 1-.77-.88l.26-1.86c.06-.39.38-.67.77-.67m-.43.77c0 .24.19.43.43.43s.43-.19.43-.43s-.19-.43-.43-.43s-.43.19-.43.43\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Урок математики",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Одежда для случая",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Музыкальная школа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "Разложи одежду: зима и лето",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "Что для чего лучше? Перетащи",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "Выбери самое подходящее",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": false,
+      "title": "Найди самую короткую дорогу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 5,
+      "extra": false,
+      "title": "Кроссворд: напечатай слова по картинкам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 6,
+      "extra": false,
+      "title": "Собери рюкзак",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 7,
+      "extra": false,
+      "title": "Кому какие вещи?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 8,
+      "extra": false,
+      "title": "Как лучше: по порядку",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 9,
+      "extra": false,
+      "title": "Подумай и выбери",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 10,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 11,
+      "extra": true,
+      "title": "Нарисуй, что возьмёшь в поход",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 12,
+      "extra": true,
+      "title": "Лови только зимнюю одежду!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 18,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-4-chetvert/scenarios/1-g32.json",
+  "media": [],
+  "frame": "/content/1-klass-4-chetvert/frames/lessons.html#32",
+  "apps": [],
+  "files": []
+}

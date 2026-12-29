@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 12–13. Рабочая тетрадь, с. 11–12. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Что лишнее», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: окна программ и знакомство с клавиатурой. «Напечатай слово» продолжает его."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок говорит, что ухо — орган слуха, различает тихие и громкие звуки и понимает, когда мы узнаём что-то только ушами.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/16626894da8d3674.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, чуткие ушки! Закройте глаза на десять секунд и послушайте. Что вы услышали?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/16930963f5fac85d.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Отгадайте загадку: у зверушки на макушке, а у нас ниже глаз.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Уши!»</p><p>Попросите показать уши у себя и «на макушке», как у зайца. Скажите: «Сегодня узнаем, что рассказывают нам уши».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Ухо — орган слуха</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/fe08bccc9af1fbd1.webp\" alt=\"Экран: Ухо — орган слуха\"></figure><p class=\"note\">Учебник, с. 12</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ухо — это орган слуха. Что мы услышим через наушники? А через телефон?</i></blockquote><p class=\"kids\"><span>Дети:</span> Наушники: музыка. Телефон: голос. Колокольчик: звонок. Трубка врача: стук сердца.</p><p>Стетоскоп дети могут не узнать. Скажите: «Его прикладывает врач, чтобы послушать сердце».</p><p><b>Обязательно: громкая музыка в наушниках портит слух.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пчёлы, собака, цыплёнок</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/eb1342915c58c251.webp\" alt=\"Экран: Пчёлы, собака, цыплёнок\"></figure><p class=\"note\">Учебник, с. 12, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие звуки издают пчёлы, собака, цыплёнок? Кто громче всех? Кто тише?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ж-ж-ж, гав, пи-пи. Громче всех собака.</p><p>Разделите класс на три группы: пчёлы, собаки, цыплята. Дирижируйте: громко, тихо, стоп. Про самый тихий звук можно спорить, важно объяснить.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Акмаль и Джасур</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ed929f87e7d8290a.webp\" alt=\"Экран: Акмаль и Джасур\"></figure><p class=\"note\">Учебник, с. 13, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто воспринимает информацию только через уши?</i></blockquote><p class=\"kids\"><span>Дети:</span> Акмаль: он закрыл глаза и слушает. Джасур смотрит в ноты, нажимает клавиши и слышит музыку.</p><p>Под Джасуром нужны три помощника: глаза, уши и руки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что лишнее</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f96acad96dec0c05.webp\" alt=\"Экран: Что лишнее\"></figure><p class=\"note\">Учебник, с. 13, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой предмет лишний? Почему?</i></blockquote><p class=\"kids\"><span>Дети:</span> Часы: на них смотрят. Наушники и телефон нужны, чтобы слушать.</p><p class=\"kids\"><span>Ответы:</span> Часы на руку.</p><p>Если скажут, что умные часы тоже звенят, похвалите за мысль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выражение</h4><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/13ca17b16952815d.webp\" alt=\"Экран: Выражение\"></figure><p class=\"note\">Учебник, с. 13, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как вы понимаете: лучше один раз увидеть, чем сто раз услышать?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Если посмотришь сам, сразу поймёшь».</p><p>Пример: можно сто раз рассказывать про слона, а можно один раз сходить в зоопарк.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Угадай звук</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/e19eea31ad12657b.webp\" alt=\"Экран: Угадай звук\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на ухо, послушайте и найдите, кто или что так звучит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Динь-динь! — колокольчик; Пи-пи-пи! — цыплёнок; Тик-так! — часы; Уи-уи-уи! — скорая помощь; Ля-ля-ля! — пианино; Тук-тук-тук! — молоток.</p><p>Без колонок читайте звук вслух: он написан рядом с ухом.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Тихо и громко</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/be43a0ac34c63be8.webp\" alt=\"Экран: Тихо и громко\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто звучит тихо, а кто громко?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Тихо: оранжевая бабочка, снежинка, улитка, жёлтые листья. Громко: барабан, скорая помощь, лев, труба.</p><p>Попросите показать звук шёпотом: как падает снежинка? Почти не слышно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что можно услышать</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b79269cd8c7d30cf.webp\" alt=\"Экран: Что можно услышать\"></figure><p class=\"note\">Рабочая тетрадь, с. 12, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите только то, что можно услышать.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Петух, гитара, дождь; будильник, телевизор, телефон; камень, мяч, синяя чашка.</p><p>В последнем вопросе спрятано «не». Попросите повторить задание вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто так говорит</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c194e78ec92b8c55.webp\" alt=\"Экран: Кто так говорит\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте звук и найдите животное.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Корова, лягушка, петух, лошадь.</p><p>Читает сова или вы, дети повторяют хором.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b66259f4159f6204.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите на клавиатуре букву, которая горит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> УХО, НОТА, ПЧЕЛА.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/62d478a390f57f5f.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Следи глазами за бабочкой. Голову не поворачивай (40 с). Топай тихо, как мышка. А теперь громко, как слон! (40 с). Хлопни столько раз, сколько хлопнет учитель (40 с). Посмотри на свой палец, потом в окно (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>От тихого к громкому</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/5d87f5b9bbe27b5e.webp\" alt=\"Экран: От тихого к громкому\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Первым поставьте самый тихий звук, последним самый громкий.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мышка → кот → собака → лев; снежинка → часы на руку → телефон → скорая помощь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Тени инструментов</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/77c7fc59dcc919ae.webp\" alt=\"Экран: Тени инструментов\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Узнайте музыкальный инструмент по тени.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева направо: гитара, барабан, труба, колокольчик, скрипка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пары</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b2beea4478770a20.webp\" alt=\"Экран: Пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Откройте две карточки. Подходят? Тогда они останутся.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Наушники и музыка, телефон и телефон, часы и будильник, барабан и труба.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Догадайся по звуку</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/23cd8523a2174e99.webp\" alt=\"Экран: Догадайся по звуку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки нет, есть только звук. Что это?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дождь, скорая помощь, кот, уши.</p><p><b>Вывод: уши рассказывают нам даже о том, чего мы не видим.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/dd818450ceddf461.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите, запоминайте и называйте шёпотом.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Гитара, лягушка, наушники.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй звук</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c2ed6980591a9565.webp\" alt=\"Экран: Нарисуй звук\"></figure><p class=\"note\">Рабочая тетрадь, с. 11, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль закрыл глаза и слышит шелест листвы и шум воды. Нарисуйте, что он представил.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови звуки</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/16821d2b0f403134.webp\" alt=\"Экран: Лови звуки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите пчелу, птицу и колокольчик.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"20\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/15188cdecc4011c1.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка изображают звук, а класс угадывает.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Как называется ухо? Какой звук громкий? Какой тихий?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Орган слуха». «Сирена, барабан». «Шорох листьев».</p><p><b>Дома, по желанию:</b> вечером одну минуту послушать тишину и назвать три звука. Если есть рабочая тетрадь 2026 года, подойдут с. 11–12.</p><p><b>В следующий раз:</b> урок 5, «Какие бывают запахи».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Все включили звук сразу, шумно</td><td>Пусть слушают по рядам или в наушниках. Можно выключить звук кнопкой справа вверху.</td></tr><tr><td>Расставляет по размеру, а не по громкости</td><td>«Закрой глаза. Кто громче?»</td></tr><tr><td>Не находит букву</td><td>Подскажите ряд: верхний, средний или нижний.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,297 @@
+{
+  "id": "5-g18",
+  "group": "gos",
+  "num": 18,
+  "title": "Расчёт ценности информации. Создание пиктограммы",
+  "sub": "Чёрточки, итог, пиктограмма",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 18</div><h1 class=\"h5\">Расчёт ценности информации. Создание пиктограммы</h1><p>Чёрточки, итог, пиктограмма</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>считать чёрточками по пять</li><li>записывать итог</li><li>показать количество значками</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 47</div><h2>Считаем чёрточками</h2><p class=\"s-big\">Пятая перечёркивает четыре</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><g stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M40 45v60\"></path><path d=\"M52 45v60\"></path><path d=\"M64 45v60\"></path><path d=\"M76 45v60\"></path><path d=\"M32 98L84 52\"></path><path d=\"M106 45v60\"></path><path d=\"M118 45v60\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 50</div><h2>Пиктограмма</h2><p class=\"s-big\">Символ говорит, сколько предметов в одном значке</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"75\" font-size=\"38\" text-anchor=\"middle\">🍏🍏🍏🍏</text><text x=\"100\" y=\"120\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">🍏 = 2 яблока</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Сколько получилось всего? Это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><g stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M40 45v60\"></path><path d=\"M52 45v60\"></path><path d=\"M64 45v60\"></path><path d=\"M76 45v60\"></path><path d=\"M32 98L84 52\"></path><path d=\"M106 45v60\"></path><path d=\"M118 45v60\"></path></g></svg>",
+      "word": "ИТОГ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Что объясняет один значок?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"75\" font-size=\"38\" text-anchor=\"middle\">🍏🍏🍏🍏</text><text x=\"100\" y=\"120\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">🍏 = 2 яблока</text></svg>",
+      "word": "СИМВОЛ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Количество показывают значками. Это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"75\" font-size=\"38\" text-anchor=\"middle\">🍏🍏🍏🍏</text><text x=\"100\" y=\"120\" font-size=\"20\" font-weight=\"700\" text-anchor=\"middle\">🍏 = 2 яблока</text></svg>",
+      "word": "ПИКТОГРАММА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>На бумаге посчитать чёрточками животных с экрана или с рисунка на с. 47 (количество одинаковое).</li><li>В Word вставить таблицу: 3 столбца, 6 строк. Заголовки: «Животное», «Подсчёт», «Итого».</li><li>Заполнить её. Чёрточки печатать знаком | (или буквой I).</li></ol></div><div class=\"s-fig\"><p class=\"emo\">🦒 🦁 🦒 🐯 🦁 🐯 🐘 🐘 🐯 🐘 🐧 🦒 🐯 🐯 🐘 🐧 🦒 🐧 🐯 🦒 🐯 🐘 🦁 🐘 🐧 🐘</p></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Под таблицей написать заголовок «Животные».</li><li>Для каждого животного сделать строку значков. Значки: клавиши Windows + точка, набрать «жираф», выбрать. Дальше копировать: Ctrl+C, Ctrl+V.</li><li>Внизу написать ключ: «1 значок = 1 животное».</li></ol></div><div class=\"s-fig\"><p class=\"emo\">🦒 🦁 🦒 🐯 🦁 🐯 🐘 🐘 🐯 🐘 🐧 🦒 🐯 🐯 🐘 🐧 🦒 🐧 🐯 🦒 🐯 🐘 🦁 🐘 🐧 🐘</p></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Сколько предметов посчитали?",
+        "kid": "Сколько предметов посчитали?",
+        "show": [
+          "tally7"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "6"
+          ],
+          [
+            "txt",
+            "7"
+          ],
+          [
+            "txt",
+            "8"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Сколько яблок на пиктограмме?",
+        "kid": "Сколько яблок на пиктограмме?",
+        "show": [
+          "icons4"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "4"
+          ],
+          [
+            "txt",
+            "6"
+          ],
+          [
+            "txt",
+            "8"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Считаем пятёрками. Какие числа пропущены?",
+        "type": "train",
+        "seq": [
+          "5",
+          "10",
+          "?15",
+          "20",
+          "?25"
+        ],
+        "extra": [
+          "12",
+          "22"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "1 значок = 1 животное. Тигров 7. Сколько значков нарисовать?",
+        "kid": "1 значок = 1 животное. Тигров 7. Сколько значков нарисовать?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "7"
+          ],
+          [
+            "txt",
+            "14"
+          ],
+          [
+            "txt",
+            "1"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: без него пиктограмму не прочитать",
+        "kid": "Собери слово: без него пиктограмму не прочитать",
+        "pic": "icons4",
+        "type": "word",
+        "letters": [
+          "В",
+          "О",
+          "М",
+          "Л",
+          "И",
+          "С"
+        ],
+        "word": "СИМВОЛ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Таблица подсчёта заполнена, итоги верны.</li><li><span class=\"stars\">★★</span> Есть пиктограмма с ключом «1 значок = 1 животное».</li><li><span class=\"stars\">★★★</span> Есть вторая пиктограмма, где один значок равен двум животным.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🦒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Microsoft Excel: таблицы, график, диаграмма и ввод данных к ней</h2><p class=\"s-big\">Первая таблица и диаграмма</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">☔</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g18.json",
+  "media": [],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": []
+}

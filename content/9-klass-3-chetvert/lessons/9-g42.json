@@ -1,0 +1,221 @@
+{
+  "id": "9-g42",
+  "group": "gos",
+  "num": 42,
+  "title": "Корпоративный бренд",
+  "sub": "Фирменный стиль приюта",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 42</div><h1 class=\"h5\">Корпоративный бренд</h1><p>Фирменный стиль приюта</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>понимать, из чего состоит бренд</li><li>задавать точный цвет числами</li><li>менять все слайды сразу через образец</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 175–178</div><h2>Корпоративный бренд</h2><p class=\"s-big\">Логотип, цвета, шрифты и слоган. Везде одинаковые</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 700 700\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"700\" href=\"/content/9-klass-3-chetvert/media/9924d98fe6d7b11b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 175–178</div><h2>Образец слайдов</h2><p class=\"s-big\">Меняем один раз, меняются все слайды</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 1046 592\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1046\" height=\"592\" href=\"/content/9-klass-3-chetvert/media/509bd119497e543d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Открой образец слайдов</h2><p class=\"s-hint\">Вид → Образец слайдов → самый верхний слайд</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1365 720\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1365\" height=\"720\" href=\"/content/9-klass-3-chetvert/media/3c83b86c73fbe0e7.webp\"></image><rect class=\"hl\" x=\"21\" y=\"120\" width=\"173\" height=\"102\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.5\"></rect><circle cx=\"203\" cy=\"115\" r=\"17.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"203\" y=\"121.6\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"55\" y=\"2\" width=\"103\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.5\"></rect><circle cx=\"166\" cy=\"19\" r=\"17.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"166\" y=\"25.5\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Поставь фон приюта</h2><p class=\"s-hint\">Стили фона → Формат фона → Другие цвета → Спектр</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 956 614\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"956\" height=\"614\" href=\"/content/9-klass-3-chetvert/media/37fcf9664803096a.webp\"></image><rect class=\"hl\" x=\"134\" y=\"94\" width=\"45\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"185\" cy=\"90\" r=\"13.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"185\" y=\"95.4\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"214\" y=\"264\" width=\"48\" height=\"65\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"269\" cy=\"260\" r=\"13.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"269\" y=\"265.2\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"309\" y=\"94\" width=\"70\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"386\" cy=\"90\" r=\"13.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"386\" y=\"95.4\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text><rect class=\"hl\" x=\"667\" y=\"581\" width=\"106\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"780\" cy=\"577\" r=\"13.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"780\" y=\"582.2\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">4</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Настрой заголовок</h2><p class=\"s-hint\">Главная → Arial Black, цвет 255, 138, 31</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1062 500\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1062\" height=\"500\" href=\"/content/9-klass-3-chetvert/media/7d88c66e6decae7f.webp\"></image><rect class=\"hl\" x=\"30\" y=\"29\" width=\"136\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"174\" cy=\"25\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"174\" y=\"30.3\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"241\" y=\"56\" width=\"32\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"280\" cy=\"52\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"280\" y=\"57.6\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"256\" y=\"284\" width=\"94\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"357\" cy=\"279\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"357\" y=\"285.1\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Поставь логотип в угол</h2><p class=\"s-hint\">Вставка → Рисунки, правый верхний угол</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1062 716\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1062\" height=\"716\" href=\"/content/9-klass-3-chetvert/media/68ac79b43e48259e.webp\"></image><rect class=\"hl\" x=\"922\" y=\"129\" width=\"112\" height=\"112\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"1041\" cy=\"125\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1041\" y=\"130.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"563\" y=\"23\" width=\"48\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"618\" cy=\"19\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"618\" y=\"24.2\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Проверь: сделай три слайда</h2><p class=\"s-hint\">Создать слайд: стиль уже на месте</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1365 614\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1365\" height=\"614\" href=\"/content/9-klass-3-chetvert/media/5fc4177b7eb39750.webp\"></image><rect class=\"hl\" x=\"24\" y=\"15\" width=\"179\" height=\"221\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.5\"></rect><circle cx=\"212\" cy=\"19\" r=\"17.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"212\" y=\"25.5\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"1229\" y=\"23\" width=\"106\" height=\"106\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.5\"></rect><circle cx=\"1343\" cy=\"19\" r=\"17.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1343\" y=\"25.5\" font-size=\"23\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft PowerPoint</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Перенеси стиль в Word</h2><p class=\"s-hint\">Те же цвета, шрифт и логотип в бланке письма</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Часть стиля</th><th>Приют «Хвостики»</th></tr><tr><td>главный цвет</td><td>255, 138, 31</td></tr><tr><td>фон</td><td>255, 243, 226</td></tr><tr><td>текст</td><td>31, 56, 100</td></tr><tr><td>заголовок</td><td>Arial Black</td></tr><tr><td>текст</td><td>Calibri</td></tr><tr><td>слоган</td><td>Дом нужен каждому</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Разбери стиль приюта",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: чужая презентация",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Магазин на каждой афише использует новый цвет и новый логотип. Что он теряет?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Образец слайдов с кремовым фоном готов.</li><li><span class=\"stars\">★★</span> Заголовок, логотип на месте, сделаны три слайда.</li><li><span class=\"stars\">★★★</span> Бланк письма в Word в том же стиле.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Согласованность страницы и слайда</h2><p class=\"s-big\">Единый вид: уровни и структура</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/8f62a96d49bad069.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g42.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp",
+    "/content/9-klass-3-chetvert/media/9924d98fe6d7b11b.webp",
+    "/content/9-klass-3-chetvert/media/509bd119497e543d.webp",
+    "/content/9-klass-3-chetvert/media/3c83b86c73fbe0e7.webp",
+    "/content/9-klass-3-chetvert/media/37fcf9664803096a.webp",
+    "/content/9-klass-3-chetvert/media/7d88c66e6decae7f.webp",
+    "/content/9-klass-3-chetvert/media/68ac79b43e48259e.webp",
+    "/content/9-klass-3-chetvert/media/5fc4177b7eb39750.webp",
+    "/content/9-klass-3-chetvert/media/8f62a96d49bad069.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g42.html",
+  "apps": [
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "42_Firmennyi_stil.txt",
+      "url": "/content/9-klass-3-chetvert/files/42_Firmennyi_stil.txt",
+      "size": 460,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "42_Logotip.png",
+      "url": "/content/9-klass-3-chetvert/files/42_Logotip.png",
+      "size": 111816,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

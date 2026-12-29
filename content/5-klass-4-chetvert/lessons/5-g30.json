@@ -1,0 +1,298 @@
+{
+  "id": "5-g30",
+  "group": "gos",
+  "num": 30,
+  "title": "Написание нового электронного письма. Практическое занятие",
+  "sub": "Пишем вежливое письмо",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 30</div><h1 class=\"h5\">Написание нового электронного письма. Практическое занятие</h1><p>Пишем вежливое письмо</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, исследователи!</h2><p class=\"s-big\">Мышку берём только по команде «Исследователи, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>написать тему и приветствие</li><li>рассказать о семье и друзьях</li><li>попрощаться и сохранить черновик</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 110</div><h2>Части письма</h2><p class=\"s-big\">Тема, приветствие, текст, прощание</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 392\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"392\" href=\"/content/5-klass-4-chetvert/media/132743c91032b1ef.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 111</div><h2>Этикет</h2><p class=\"s-big\">БОЛЬШИЕ БУКВЫ похожи на крик</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">👫</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Заголовок письма",
+      "pic": "<svg viewBox=\"0 0 640 392\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"392\" href=\"/content/5-klass-4-chetvert/media/132743c91032b1ef.webp\"></image></svg>",
+      "word": "ТЕМА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Правила вежливости",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">👫</text></svg>",
+      "word": "ЭТИКЕТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Письмо, которое не дописали",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg>",
+      "word": "ЧЕРНОВИК",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 1,
+      "extra": false,
+      "title": "Начинаем письмо",
+      "stars": 4
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 2,
+      "extra": true,
+      "title": "Заканчиваем письмо",
+      "stars": 5
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Из чего состоит письмо? Поставь по порядку",
+        "kid": "Из чего состоит письмо? Поставь по порядку",
+        "type": "story",
+        "cards": [
+          "s68",
+          "s69",
+          "s70",
+          "s71"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Вежливо или нет?",
+        "kid": "Вежливо или нет?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Вежливо",
+            "color": "#2e9d55",
+            "keys": [
+              "c72_0",
+              "c73_1"
+            ]
+          },
+          {
+            "lab": "Грубо",
+            "color": "#e53935",
+            "keys": [
+              "c74_0",
+              "c75_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Какая тема лучше?",
+        "kid": "Какая тема лучше?",
+        "show": [
+          "mail"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Привет"
+          ],
+          [
+            "txt",
+            "!!!"
+          ],
+          [
+            "txt",
+            "Моя семья и друзья"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Закрыл письмо, не отправил. Где оно?",
+        "kid": "Закрыл письмо, не отправил. Где оно?",
+        "show": [
+          "draft"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в Корзине"
+          ],
+          [
+            "txt",
+            "нигде"
+          ],
+          [
+            "txt",
+            "в Черновиках"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: правила вежливости",
+        "kid": "Собери слово: правила вежливости",
+        "pic": "friends",
+        "type": "word",
+        "letters": [
+          "Е",
+          "Э",
+          "Т",
+          "Т",
+          "К",
+          "И"
+        ],
+        "word": "ЭТИКЕТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть тема, приветствие и предложение о семье.</li><li><span class=\"stars\">★★</span> Письмо закончено, лежит в черновиках.</li><li><span class=\"stars\">★★★</span> Невежливое письмо исправлено.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Ввод адреса получателя. Чтение и ответ на электронное письмо</h2><p class=\"s-big\">Отправляем письма и отвечаем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📤</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-4-chetvert/scenarios/5-g30.json",
+  "media": [
+    "/content/5-klass-4-chetvert/media/132743c91032b1ef.webp"
+  ],
+  "frame": "/content/5-klass-4-chetvert/frames/5-g30.html",
+  "apps": [],
+  "files": []
+}

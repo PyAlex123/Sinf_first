@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 14–15. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Расскажи маме о пятёрке» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Практикум: наводим порядок в своей папке."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок различает символьное, звуковое и графическое представление и сам представляет одну информацию двумя-тремя способами.</p>",
+  "words": [
+    "представление информации: символьное",
+    "звуковое",
+    "графическое"
+  ],
+  "before": [
+    "Лист бумаги и карандаш каждому.",
+    "Если на вашем телефоне есть интернет, QR-код со с. 14 включает звук дождя."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/bda4fc78d6fb7073.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Шустрик хочет рассказать другу о дожде. Как это сделать? Способов много.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/4d3827cfc6b1d56a.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кап-кап по крыше, кап-кап в окно. Что за погода?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Дождь!»</p><p>Попросите детей постучать пальцами по парте, как дождь. Это уже рассказ о погоде без слов.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Три способа</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/6e1e5c39ebb224fa.webp\" alt=\"Экран: Три способа\"></figure><p class=\"note\">Учебник, с. 14</p><blockquote class=\"say\"><span>Учитель:</span> <i>Подруга спросила: «Какая у вас погода?» Как ей ответить?</i></blockquote><p class=\"kids\"><span>Дети:</span> Написать, позвонить, прислать фото или звук.</p><p><b>Информация одна — «идёт дождь», а представлена по-разному.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/bf112c73b54902f3.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 15</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие слова пропущены?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Запись», «способом».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лучший друг</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/737286f96911c63a.webp\" alt=\"Экран: Лучший друг\"></figure><p class=\"note\">Учебник, с. 15, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как показать другу, что вы его цените?</i></blockquote><p class=\"kids\"><span>Дети:</span> Письмо, кружка, открытка. Ещё: сказать, спеть, нарисовать.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отличная отметка</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f5c5d0715fc604d0.webp\" alt=\"Экран: Отличная отметка\"></figure><p class=\"note\">Учебник, с. 15, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как по-разному сообщить маме об отметке?</i></blockquote><p class=\"kids\"><span>Дети:</span> Позвонить, написать, прислать фото.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разложи по способам</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/ef1f3966d444f70b.webp\" alt=\"Экран: Разложи по способам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Буквы и цифры — символьное, звук — звуковое, картинка — графическое.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>символьное: пример, текст, числа<br>звуковое: звонок, мелодия, разговор<br>графическое: картина, фото, рисунок</p><p>Похоже на задание 1 рабочей тетради, с. 12.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди то же самое, только словами</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/4f7302c6122c6577.webp\" alt=\"Экран: Найди то же самое, только словами\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слева рисунок. Найдите такую же информацию словами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дождь — идёт дождь; светофор — стойте; солнце — ясно; снегопад — идёт снег; сон — спит</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Одна информация — разные способы</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1e0055c6ee881cfa.webp\" alt=\"Экран: Одна информация — разные способы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Как показать цветы и рисунком, и числом, и звуком?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 3 + 2 = 5; 2) пять цветов; 3) хлопнуть 5 раз; 4) знак перехода</p><p>По заданию 2 рабочей тетради, с. 12.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/bea083b9a4df98da.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь вы переводчики: рисунок превращаем в слово. Букв на экране нет!</i></blockquote><p class=\"kids\"><span>Ответы:</span> ДОЖДЬ, СОЛНЦЕ, КНИГА. Буквы не видны, помогает рисунок</p><p>После двух ошибок буква и клавиша загорятся сами.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что говорят смайлики? Соедини</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e8764c557bd47ff5.webp\" alt=\"Экран: Что говорят смайлики? Соедини\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Улыбка — мне весело; грусть — мне грустно; хочет спать — я сплю; болеет — я болею; думает — я думаю</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/2203467baa38909e.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок из чисел</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/239752413eab5014.webp\" alt=\"Экран: Рисунок из чисел\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Компьютер хранит рисунок числами. Раскрасьте клетки и узнайте, что там.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом: красная крыша, жёлтые стены, коричневая дверь.</p><p>Голубые клетки красить не обязательно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто в каком доме живёт?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f2452eb972c004fc.webp\" alt=\"Экран: Кто в каком доме живёт?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Условие дано словами. Нарисуйте домики на листке и подпишите, так легче.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) в доме №3; 2) в доме №2; 3) в доме №1</p><p>По заданию 3 рабочей тетради, с. 13. Рисунок и таблица — тоже представление информации.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары: рисунок и слово</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e093ea4c02965a16.webp\" alt=\"Экран: Найди пары: рисунок и слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дождь — дождь; колокольчик — звонок; луна — луна; снеговик — снеговик; школа — школа</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой способ лучше?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/b5d2d76b4b7263d7.webp\" alt=\"Экран: Какой способ лучше?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) показать картинку; 2) сказать голосом; 3) записать цифрами; 4) послушать её</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/a06cb5f4a9286bd7.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> СИМВОЛЫ, РИСУНОК</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Расскажи рисунком о погоде сегодня</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f67023daf190cfa4.webp\" alt=\"Экран: Расскажи рисунком о погоде сегодня\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди слова в буквах</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/4f6eff99b9301b28.webp\" alt=\"Экран: Найди слова в буквах\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на первую букву слова и ведите до последней.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БУКВА, ЦИФРА, ЗНАК, ЗВУК, ФОТО, ТЕКСТ</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/01b8c248c0006583.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: как тремя способами рассказать, что сегодня солнечно?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие способы представления мы узнали? Какое представление у разговора по телефону? А у записки?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Символьное, звуковое, графическое». «Звуковое». «Символьное».</p><p><b>Дома:</b> с. 15, задания 2 и 3: двумя способами сообщить маме об отметке. Рабочая тетрадь 2026 года — с. 12–13.</p><p><b>В следующий раз:</b> урок 6, «Носители информации».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет цифры «графическим», потому что их видно</td><td>«Рисунок изображает предмет, а буквы и цифры — это символы, их читают».</td></tr><tr><td>Не понимает раскраску по числам</td><td>«Найди клетку с цифрой 1. Красная краска. Веди!» Первый ряд сделайте вместе.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

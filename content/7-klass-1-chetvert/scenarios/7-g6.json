@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>Статья как в настоящей газете</b>. Ученик делит статью на колонки и выравнивает текст по ширине.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 22–23, занятие 7.1"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 6: расчёты в таблицах. Не путаем: столбцы таблицы и колонки текста — разные вещи."
+    }
+  ],
+  "goal": "<p>Ученик делит статью на колонки и выравнивает текст по ширине.</p>",
+  "words": [
+    "колонка",
+    "выравнивание по ширине",
+    "статья"
+  ],
+  "before": [
+    "Файл 06_School_News_Article.docx на каждый ПК.",
+    "Принести одну настоящую газету."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня статья о школьном саде станет похожа на настоящую газету. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Посмотрите на газету. Чем её страница не похожа на тетрадь?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Текст стоит узкими столбиками.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем так делают?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Строчки короткие, легче читать.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Эти столбики называются колонки. В Word это одна кнопка.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: разделить статью на три колонки; выровнять текст по ширине; добавить линию между колонками.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Длинная строка» — 4 мин</h4><p>Учитель показывает газету. Один ученик читает вслух узкую колонку, другой — самую длинную строку на доске.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто реже терял строчку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Тот, кто читал колонку.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Глазам недалеко возвращаться.</p><h4>Учебник, с. 22–23 — 6 мин</h4><p>Прочитайте, что такое колонка и что значит Justify.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В какую колонку пойдёт текст, когда закончится первая?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Во вторую, сверху.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делает выравнивание по ширине?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Оба края текста становятся ровными.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Заголовок тоже делим на колонки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, он стоит над всеми.</p><p class=\"note\">Columns — «Колонки», Justify — «По ширине». В КТП тема названа «столбцы», в Word кнопка называется «Колонки».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><div class=\"two\"><svg viewBox=\"0 0 595 375\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"375\" href=\"/content/7-klass-1-chetvert/media/89742d1839758e7f.webp\"></image></svg><svg viewBox=\"0 0 595 375\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"375\" href=\"/content/7-klass-1-chetvert/media/df449be8d6f80eec.webp\"></image></svg></div></div></div><figcaption><b>Рисунок 1.</b> Было и стало</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-sel\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Выделяем статью</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «06_School_News_Article». Заголовок не трогаем: он останется над всеми колонками.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть перед словом «Ещё».</li><li>Shift + щелчок после слова «свободный!». Пустую строку ниже не берём.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 375\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"375\" href=\"/content/7-klass-1-chetvert/media/39e823bdbcb0ee88.webp\"></image></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 7.1: выделена статья</figcaption></figure></div><div class=\"stepcard\" id=\"step-col\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Три колонки</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Текст выделен. Вкладка «Макет», кнопка «Колонки».»</i></blockquote><ol class=\"do\"><li>«Макет» → «Колонки» → «Три».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 310\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"310\" href=\"/content/7-klass-1-chetvert/media/09555b12fb26c5de.webp\"></image><rect class=\"hl\" x=\"141\" y=\"0\" width=\"46\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"192\" cy=\"11\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"192\" y=\"15.3\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"155\" y=\"148\" width=\"66\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"226\" cy=\"145\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"226\" y=\"149.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 7.1: «Колонки» (1), «Три» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-jus\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>По ширине</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Справа края неровные, как зубья. Исправим.»</i></blockquote><ol class=\"do\"><li>Текст ещё выделен. «Главная» → «По ширине» (Ctrl + J).</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 485\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"485\" href=\"/content/7-klass-1-chetvert/media/cff299e291bf01f7.webp\"></image><rect class=\"hl\" x=\"75\" y=\"31\" width=\"26\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.4\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 7.1: «По ширине»</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: читаем «колонку» взглядом: сверху вниз слева, потом в середине, потом справа, 3 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Колонны»: стоим ровно, руки вверх, шаг влево, шаг вправо, снова ровно.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-ttl\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Заголовок</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Заголовок относится ко всей статье. Пусть стоит посередине.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть заголовок, «По центру».</li><li>Сохранить как: <b>My_School_News</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 375\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"375\" href=\"/content/7-klass-1-chetvert/media/df449be8d6f80eec.webp\"></image></svg></div></div><figcaption><b>Рисунок 6.</b> Готовая статья</figcaption></figure></div><div class=\"stepcard\" id=\"step-lin\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Линия и картинка</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В газетах между колонками бывает тонкая линия. Добавим её и картинку.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть в тексте. «Другие колонки» → галочка «Разделитель», ОК.</li><li>Вставить картинку из папки kartinki, обтекание «Квадрат».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 384 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"384\" height=\"300\" href=\"/content/7-klass-1-chetvert/media/da1f690041c64bd0.webp\"></image><rect class=\"hl\" x=\"253\" y=\"100\" width=\"73\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.5\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Дополнительно: «Разделитель»</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 6, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте первый абзац соседа. Удобно?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Две колонки или три? Почему?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Где кнопка «Колонки»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> На вкладке «Макет».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как сделать ровными оба края?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Выровнять по ширине.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз повернём страницу и посмотрим, как она напечатается.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Картинку и линию сделать по желанию.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Текст разделён на три колонки.</td></tr><tr><td class=\"stars\">★★</td><td>Оба края ровные, заголовок над всеми колонками.</td></tr><tr><td class=\"stars\">★★★</td><td>Есть линия между колонками и картинка с обтеканием.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Текст собрался в двух колонках, третья пустая.</td><td>Выделена и пустая строка внизу. Ctrl + Z, выделить до слова «свободный!».</td></tr><tr><td>Заголовок ушёл в первую колонку.</td><td>Ctrl + Z. Выделить только статью, без заголовка.</td></tr><tr><td>Делает колонки пробелами.</td><td>При любом изменении всё сдвинется. Только кнопка «Колонки».</td></tr><tr><td>Большие дыры между словами.</td><td>Колонки слишком узкие. Сделайте шрифт меньше или две колонки вместо трёх.</td></tr></tbody></table>"
+}

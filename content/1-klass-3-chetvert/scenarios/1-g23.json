@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 54–55. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Три сигнала», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, диалог героев. Можно сделать сценку «Стой, красный!»."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок отличает безопасное место от опасного, знает цвета светофора и номера 101, 102, 103.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f0a9f11adf0e3d94.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Кто сегодня переходил дорогу? Как вы это делали?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f47f9d3818076f0a.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Три глаза, три приказа, красный самый опасный. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Светофор!»</p><p>Спросите, что приказывает каждый цвет.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Три сигнала</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7a6dd757da388d49.webp\" alt=\"Экран: Три сигнала\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Горит красный. Что делаем? А зелёный?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красный свет — стой!; жёлтый свет — жди; зелёный свет — иди; знак «Стоп» — нельзя!.</p><p>Поиграйте: на «красный» дети замирают, на «зелёный» шагают на месте.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Опасно или нет</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/455807ddbe57cb0d.webp\" alt=\"Экран: Опасно или нет\"></figure><p class=\"note\">Учебник, с. 54, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>На каких рисунках опасно? Почему? Где дети в безопасности?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дети играют на дороге, горит красный. Девочка у горячей плиты. На рисунке 3: они играют дома. Мальчик лезет к розетке.</p><p>К каждому рисунку просите совет: «Что им сказать?»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>У дороги</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e58a554fe7900d40.webp\" alt=\"Экран: У дороги\"></figure><p class=\"note\">Учебник, с. 55, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто поступает правильно? Что нужно сделать, если мяч выкатился на дорогу?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ждёт зелёный свет. Бежит за мячом на дорогу. Первая. Позвать взрослого.</p><p><b>Правило: мяч можно купить новый. На дорогу за ним не бежим.</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно и опасно</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1a5f0389c93e6812.webp\" alt=\"Экран: Можно и опасно\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>С чем можно играть, а что берут только взрослые?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Можно: футбольный мяч, пазл, мишка, пирамидка. Опасно!: огонь, нож, розетка, таблетка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пешеход</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7658d788b7a867bd.webp\" alt=\"Экран: Пешеход\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вы пешеход. Что будете делать?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Стоять, идти, ждать, пешеходный переход.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Опасная кухня</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/66ddc8994b9132e5.webp\" alt=\"Экран: Опасная кухня\"></figure><p class=\"note\">Учебник, с. 55, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кухня нужна, но трогать здесь можно не всё. Найдите опасное.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нож; горячая плита, свеча; таблетка; открытое окно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Безопасная дорога</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/30a0ebc7e3f47181.webp\" alt=\"Экран: Безопасная дорога\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Серые клетки — проезжая часть. Перейти можно только в одном месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→→↑↑↑↑→→→; ↑↑→→→↑↑→→→↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/2b6135e644e1d370.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 55, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — СВЕТОФОР, 2 — АВТОБУС, 3 — ШАРИК.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1e467dc3ccb23277.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Красный — замри. Зелёный — шагай! (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Важные номера</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/96b4fa0feed40403.webp\" alt=\"Экран: Важные номера\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Пожарные 101, полиция 102, скорая помощь 103.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пожарная машина — 101; полицейская машина — 102; скорая помощь — 103.</p><p>Прочитайте номера хором. Есть и единый номер 112. Звоним только при настоящей беде.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По порядку</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/41c213d566946c34.webp\" alt=\"Экран: По порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что сначала, что потом?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пешеходный переход → зелёный свет → школа; огонь → мама → пожарная машина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Да или нет</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/eff097d63830a32d.webp\" alt=\"Экран: Да или нет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Безопасно? Нажмите «да». Опасно? Нажмите «нет».</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет, да, нет, нет, да.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто поможет</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/4b96612bfcec2957.webp\" alt=\"Экран: Кто поможет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Огонь и огнетушитель, лёд и варежки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Огонь и огнетушитель; красный свет и знак «Стоп»; градусник и шприц; лёд и варежки; горячая плита и мама.</p><p>К плите зовём маму. Если высокая температура, врач сделает укол.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8613e4622b92eb38.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Знак «Стоп», ножницы, пожарная машина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ea77e94025028aed.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй знак «Осторожно!».</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/857c350c1f61658f.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только зелёный свет!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/75ea66fc3740be4e.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом каждый называет одно правило безопасности.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Когда можно переходить дорогу? Кому звонить при пожаре? А где безопасно играть?</i></blockquote><p class=\"kids\"><span>Дети:</span> «На зелёный, по переходу». «101». «Дома, во дворе, на площадке».</p><p><b>Дома, по желанию:</b> вместе со взрослым выучить свой адрес и телефон мамы или папы.</p><p><b>В следующий раз:</b> урок 24, «Лабиринт».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Рассказывает страшный случай из жизни</td><td>Выслушайте коротко и спросите: «Что надо было сделать?»</td></tr><tr><td>Говорит «я уже большой, мне можно»</td><td>«Даже взрослые переходят на зелёный».</td></tr><tr><td>Путает номера</td><td>Подсказка: первым идёт огонь, 101. Потом полиция и скорая.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

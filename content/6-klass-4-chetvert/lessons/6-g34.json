@@ -1,0 +1,438 @@
+{
+  "id": "6-g34",
+  "group": "gos",
+  "num": 34,
+  "title": "Контрольная работа. Проектная работа",
+  "sub": "Десять вопросов и презентация о пчёлах",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 34</div><h1 class=\"h5\">Контрольная работа. Проектная работа</h1><p>Десять вопросов и презентация о пчёлах</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>сделать презентацию о пчёлах</li><li>указать источники</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✅</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что в адресе https://muzey-primer.uz означает .uz?",
+        "kid": "Что в адресе https://muzey-primer.uz означает .uz?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "имя автора"
+          ],
+          [
+            "txt",
+            "пароль"
+          ],
+          [
+            "txt",
+            "расширение: сайт из Узбекистана"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Что лучше написать в поиске?",
+        "kid": "Что лучше написать в поиске?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "египетские пирамиды"
+          ],
+          [
+            "txt",
+            "ааа"
+          ],
+          [
+            "txt",
+            "расскажи мне что-нибудь"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Какому сайту можно верить больше?",
+        "kid": "Какому сайту можно верить больше?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "есть автор, дата и второй источник"
+          ],
+          [
+            "txt",
+            "много восклицательных знаков"
+          ],
+          [
+            "txt",
+            "автор не указан"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Как вернуться на нужную страницу завтра?",
+        "kid": "Как вернуться на нужную страницу завтра?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "выключить компьютер"
+          ],
+          [
+            "txt",
+            "запомнить цвет"
+          ],
+          [
+            "txt",
+            "сделать закладку"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Какой адрес почты написан верно?",
+        "kid": "Какой адрес почты написан верно?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "lola.pochta.example"
+          ],
+          [
+            "txt",
+            "@lola"
+          ],
+          [
+            "txt",
+            "lola@pochta.example"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Письмо пришло трём друзьям. Как ответить сразу всем?",
+        "kid": "Письмо пришло трём друзьям. Как ответить сразу всем?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Удалить"
+          ],
+          [
+            "txt",
+            "Ответить всем"
+          ],
+          [
+            "txt",
+            "Переслать"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Незнакомец прислал файл и просит пароль. Что делать?",
+        "kid": "Незнакомец прислал файл и просит пароль. Что делать?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "открыть файл"
+          ],
+          [
+            "txt",
+            "отправить пароль"
+          ],
+          [
+            "txt",
+            "не открывать, сказать взрослому"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Что делают до создания слайдов?",
+        "kid": "Что делают до создания слайдов?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "включают показ"
+          ],
+          [
+            "txt",
+            "печатают"
+          ],
+          [
+            "txt",
+            "раскадровку, то есть план"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Сколько слов хватит одному слайду?",
+        "kid": "Сколько слов хватит одному слайду?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "200"
+          ],
+          [
+            "txt",
+            "до 40"
+          ],
+          [
+            "txt",
+            "чем больше, тем лучше"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Как сделать, чтобы слово «Сова» открывало слайд о сове?",
+        "kid": "Как сделать, чтобы слово «Сова» открывало слайд о сове?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "добавить звук"
+          ],
+          [
+            "txt",
+            "сделать слово жирным"
+          ],
+          [
+            "txt",
+            "вставить ссылку на место в документе"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Сделай слайды «Всё о пчёлах» и «Кто такие пчёлы?»</h2><p class=\"s-hint\">Факты в файле Bees.docx</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1456 700\" class=\"wnd snim\" role=\"img\" aria-label=\"окно PowerPoint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1456\" height=\"700\" href=\"/content/6-klass-4-chetvert/media/68eb24a3a5816fc3.webp\"></image><image x=\"214\" y=\"191\" width=\"120\" height=\"54\" href=\"/content/6-klass-4-chetvert/media/1b461bc380e044c5.webp\"></image><rect x=\"214\" y=\"191\" width=\"120\" height=\"54\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"346\" y=\"226\" font-size=\"24\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Вставка</text><image x=\"214\" y=\"272\" width=\"67\" height=\"76\" href=\"/content/6-klass-4-chetvert/media/8bd4169a06253858.webp\"></image><rect x=\"214\" y=\"272\" width=\"67\" height=\"76\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"293\" y=\"318\" font-size=\"24\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">2. Рисунки</text><text x=\"12\" y=\"180\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">1</text><text x=\"12\" y=\"286\" font-size=\"14\" fill=\"#ff9a7a\" text-anchor=\"start\">2</text><rect class=\"hl\" x=\"112\" y=\"41\" width=\"58\" height=\"26\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"126\" y=\"70\" width=\"46\" height=\"52\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"174\" cy=\"38\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"174\" y=\"44\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"176\" cy=\"67\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"176\" y=\"72\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Добавь слайд о мёде. Дизайн один для всех слайдов</h2><p class=\"s-hint\">Три коротких пункта</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1456 700\" class=\"wnd snim\" role=\"img\" aria-label=\"окно PowerPoint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1456\" height=\"700\" href=\"/content/6-klass-4-chetvert/media/d12a2ce2172d6e3a.webp\"></image><image x=\"214\" y=\"199\" width=\"120\" height=\"38\" href=\"/content/6-klass-4-chetvert/media/c5cd9b178b3c6c5b.webp\"></image><rect x=\"214\" y=\"199\" width=\"120\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"346\" y=\"225\" font-size=\"20\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Конструктор</text><image x=\"214\" y=\"284\" width=\"230\" height=\"52\" href=\"/content/6-klass-4-chetvert/media/bbbad2bb809bf501.webp\"></image><rect x=\"214\" y=\"284\" width=\"230\" height=\"52\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"456\" y=\"310\" font-size=\"0\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">2. Темы</text><text x=\"12\" y=\"180\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">1</text><text x=\"12\" y=\"286\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">2</text><text x=\"12\" y=\"392\" font-size=\"14\" fill=\"#ff9a7a\" text-anchor=\"start\">3</text><rect class=\"hl\" x=\"171\" y=\"41\" width=\"82\" height=\"26\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"17\" y=\"73\" width=\"942\" height=\"54\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"257\" cy=\"38\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"257\" y=\"44\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"963\" cy=\"70\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"963\" y=\"76\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★★</span><h2>Добавь слайд «Источники» и кнопку «Домой»</h2><p class=\"s-hint\">Два адреса страниц</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1456 700\" class=\"wnd snim\" role=\"img\" aria-label=\"окно PowerPoint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1456\" height=\"700\" href=\"/content/6-klass-4-chetvert/media/9a43f5b778ea540e.webp\"></image><image x=\"214\" y=\"180\" width=\"67\" height=\"76\" href=\"/content/6-klass-4-chetvert/media/4c1d49a95f719096.webp\"></image><rect x=\"214\" y=\"180\" width=\"67\" height=\"76\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"293\" y=\"226\" font-size=\"24\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Фигуры</text><text x=\"12\" y=\"180\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">1</text><text x=\"12\" y=\"286\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">2</text><text x=\"12\" y=\"392\" font-size=\"14\" fill=\"#ddd\" text-anchor=\"start\">3</text><text x=\"12\" y=\"498\" font-size=\"14\" fill=\"#ff9a7a\" text-anchor=\"start\">4</text><rect class=\"hl\" x=\"331\" y=\"70\" width=\"46\" height=\"52\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"1310\" y=\"617\" width=\"61\" height=\"49\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"381\" cy=\"67\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"381\" y=\"72\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"1375\" cy=\"614\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1375\" y=\"619\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">свободное</span><h2>Обменяйтесь местами и проверьте проекты по таблице</h2><p class=\"s-hint\">Файл Testing_Table</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 360\" class=\"wnd snim\" role=\"img\" aria-label=\"документ Word\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1000\" height=\"360\" href=\"/content/6-klass-4-chetvert/media/ce3fb0eb56b3b7a2.webp\"></image><rect x=\"0.5\" y=\"0.5\" width=\"999\" height=\"359\" rx=\"0\" fill=\"none\" stroke=\"#9aa4b1\" stroke-width=\"1\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Готовы титульный слайд и слайд «Кто такие пчёлы?» с картинкой.</li><li><span class=\"stars\">★★</span> Есть слайд о мёде, один дизайн на всех слайдах, показ проверен.</li><li><span class=\"stars\">★★★</span> Есть слайд «Источники» с двумя адресами и кнопка «Домой».</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">До свидания!</div><h2>Учебный год закончен!</h2><p class=\"s-big\">Хороших каникул, программисты!</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">☀️</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-4-chetvert/scenarios/6-g34.json",
+  "media": [
+    "/content/6-klass-4-chetvert/media/68eb24a3a5816fc3.webp",
+    "/content/6-klass-4-chetvert/media/1b461bc380e044c5.webp",
+    "/content/6-klass-4-chetvert/media/8bd4169a06253858.webp",
+    "/content/6-klass-4-chetvert/media/d12a2ce2172d6e3a.webp",
+    "/content/6-klass-4-chetvert/media/c5cd9b178b3c6c5b.webp",
+    "/content/6-klass-4-chetvert/media/bbbad2bb809bf501.webp",
+    "/content/6-klass-4-chetvert/media/9a43f5b778ea540e.webp",
+    "/content/6-klass-4-chetvert/media/4c1d49a95f719096.webp",
+    "/content/6-klass-4-chetvert/media/ce3fb0eb56b3b7a2.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "Учебный интернет",
+      "url": "/content/6-klass-4-chetvert/pages/uchebnyy-internet/index.html",
+      "size": 634659,
+      "for": "all",
+      "kind": "page"
+    },
+    {
+      "name": "Bees.docx",
+      "url": "/content/6-klass-4-chetvert/files/Bees.docx",
+      "size": 37413,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Testing_Table.docx",
+      "url": "/content/6-klass-4-chetvert/files/Testing_Table.docx",
+      "size": 37266,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

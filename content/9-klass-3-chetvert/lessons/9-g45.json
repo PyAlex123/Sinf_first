@@ -1,0 +1,213 @@
+{
+  "id": "9-g45",
+  "group": "gos",
+  "num": 45,
+  "title": "Программное обеспечение для проверки ошибок",
+  "sub": "Проверка ошибок: что умеет Word",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 45</div><h1 class=\"h5\">Программное обеспечение для проверки ошибок</h1><p>Проверка ошибок: что умеет Word</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>проверять текст клавишей F7</li><li>заменять слово во всём тексте</li><li>находить ошибки, которых не видит программа</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 185–188</div><h2>Проверка правописания</h2><p class=\"s-big\">Программа сравнивает слова со словарём. Смысла она не понимает</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 523 258\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"523\" height=\"258\" href=\"/content/9-klass-3-chetvert/media/cf3b0efc845bd6e9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 185–188</div><h2>Автозамена</h2><p class=\"s-big\">Исправляет частые опечатки сразу при наборе</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Найди подчёркнутые ошибки</h2><p class=\"s-hint\">Правая кнопка по слову → верный вариант</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 728 546\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"728\" height=\"546\" href=\"/content/9-klass-3-chetvert/media/bb64a2e04c2a3c7e.webp\"></image><rect class=\"hl\" x=\"285\" y=\"120\" width=\"53\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"343\" cy=\"117\" r=\"10.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"343\" y=\"120.9\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"191\" y=\"141\" width=\"67\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"263\" cy=\"138\" r=\"10.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"263\" y=\"142.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Проверь весь текст</h2><p class=\"s-hint\">Рецензирование → Правописание (F7)</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1183 546\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1183\" height=\"546\" href=\"/content/9-klass-3-chetvert/media/c09f675fc06a2f7b.webp\"></image><rect class=\"hl\" x=\"898\" y=\"259\" width=\"265\" height=\"61\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.7\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Исправь слово везде сразу</h2><p class=\"s-hint\">Ctrl + H: волантёр → волонтёр</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 607 228\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"607\" height=\"228\" href=\"/content/9-klass-3-chetvert/media/f995ea1962dfc07c.webp\"></image><rect class=\"hl\" x=\"103\" y=\"73\" width=\"461\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.4\"></rect><circle cx=\"569\" cy=\"70\" r=\"9.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"569\" y=\"73.8\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"103\" y=\"126\" width=\"461\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.4\"></rect><circle cx=\"569\" cy=\"123\" r=\"9.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"569\" y=\"126.8\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"297\" y=\"181\" width=\"97\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.4\"></rect><circle cx=\"399\" cy=\"178\" r=\"9.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"399\" y=\"181.4\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Найди то, чего Word не видит</h2><p class=\"s-hint\">Прочитай текст вслух: две смысловые ошибки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Ошибка</th><th>Видит ли Word?</th></tr><tr><td>празник</td><td>да</td></tr><tr><td>сдрузьями</td><td>да</td></tr><tr><td>летняя компания</td><td>нет, такое слово есть</td></tr><tr><td>до 18:00, но закроют в 17:30</td><td>нет, это смысл</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Научи Word исправлять за тебя</h2><p class=\"s-hint\">Файл → Параметры → Правописание → Автозамена</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 546 470\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"546\" height=\"470\" href=\"/content/9-klass-3-chetvert/media/6c9a129563817272.webp\"></image><rect class=\"hl\" x=\"41\" y=\"226\" width=\"85\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"130\" cy=\"223\" r=\"8.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"130\" y=\"226.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"123\" y=\"226\" width=\"382\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"509\" cy=\"223\" r=\"8.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"509\" y=\"226.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"343\" y=\"367\" width=\"76\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"423\" cy=\"365\" r=\"8.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"423\" y=\"367.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Поймай ложную тревогу</h2><p class=\"s-hint\">Добавить в словарь или Пропустить</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Подчёркнуто</th><th>Решение</th></tr><tr><td>настоящая опечатка</td><td>исправить</td></tr><tr><td>имя, фамилия</td><td>пропустить всё</td></tr><tr><td>слово нужно часто и оно верное</td><td>добавить в словарь</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Найди ошибки глазами",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: замена всё испортила",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Почему после проверки программой текст всё равно должен прочитать человек? Приведи пример. (Упражнение 15.01)",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Подчёркнутые ошибки исправлены, «волонтёр» заменён везде.</li><li><span class=\"stars\">★★</span> Найдены «кампания» и ошибка во времени, работает автозамена.</li><li><span class=\"stars\">★★★</span> Решено, что делать с каждым подчёркнутым словом.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Методы проверки: сравнение и двойной ввод</h2><p class=\"s-big\">Сравнить, ввести дважды, найти перестановку</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/daa841cc74921653.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g45.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp",
+    "/content/9-klass-3-chetvert/media/cf3b0efc845bd6e9.webp",
+    "/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp",
+    "/content/9-klass-3-chetvert/media/bb64a2e04c2a3c7e.webp",
+    "/content/9-klass-3-chetvert/media/c09f675fc06a2f7b.webp",
+    "/content/9-klass-3-chetvert/media/f995ea1962dfc07c.webp",
+    "/content/9-klass-3-chetvert/media/6c9a129563817272.webp",
+    "/content/9-klass-3-chetvert/media/daa841cc74921653.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g45.html",
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "45_Obyavlenie.docx",
+      "url": "/content/9-klass-3-chetvert/files/45_Obyavlenie.docx",
+      "size": 37068,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+{
+  "id": "7-g25",
+  "group": "gos",
+  "num": 25,
+  "title": "Практическое занятие: Планирование продажи кексов",
+  "sub": "Пекарня: расходы и прибыль",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 25</div><h1 class=\"h5\">Практическое занятие: Планирование продажи кексов</h1><p>Пекарня: расходы и прибыль</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>посчитать расходы на 20 кексов</li><li>найти прибыль с одного кекса</li><li>узнать, сколько продать, чтобы заработать миллион</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 89</div><h2>Задача</h2><p class=\"s-big\">Испечь кексы и заработать на ярмарке</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 90</div><h2>Стоимость продукта</h2><p class=\"s-big\">Цена ÷ вес пачки × сколько нужно</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"68\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">3 800 ÷ 1 000</text><text x=\"100\" y=\"98\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">× 200</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Деньги, которые потратили",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💰</text></svg>",
+      "word": "РАСХОДЫ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Мука, сахар, масло — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg>",
+      "word": "ПРОДУКТЫ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Цена продажи минус расходы",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💰</text></svg>",
+      "word": "ПРИБЫЛЬ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Посчитай, сколько стоит мука для кексов</h2><p class=\"s-hint\">E2: цена ÷ вес пачки × сколько нужно</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 400\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"400\" href=\"/content/7-klass-3-chetvert/media/3867a4f569780b33.webp\"></image><rect class=\"hl\" x=\"583\" y=\"53\" width=\"129\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Скопируй формулу вниз до яиц</h2><p class=\"s-hint\">Потяни уголок ячейки E2</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 400\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"400\" href=\"/content/7-klass-3-chetvert/media/734d283984db8c34.webp\"></image><rect class=\"hl\" x=\"583\" y=\"53\" width=\"129\" height=\"142\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Найди расходы на 20 кексов и на один</h2><p class=\"s-hint\">СУММ, потом разделить на 20</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 400\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"400\" href=\"/content/7-klass-3-chetvert/media/5b3154ea0af370a7.webp\"></image><rect class=\"hl\" x=\"583\" y=\"53\" width=\"129\" height=\"142\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"717\" cy=\"50\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"717\" y=\"54.2\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"280\" y=\"217\" width=\"98\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"383\" cy=\"213\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"383\" y=\"217.8\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Кекс продаём за 5&nbsp;000. Какая прибыль со 100 кексов?</h2><p class=\"s-hint\">B10: 5000, B12: 100</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 400\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"400\" href=\"/content/7-klass-3-chetvert/media/5b3154ea0af370a7.webp\"></image><rect class=\"hl\" x=\"280\" y=\"271\" width=\"98\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"383\" cy=\"268\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"383\" y=\"272.3\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"280\" y=\"326\" width=\"98\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"383\" cy=\"323\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"383\" y=\"326.9\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Сколько кексов продать, чтобы получить 1&nbsp;000&nbsp;000?</h2><p class=\"s-hint\">Меняй B12</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Кексов</th><th>Прибыль</th></tr><tr><td>200</td><td>?</td></tr><tr><td>250</td><td>?</td></tr><tr><td>?</td><td>1&nbsp;000&nbsp;000</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Покажи расходы диаграммой или выдели прибыль цветом</h2><p class=\"s-hint\">Выбери одно</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><div style=\"max-width:420px;margin:auto\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"22\" y=\"101\" width=\"24\" height=\"27\" fill=\"#4472c4\"></rect><text x=\"34\" y=\"143\" font-size=\"10\" text-anchor=\"middle\">Мука</text><rect x=\"57\" y=\"75\" width=\"24\" height=\"53\" fill=\"#4472c4\"></rect><text x=\"69\" y=\"143\" font-size=\"10\" text-anchor=\"middle\">Масло</text><rect x=\"92\" y=\"87\" width=\"24\" height=\"41\" fill=\"#4472c4\"></rect><text x=\"104\" y=\"143\" font-size=\"10\" text-anchor=\"middle\">Сахар</text><rect x=\"127\" y=\"80\" width=\"24\" height=\"48\" fill=\"#4472c4\"></rect><text x=\"139\" y=\"143\" font-size=\"10\" text-anchor=\"middle\">Пудра</text><rect x=\"162\" y=\"28\" width=\"24\" height=\"100\" fill=\"#4472c4\"></rect><text x=\"174\" y=\"143\" font-size=\"10\" text-anchor=\"middle\">Яйца</text><path d=\"M14 12V128H196\" stroke=\"#4b5a6b\" stroke-width=\"2\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Пачка 1 000 г стоит 6 000. Нужно 100 г. Сколько стоит?",
+        "kid": "Пачка 1 000 г стоит 6 000. Нужно 100 г. Сколько стоит?",
+        "show": [
+          "e_cake"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "600"
+          ],
+          [
+            "txt",
+            "6 000"
+          ],
+          [
+            "txt",
+            "60"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Расходы на 20 кексов в B8. Как найти расходы на один?",
+        "kid": "Расходы на 20 кексов в B8. Как найти расходы на один?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "=B8*20"
+          ],
+          [
+            "txt",
+            "=B8-20"
+          ],
+          [
+            "txt",
+            "=B8/20"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "По шагам: как найти прибыль с одного кекса?",
+        "kid": "По шагам: как найти прибыль с одного кекса?",
+        "type": "story",
+        "cards": [
+          "s86",
+          "s87",
+          "s88",
+          "s89"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Что вводим, а что считаем?",
+        "kid": "Что вводим, а что считаем?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Вводим",
+            "color": "#2f6fb3",
+            "keys": [
+              "c90_0",
+              "c91_1"
+            ]
+          },
+          {
+            "lab": "Считаем",
+            "color": "#2e9d55",
+            "keys": [
+              "c92_0",
+              "c93_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Прибыль с кекса 4 000. Сколько продать, чтобы заработать 1 000 000?",
+        "kid": "Прибыль с кекса 4 000. Сколько продать, чтобы заработать 1 000 000?",
+        "show": [
+          "e_cake"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "250"
+          ],
+          [
+            "txt",
+            "400"
+          ],
+          [
+            "txt",
+            "25"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: деньги, которые потратили",
+        "kid": "Собери слово: деньги, которые потратили",
+        "pic": "e_money",
+        "type": "word",
+        "letters": [
+          "О",
+          "С",
+          "Д",
+          "Р",
+          "А",
+          "Ы",
+          "Х"
+        ],
+        "word": "РАСХОДЫ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Стоимость всех продуктов и расходы 7&nbsp;613.</li><li><span class=\"stars\">★★</span> Прибыль со 100 кексов 461&nbsp;933.</li><li><span class=\"stars\">★★★</span> Найдено 217 кексов для миллиона, есть диаграмма или цвет.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Проект «Каникулы»</h2><p class=\"s-big\">Контрольная и выбор отдыха</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🏖️</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-3-chetvert/scenarios/7-g25.json",
+  "media": [
+    "/content/7-klass-3-chetvert/media/3867a4f569780b33.webp",
+    "/content/7-klass-3-chetvert/media/734d283984db8c34.webp",
+    "/content/7-klass-3-chetvert/media/5b3154ea0af370a7.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "25_Keksy.xlsx",
+      "url": "/content/7-klass-3-chetvert/files/25_Keksy.xlsx",
+      "size": 5310,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

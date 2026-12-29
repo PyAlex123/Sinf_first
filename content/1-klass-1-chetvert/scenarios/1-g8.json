@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 20–21. Рабочая тетрадь, с. 19–21. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Похожи и отличаются», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: цикл «повторить». Общее слово дня: признак, который повторяется."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок описывает предмет всеми пятью чувствами, называет, чем два предмета похожи и чем отличаются, и узнаёт предмет по описанию.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/3dc7d2dca5c781cf.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня мы изучим предмет пятью чувствами.</i></blockquote><p>Хорошо принести настоящее яблоко или лепёшку для исследования.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/962d5ac73315d71a.webp\" alt=\"Экран: Загадка\"></figure><p class=\"note\">Учебник, с. 21, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Жёлтый, кислый, ароматный. Подумайте, что это.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Лимон!»</p><p>Спросите, почему не дыня: она сладкая. Скажите: «Мы узнали предмет по описанию. Сегодня научимся описывать сами».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Шоколад и пять чувств</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/85c378fc9bec2b30.webp\" alt=\"Экран: Шоколад и пять чувств\"></figure><p class=\"note\">Учебник, с. 20</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что расскажут о шоколаде глаза? А нос? А уши?</i></blockquote><p class=\"kids\"><span>Дети:</span> Глаза: коричневый, квадратики. Уши: хрустит. Нос: пахнет. Язык: сладкий. Рука: гладкий, твёрдый.</p><p>Введите слова: зрение, слух, обоняние, вкус, осязание. Дети показывают орган на себе.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исследуем арбуз</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/077e226476eff8f9.webp\" alt=\"Экран: Исследуем арбуз\"></figure><p class=\"note\">Учебник, с. 20, задание 1. Рабочая тетрадь, с. 20–21</p><blockquote class=\"say\"><span>Учитель:</span> <i>Проведём исследование. Выбираем съедобный предмет: арбуз. Что о нём расскажут пять чувств?</i></blockquote><p class=\"kids\"><span>Дети:</span> Круглый, зелёный, звенит, гладкий, пахнет, сладкий.</p><p>Если принесли настоящий фрукт, пустите его по рядам и заполните те же пять вопросов.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Похожи и отличаются</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ef9e8fe00086a158.webp\" alt=\"Экран: Похожи и отличаются\"></figure><p class=\"note\">Учебник, с. 21, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Укажите общие и отличительные черты предметов.</i></blockquote><p class=\"kids\"><span>Дети:</span> Общее: красные, круглые. Отличия: яблоко едят, шарик летает, ёлочный шар бьётся.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пословица</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/be0037b288db1e6c.webp\" alt=\"Экран: Пословица\"></figure><p class=\"note\">Учебник, с. 21, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Объясните пословицу: встречают по одёжке, провожают по уму.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Сначала смотрят на одежду, а потом понимают, умный ли ты».</p><p>Свяжите с уроком: одних глаз мало, чтобы узнать всё.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Угадай по описанию</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c77f88081705bcda.webp\" alt=\"Экран: Угадай по описанию\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте три признака и найдите предмет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Помидор, мишка, мороженое, снеговик.</p><p>Обратите внимание: каждый неверный ответ подходит только по одному признаку.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто расскажет о предмете</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a30227961f5cc5d1.webp\" alt=\"Экран: Кто расскажет о предмете\"></figure><p class=\"note\">Рабочая тетрадь, с. 19, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какими органами чувств узнаём об этом предмете?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Уши; глаза; глаза, нос, руки; глаза, уши, нос, язык, руки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Раскрась арбуз</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/2e7abcc43b6acfe7.webp\" alt=\"Экран: Раскрась арбуз\"></figure><p class=\"note\">Рабочая тетрадь, с. 20, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Вспомните, какой арбуз снаружи и какой внутри.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подсказка с цветами видна слева, неверная краска не ложится.</p><p>Синяя краска лишняя.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три признака</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ed9a53421f3e1fcd.webp\" alt=\"Экран: Три признака\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какой это предмет: сладкий, громкий или мягкий?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Сладкое: конфета, мёд, банан. Громкое: барабан, труба, скорая помощь. Мягкое: мишка, подушка, вата.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c88f139fcef57569.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Арбуз, вкус и слух.</i></blockquote><p class=\"kids\"><span>Ответы:</span> АРБУЗ, ВКУС, СЛУХ.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f5a59e42f2166c9d.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Следи глазами за бабочкой. Голову не поворачивай (40 с). Посмотри на свой палец, потом в окно (40 с). Собираем арбузы: наклонись, подними, передай соседу (40 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что общего</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/74449fb8cec28b75.webp\" alt=\"Экран: Что общего\"></figure><p class=\"note\">Учебник, с. 21, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на три предмета. Чем они похожи? Найдите четвёртый.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Клубника, футбольный мяч, снеговик, ёлка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лишний предмет</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/6710dc6a9047c448.webp\" alt=\"Экран: Лишний предмет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Три предмета похожи, один нет. Найдите его и назовите признак.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Помидор, подушка, лёд, камень.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Путаница</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f4e9f794b9f20835.webp\" alt=\"Экран: Путаница\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисунки легли друг на друга. Что спряталось?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Первая: яблоко, ключ, звезда. Вторая: дом, гриб, рыба, зонт.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три подсказки</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/29a5c5a2a3040c12.webp\" alt=\"Экран: Три подсказки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь подсказки со словом «не». Проверяйте каждый ответ три раза.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Картошка, пчела, футбольный мяч, молоко.</p><p>Пусть ребёнок закрывает пальцем то, что не подходит.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8d9e7ba4ae4981d2.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Запомните предметы, называйте их признаки шёпотом.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Барабан, яблоко, пуговица.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Предмет-загадка</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/5f58797f4a7adeeb.webp\" alt=\"Экран: Предмет-загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуйте предмет, прошепчите соседу три признака.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два признака</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a1bff11784315883.webp\" alt=\"Экран: Два признака\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите красное и круглое. Красный квадрат не подходит.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/5fdee5c54904f79e.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка описывают предмет из рюкзака, класс угадывает.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие пять чувств помогают описать предмет?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Зрение, слух, обоняние, вкус, осязание».</p><p><b>Дома, по желанию:</b> описать родителям одну вещь тремя признаками, не называя её. Если есть рабочая тетрадь 2026 года, подойдут с. 19–21.</p><p><b>В следующий раз:</b> урок 9, «Наше восприятие мира».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет только цвет</td><td>Идите по помощникам: «Что скажет рука? А нос?»</td></tr><tr><td>Не понимает слово «общее»</td><td>Скажите проще: «Чем они одинаковые?»</td></tr><tr><td>Путает «зрение» и «обоняние»</td><td>Пусть показывает орган на себе вместе со словом.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

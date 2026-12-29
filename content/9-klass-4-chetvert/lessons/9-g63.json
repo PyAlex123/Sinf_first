@@ -1,0 +1,215 @@
+{
+  "id": "9-g63",
+  "group": "gos",
+  "num": 63,
+  "title": "Представление информации",
+  "sub": "Чтобы поняли с первого взгляда",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 63</div><h1 class=\"h5\">Представление информации</h1><p>Чтобы поняли с первого взгляда</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/5f0c57b01137a2d6.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>выбирать формат для чисел</li><li>выделять важное цветом</li><li>готовить лист к печати</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/5f0c57b01137a2d6.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 269–277</div><h2>Формат ячейки</h2><p class=\"s-big\">Меняет вид числа, а не само число. Окно открывается Ctrl + 1</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 470 160\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"470\" height=\"160\" href=\"/content/9-klass-4-chetvert/media/0f8836729c8dea87.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 269–277</div><h2>Цвет и порядок</h2><p class=\"s-big\">Цвет показывает главное. Лишние столбцы скрываем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 455 160\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"455\" height=\"160\" href=\"/content/9-klass-4-chetvert/media/da194cdb6913df63.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Открой спрятанные слова</h2><p class=\"s-hint\">Выдели A:G → двойной щелчок по границе столбцов</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 240\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"240\" href=\"/content/9-klass-4-chetvert/media/c7a566590d53bfed.webp\"></image><rect class=\"hl\" x=\"7\" y=\"26\" width=\"436\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Преврати доли в проценты</h2><p class=\"s-hint\">G2:G9 → кнопка %</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 740 310\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"310\" href=\"/content/9-klass-4-chetvert/media/28e1f2f1b128dc67.webp\"></image><rect class=\"hl\" x=\"490\" y=\"58\" width=\"26\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"521\" cy=\"55\" r=\"10.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"521\" y=\"59.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"373\" y=\"164\" width=\"80\" height=\"140\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"458\" cy=\"161\" r=\"10.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"458\" y=\"165.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Подсвети должников</h2><p class=\"s-hint\">Условное форматирование → Цветовые шкалы → вторая</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1040 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1040\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/912468901902ffcf.webp\"></image><rect class=\"hl\" x=\"595\" y=\"24\" width=\"90\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"692\" cy=\"20\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"692\" y=\"25.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"574\" y=\"201\" width=\"296\" height=\"32\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"877\" cy=\"197\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"877\" y=\"202.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"916\" y=\"200\" width=\"34\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"957\" cy=\"196\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"957\" y=\"201.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/5f0c57b01137a2d6.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Покажи деньги как деньги</h2><p class=\"s-hint\">Ctrl + 1 → Денежный → 0 знаков, Обозначение: Нет</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 560 430\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"430\" href=\"/content/9-klass-4-chetvert/media/41f831726453b316.webp\"></image><rect class=\"hl\" x=\"1\" y=\"92\" width=\"96\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"101\" cy=\"89\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"101\" y=\"92.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"254\" y=\"107\" width=\"76\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"334\" cy=\"104\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"334\" y=\"107.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"193\" y=\"128\" width=\"366\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"550\" cy=\"125\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"550\" y=\"128.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Загляни под капот и спрячь лишнее</h2><p class=\"s-hint\">Формулы → Показать формулы, потом скрой столбец D</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1080 320\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1080\" height=\"320\" href=\"/content/9-klass-4-chetvert/media/99f4505c7260eb13.webp\"></image><rect class=\"hl\" x=\"932\" y=\"25\" width=\"120\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.3\"></rect><circle cx=\"1059\" cy=\"21\" r=\"14.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1059\" y=\"26.4\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"623\" y=\"149\" width=\"260\" height=\"154\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.3\"></rect><circle cx=\"890\" cy=\"145\" r=\"14.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"890\" y=\"150.4\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Подготовь лист к печати</h2><p class=\"s-hint\">Разметка страницы → Ориентация, Сетка: Печать, потом Файл → Печать</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1020 320\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1020\" height=\"320\" href=\"/content/9-klass-4-chetvert/media/5aaa253ee4ce0e3c.webp\"></image><rect class=\"hl\" x=\"176\" y=\"22\" width=\"64\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"247\" cy=\"18\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"247\" y=\"23.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"724\" y=\"68\" width=\"68\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"799\" cy=\"64\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"799\" y=\"69.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай таблицу за минуту",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: странные проценты",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Чем опасна таблица, где раскрашена каждая ячейка?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Все слова видны, долг в процентах.</li><li><span class=\"stars\">★★</span> Долг подсвечен, деньги с пробелами, столбец скрыт и возвращён.</li><li><span class=\"stars\">★★★</span> Лист готов к печати, записан общий долг.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/5f0c57b01137a2d6.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Три уровня сайта: HTML, CSS, JavaScript</h2><p class=\"s-big\">Содержание, вид, поведение</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/8f62a96d49bad069.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g63.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/5f0c57b01137a2d6.webp",
+    "/content/9-klass-4-chetvert/media/0f8836729c8dea87.webp",
+    "/content/9-klass-4-chetvert/media/da194cdb6913df63.webp",
+    "/content/9-klass-4-chetvert/media/c7a566590d53bfed.webp",
+    "/content/9-klass-4-chetvert/media/28e1f2f1b128dc67.webp",
+    "/content/9-klass-4-chetvert/media/912468901902ffcf.webp",
+    "/content/9-klass-4-chetvert/media/41f831726453b316.webp",
+    "/content/9-klass-4-chetvert/media/99f4505c7260eb13.webp",
+    "/content/9-klass-4-chetvert/media/5aaa253ee4ce0e3c.webp",
+    "/content/9-klass-4-chetvert/media/8f62a96d49bad069.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g63.html",
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "63_Ekskursiya.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/63_Ekskursiya.xlsx",
+      "size": 5443,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

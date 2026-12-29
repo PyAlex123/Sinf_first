@@ -1,0 +1,297 @@
+{
+  "id": "5-g15",
+  "group": "gos",
+  "num": 15,
+  "title": "Практическое занятие. Проектная работа: «Колобок»",
+  "sub": "Проект: герой и его копия",
+  "icon": "<svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 15</div><h1 class=\"h5\">Практическое занятие. Проектная работа: «Колобок»</h1><p>Проект: герой и его копия</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>составить план рисунка</li><li>нарисовать Колобка</li><li>сделать второго героя копированием</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 40</div><h2>План</h2><p class=\"s-big\">Сначала большое, потом мелкое</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 289\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"289\" href=\"/content/5-klass-2-chetvert/media/16b1c73c0fa3c7fa.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Вспоминаем</div><h2>Чем рисуем?</h2><p class=\"s-big\">Shapes, Line, Curve, Fill, Copy и Paste</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M35 115L165 35\" stroke=\"#1f2a37\" stroke-width=\"8\" stroke-linecap=\"round\"></path></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M30 90C70 10 120 150 170 55\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"8\" stroke-linecap=\"round\"></path></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M95 30l52 50-48 46-52-50z\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linejoin=\"round\"></path><path d=\"M57 82h86l-44 42z\" fill=\"#e53935\"></path><path d=\"M160 88c14 20 16 34 2 36-14-2-14-16-2-36z\" fill=\"#e53935\"></path></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Герой сказки, круглый и румяный",
+      "pic": "<svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg>",
+      "word": "КОЛОБОК",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Порядок работы, записанный заранее",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "ПЛАН",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Большая самостоятельная работа",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "ПРОЕКТ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>На черновике набросать Колобка и подписать инструменты.</li><li>Нарисовать жёлтое тело: овал с клавишей Shift.</li><li>Нарисовать глаза и рот.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Добавить руки, ноги и башмаки.</li><li>Задание 2: выделить героя, Ctrl + C, Ctrl + V, поставить копию рядом.</li><li>Задание 3: сохранить, «Колобок Фамилия».</li><li>★★★ Сделать второго героя другим: новый цвет башмаков, шляпа или другой рот.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 289\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"289\" href=\"/content/5-klass-2-chetvert/media/16b1c73c0fa3c7fa.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "В каком порядке рисуем Колобка?",
+        "kid": "В каком порядке рисуем Колобка?",
+        "type": "story",
+        "cards": [
+          "s53",
+          "s54",
+          "s55",
+          "s56"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Выбери инструмент",
+        "kid": "Выбери инструмент",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Shapes, овал",
+            "color": "#2e9d55",
+            "keys": [
+              "c57_0",
+              "c58_1",
+              "c59_2"
+            ]
+          },
+          {
+            "lab": "Line",
+            "color": "#2f6fb3",
+            "keys": [
+              "c60_0",
+              "c61_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Чем нарисовать улыбку Колобка?",
+        "kid": "Чем нарисовать улыбку Колобка?",
+        "show": [
+          "p_sm"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Curve"
+          ],
+          [
+            "txt",
+            "Fill"
+          ],
+          [
+            "txt",
+            "Cut"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Какая клавиша помогает нарисовать ровный круг?",
+        "kid": "Какая клавиша помогает нарисовать ровный круг?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Shift"
+          ],
+          [
+            "txt",
+            "Пробел"
+          ],
+          [
+            "txt",
+            "Enter"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: большая самостоятельная работа",
+        "kid": "Собери слово: большая самостоятельная работа",
+        "pic": "target",
+        "type": "word",
+        "letters": [
+          "О",
+          "Е",
+          "П",
+          "К",
+          "Т",
+          "Р"
+        ],
+        "word": "ПРОЕКТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть тело, глаза и рот.</li><li><span class=\"stars\">★★</span> Герой с руками и ногами, рядом копия, файл сохранён.</li><li><span class=\"stars\">★★★</span> Второй герой отличается от первого.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа</h2><p class=\"s-big\">Контрольная и любимый персонаж</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g15.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp",
+    "/content/5-klass-2-chetvert/media/16b1c73c0fa3c7fa.webp",
+    "/content/5-klass-2-chetvert/media/4403bf4b1c84df8b.webp",
+    "/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": []
+}

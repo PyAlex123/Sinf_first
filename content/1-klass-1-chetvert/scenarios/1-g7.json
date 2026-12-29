@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 18–19. Рабочая тетрадь, с. 17–18. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Какой рисунок лишний», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: последовательность команд. «Ёжик и огонь» с кнопкой «Пуск» — та же тема."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок говорит, что рука — орган осязания, различает горячее и холодное, мягкое и твёрдое, гладкое и колючее и знает, что трогать опасно.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9a05ce8b5212661f.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, умные ручки! Потрите ладошки. Что вы чувствуете?</i></blockquote><p>Хорошо принести мешочек с мягким, твёрдым и шершавым предметом: ребёнок угадывает на ощупь.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/cd822a14dede88bd.webp\" alt=\"Экран: Загадка\"></figure><p class=\"note\">Учебник, с. 19, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Закончите загадку: жжётся печь, её не тронь, потому что в ней…</i></blockquote><p class=\"kids\"><span>Дети:</span> «Огонь!»</p><p>Спросите: «Чем мы чувствуем, что печь горячая?» Скажите: «Сегодня узнаем, что чувствуют руки».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Рука — орган осязания</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8d009b57dce1249a.webp\" alt=\"Экран: Рука — орган осязания\"></figure><p class=\"note\">Учебник, с. 18</p><blockquote class=\"say\"><span>Учитель:</span> <i>Рука — это орган осязания. Какой ёжик на ощупь? А мишка?</i></blockquote><p class=\"kids\"><span>Дети:</span> Мыло скользкое, перо лёгкое, ёжик колючий, мишка мягкий.</p><p>Скажите, что чувствуют не только ладони, а вся кожа: щекой мы чувствуем ветер.</p><p><b>Правило: горячее, острое и розетки не трогаем.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Зимняя прогулка</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/e916ed1b0812712a.webp\" alt=\"Экран: Зимняя прогулка\"></figure><p class=\"note\">Учебник, с. 18, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Почему дети играют в снежки в варежках? Почему у них румянец?</i></blockquote><p class=\"kids\"><span>Дети:</span> Снег холодный. От мороза щёки краснеют.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кактус, хлопок, снег</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/3eb5c8865b13f193.webp\" alt=\"Экран: Кактус, хлопок, снег\"></figure><p class=\"note\">Учебник, с. 19, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Подумайте, что вы чувствуете, когда прикасаетесь к этим предметам.</i></blockquote><p class=\"kids\"><span>Дети:</span> Кактус колет. Хлопок мягкий. Снег холодный.</p><p>Спросите, кто видел, как растёт хлопок: у нас его выращивают на полях.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой рисунок лишний</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/522a274637721b16.webp\" alt=\"Экран: Какой рисунок лишний\"></figure><p class=\"note\">Учебник, с. 19, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мальчик у костра, мальчик с собакой, мальчик с розой. Что лишнее?</i></blockquote><p class=\"kids\"><span>Дети:</span> Первый: костёр не трогают, от него чувствуют тепло издалека.</p><p class=\"kids\"><span>Ответы:</span> 1.</p><p>Могут ответить «роза: её нюхают». Объяснил — значит, верно. Чужую собаку гладят только с разрешения хозяина.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Холодное и горячее</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/bc1ffaa898352b18.webp\" alt=\"Экран: Холодное и горячее\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что холодное, а что горячее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Холодное: лёд, снеговик, мороженое, снежок. Горячее: огонь, горячий чай, горячая плита, суп.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мягкое и твёрдое</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f84512ab7442a16b.webp\" alt=\"Экран: Мягкое и твёрдое\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь на ощупь: что мягкое, что твёрдое?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мягкое: подушка, мишка, шарф, перо. Твёрдое: кирпич, молоток, key, ложка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Колючее, гладкое, мокрое</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/7cb362263103fc77.webp\" alt=\"Экран: Колючее, гладкое, мокрое\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте, что трогаете предмет. Какой он?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кактус, ёжик, роза; зеркало, яйцо, шарик; вода, дождь, рыба.</p><p>У розы на стебле шипы, поэтому она колючая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять отличий</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ca84b282762a2511.webp\" alt=\"Экран: Пять отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Две зимние картинки. Что изменилось?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Снеговик отошёл, пропала снежинка, вместо дома ёлка, куртка другого цвета, вместо собаки кот.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f14578bd360d6ec2.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Снег холодный, огонь горячий, а чувствует это рука.</i></blockquote><p class=\"kids\"><span>Ответы:</span> СНЕГ, ОГОНЬ, РУКА.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/fd5022c2ad0d31da.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Лепим снежок. Бросаем правой! Бросаем левой! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Холодно — обними себя. Жарко — помаши на себя ладошкой (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно или опасно</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/19b4749500496238.webp\" alt=\"Экран: Можно или опасно\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Зелёная галочка — можно, красный крестик — опасно.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет, да, нет, нет, да.</p><p><b>Главное правило урока: горячее, острое и розетки не трогаем.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Похожее на ощупь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c29f462267ff549b.webp\" alt=\"Экран: Похожее на ощупь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что одинаковое на ощупь? Лёд и снежок оба холодные.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лёд — снежок; кактус — ёжик; подушка — вата; огонь — свеча; камень — кирпич.</p><p>Пусть назовёт признак словом: холодные, колючие, мягкие, горячие, твёрдые.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По порядку</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/fa767679ea9b0433.webp\" alt=\"Экран: По порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте, что держите предмет. Что самое лёгкое?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Перо → яблоко → рюкзак → машина; лёд → молоко → огонь.</p><p>Молоко из холодильника прохладное: оно между льдом и огнём.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ёжик и огонь</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f4d9496adf1938f0.webp\" alt=\"Экран: Ёжик и огонь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проведите ёжика к дереву. Через огонь нельзя.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↑↑→→↑→→↑→; ↑↑→→.</p><p>Во второй части ёжик ждёт: сначала ребёнок ставит все стрелки, потом жмёт «Пуск». Это первая маленькая программа.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/3317ded40a418334.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Запоминайте и представляйте предмет на ощупь.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кактус, перо, варежки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Приятно на ощупь</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/fac20b279a65948f.webp\" alt=\"Экран: Приятно на ощупь\"></figure><p class=\"note\">Рабочая тетрадь, с. 17, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль гладит собаку. А что приятно трогать вам?</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови холодное</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/21907e907ddf4278.webp\" alt=\"Экран: Лови холодное\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите снежинки, лёд и снежки.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/2ff85bf5a1a3a771.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка с закрытыми глазами угадывают предмет на ощупь.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Как называется рука? Что трогать нельзя?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Орган осязания». «Огонь, плиту, розетку, нож».</p><p><b>Дома, по желанию:</b> найти дома мягкий, твёрдый и гладкий предмет. Если есть рабочая тетрадь 2026 года, подойдут с. 17–18.</p><p><b>В следующий раз:</b> урок 8, «Мы описываем предмет».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит только «хороший», «плохой»</td><td>Дайте выбор: «Мягкий или твёрдый? Тёплый или холодный?»</td></tr><tr><td>Ставит одну стрелку и сразу жмёт «Пуск»</td><td>«Пройди пальцем всю дорогу и считай стрелки».</td></tr><tr><td>Видит красный цвет и думает, что горячее</td><td>«Помидор красный. Он горячий?»</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

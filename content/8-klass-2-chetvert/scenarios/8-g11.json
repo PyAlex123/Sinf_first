@@ -1,0 +1,87 @@
+{
+  "lead": "Тема — <b>Заголовки, абзацы и меню</b>. Ученик добавляет заголовки и абзацы и соединяет страницы ссылками.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 60–65, упражнения 2.1–3.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 11: меню и ссылки мы рисуем в Figma, а здесь пишем кодом."
+    }
+  ],
+  "goal": "<p>Ученик добавляет заголовки и абзацы и соединяет страницы ссылками.</p>",
+  "words": [
+    "заголовок",
+    "абзац",
+    "навигация",
+    "гиперссылка",
+    "атрибут",
+    "анкор"
+  ],
+  "before": [
+    "Учебник, с. 60–65.",
+    "Папку Bees из fayly_dlya_urokov скопировать на каждый ПК.",
+    "Проверить, открывается ли сайт для упражнения 3.3."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня наша страница заговорит и свяжется с другими. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Вы зашли на сайт магазина, а меню не работает. Что сделаете?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Уйду на другой сайт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не хочу искать долго.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поэтому ссылки проверяют первыми. Сегодня сделаем меню, которое работает.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: добавлять заголовок и абзацы; делать ссылку на свою страницу; делать ссылку на другой сайт.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Живые ссылки» — 4 мин</h4><p>Трое учеников это страницы: «Главная», «Информация», «Контакты». Каждый держит листок с двумя именами. «Посетитель» идёт туда, куда указывает листок.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Посетитель на «Главной», щёлкнул «Контакты». Иди.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Переходит к «Контактам».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На листке «Контактов» ошибка: «Глвная». Куда идти?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Некуда, такой страницы нет.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Тег</th><th>Зачем</th></tr><tr><td>&lt;h1&gt;</td><td>главный заголовок</td></tr><tr><td>&lt;h2&gt;</td><td>подзаголовок</td></tr><tr><td>&lt;p&gt;</td><td>абзац, основной текст</td></tr><tr><td>&lt;a href=\"…\"&gt;</td><td>ссылка</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Теги текста</figcaption></figure><h4>Учебник, с. 60–62 — 6 мин</h4><p>Найдите ключевые слова «навигация», «атрибут», «анкор».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько на странице главных заголовков h1?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В ссылке две части: адрес и слово. Где адрес?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В атрибуте href, в кавычках.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется слово, по которому щёлкают?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Анкор.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему все файлы сайта лежат в одной папке?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы ссылка нашла файл по имени.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">&lt;a href=\"info.html\"&gt;Информация&lt;/a&gt;<br>адрес: info.html<br>анкор: Информация</p></div></div><figcaption><b>Рисунок 2.</b> Две части ссылки</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-h\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Упражнение 2.1. Заголовок и подзаголовок</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«h1 самый важный заголовок, на странице он один. h2 помельче, их бывает несколько.»</i></blockquote><ol class=\"do\"><li>Пишут h1 и h2 внутри body.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/77a6b4a3c8c4a101.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Заголовок h1 крупнее подзаголовка h2</figcaption></figure></div><div class=\"stepcard\" id=\"step-p\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Упражнение 2.2. Основной текст</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Нажмите Enter внутри абзаца в коде. На странице новая строка появилась?»</i></blockquote><ol class=\"do\"><li>Нет. Браузер начинает новую строку только по тегу.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/761968815742a588.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Два абзаца под подзаголовком</figcaption></figure></div><div class=\"stepcard\" id=\"step-a\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Три ссылки в меню</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В href стоит точное имя файла. Одна лишняя буква, и ссылка ведёт в никуда. Попробуйте сделать ошибку и щёлкнуть.»</i></blockquote><ol class=\"do\"><li>Пишут три ссылки и проверяют каждую щелчком.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 983\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"983\" href=\"/content/8-klass-2-chetvert/media/a7be896808c04be3.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Меню из трёх ссылок, каждая открывает свою страницу</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: обведите взглядом прямоугольник доски, 3 раза в каждую сторону.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Навигация»: «главная», шаг вперёд; «назад», шаг назад; «ссылка», хлопок; «ошибка», присели.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-b1\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Упражнение 3.1. Меню сайта о пчёлах</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Этот файл уже готов, как бывает на работе: сайт сделал кто-то до вас. Найдите строку, под которую встанет меню.»</i></blockquote><ol class=\"do\"><li>Добавляют три строки под body, проверяют в Chrome.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/0d1d8cb1cad88130.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Меню на главной странице сайта о пчёлах</figcaption></figure></div><div class=\"stepcard\" id=\"step-b2\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Упражнение 3.2. Меню на всех страницах</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему меню должно быть на каждой странице?»</i></blockquote><ol class=\"do\"><li>Иначе с этой страницы нельзя уйти, только кнопкой «Назад».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/a9dc24c9f0895127.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> То же меню на странице «Информация»</figcaption></figure></div><div class=\"stepcard\" id=\"step-b3\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Упражнение 3.3. Ссылка на другой сайт</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Свой файл пишем коротко: Bees_Info.html. Для чужого сайта нужен полный адрес. Откуда его взять?»</i></blockquote><ol class=\"do\"><li>Скопировать из адресной строки браузера.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/76a59eb9f251d2b6.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Слова «Нажмите здесь» стали ссылкой</figcaption></figure></div><p class=\"note\">Адрес для упражнения 3.3 на рисунке: статья Википедии «Пчёлы». Подойдёт любой сайт, который открывается в вашей школе.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) h1; 2) p; 3) href; 4) анкор.</p><p><b>Разбери ссылку.</b> 1) информация; 2) info.html; 3) в одной папке с этой страницей; 4) &lt;/a&gt;.</p><p><b>Расследование: ссылка ведёт в никуда.</b> 1) kontakt.html; 2) нет; 3) contact.html; 4) имя в href.</p><p><b>Своими словами.</b> Чем опасен сайт, на котором ссылки не работают? Приведи пример. Образец: Посетитель не найдёт нужное и уйдёт. Например, не открылась страница «Контакты», и покупатель не узнал адрес магазина.</p><p>Кто закончил раньше: детский файл, урок 11, раздел «Проверь себя» и «Ответь своими словами», потом «Мой редактор» на главном экране.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Поменяйтесь местами и пройдите по сайту соседа. Можно ли вернуться с каждой страницы?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какая ссылка не сработала и почему?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Каким тегом делают ссылку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Тегом a.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что пишут в href?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Адрес: имя файла или адрес сайта.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке на сайте появятся картинки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Игру заменить вопросом на проекторе. Упражнение 3.2 сделать на одной странице, вторую дома.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Есть заголовок, подзаголовок, два абзаца и меню на главной.</td></tr><tr><td class=\"stars\">★★</td><td>Меню работает на всех трёх страницах.</td></tr><tr><td class=\"stars\">★★★</td><td>Слова «Нажмите здесь» ведут на другой сайт.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ссылка открывает «Файл не найден».</td><td>Сравните имя в href с именем файла в папке, буква за буквой.</td></tr><tr><td>Вся страница стала ссылкой.</td><td>Не закрыт тег: после слова нужен &lt;/a&gt;.</td></tr><tr><td>Ссылка на чужой сайт не работает.</td><td>В начале адреса нужен https://</td></tr></tbody></table>"
+}

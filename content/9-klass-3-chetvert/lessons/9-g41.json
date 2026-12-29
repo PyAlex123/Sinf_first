@@ -1,0 +1,221 @@
+{
+  "id": "9-g41",
+  "group": "gos",
+  "num": 41,
+  "title": "Колонтитулы",
+  "sub": "Подпись и номер на каждой странице",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 41</div><h1 class=\"h5\">Колонтитулы</h1><p>Подпись и номер на каждой странице</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/e9921ab06c786169.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>ставить верхний и нижний колонтитулы</li><li>вставлять номер страницы и дату</li><li>делать особую первую страницу</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/e9921ab06c786169.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 172–174</div><h2>Колонтитул</h2><p class=\"s-big\">Текст на поле. Пишем один раз, виден на каждой странице</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 1198 288\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1198\" height=\"288\" href=\"/content/9-klass-3-chetvert/media/02845225199b3d12.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 172–174</div><h2>Автоматические поля</h2><p class=\"s-big\">Номер, дата, имя файла меняются сами</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/e9921ab06c786169.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Подпиши каждую страницу сверху</h2><p class=\"s-hint\">Вставка → Верхний колонтитул → Пустой</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 667\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"667\" href=\"/content/9-klass-3-chetvert/media/1a0846fde407fde7.webp\"></image><rect class=\"hl\" x=\"399\" y=\"23\" width=\"70\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"476\" cy=\"19\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"476\" y=\"24.2\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"434\" y=\"132\" width=\"321\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"762\" cy=\"128\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"762\" y=\"133.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Поставь номера страниц</h2><p class=\"s-hint\">Номер страницы → Внизу страницы</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 849 364\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"364\" href=\"/content/9-klass-3-chetvert/media/8fdacaae21801a9d.webp\"></image><rect class=\"hl\" x=\"17\" y=\"65\" width=\"115\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"138\" cy=\"62\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"138\" y=\"66.4\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"27\" y=\"112\" width=\"164\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"197\" cy=\"109\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"197\" y=\"113.5\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Убери надпись с первой страницы</h2><p class=\"s-hint\">Галочка «Особый колонтитул для первой страницы»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 455\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"455\" href=\"/content/9-klass-3-chetvert/media/a15cf4ae05ff5c79.webp\"></image><rect class=\"hl\" x=\"352\" y=\"24\" width=\"218\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"577\" cy=\"20\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"577\" y=\"25.7\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"880\" y=\"23\" width=\"73\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"959\" cy=\"19\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"959\" y=\"24.2\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/e9921ab06c786169.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Вставь дату и имя файла</h2><p class=\"s-hint\">Колонтитулы → Дата и время, Сведения о документе</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 849 364\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"364\" href=\"/content/9-klass-3-chetvert/media/361edc69b2acc0b7.webp\"></image><rect class=\"hl\" x=\"155\" y=\"23\" width=\"44\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"205\" cy=\"19\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"205\" y=\"24.0\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"196\" y=\"23\" width=\"58\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"259\" cy=\"19\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"259\" y=\"24.0\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Подпиши лист Excel</h2><p class=\"s-hint\">Вид «Разметка страницы» → Добавьте верхний колонтитул</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 849 455\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"455\" href=\"/content/9-klass-3-chetvert/media/79dc14d51d080bb4.webp\"></image><rect class=\"hl\" x=\"262\" y=\"103\" width=\"276\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Добавь в Excel имя листа и номер</h2><p class=\"s-hint\">Колонтитулы → Имя листа, Номер страницы, Число страниц</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Напишем</th><th>Покажет</th></tr><tr><td>&amp;[Лист]</td><td>Зарплата</td></tr><tr><td>&amp;[Страница]</td><td>1</td></tr><tr><td>&amp;[Страниц]</td><td>2</td></tr><tr><td>Лист &amp;[Лист], страница &amp;[Страница] из &amp;[Страниц]</td><td>Лист Зарплата, страница 1 из 2</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Разбери документ",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: перепутали версии",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Какие сведения ты поставишь в колонтитул школьного реферата и почему? Назови не меньше двух.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> На страницах есть название приюта и номер.</li><li><span class=\"stars\">★★</span> Первая страница чистая, есть дата, подписан лист Excel.</li><li><span class=\"stars\">★★★</span> В Excel собрана строка «Лист …, страница … из …».</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/e9921ab06c786169.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Корпоративный бренд</h2><p class=\"s-big\">Фирменный стиль приюта</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g41.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/e9921ab06c786169.webp",
+    "/content/9-klass-3-chetvert/media/02845225199b3d12.webp",
+    "/content/9-klass-3-chetvert/media/1a0846fde407fde7.webp",
+    "/content/9-klass-3-chetvert/media/8fdacaae21801a9d.webp",
+    "/content/9-klass-3-chetvert/media/a15cf4ae05ff5c79.webp",
+    "/content/9-klass-3-chetvert/media/361edc69b2acc0b7.webp",
+    "/content/9-klass-3-chetvert/media/79dc14d51d080bb4.webp",
+    "/content/9-klass-3-chetvert/media/fad9d03b254ebd12.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g41.html",
+  "apps": [
+    "word",
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "40_Zarplata.xlsx",
+      "url": "/content/9-klass-3-chetvert/files/40_Zarplata.xlsx",
+      "size": 5992,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "41_Pravila.docx",
+      "url": "/content/9-klass-3-chetvert/files/41_Pravila.docx",
+      "size": 38254,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

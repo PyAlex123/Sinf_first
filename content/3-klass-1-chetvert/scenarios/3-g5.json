@@ -1,0 +1,75 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 18–20. Рабочая тетрадь 2026: с. 16–18. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд про часы провести устно. Команды по интересам (задание 3, с. 20) отдайте на классный час. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Практикум «Компьютерный доктор»: проверка антивирусом и порядок на рабочем столе»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок отбирает строки таблицы по одному и двум условиям и находит ответ в таблице и в тексте.</p>",
+  "words": [
+    "поиск",
+    "условие",
+    "отбор",
+    "сравнение"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a8af1c17fe98529a.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Поиск информации». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Данные и условие</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/2959fecd143e8475.webp\" alt=\"Экран: Данные и условие\"></figure><p class=\"note\">Учебник, с. 18</p><blockquote class=\"say\"><span>Учитель:</span> <i>Учитель просит создать команду для чемпионата по бегу. Что нужно узнать об одноклассниках? Кого возьмём?</i></blockquote><p class=\"kids\"><span>Дети:</span> Кто быстро бегает, кто занимается спортом.</p><p><b>Сначала данные, потом условие, потом отбор.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Команда по бегу</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/7dd714ba386b34c6.webp\" alt=\"Экран: Команда по бегу\"></figure><p class=\"note\">Учебник, с. 18</p><blockquote class=\"say\"><span>Учитель:</span> <i>У Азизы 17 секунд, у Сардора 11. Кто быстрее?</i></blockquote><p class=\"kids\"><span>Дети:</span> Сардор: он потратил меньше времени.</p><p class=\"kids\"><span>Ответы:</span> Умида, Сардор, Джасур</p><p>Обязательно обсудите: в беге меньше значит быстрее.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Олимпиада</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5516d8b46421d9a4.webp\" alt=\"Экран: Олимпиада\"></figure><p class=\"note\">Учебник, с. 19, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой столбец нам нужен? Какое условие?</i></blockquote><p class=\"kids\"><span>Дети:</span> Баллы. Больше 60.</p><p class=\"kids\"><span>Ответы:</span> Светлана, Бобур</p><p>Ловушка: у Бобура номер школы 60, у Хилолы номер 95. Это не баллы.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой кинотеатр</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/7cc81f0663f43923.webp\" alt=\"Экран: Какой кинотеатр\"></figure><p class=\"note\">Учебник, с. 19, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Здесь сразу два условия: начаться не раньше 13:00 и закончиться не позже 15:00.</i></blockquote><p class=\"kids\"><span>Дети:</span> 12:30 рано, 14:30 закончится в 15:30, поздно. Подходит 13:30.</p><p class=\"kids\"><span>Ответы:</span> 1) в 14:00; 2) Бахор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Часы для Джасура</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d88eb16450ad329e.webp\" alt=\"Экран: Часы для Джасура\"></figure><p class=\"note\">Учебник, с. 20, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какое условие у Джасура? Без каких сведений его не проверить?</i></blockquote><p class=\"kids\"><span>Дети:</span> Не дороже 200 тысяч. Нужна цена.</p><p class=\"kids\"><span>Ответы:</span> цена. Можно и так: в каком магазине есть; размер ремешка; цвет; боятся ли воды</p><p>Устно: как выбрать двух самых метких нападающих? Узнать, сколько голов забил каждый.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Поиск книги</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/faf60974bfb543f3.webp\" alt=\"Экран: Поиск книги\"></figure><p class=\"note\">Рабочая тетрадь, с. 17, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышки. Отметьте то, без чего книгу не найти.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Обязательно автор и название. Год издания тоже верно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отбор строк</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b00c4e22515f1d12.webp\" alt=\"Экран: Отбор строк\"></figure><p class=\"note\">По учебнику, с. 18–19</p><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на строки, которые подходят. В последнем вопросе сразу два условия.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Тимур, Оля, Бобур; Тимур, Азиза, Сардор, Оля; Тимур, Азиза, Сардор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три числа</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/f7affdb62ec6aae7.webp\" alt=\"Экран: Три числа\"></figure><p class=\"note\">Учебник, с. 20, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ищем числа по условию: в сумме должно получиться число в кружке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 4 + 2 + 7 = 13; 11 + 14 + 1 = 26; 8 + 12 + 10 = 30</p><p>Совет: сразу отбросить числа, которые больше числа в кружке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кружок для Мадины</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/33f63cd29848c0c3.webp\" alt=\"Экран: Кружок для Мадины\"></figure><p class=\"note\">Рабочая тетрадь, с. 17, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мадина свободна в среду и пятницу с 13:00 до 15:00. Найдите кружок по двум условиям.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) актёрское мастерство; 2) да; 3) в студии «Юность»; 4) он идёт с 12:00 до 13:00</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d19e7684514e190b.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Спорт в третьих классах</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/0bf3659aed01599b.webp\" alt=\"Экран: Спорт в третьих классах\"></figure><p class=\"note\">Рабочая тетрадь, с. 16, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Таблица большая. Сначала найдите нужную строку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 15; 2) карате; 3) баскетболом; 4) 3 «А»</p><p>Суммы по строкам: футбол 15, гимнастика 15, баскетбол 11, карате 17.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выходные семьи</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/c1764b7ad046755e.webp\" alt=\"Экран: Выходные семьи\"></figure><p class=\"note\">Рабочая тетрадь, с. 18, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Для каждого человека найдите свою строку. Сколько лет Гуле?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 110 000; 2) 130 000; 3) 120 000; 4) аттракционы</p><p>Числа можно вводить с пробелами и без. Всё вместе стоит 360 000 сумов. Возраст Рано (9 лет) добавили мы, в тетради она просто школьница.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чей рюкзак</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/9ed75b2ae74defdc.webp\" alt=\"Экран: Чей рюкзак\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вы сыщики. Каждая улика — это условие. Выбирайте условия над таблицей, лишние строки исчезнут.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 7; 2) 4; 3) Джасур</p><p>Условия складываются. Ошиблись — «Сбросить» и начать сначала.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Объявление</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/706dc83d591f6bcf.webp\" alt=\"Экран: Объявление\"></figure><p class=\"note\">Рабочая тетрадь, с. 18, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Информацию ищут не только в таблице, но и в тексте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 31; 2) нет; 3) кепку; 4) во сколько закончится</p><p>Календарь октября 2026 года добавили мы.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре числа</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/4dcb2710e4cc4f56.webp\" alt=\"Экран: Четыре числа\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>То же самое, но чисел четыре.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 3 + 8 + 5 + 7 = 23; 14 + 6 + 9 + 2 = 31</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/ee3c5e107f30b033.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что такое условие поиска? Приведите пример условия из сегодняшних заданий.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Больше 60 баллов», «в среду и пятницу», «синий рюкзак».</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Рабочая тетрадь, с. 18, задание 4: сосчитать, сколько семья потратит на всё вместе. Нет тетради: найти в расписании дня два свободных часа для кружка.</p><p><b>В следующий раз:</b> урок 6, «Представление информации в текстовом виде».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Берёт самое большое время в беге</td><td>«Кто прибежит раньше: за 11 секунд или за 17?»</td></tr><tr><td>Смотрит не тот столбец</td><td>Прочитать заголовок столбца вслух, потом искать число.</td></tr><tr><td>Выполняет только одно условие</td><td>Проверять по очереди: первое подходит? второе подходит?</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

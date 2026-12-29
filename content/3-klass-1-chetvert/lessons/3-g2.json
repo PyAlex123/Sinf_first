@@ -1,0 +1,220 @@
+{
+  "id": "3-g2",
+  "group": "gos",
+  "num": 2,
+  "title": "Данные и информация",
+  "sub": "Из чего получается информация",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"22\" y=\"34\" width=\"156\" height=\"132\" rx=\"10\" fill=\"#fff\" stroke=\"#3f7fe0\" stroke-width=\"6\"></rect><rect x=\"22\" y=\"34\" width=\"156\" height=\"34\" rx=\"10\" fill=\"#3f7fe0\"></rect><path d=\"M22 100h156M22 134h156M74 34v132M126 34v132\" fill=\"none\" stroke=\"#3f7fe0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 14,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 14,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начало урока",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Кто победил",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Данные и информация",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Четыре строки",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Схема кабинета",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Составляем предложения",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Данные или информация?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Вставь слова: данные, информация",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Определи дерево по таблице",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Умида пролила краску. Восстанови числа",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 5,
+      "extra": false,
+      "title": "Кто в какой кружок ходит?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Преврати данные в информацию",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Сделай выводы по таблице погоды",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Объясни своими словами",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": true,
+      "title": "Найди пары: данные и вывод",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 16,
+      "n": null,
+      "extra": false,
+      "title": "Итог",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-1-chetvert/scenarios/3-g2.json",
+  "media": [],
+  "frame": "/content/3-klass-1-chetvert/frames/lessons.html#2",
+  "apps": [],
+  "files": []
+}

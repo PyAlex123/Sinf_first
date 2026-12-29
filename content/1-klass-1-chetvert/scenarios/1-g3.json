@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 10–11. Рабочая тетрадь, с. 8–10. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Три фигуры», он повторяется в следующем, рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: двойной щелчок и перетаскивание. «Собери домик» и корзинки тренируют перетаскивание."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет цвет и форму фигуры, находит предметы одного цвета или одной формы и говорит, какой предмет в ряду лишний и почему.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ad8d198a806e6fa1.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, художники! Посмотрите вокруг: какого цвета наш класс?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/313c41e64fbc846a.webp\" alt=\"Экран: Загадка\"></figure><p class=\"note\">Учебник, с. 11, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Отгадайте загадку: зимой и летом одним цветом.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Ёлка!»</p><p>Спросите, каким цветом. Скажите: «Сегодня узнаем, как цвет и форма помогают различать предметы».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Три фигуры</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/e5c0ec15ec8881bf.webp\" alt=\"Экран: Три фигуры\"></figure><p class=\"note\">Учебник, с. 10, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите цвет и форму каждой фигуры.</i></blockquote><p class=\"kids\"><span>Дети:</span> Синий квадрат, жёлтый треугольник, красный круг.</p><p>Просите полный ответ: сначала цвет, потом форма. Пусть дети нарисуют фигуру пальцем в воздухе.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Домик, дерево, солнышко</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a65f430f90c05be9.webp\" alt=\"Экран: Домик, дерево, солнышко\"></figure><p class=\"note\">Учебник, с. 10, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Из каких частей состоит домик? Какого они цвета, формы и размера?</i></blockquote><p class=\"kids\"><span>Дети:</span> Крыша: большой голубой треугольник. Окна: маленькие жёлтые квадраты. Дверь: зелёный прямоугольник.</p><p>Круглое окно на крыше красное, его часто забывают. Спросите про него отдельно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что лишнее</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/d3374e3164f3f3fd.webp\" alt=\"Экран: Что лишнее\"></figure><p class=\"note\">Учебник, с. 11, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите лишний предмет в каждом ряду. Почему он лишний?</i></blockquote><p class=\"kids\"><span>Дети:</span> Мандарин: он не зелёный. Пирамидка: она не круглая.</p><p class=\"kids\"><span>Ответы:</span> Мандарин, пирамидка.</p><p>Другой ответ тоже принимайте, если ребёнок его объяснил: например, «ёлка — её не едят».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Корзинки по цвету</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a2949f89bb75eaad.webp\" alt=\"Экран: Корзинки по цвету\"></figure><p class=\"note\">Учебник, с. 11, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Разложите предметы по цвету.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красные: клубника, шарф, гриб. Жёлтые: банан, сыр, цыплёнок. Зелёные: огурец, лягушка, кактус.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Одинаковый цвет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/3028baf4bb52147f.webp\" alt=\"Экран: Одинаковый цвет\"></figure><p class=\"note\">Учебник, с. 11, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Подберите к каждому предмету другой такого же цвета.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Оранжевая книга — морковь; гриб — вишня; зелёная книга — брокколи; синяя машина — джинсы; цыплёнок — лимон.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Корзинки по форме</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/afd962ed34887f55.webp\" alt=\"Экран: Корзинки по форме\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь цвет не важен. Смотрите только на форму.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Круглые: пуговица, бублик, футбольный мяч. Квадратные: окно, розетка. Треугольные: угольник, пирамидка, ёлка.</p><p>Подсказка: обвести предмет пальцем по краю.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Раскрась по правилу</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c2ee7902dedbf7e7.webp\" alt=\"Экран: Раскрась по правилу\"></figure><p class=\"note\">Рабочая тетрадь, с. 8, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Прямоугольники закрасьте синим, треугольники фиолетовым.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подсказка с цветами видна слева, неверная краска не ложится.</p><p>Сначала щелчок по краске, потом по фигуре. Жёлтая краска лишняя.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b7aafd77e581c88c.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите на клавиатуре букву, которая горит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> КРУГ, МЯЧ, ДОМ.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a1ddffeb8afc19a4.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Моргай быстро-быстро вместе с совой (20 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Найди глазами в классе что-то красное. Синее. Зелёное (40 с). Нарисуй рукой в воздухе круг, квадрат, треугольник (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Продолжи ряд</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/92ff61e8e2f0f4d0.webp\" alt=\"Экран: Продолжи ряд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите правило и продолжите ряд.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синий квадрат, жёлтый круг, зелёная звезда, большой синий квадрат.</p><p>Пусть ребёнок шёпотом назовёт ряд с начала.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два признака</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/51a4fe94e26e8b2a.webp\" alt=\"Экран: Два признака\"></figure><p class=\"note\">Рабочая тетрадь, с. 9, задания 2 и 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте внимательно: признаков два.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красный круг, зелёный квадрат, синий треугольник, жёлтый круг.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять отличий</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/3b83df13f5301ef3.webp\" alt=\"Экран: Пять отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Домики похожи, но не совсем. Что изменилось: цвет или форма?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Цвет крыши, форма окошка на крыше, форма дерева, пропала звезда, красный круг стал квадратом.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери домик</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a716837ac5faba58.webp\" alt=\"Экран: Собери домик\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите фигуры на свои места, как на образце в углу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Образец виден в углу экрана.</p><p>Начинайте с больших деталей: стена, потом крыша, потом окно и дверь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/901d34648450bdc9.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Запомните и цвет, и форму.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синий квадрат, красный круг, красный ромб.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Картинка из фигур</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/d96917c3cf2e002c.webp\" alt=\"Экран: Картинка из фигур\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуйте что угодно из фигур: робота, машину, замок.</i></blockquote><p>Работа открытая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови жёлтые</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/2cb4c804a53262d8.webp\" alt=\"Экран: Лови жёлтые\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Форма любая, цвет только жёлтый.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/92ac97170ec78f2e.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка называют любой предмет в классе: какого он цвета и какой формы.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Чем похожи помидор и клубника? Чем похожи колесо и монета?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Они красные». «Они круглые».</p><p><b>Дома, по желанию:</b> найти дома три круглых предмета и назвать их цвет. Если есть рабочая тетрадь 2026 года, подойдут с. 8–10.</p><p><b>В следующий раз:</b> урок 4, «Что мы слышим».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит «кружок», «квадратик» вместо цвета</td><td>Задайте вопрос по частям: «Какого цвета? А какой формы?»</td></tr><tr><td>Путает квадрат и прямоугольник</td><td>«У квадрата все стороны одинаковые». Проверьте полоской бумаги.</td></tr><tr><td>Не различает оттенки</td><td>Возможна особенность зрения. Не торопите, пусть называет форму, и скажите классному учителю.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

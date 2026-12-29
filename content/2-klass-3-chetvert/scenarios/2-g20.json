@@ -1,0 +1,86 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 51–53. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Команды точные и подробные» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org, Курс C: условие «если»."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет исполнителей алгоритма, объясняет, что у каждого свой набор команд, и проверяет, может ли исполнитель выполнить алгоритм.</p>",
+  "words": [
+    "исполнитель",
+    "набор команд",
+    "точная команда"
+  ],
+  "before": [
+    "Карандаш и лист для показа робота-художника."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8931c5b982ceb036.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Алгоритм придумал человек. А кто его выполнит? Сейчас узнаем.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d29fc9ce3e8426b8.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто выполняет команды «Сидеть!» и «Ко мне!»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Собака!»</p><p>Спросите: «А поймёт ли собака команду „Нарисуй круг“?»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d9961828ae76c8ca.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 51</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто может быть исполнителем?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Люди, некоторые животные, устройства».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре группы</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/c4e8c3b7192e1713.webp\" alt=\"Экран: Четыре группы\"></figure><p class=\"note\">Учебник, с. 51</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто понимает команды? Кто исполняет, но не понимает?</i></blockquote><p class=\"kids\"><span>Дети:</span> Люди и собака понимают. Компьютер исполняет, но смысла не понимает.</p><p><b>Компьютер сделает ровно то, что сказано, даже если это глупость.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Набор команд</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d35d8865412af914.webp\" alt=\"Экран: Набор команд\"></figure><p class=\"note\">Учебник, с. 52</p><blockquote class=\"say\"><span>Учитель:</span> <i>Поймёт ли собака команду для компьютера?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Нет, у каждого свои команды».</p><p>Это и ответ на вопрос Акмаля со с. 52.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Точные команды</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a7c2ebda5a99e762.webp\" alt=\"Экран: Точные команды\"></figure><p class=\"note\">Учебник, с. 52</p><blockquote class=\"say\"><span>Учитель:</span> <i>Почему нельзя сказать роботу «иди куда-нибудь»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Он не поймёт, сколько шагов и куда».</p><p><b>Команды должны быть точными и подробными.</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди тех, кто может быть исполнителем</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/7db604cb3c154814.webp\" alt=\"Экран: Найди тех, кто может быть исполнителем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто умеет выполнять команды? Нажмите на всех.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Акмаль, собака, робот, ноутбук, стиральная машина</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чья это команда?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/f39a2c0833eb285a.webp\" alt=\"Экран: Чья это команда?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>собака: Сидеть!, Дай лапу!, Голос!<br>робот-пылесос: Убери пыль, Вернись на зарядку<br>компьютер: Открой файл, Напечатай текст, Сохрани рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алгоритм для пешехода</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/3d11f8f1d4b1c984.webp\" alt=\"Экран: Алгоритм для пешехода\"></figure><p class=\"note\">Учебник, с. 53, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Составляем алгоритм для детей, которые переходят дорогу на светофоре.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подойти к светофору → Дождаться зелёного света → Посмотреть налево и направо → Перейти дорогу</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какая команда точнее?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/75e661b8283d3907.webp\" alt=\"Экран: Какая команда точнее?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Налей 1 стакан воды; 2) Поставь 5 кубиков друг на друга; 3) Проедь 10 метров прямо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай исполнителя</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/500195db45af7d5e.webp\" alt=\"Экран: Посмотри на рисунок и напечатай исполнителя\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> РОБОТ, СОБАКА, ЧЕЛОВЕК. Буквы не видны, помогает рисунок</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b20de1031fb2dce1.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот умеет рисовать только круг и квадрат. Что он сможет?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1b3e51653bc124e8.webp\" alt=\"Экран: Робот умеет рисовать только круг и квадрат. Что он сможет?\"></figure><p class=\"note\">Учебник, с. 53, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Команды робота: «Возьми карандаш», «Положи карандаш», «Нарисуй квадрат», «Нарисуй круг». Из чего можно сложить рисунок?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Круг, квадрат, цветок из кругов, окно из квадратов</p><p>Солнце без лучей и цветок из кругов — может. Дом с треугольной крышей — нет, команды «Нарисуй треугольник» у него нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Почему робот не справился?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/512c846aeda8f96e.webp\" alt=\"Экран: Почему робот не справился?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Виноват не робот, а алгоритм. Найдите ошибку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Поставь чашку; 2) порядок команд; 3) такой команды у неё нет; 4) команда неточная</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выполни алгоритм, как робот</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/01099ea1c106d3cd.webp\" alt=\"Экран: Выполни алгоритм, как робот\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) морковка; 2) волк; 3) ключ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Волк, коза и капуста</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/c56aa52a5ecfcc3d.webp\" alt=\"Экран: Волк, коза и капуста\"></figure><p class=\"note\">Учебник, с. 55, картинка главы</p><blockquote class=\"say\"><span>Учитель:</span> <i>В лодке место для одного пассажира. Волк съест козу, а коза съест капусту, если рядом нет человека. Как перевезти всех?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Перевезти козу → Вернуться одному → Перевезти волка → Вернуться с козой → Перевезти капусту → Вернуться и перевезти козу</p><p>Подсказка для застрявших: козу везём первой, а потом один раз возвращаем обратно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/958b4e34fd9d77a3.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) команда; 2) человек; 3) компьютер; 4) робот; 5) собака</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только исполнителей!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b9363fffa15476ed.webp\" alt=\"Экран: Лови только исполнителей!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: собака, робот, ноутбук</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй робота-помощника. Какие у него команды?</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1d212bd766a2b57b.webp\" alt=\"Экран: Нарисуй робота-помощника. Какие у него команды?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/64e6bf82e0f084f4.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какого исполнителя вы бы хотели дома? Какие три команды он знает?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Кто может быть исполнителем алгоритма? Какие команды понимает собака? А робот?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Люди, некоторые животные, устройства». «Сидеть, голос». «Вперёд, поворот, возьми».</p><p><b>Дома:</b> с. 53, задание 3: ответить на вопросы. Придумать пять команд для робота-помощника.</p><p><b>В следующий раз:</b> урок 21, «Контрольная работа №3».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит, что компьютер всё понимает</td><td>«Он выполнит и глупую команду. Понимал бы — отказался».</td></tr><tr><td>Не может решить задачу про козу</td><td>Поставьте на парту три предмета: ластик, ручку и клей. Пусть «перевозит» их руками.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

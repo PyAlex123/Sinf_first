@@ -1,0 +1,245 @@
+{
+  "id": "2-g34",
+  "group": "gos",
+  "num": 34,
+  "title": "Контрольная работа №5",
+  "sub": "Проверь, что ты знаешь",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"14\" y=\"30\" width=\"172\" height=\"116\" rx=\"12\" fill=\"#26324a\"></rect><rect x=\"24\" y=\"40\" width=\"152\" height=\"90\" rx=\"5\" fill=\"#58b7f2\"></rect><path d=\"M24 130 90 40h34L58 130Z\" fill=\"#ffffff30\"></path><rect x=\"86\" y=\"146\" width=\"28\" height=\"22\" rx=\"0\" fill=\"#5a6b85\"></rect><rect x=\"56\" y=\"166\" width=\"88\" height=\"12\" rx=\"6\" fill=\"#26324a\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Разминка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Повторяем",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Мышь",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Шесть НЕ",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "1. Подпиши части компьютера",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "2. Найди переносные компьютеры",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "3. Ввод или вывод?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": false,
+      "title": "4. Главная часть компьютера",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 5,
+      "extra": false,
+      "title": "5. Найди клавиши",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 6,
+      "extra": false,
+      "title": "6. Выполни действие мышью",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 7,
+      "extra": false,
+      "title": "7. Включи компьютер",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 8,
+      "extra": false,
+      "title": "8. Рабочий стол",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 9,
+      "extra": false,
+      "title": "9. Выключи компьютер",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 10,
+      "extra": false,
+      "title": "10. Собери слово: маленький рисунок на рабочем столе",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 11,
+      "extra": true,
+      "title": "Для быстрых: вспоминаем весь год",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 12,
+      "extra": true,
+      "title": "Нарисуй, что тебе запомнилось за год",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 18,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-4-chetvert/scenarios/2-g34.json",
+  "media": [],
+  "frame": "/content/2-klass-4-chetvert/frames/lessons.html#34",
+  "apps": [],
+  "files": []
+}

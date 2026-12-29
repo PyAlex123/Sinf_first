@@ -1,0 +1,218 @@
+{
+  "id": "4-g13",
+  "group": "gos",
+  "num": 13,
+  "title": "Типы данных",
+  "sub": "Текст, число или «да/нет»",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"14\" y=\"30\" width=\"172\" height=\"140\" rx=\"26\" fill=\"#dfeafc\"></rect><text x=\"100\" y=\"128\" font-size=\"86\" font-weight=\"900\" fill=\"#3f7fe0\" text-anchor=\"middle\">Аб</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 13,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 13,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начинаем",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Что можно сложить?",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Три типа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Зачем нужен тип",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Разложи данные по типам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "В таблице 5 ошибок. Нажми на ошибку и исправь",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": false,
+      "title": "Таблица синоптиков. Какой тип у каждого столбца?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 4,
+      "extra": false,
+      "title": "Ты синоптик. Выбери 3 города и заполни таблицу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 5,
+      "extra": false,
+      "title": "Конвейер: определи тип каждого груза",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 6,
+      "extra": false,
+      "title": "База класса. Проверь типы и ответь",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 7,
+      "extra": false,
+      "title": "Думай как компьютер",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 8,
+      "extra": false,
+      "title": "Ответь своими словами",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 9,
+      "extra": true,
+      "title": "Соедини вопрос и ответ нужного типа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 10,
+      "extra": true,
+      "title": "Таблица «Мои друзья»: следи за типами",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 15,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/4-klass-2-chetvert/scenarios/4-g13.json",
+  "media": [],
+  "frame": "/content/4-klass-2-chetvert/frames/lessons-4.html#13",
+  "apps": [],
+  "files": []
+}

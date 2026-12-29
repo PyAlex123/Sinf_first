@@ -1,0 +1,227 @@
+{
+  "id": "4-g10",
+  "group": "gos",
+  "num": 10,
+  "title": "Данные. Сбор данных",
+  "sub": "Как собрать сведения и не ошибиться",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M58 164l-14 18M142 164l14 18\" fill=\"none\" stroke=\"#d43f64\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M34 62a30 30 0 0 1 46-32ZM166 62a30 30 0 0 0-46-32Z\" fill=\"#d43f64\"></path><rect x=\"94\" y=\"14\" width=\"12\" height=\"20\" rx=\"5\" fill=\"#a82c4c\"></rect><circle cx=\"100\" cy=\"106\" r=\"70\" fill=\"#ef5f82\"></circle><circle cx=\"100\" cy=\"106\" r=\"55\" fill=\"#fff\"></circle><path d=\"M100 60v6M100 146v6M54 106h6M140 106h6\" fill=\"none\" stroke=\"#5d6876\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M100 106V74M100 106l22 14\" fill=\"none\" stroke=\"#26324a\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"100\" cy=\"106\" r=\"7\" fill=\"#d43f64\"></circle></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 13,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 13,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начинаем",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Данные вокруг нас",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Поход в кино",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Три способа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Какой способ подходит",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "Мадина составляет меню праздника. Что ей нужно знать?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "Наблюдай за улицей: сколько машин, автобусов и бабочек?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "Опроси всех ребят и посчитай ответы",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": false,
+      "title": "Что показал опрос?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Анкета про выходные. Найди 4 плохих вопроса",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 6,
+      "extra": false,
+      "title": "Составь свою анкету: три вопроса с вариантами ответов",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 7,
+      "extra": false,
+      "title": "Личные данные: что делать?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 8,
+      "extra": false,
+      "title": "Ответь своими словами",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 9,
+      "extra": true,
+      "title": "Соедини слово и его смысл",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 10,
+      "extra": true,
+      "title": "Прими решение по данным",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 16,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/4-klass-2-chetvert/scenarios/4-g10.json",
+  "media": [],
+  "frame": "/content/4-klass-2-chetvert/frames/lessons-1.html#10",
+  "apps": [],
+  "files": []
+}

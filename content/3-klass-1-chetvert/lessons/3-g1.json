@@ -1,0 +1,229 @@
+{
+  "id": "3-g1",
+  "group": "gos",
+  "num": 1,
+  "title": "Информация вокруг нас",
+  "sub": "Как мы узнаём о мире",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10 100C40 48 160 48 190 100c-30 52-150 52-180 0Z\" fill=\"#fff\" stroke=\"#e8a37c\" stroke-width=\"9\" stroke-linejoin=\"round\"></path><circle cx=\"100\" cy=\"100\" r=\"38\" fill=\"#7a4a26\"></circle><circle cx=\"100\" cy=\"100\" r=\"20\" fill=\"#1d1512\"></circle><circle cx=\"113\" cy=\"86\" r=\"10\" fill=\"#fff\"></circle><path d=\"M42 60 30 42M70 48 63 28M100 44V23M130 48l7-20M158 60l12-18\" fill=\"none\" stroke=\"#3a2a22\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 14,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 14,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начало урока",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Вспоминаем",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Виды информации",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Представление информации",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Определяем представление",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Знаки и приборы",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 6,
+      "n": null,
+      "extra": false,
+      "title": "Покажи без слов",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 1,
+      "extra": false,
+      "title": "Разложи по видам информации",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 2,
+      "extra": false,
+      "title": "Символьное, звуковое или графическое?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 3,
+      "extra": false,
+      "title": "Верно или неверно?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 4,
+      "extra": false,
+      "title": "Вставь слова: источник, приёмник",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 5,
+      "extra": false,
+      "title": "Кто источник, а кто приёмник?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": false,
+      "title": "Найди пары: слово и пример",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": false,
+      "title": "Живое и неживое: кто кому сообщает?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 8,
+      "extra": false,
+      "title": "Объясни своими словами",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 9,
+      "extra": true,
+      "title": "Придумай знак «Здесь тихо» для библиотеки и нарисуй",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 17,
+      "n": null,
+      "extra": false,
+      "title": "Итог",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-1-chetvert/scenarios/3-g1.json",
+  "media": [],
+  "frame": "/content/3-klass-1-chetvert/frames/lessons.html#1",
+  "apps": [],
+  "files": []
+}

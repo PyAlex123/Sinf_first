@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Афиша праздников в таблице</b>. Ученик вставляет таблицу, добавляет столбец и строку.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 13–16, занятия 4.1–4.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 3: оглавление и сноски помогают найти нужное место, таблица тоже."
+    }
+  ],
+  "goal": "<p>Ученик вставляет таблицу, добавляет столбец и строку.</p>",
+  "words": [
+    "таблица",
+    "ячейка",
+    "строка",
+    "столбец"
+  ],
+  "before": [
+    "Документ My_Newsletter с урока 1.",
+    "Кого не было: 03_My_Newsletter.docx."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! В нашей стенгазете скоро будет афиша праздников. Сделаем её таблицей. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитаю быстро: День спорта первого июня, Школьный вечер двадцать пятого, отдых пятого июля. Когда Школьный вечер?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не запомнили…</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если это будет в таблице?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Найдём сразу.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Значит, в газету поставим таблицу.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: вставить таблицу нужного размера; заполнить афишу праздников; добавить столбец и строку.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Живая таблица» — 4 мин</h4><p>Класс и есть таблица: ряды — строки, парты друг за другом — столбцы.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Встаёт строка 2!»</i></blockquote><p class=\"kids\"><span>Дети:</span> встаёт второй ряд.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Встаёт столбец 1!»</i></blockquote><p class=\"kids\"><span>Дети:</span> встают все, кто сидит у двери.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Ячейка: строка 3, столбец 2!»</i></blockquote><p class=\"kids\"><span>Дети:</span> встаёт один ученик.</p><h4>Учебник, с. 13–15 — 6 мин</h4><p>Прочитайте, как вставить таблицу и добавить в неё место.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько строк нужно для трёх праздников?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Четыре: одна для заголовков.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как перейти в следующую ячейку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Клавишей Tab.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Текст не помещается. Что сделает ячейка?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Станет выше сама.</p><p class=\"note\">Insert Left / Right — «Вставить слева / справа», Insert Above / Below — «Вставить сверху / снизу».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Мероприятие</th><th>Дата</th><th>Расходы</th></tr><tr><td>День спорта</td><td>1 июня</td><td>Вход бесплатный</td></tr><tr><td>Праздник «Школьный вечер»</td><td>25 июня</td><td>5&nbsp;000 сумов</td></tr><tr><td>День отдыха на природе</td><td>5 июля</td><td>4&nbsp;000 сумов с участника</td></tr><tr><td>Летняя школьная благотворительность</td><td>10 июля</td><td>5&nbsp;000 сумов с участника</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Готовая афиша</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-ins\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Таблица</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «My_Newsletter». Курсор под текстом «Мероприятия». Вставляем таблицу.»</i></blockquote><ol class=\"do\"><li>«Вставка» → «Таблица».</li><li>Провести мышкой: 2 вправо, 4 вниз. Щёлкнуть.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 990 450\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"990\" height=\"450\" href=\"/content/7-klass-1-chetvert/media/de60f78c69683f5e.webp\"></image><rect class=\"hl\" x=\"146\" y=\"0\" width=\"46\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect><circle cx=\"199\" cy=\"14\" r=\"13.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"199\" y=\"19.7\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"148\" y=\"87\" width=\"37\" height=\"69\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect><circle cx=\"192\" cy=\"83\" r=\"13.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"192\" y=\"88.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 4.1: таблица 2 на 4</figcaption></figure></div><div class=\"stepcard\" id=\"step-fil\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Заполняем</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В первой строке заголовки: Мероприятие и Дата. Ниже три праздника.»</i></blockquote><ol class=\"do\"><li>1 июня: День спорта.</li><li>25 июня: Праздник «Школьный вечер».</li><li>5 июля: День отдыха на природе.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 185\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"185\" href=\"/content/7-klass-1-chetvert/media/9fbf4787251a16af.webp\"></image></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 4.1: заполненная таблица</figcaption></figure></div><div class=\"stepcard\" id=\"step-col\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Новый столбец</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Родители спросят, сколько стоит вход. Нужен ещё один столбец.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть в последнем столбце.</li><li>«Макет таблицы» → «Вставить справа».</li><li>Вход бесплатный; 5&nbsp;000 сумов; 4&nbsp;000 сумов с участника.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 790 475\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"475\" href=\"/content/7-klass-1-chetvert/media/7abe1ab81b4447bf.webp\"></image><rect class=\"hl\" x=\"188\" y=\"1\" width=\"47\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"241\" cy=\"12\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"241\" y=\"16.7\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"605\" y=\"344\" width=\"148\" height=\"124\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"759\" cy=\"341\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"759\" y=\"345.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 4.2: кнопка (1) и новый столбец (2)</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «таблица»: слева направо, вниз, снова слева направо, 4 строки.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка: «строка» — руки в стороны, «столбец» — руки вверх, «ячейка» — обняли себя.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-row\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Новая строка</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В школе появился четвёртый праздник. Добавим его последней строкой.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть в последней строке, «Вставить снизу».</li><li>Летняя школьная благотворительность, 10 июля, 5&nbsp;000 сумов с участника.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 790 510\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"510\" href=\"/content/7-klass-1-chetvert/media/51039d44da2cdd93.webp\"></image><rect class=\"hl\" x=\"98\" y=\"1\" width=\"47\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"151\" cy=\"12\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"151\" y=\"16.7\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"269\" y=\"462\" width=\"484\" height=\"43\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"759\" cy=\"459\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"759\" y=\"463.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 4.3: кнопка (1) и новая строка (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-des\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Оформление</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Таблица должна подходить к газете. Возьмите спокойный синий стиль.»</i></blockquote><ol class=\"do\"><li>«Конструктор таблиц» → выбрать стиль.</li><li>Попросить соседа найти дату Школьного вечера. Сохранить.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 640 510\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"510\" href=\"/content/7-klass-1-chetvert/media/12d9596008795c91.webp\"></image><rect class=\"hl\" x=\"303\" y=\"9\" width=\"64\" height=\"50\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Дополнительно: стиль таблицы</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 3, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Сосед спрашивает: «Когда День отдыха и сколько стоит?» Засеките, как быстро вы ответите.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что было бы, если бы это был просто текст?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Из чего состоит таблица?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Из строк, столбцов и ячеек.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где кнопка «Вставить справа»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> На вкладке «Макет таблицы».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз сделаем списки со значками и с номерами.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Оформление таблицы оставить на дом.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Таблица 2 на 4 заполнена.</td></tr><tr><td class=\"stars\">★★</td><td>Добавлены столбец «Расходы» и строка про 10 июля.</td></tr><tr><td class=\"stars\">★★★</td><td>Таблица оформлена, сосед находит ответ за три секунды.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Нет строки для заголовков.</td><td>Щёлкнуть первую строку, «Вставить сверху».</td></tr><tr><td>Добавил строку, а нужен был столбец.</td><td>Ctrl + Z. Столбец идёт вниз, строка идёт вбок.</td></tr><tr><td>Не видит вкладку «Макет таблицы».</td><td>Поставьте курсор внутрь таблицы, тогда вкладка появится.</td></tr></tbody></table>"
+}

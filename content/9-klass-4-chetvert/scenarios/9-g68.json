@@ -1,0 +1,82 @@
+{
+  "lead": "Тема — <b>Десять вопросов и три задания</b>. Ученик показывает, что умеет работать с документами, базами, слайдами, моделями и сайтом.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 204–296"
+    },
+    {
+      "label": "Программа",
+      "value": "Microsoft Word, Microsoft Excel, редактор сайта"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "лучшие работы войдут в выставку кружка."
+    }
+  ],
+  "goal": "<p>Ученик показывает, что умеет работать с документами, базами, слайдами, моделями и сайтом.</p>",
+  "words": [
+    "контрольная работа"
+  ],
+  "before": [
+    "Скопировать на каждый ПК 68_Diplom.docx, 68_Spisok.xlsx, 68_Model.xlsx.",
+    "Рассадить по одному.",
+    "Учебники убрать."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Последний урок года для редакции. Приют печатает благодарности, а мы сдаём экзамен. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы умеете теперь, чего не умели в январе?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Называют.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что пригодится летом?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Называют.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сначала разминка, потом контрольная.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: ответить на десять вопросов; выполнить три задания; проверить себя перед сдачей.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Верю, не верю» — 4 мин</h4><p>Верно: встали. Неверно: сели.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Первичный ключ может повторяться.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Сидят.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Заметки докладчика видит только он.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Доллар закрепляет ссылку.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Класс в CSS пишут с решёткой.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Сидят.</p><h4>Правила — 6 мин</h4><p>Десять вопросов в детском файле, на каждый лист две проверки. Потом три задания.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько раз можно нажать «Проверить» на одном листе?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Два.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делать, если не знаешь ответа?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Написать, что думаю, и идти дальше.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда зовём учителя?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда готово задание.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Вопросы</th><th>Отметка</th></tr><tr><td>9–10 верных</td><td>5</td></tr><tr><td>7–8</td><td>4</td></tr><tr><td>5–6</td><td>3</td></tr><tr><td>меньше 5</td><td>разбираем и пробуем ещё раз</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> За что какая отметка</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Контрольная — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Задание 1. Дипломы по списку</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"5\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Учебник закрыт. Помощь не просим.»</i></blockquote><ol class=\"do\"><li>Открыть 68_Diplom.docx, подключить 68_Spisok.xlsx. После «Награждается» поля «Имя» и «Класс», в конце поле «Часы». Собрать все дипломы в новый документ.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что оценим</th><th></th></tr><tr><td>список подключён</td><td>☐</td></tr><tr><td>три поля на местах, есть пробелы</td><td>☐</td></tr><tr><td>собрано пять дипломов</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Проверит учитель</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: закройте ладонями на десять секунд, потом посмотрите вдаль, 4 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 3.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка: потянулись, наклонились, покрутили кистями, глубокий вдох и выдох 3 раза.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Задание 2. Баллы волонтёров</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Цену часа могут изменить. Модель должна выдержать.»</i></blockquote><ol class=\"do\"><li>C2: часы умножить на баллы за час из G1, протянуть. D2: если баллов 90 и больше, то «грамота», иначе «спасибо». Изменить G1 на 6 и проверить.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что оценим</th><th></th></tr><tr><td>баллы посчитаны формулой</td><td>☐</td></tr><tr><td>награда выбирается сама</td><td>☐</td></tr><tr><td>при G1 = 6 всё пересчиталось</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 4.</b> Проверит учитель</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Задание 3. Страница приюта</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Код с чистого листа. Подсказок не будет.»</i></blockquote><ol class=\"do\"><li>Детский файл, урок 68, экран с кодом. Галочки загораются сами.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 636\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"636\" href=\"/content/9-klass-4-chetvert/media/5f33d4239bceff43.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Проверит редактор</figcaption></figure></div><p class=\"note\">Задание 2: Джасур 60, Барно 125, Эльнора 90, Рустам 35, Мансур 155. Грамоты: Барно, Эльнора, Мансур. При 6 баллах за час: 72, 150, 108, 42, 186, грамоты у тех же троих.</p><h4>Ответы к заданиям детского файла</h4><p><b>Своими словами.</b> Какая тема четверти пригодится тебе в жизни и где именно? Образец: Например, модели в Excel. С ними можно посчитать расходы на поездку и сразу увидеть, что изменится, если поедет больше людей.</p><p>Кто закончил раньше: детский файл, урок 68, «Ответь своими словами».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какой вопрос был самым трудным? Разберём один вместе.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Поднимите руку, кто доволен своей работой.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Чему научились за четверть?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Рассылка, базы, слайды, модели, сайт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Спасибо за год! Приют «Хвостики» говорит вам «мяу».»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Игру пропустить. Задание 3 дать тем, кто закончил два первых.</p>"
+    }
+  ],
+  "grading": "<p>За урок две отметки: контрольная (9–10 верных «5», 7–8 «4», 5–6 «3», меньше 5: разбор и вторая попытка) и три задания по звёздам: ★ «3», ★★ «4», ★★★ «5».</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Пять дипломов собраны из списка.</td></tr><tr><td class=\"stars\">★★</td><td>Баллы и награды считаются, модель выдержала новую цену.</td></tr><tr><td class=\"stars\">★★★</td><td>Страница готова, все галочки зелёные.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ученик не успел все задания.</td><td>Засчитываем готовые шаги, остальное после уроков.</td></tr><tr><td>Лист вопросов закрылся.</td><td>Две проверки использованы. Обновить страницу и дать другой день.</td></tr><tr><td>В дипломе часы слиплись со словом.</td><td>Проверить пробел перед полем.</td></tr></tbody></table>"
+}

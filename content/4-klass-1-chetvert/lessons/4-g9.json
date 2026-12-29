@@ -1,0 +1,320 @@
+{
+  "id": "4-g9",
+  "group": "gos",
+  "num": 9,
+  "title": "Проект «Создание мультфильма в Scratch»",
+  "sub": "Мультфильм из трёх сцен",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">4 класс · Урок 9</div><h1>Проект «Создание мультфильма в Scratch»</h1><p>Мультфильм из трёх сцен</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, юные программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"24\" stroke=\"#1b1b1b\" stroke-width=\"3\"></line><circle cx=\"100\" cy=\"10\" r=\"6\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"72\" y=\"24\" width=\"56\" height=\"38\" rx=\"8\" fill=\"#bdbdbd\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><circle cx=\"88\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><circle cx=\"112\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"88\" y=\"51\" width=\"24\" height=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></rect><rect x=\"62\" y=\"66\" width=\"76\" height=\"52\" fill=\"#039be5\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"80\" y=\"74\" width=\"40\" height=\"18\" fill=\"#b3e5fc\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></rect><circle cx=\"86\" cy=\"104\" r=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"100\" cy=\"104\" r=\"5\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"114\" cy=\"104\" r=\"5\" fill=\"#43a047\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><rect x=\"44\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"140\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"76\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"108\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M40 112 L160 112 L176 132 L24 132 Z\" fill=\"#b0bec5\" stroke=\"#546e7a\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><rect x=\"52\" y=\"44\" width=\"96\" height=\"66\" rx=\"6\" fill=\"#64b5f6\" stroke=\"#546e7a\" stroke-width=\"4\"></rect><rect x=\"62\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fff\"></rect><rect x=\"104\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"62\" y=\"84\" width=\"76\" height=\"16\" rx=\"3\" fill=\"#fff\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Загадка</div><h2>Картинки ожили и заговорили. Что это?</h2><p class=\"s-big\">Мультфильм!</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>рисовать план мультфильма</li><li>собирать сцены с разговором</li><li>менять фон командой</li><li>показывать свой проект</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Игра</div><h2>Раскадровка</h2><p class=\"s-big\">Три кадра: начало, приключение, конец</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e1f5fe\"></rect><g transform=\"translate(30 2) scale(0.36)\"><ellipse cx=\"200\" cy=\"215\" rx=\"95\" ry=\"70\" fill=\"#ffa726\"></ellipse><path d=\"M290 230 Q350 230 340 160\" fill=\"none\" stroke=\"#ffa726\" stroke-width=\"22\" stroke-linecap=\"round\"></path><path d=\"M135 95 L120 30 L175 70 Z M265 95 L280 30 L225 70 Z\" fill=\"#ffa726\"></path><path d=\"M140 85 L130 48 L165 72 Z M260 85 L270 48 L235 72 Z\" fill=\"#ffccbc\"></path><circle cx=\"200\" cy=\"120\" r=\"72\" fill=\"#ffa726\"></circle><circle cx=\"172\" cy=\"112\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"228\" cy=\"112\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"174\" cy=\"109\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"230\" cy=\"109\" r=\"2.5\" fill=\"#fff\"></circle><path d=\"M193 138 L207 138 L200 147 Z\" fill=\"#e91e63\"></path><path d=\"M200 147 Q190 160 178 154 M200 147 Q210 160 222 154\" fill=\"none\" stroke=\"#3e2723\" stroke-width=\"3\"></path><path d=\"M150 140 L100 132 M150 148 L100 152 M250 140 L300 132 M250 148 L300 152\" stroke=\"#3e2723\" stroke-width=\"3\"></path><path d=\"M160 80 L170 95 M200 72 L200 90 M240 80 L230 95\" stroke=\"#ef6c00\" stroke-width=\"7\" stroke-linecap=\"round\"></path><ellipse cx=\"160\" cy=\"278\" rx=\"22\" ry=\"12\" fill=\"#fb8c00\"></ellipse><ellipse cx=\"240\" cy=\"278\" rx=\"22\" ry=\"12\" fill=\"#fb8c00\"></ellipse></g></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">герой 1</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#efebe9\"></rect><g transform=\"translate(32 2) scale(0.36)\"><ellipse cx=\"200\" cy=\"220\" rx=\"90\" ry=\"65\" fill=\"#a1887f\"></ellipse><path d=\"M285 205 Q330 180 320 150\" fill=\"none\" stroke=\"#a1887f\" stroke-width=\"18\" stroke-linecap=\"round\"></path><circle cx=\"200\" cy=\"120\" r=\"70\" fill=\"#bcaaa4\"></circle><path d=\"M135 80 Q95 90 105 170 Q130 175 145 130 Z M265 80 Q305 90 295 170 Q270 175 255 130 Z\" fill=\"#6d4c41\"></path><ellipse cx=\"200\" cy=\"150\" rx=\"38\" ry=\"28\" fill=\"#efebe9\"></ellipse><circle cx=\"172\" cy=\"108\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"228\" cy=\"108\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"174\" cy=\"105\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"230\" cy=\"105\" r=\"2.5\" fill=\"#fff\"></circle><ellipse cx=\"200\" cy=\"138\" rx=\"14\" ry=\"10\" fill=\"#3e2723\"></ellipse><path d=\"M200 148 L200 160 Q188 170 178 162 M200 160 Q212 170 222 162\" fill=\"none\" stroke=\"#3e2723\" stroke-width=\"3\"></path><path d=\"M195 166 Q200 185 207 166 Z\" fill=\"#e57373\"></path><ellipse cx=\"160\" cy=\"280\" rx=\"22\" ry=\"12\" fill=\"#8d6e63\"></ellipse><ellipse cx=\"240\" cy=\"280\" rx=\"22\" ry=\"12\" fill=\"#8d6e63\"></ellipse><circle cx=\"235\" cy=\"225\" r=\"16\" fill=\"#8d6e63\"></circle></g></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">герой 2</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">3 кадра</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">План проекта</div><h2>Большую задачу делим на части</h2><p class=\"s-big\">Герои → фоны → сцена 1 → сцена 2 → сцена 3</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Разговор</div><h2>Герои говорят по очереди</h2><p class=\"s-big\">Один говорит 2 секунды — другой ждёт 2 секунды</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(100 75) scale(1.12) translate(-84 -15)\"><rect x=\"0\" y=\"0\" width=\"168\" height=\"30\" rx=\"5\" fill=\"#9966ff\"></rect><path d=\"M12 30 l5 5 h12 l5 -5 Z\" fill=\"#9966ff\"></path><text x=\"9\" y=\"21\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">сказать Привет!</text></g></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(100 75) scale(1.12) translate(-84 -15)\"><rect x=\"0\" y=\"0\" width=\"168\" height=\"30\" rx=\"5\" fill=\"#ffab19\"></rect><path d=\"M12 30 l5 5 h12 l5 -5 Z\" fill=\"#ffab19\"></path><text x=\"9\" y=\"21\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">ждать 2 секунд</text></g></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(100 75) scale(1.12) translate(-84 -15)\"><rect x=\"0\" y=\"0\" width=\"168\" height=\"30\" rx=\"5\" fill=\"#9966ff\"></rect><path d=\"M12 30 l5 5 h12 l5 -5 Z\" fill=\"#9966ff\"></path><text x=\"9\" y=\"21\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">сказать Привет!</text></g></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Готовый проект</div><h2>Что проверим</h2><p class=\"s-big\">Герои, фоны, разговор, сохранение</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">герои и фоны</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M28 36 Q54 16 82 34 L82 42 L28 42 Z\" fill=\"#ffbf00\"></path><rect x=\"28\" y=\"30\" width=\"135.0\" height=\"30\" rx=\"5\" fill=\"#ffbf00\"></rect><path d=\"M40 60 l5 5 h12 l5 -5 Z\" fill=\"#ffbf00\"></path><text x=\"37\" y=\"51\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">когда ⚑ нажат</text><rect x=\"28\" y=\"60\" width=\"144.0\" height=\"30\" rx=\"5\" fill=\"#4c97ff\"></rect><path d=\"M40 90 l5 5 h12 l5 -5 Z\" fill=\"#4c97ff\"></path><text x=\"37\" y=\"81\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">идти 100 шагов</text><rect x=\"28\" y=\"90\" width=\"153.0\" height=\"30\" rx=\"5\" fill=\"#9966ff\"></rect><path d=\"M40 120 l5 5 h12 l5 -5 Z\" fill=\"#9966ff\"></path><text x=\"37\" y=\"111\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">сказать Привет!</text></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">скрипты</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff8e1\"></rect><path d=\"M30 40 L78 40 L90 54 L170 54 L170 128 L30 128 Z\" fill=\"#ffca28\" stroke=\"#c79a00\" stroke-width=\"4\" stroke-linejoin=\"round\"></path><path d=\"M30 64 L170 64\" stroke=\"#c79a00\" stroke-width=\"3\"></path></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">сохранён</text></svg></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Главный персонаж мультфильма — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e1f5fe\"></rect><g transform=\"translate(30 2) scale(0.36)\"><ellipse cx=\"200\" cy=\"215\" rx=\"95\" ry=\"70\" fill=\"#ffa726\"></ellipse><path d=\"M290 230 Q350 230 340 160\" fill=\"none\" stroke=\"#ffa726\" stroke-width=\"22\" stroke-linecap=\"round\"></path><path d=\"M135 95 L120 30 L175 70 Z M265 95 L280 30 L225 70 Z\" fill=\"#ffa726\"></path><path d=\"M140 85 L130 48 L165 72 Z M260 85 L270 48 L235 72 Z\" fill=\"#ffccbc\"></path><circle cx=\"200\" cy=\"120\" r=\"72\" fill=\"#ffa726\"></circle><circle cx=\"172\" cy=\"112\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"228\" cy=\"112\" r=\"9\" fill=\"#3e2723\"></circle><circle cx=\"174\" cy=\"109\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"230\" cy=\"109\" r=\"2.5\" fill=\"#fff\"></circle><path d=\"M193 138 L207 138 L200 147 Z\" fill=\"#e91e63\"></path><path d=\"M200 147 Q190 160 178 154 M200 147 Q210 160 222 154\" fill=\"none\" stroke=\"#3e2723\" stroke-width=\"3\"></path><path d=\"M150 140 L100 132 M150 148 L100 152 M250 140 L300 132 M250 148 L300 152\" stroke=\"#3e2723\" stroke-width=\"3\"></path><path d=\"M160 80 L170 95 M200 72 L200 90 M240 80 L230 95\" stroke=\"#ef6c00\" stroke-width=\"7\" stroke-linecap=\"round\"></path><ellipse cx=\"160\" cy=\"278\" rx=\"22\" ry=\"12\" fill=\"#fb8c00\"></ellipse><ellipse cx=\"240\" cy=\"278\" rx=\"22\" ry=\"12\" fill=\"#fb8c00\"></ellipse></g></svg>",
+      "word": "ГЕРОЙ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Место, где идёт мультфильм",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg>",
+      "word": "СЦЕНА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Куда полетят кот и пёс?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#1a237e\"></rect><circle cx=\"140\" cy=\"44\" r=\"24\" fill=\"#fff59d\"></circle><circle cx=\"152\" cy=\"36\" r=\"22\" fill=\"#1a237e\"></circle><rect x=\"0\" y=\"118\" width=\"200\" height=\"32\" fill=\"#283593\"></rect><circle cx=\"30\" cy=\"30\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"60\" cy=\"60\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"90\" cy=\"24\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"40\" cy=\"90\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"100\" cy=\"80\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"180\" cy=\"90\" r=\"2.5\" fill=\"#fff\"></circle><circle cx=\"170\" cy=\"70\" r=\"2.5\" fill=\"#fff\"></circle></svg>",
+      "word": "ЛУНА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "С чего начинают мультфильм?",
+        "kid": "С чего начинаем проект?",
+        "hint": "Мы только что это рисовали",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "storyboard"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "с титров"
+          ],
+          [
+            "txt",
+            "с музыки"
+          ],
+          [
+            "txt",
+            "с плана: кто герои и что будет"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Кот говорит две секунды, потом пёс — две секунды. Сколько ждать коту до следующих слов?",
+        "kid": "Пёс говорит 2 секунды. Что делает кот?",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "blk_wait"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "ждёт 2 секунды"
+          ],
+          [
+            "txt",
+            "говорит вместе с псом"
+          ],
+          [
+            "txt",
+            "ждёт 10 секунд"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Добавь второго героя и дай имена</h2><p class=\"s-hint\">Или открой свой проект «Друзья»</p></div><div class=\"s-fig\"><svg viewBox=\"600 365 590 360\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/c0e38db7db671a7f.webp\"></image><rect x=\"782\" y=\"597\" width=\"80\" height=\"74\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"860\" cy=\"595\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"860\" y=\"601.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"708\" y=\"486\" width=\"138\" height=\"42\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"844\" cy=\"484\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"844\" y=\"490.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 7,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 7</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Добавь фон Blue Sky, потом фон Moon</h2><p class=\"s-hint\">Кнопка «Выбрать фон» — два раза</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/1969560d553a5226.webp\"></image><rect x=\"715\" y=\"386\" width=\"170\" height=\"170\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 8,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 8</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Собери скрипт кота, как на картинке</h2><p class=\"s-hint\">Сначала щёлкни по коту</p></div><div class=\"s-fig\"><svg viewBox=\"271 118 919 560\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/67dcd3165beb1bf5.webp\"></image><rect x=\"704\" y=\"597\" width=\"80\" height=\"74\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"782\" cy=\"595\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"782\" y=\"601.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"164\" width=\"203\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"530\" cy=\"162\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"530\" y=\"168.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"329\" y=\"196\" width=\"231\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"558\" cy=\"194\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"558\" y=\"200.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text><rect x=\"329\" y=\"228\" width=\"268\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"595\" cy=\"226\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"595\" y=\"232.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">4</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 9,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 9</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Щёлкни по псу. Собери: перейти, ждать 2, говорить</h2><p class=\"s-hint\">Пёс ждёт, пока говорит кот</p></div><div class=\"s-fig\"><svg viewBox=\"271 118 919 560\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/5d39b5e0bfbce02c.webp\"></image><rect x=\"782\" y=\"597\" width=\"80\" height=\"74\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"860\" cy=\"595\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"860\" y=\"601.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"164\" width=\"197\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"524\" cy=\"162\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"524\" y=\"168.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"329\" y=\"228\" width=\"222\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"549\" cy=\"226\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"549\" y=\"232.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><ul class=\"s-list\"><li>3, 2, 1 — пуск! Встали, потянулись</li><li>Идём по Луне медленно</li><li>Вернулись домой</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Следим за ракетой</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 10,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 10</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>«Файл» → «Сохранить на свой компьютер»</h2><p class=\"s-hint\">Имя: Мультфильм и твоя фамилия</p></div><div class=\"s-fig\"><svg viewBox=\"0 -24 720 440\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/f09812dd33ceb18a.webp\"></image><rect x=\"238\" y=\"-5\" width=\"106\" height=\"58\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"342\" cy=\"-7\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"342\" y=\"-0.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"239\" y=\"114\" width=\"217\" height=\"44\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"454\" cy=\"112\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"454\" y=\"118.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 11,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 11</div><span class=\"stars\" title=\"уровень 2\">★★</span><h2>Коту добавь: фон Moon, говорить «Ура! Мы на Луне!»</h2><p class=\"s-hint\">Блоки цепляем снизу</p></div><div class=\"s-fig\"><svg viewBox=\"271 118 919 560\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/eee07fedb93b6da4.webp\"></image><rect x=\"704\" y=\"597\" width=\"80\" height=\"74\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"782\" cy=\"595\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"782\" y=\"601.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"293\" width=\"215\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"542\" cy=\"291\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"542\" y=\"297.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"329\" y=\"326\" width=\"277\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"604\" cy=\"324\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"604\" y=\"330.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 12,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 12</div><span class=\"stars\" title=\"уровень 2\">★★</span><h2>Псу добавь: ждать 2, говорить «Как тут красиво!»</h2><p class=\"s-hint\">Пёс снова ждёт кота</p></div><div class=\"s-fig\"><svg viewBox=\"271 118 919 560\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/bb3c29dfc93b3ccb.webp\"></image><rect x=\"782\" y=\"597\" width=\"80\" height=\"74\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"860\" cy=\"595\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"860\" y=\"601.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"261\" width=\"149\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"476\" cy=\"259\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"476\" y=\"265.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"329\" y=\"293\" width=\"274\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"601\" cy=\"291\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"601\" y=\"297.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 13,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 13</div><span class=\"stars\" title=\"уровень 3\">★★★</span><h2>Коту добавь: ждать 2, фон Blue Sky, цикл и «Конец!»</h2><p class=\"s-hint\">Цикл: идти 10, следующий костюм, ждать 0.1</p></div><div class=\"s-fig\"><svg viewBox=\"316 75 874 533\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/4-klass-1-chetvert/media/958bb0d5a6495a22.webp\"></image><rect x=\"329\" y=\"370\" width=\"231\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"558\" cy=\"368\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"558\" y=\"374.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"328\" y=\"402\" width=\"149\" height=\"153\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"475\" cy=\"400\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"475\" y=\"406.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"329\" y=\"554\" width=\"220\" height=\"33\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"547\" cy=\"552\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"547\" y=\"558.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 14,
+      "level": "free",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 14</div><span class=\"stars free\">свободное</span><h2>Премьера</h2><p class=\"s-hint\">Покажи мультфильм соседу</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">герои и фоны</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M28 36 Q54 16 82 34 L82 42 L28 42 Z\" fill=\"#ffbf00\"></path><rect x=\"28\" y=\"30\" width=\"135.0\" height=\"30\" rx=\"5\" fill=\"#ffbf00\"></rect><path d=\"M40 60 l5 5 h12 l5 -5 Z\" fill=\"#ffbf00\"></path><text x=\"37\" y=\"51\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">когда ⚑ нажат</text><rect x=\"28\" y=\"60\" width=\"144.0\" height=\"30\" rx=\"5\" fill=\"#4c97ff\"></rect><path d=\"M40 90 l5 5 h12 l5 -5 Z\" fill=\"#4c97ff\"></path><text x=\"37\" y=\"81\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">идти 100 шагов</text><rect x=\"28\" y=\"90\" width=\"153.0\" height=\"30\" rx=\"5\" fill=\"#9966ff\"></rect><path d=\"M40 120 l5 5 h12 l5 -5 Z\" fill=\"#9966ff\"></path><text x=\"37\" y=\"111\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" font-family=\"Arial\">сказать Привет!</text></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">скрипты</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff8e1\"></rect><path d=\"M30 40 L78 40 L90 54 L170 54 L170 128 L30 128 Z\" fill=\"#ffca28\" stroke=\"#c79a00\" stroke-width=\"4\" stroke-linejoin=\"round\"></path><path d=\"M30 64 L170 64\" stroke=\"#c79a00\" stroke-width=\"3\"></path></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">сохранён</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Премьера</div><h2>Показываем мультфильмы!</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Покажи пальцем, как у тебя получилось</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><circle cx=\"110\" cy=\"105\" r=\"78\" fill=\"#43a047\"></circle><g transform=\"translate(110 105) scale(2.4)\"><path d=\"M0 18 L0 -18 M-14 -4 L0 -18 L14 -4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"110\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">всё получилось</text><circle cx=\"320\" cy=\"105\" r=\"78\" fill=\"#f2a516\"></circle><g transform=\"translate(320 105) scale(2.4)\"><path d=\"M-18 0 L18 0 M4 -14 L18 0 L4 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"320\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">почти</text><circle cx=\"530\" cy=\"105\" r=\"78\" fill=\"#e53935\"></circle><g transform=\"translate(530 105) scale(2.4)\"><path d=\"M0 -18 L0 18 M-14 4 L0 18 L14 4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"530\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">было трудно</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">Итог</div><h2>Как сделать мультфильм</h2><ul class=\"s-list\"><li>Сначала план — раскадровка</li><li>Потом герои, фоны и сцены</li><li>После каждой сцены запускаем и сохраняем</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">раскадровка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">мультфильм</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Данные и сбор данных</h2><p class=\"s-big\">Начинаем новую тему</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 470 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><rect x=\"48\" y=\"20\" width=\"104\" height=\"112\" rx=\"6\" fill=\"#1e63d6\"></rect><rect x=\"62\" y=\"40\" width=\"76\" height=\"26\" rx=\"4\" fill=\"#fff\"></rect><line x1=\"68\" y1=\"48\" x2=\"132\" y2=\"48\" stroke=\"#b0bec5\" stroke-width=\"2\"></line><line x1=\"68\" y1=\"56\" x2=\"132\" y2=\"56\" stroke=\"#b0bec5\" stroke-width=\"2\"></line><line x1=\"68\" y1=\"64\" x2=\"132\" y2=\"64\" stroke=\"#b0bec5\" stroke-width=\"2\"></line><rect x=\"48\" y=\"20\" width=\"10\" height=\"112\" fill=\"#1565c0\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M40 112 L160 112 L176 132 L24 132 Z\" fill=\"#b0bec5\" stroke=\"#546e7a\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><rect x=\"52\" y=\"44\" width=\"96\" height=\"66\" rx=\"6\" fill=\"#64b5f6\" stroke=\"#546e7a\" stroke-width=\"4\"></rect><rect x=\"62\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fff\"></rect><rect x=\"104\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"62\" y=\"84\" width=\"76\" height=\"16\" rx=\"3\" fill=\"#fff\"></rect></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/4-klass-1-chetvert/scenarios/4-g9.json",
+  "media": [
+    "/content/4-klass-1-chetvert/media/c0e38db7db671a7f.webp",
+    "/content/4-klass-1-chetvert/media/1969560d553a5226.webp",
+    "/content/4-klass-1-chetvert/media/67dcd3165beb1bf5.webp",
+    "/content/4-klass-1-chetvert/media/5d39b5e0bfbce02c.webp",
+    "/content/4-klass-1-chetvert/media/f09812dd33ceb18a.webp",
+    "/content/4-klass-1-chetvert/media/eee07fedb93b6da4.webp",
+    "/content/4-klass-1-chetvert/media/bb3c29dfc93b3ccb.webp",
+    "/content/4-klass-1-chetvert/media/958bb0d5a6495a22.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": []
+}

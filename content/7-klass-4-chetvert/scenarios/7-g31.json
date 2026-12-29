@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Ломаем базу, чтобы сделать крепче</b>. Ученик проверяет базу, ставит правила ввода и объясняет, как защитить данные.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 112–115, занятия 7.1–7.6, 8.1; задача 1, с. 126–127"
+    },
+    {
+      "label": "Программа",
+      "value": "Access"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 30: программу библиотеки тоже проверяют неправильными данными."
+    }
+  ],
+  "goal": "<p>Ученик проверяет базу, ставит правила ввода и объясняет, как защитить данные.</p>",
+  "words": [
+    "тестирование",
+    "правило проверки",
+    "пароль",
+    "цифровой след",
+    "права доступа"
+  ],
+  "before": [
+    "База с урока 30.",
+    "Кого не было: 31_Ultimate_League.accdb.",
+    "Пароль на базу с детьми не ставьте: забытый пароль не восстановить."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня мы испытатели. Постараемся сломать свою базу, чтобы сделать её крепче. Мышку берём по команде. Хранители данных, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Игрок сыграл минус пять игр. Так бывает?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А база это заметит?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Наверное, нет…</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Проверим. А потом научим её замечать.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: проверить поля, списки и форму; поставить правило проверки; назвать способы защиты данных.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Сломай автомат» — 4 мин</h4><p>Учитель — автомат, который принимает возраст от 8 до 99. Дети стараются его обмануть.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Введите возраст!»</i></blockquote><p class=\"kids\"><span>Дети:</span> 12! 500! Минус один! Банан!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«12 принимаю. 500: ошибка. Банан: ошибка.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какие значения проверять важнее всего?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Неправильные и самые крайние.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проверяем</th><th>Вводим</th><th>Что должно быть</th></tr><tr><td>Очки</td><td>много</td><td>ошибка</td></tr><tr><td>Дата рождения</td><td>вчера</td><td>ошибка</td></tr><tr><td>Возрастная группа</td><td>открываем список</td><td>8-12, 13-17, 18+</td></tr><tr><td>Игр сыграно</td><td>-5</td><td>ошибка после правила</td></tr><tr><td>Форма</td><td>нового игрока</td><td>он есть в таблице</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Лист испытателя</figcaption></figure><h4>Учебник, с. 112–115 — 6 мин</h4><p>Прочитайте про цифровой след и таблицу способов защиты.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое цифровой след?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Всё, что остаётся о нас в интернете.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой пароль надёжнее: lola2013 или Kot#7-Luna?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Второй: длинный, с цифрами и знаками.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем отличаются «только чтение» и «чтение, запись»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В первом случае только смотрим, во втором можно менять.</p><p class=\"note\">Validation Rule — «Правило проверки» (в других версиях «Условие на значение»), Validation Text — «Сообщение об ошибке». Verification: сверяем введённое с оригиналом, например с бумажной анкетой. Пароли из примера настоящими не делайте.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Способ</th><th>Что даёт</th></tr><tr><td>Пароль</td><td>откроет только тот, кто его знает</td></tr><tr><td>Права доступа</td><td>один читает, другой может менять</td></tr><tr><td>Права просмотра</td><td>каждый видит только нужные поля</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Как защитить базу</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Хранители данных, за работу!»</i></blockquote><p class=\"note\">Нет Access или стоит WPS: возьмите 31_Ultimate_League.xlsx. Правило: «Данные» → «Проверка данных» → «Целое число» от 0 до 100, на вкладке «Сообщение об ошибке» написать текст.</p><div class=\"stepcard\" id=\"step-tst\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Лист испытателя</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте таблицу. Проверяем по листу на проекторе. После каждой ошибки нажимаем Esc.»</i></blockquote><ol class=\"do\"><li>Очки: <b>много</b>. Дата: <b>вчера</b>.</li><li>Игр сыграно: <b>-5</b>. База это пропустила!</li><li>Вернуть правильное число: Ctrl + Z.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 210\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"210\" href=\"/content/7-klass-4-chetvert/media/4bacaa61d7846897.webp\"></image><rect class=\"hl\" x=\"407\" y=\"33\" width=\"85\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 7.2: число принимает минус</figcaption></figure></div><div class=\"stepcard\" id=\"step-lst\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Списки и форма</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте списки. Потом добавьте через форму нового игрока, закройте базу и откройте снова.»</i></blockquote><ol class=\"do\"><li>Группы: 8-12, 13-17, 18+.</li><li>Игрок остался после закрытия? Значит, форма работает.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 210\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"210\" href=\"/content/7-klass-4-chetvert/media/10653b314a292666.webp\"></image><rect class=\"hl\" x=\"645\" y=\"49\" width=\"85\" height=\"97\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятия 7.3–7.5: проверяем список</figcaption></figure></div><div class=\"stepcard\" id=\"step-rul\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Правило для группы</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В конструкторе щёлкните поле «Возрастная группа». Внизу найдите правило.»</i></blockquote><ol class=\"do\"><li><b>\"8-12\" Or \"13-17\" Or \"18+\"</b></li><li>Кавычки обязательны, Or по-английски.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 560 165\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"165\" href=\"/content/7-klass-4-chetvert/media/ca153a4801e8b652.webp\"></image><rect class=\"hl\" x=\"9\" y=\"86\" width=\"300\" height=\"13\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect></svg></div></div><figcaption><b>Рисунок 5.</b> Задача 1: правило проверки</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «след»: проведите взглядом дорожку по потолку от двери до окна и обратно.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Пароль»: класс повторяет за учителем цепочку: хлопок, прыжок, поворот, хлопок.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-num\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Правило для игр</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Игр не бывает минус пять. Выберите поле «Игр сыграно».»</i></blockquote><ol class=\"do\"><li>Правило: <b>&gt;=0 And &lt;=100</b></li><li>Для «Очки» придумать своё правило.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 560 165\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"165\" href=\"/content/7-klass-4-chetvert/media/2a59c65a22c89810.webp\"></image><rect class=\"hl\" x=\"9\" y=\"98\" width=\"300\" height=\"13\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Задача 1, занятие 2: число от 0 до 100</figcaption></figure></div><div class=\"stepcard\" id=\"step-msg\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Своё сообщение</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Пусть база вежливо объяснит ошибку. Строка под правилом: текст для человека.»</i></blockquote><ol class=\"do\"><li>Текст: <b>Число игр от 0 до 100</b>.</li><li>Сохранить, «Да», в таблице ввести -5.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 350 150\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"350\" height=\"150\" href=\"/content/7-klass-4-chetvert/media/f95b1b6329d2775f.webp\"></image><rect class=\"hl\" x=\"58\" y=\"30\" width=\"231\" height=\"101\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.4\"></rect></svg></div></div><figcaption><b>Рисунок 8.</b> База объясняет ошибку</figcaption></figure></div><div class=\"stepcard\" id=\"step-sec\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Защита данных</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто и что должен видеть в базе турнира? Запишите два способа защиты.»</i></blockquote><ol class=\"do\"><li>Игрок: видит только свои очки.</li><li>Организатор: может менять данные.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Кто</th><th>Что можно</th></tr><tr><td>Организатор</td><td>читать и менять всё</td></tr><tr><td>Судья</td><td>менять очки</td></tr><tr><td>Игрок</td><td>читать свои очки</td></tr></tbody></table></div></div><figcaption><b>Рисунок 9.</b> Занятие 8.1: кому что разрешено</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 31, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Пусть сосед попробует ввести в вашу базу ошибку. Пропустила?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Расскажите ему два способа защитить базу (занятие 8.1).»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какие данные вводит испытатель?»</i></blockquote><p class=\"kids\"><span>Дети:</span> И правильные, и неправильные.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Назовите два способа защиты.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Пароль и права доступа.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз отправим данные в Word и Excel.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Правило для группы показать на проекторе, самим поставить правило для игр.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Проверены поля, списки и форма.</td></tr><tr><td class=\"stars\">★★</td><td>Поставлено правило для группы и для числа игр.</td></tr><tr><td class=\"stars\">★★★</td><td>Правило показывает своё сообщение, сосед не смог ввести ошибку.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Проверяет только правильные данные.</td><td>Попросить ввести то, чего быть не может: минус, букву, 1000.</td></tr><tr><td>Access не принимает правило.</td><td>Проверить кавычки и слова Or, And. Их пишем по-английски.</td></tr><tr><td>Access предлагает проверить старые данные.</td><td>Нажать «Да»: Access проверит уже введённых игроков.</td></tr></tbody></table>"
+}

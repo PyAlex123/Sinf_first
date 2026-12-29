@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 64–65. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Кусочек картинки», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, знакомство с деталями, мотором и блоком. Можно назвать детали так же, как сегодня."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок подбирает детали для предмета, находит лишнюю деталь и собирает фигуру по образцу.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/e1be44459177cdee.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, строители! У кого дома есть конструктор? Что вы собирали?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/f176168095c0cab5.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Из цветных кубиков сегодня дом, а завтра самолёт. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Конструктор! Лего!»</p><p>Скажите: «Прошлый урок мы разбирали предметы на части. Сегодня наоборот: собираем».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Конструктор</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/8b591f1098de63be.webp\" alt=\"Экран: Конструктор\"></figure><p class=\"note\">Учебник, с. 64, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что собрали дети? Из каких деталей машина? А девочка?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Машину, девочку, дерево и дом. Синие и голубая, два колеса. Голова, зелёная и красная, ножки. Колеса.</p><p>Посчитайте детали вместе. У машины видно два колеса, ещё два с другой стороны.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Машина и детали</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/59d8c89f151e6146.webp\" alt=\"Экран: Машина и детали\"></figure><p class=\"note\">Учебник, с. 65, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на машину. Какой детали на ней нет?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лишняя фара: на рисунке её нет.</p><p>Показывайте деталь и ищите её на машине: кузов есть, крыша есть, колесо есть.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кусочек картинки</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b872dd7ddb4b59b4.webp\" alt=\"Экран: Кусочек картинки\"></figure><p class=\"note\">Учебник, с. 65, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Один кусочек вырезали из картинки. Какой? Как вы узнали?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Второй: жёлтое солнце, оранжевое небо и птица.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Танграм</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/91157b3291d371cf.webp\" alt=\"Экран: Танграм\"></figure><p class=\"note\">Учебник, с. 65, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую деталь на её место. Образец в углу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Образец виден в углу экрана.</p><p>Если есть бумажный танграм, дайте его тем, кто закончит раньше.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Детали для сборки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/1254f3b25988eb33.webp\" alt=\"Экран: Детали для сборки\"></figure><p class=\"note\">Учебник, с. 64, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на готовую игрушку и найдите её детали.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синий кубик конструктора, колесо конструктора, голубой маленький кубик; голова человечка, красный кубик конструктора, зелёный кубик конструктора.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди деталь</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/bdfc169616dc5cb7.webp\" alt=\"Экран: Найди деталь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какая деталь встанет на своё место?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Колесо, парус, картинка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По порядку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/69cc9d257212b85c.webp\" alt=\"Экран: По порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Можно ли начать дом с крыши? Поставьте по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Стены (жёлтый квадрат) → крыша → труба (кирпич) → дым; маленький снежок → большой → морковка → снеговик.</p><p>Инструкция к конструктору тоже показывает порядок шагов. Это и есть алгоритм.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/dbf4b7a205cebaf1.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — МАШИНА, 2 — ДОМ, 3 — РАКЕТА.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0bbf0b25e89b1927.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Мы кубики: присели, встали, выросла башня! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Мы ракета: руки вверх, присели, пуск! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кораблик из танграма</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6e2eeace3f8d9a53.webp\" alt=\"Экран: Кораблик из танграма\"></figure><p class=\"note\">Учебник, с. 65, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Соберите кораблик. Какая деталь лишняя?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лишний розовый круг: в танграме кругов нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три коробки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9900f67451993a99.webp\" alt=\"Экран: Три коробки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Детали перепутались. Разложите по коробкам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Машина: колесо, фара, кузов машины. Дом: крыша, окно, закрытая дверь. Человечек: уши, руки, нос.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Считаем детали</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d37bbb4e9a9b7f84.webp\" alt=\"Экран: Считаем детали\"></figure><p class=\"note\">Учебник, с. 64, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Считайте детали пальцем сверху вниз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Видно два колеса; три ряда; четыре детали.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот на складе</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/2650cff37a966e88.webp\" alt=\"Экран: Робот на складе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проведите робота по складу и соберите все детали.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↓↓↓↑→→→↑↑→→↓↓↓; →↓→→→↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/e73d9a7c988b5ec5.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Колесо конструктора, фара, шестерёнка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/76b1f88381f4c0e6.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Собери рисунок из деталей.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/46d46c77b7dbc608.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только красные кубики!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/91bdaf43b36b48df.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети говорят, что собрали сегодня и какая деталь была лишней.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Как понять, что деталь лишняя? С чего начинают строить дом?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Её нет на образце». «Со стен».</p><p><b>Дома, по желанию:</b> собрать что-нибудь из конструктора или коробок и посчитать детали.</p><p><b>В следующий раз:</b> урок 28, «Сравнение».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Тащит деталь не на то место</td><td>«Посмотри на образец в углу: где там красная?»</td></tr><tr><td>Берёт лишнюю деталь</td><td>«Найди её на образце. Нет? Отложи в сторону».</td></tr><tr><td>Быстро бросает сборку</td><td>Предложите начать с самой большой детали: дальше легче.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

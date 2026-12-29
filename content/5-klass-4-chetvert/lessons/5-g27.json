@@ -1,0 +1,296 @@
+{
+  "id": "5-g27",
+  "group": "gos",
+  "num": 27,
+  "title": "Работа с поисковыми системами. Поисковые системы",
+  "sub": "Спрашиваем интернет правильно",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 27</div><h1 class=\"h5\">Работа с поисковыми системами. Поисковые системы</h1><p>Спрашиваем интернет правильно</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, исследователи!</h2><p class=\"s-big\">Мышку берём только по команде «Исследователи, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>найти страницу по ключевым словам</li><li>убрать лишнее знаками + и −</li><li>найти ответ вопросом</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 95</div><h2>Поисковая система</h2><p class=\"s-big\">Печатаем слова — получаем список страниц</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 392\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"392\" href=\"/content/5-klass-4-chetvert/media/af9653504c06a528.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 96–97</div><h2>Плюс и минус</h2><p class=\"s-big\">Плюс: слово нужно. Минус: слово не нужно</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"60\" y=\"35\" width=\"80\" height=\"80\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"92\" font-size=\"50\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">+</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"60\" y=\"35\" width=\"80\" height=\"80\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"92\" font-size=\"50\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">−</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Важное слово для поиска: … слово",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "word": "КЛЮЧЕВОЕ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Синяя строка, которую щёлкают",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌍</text></svg>",
+      "word": "ССЫЛКА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "За это место заплатили",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📢</text></svg>",
+      "word": "РЕКЛАМА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 1,
+      "extra": false,
+      "title": "Ищем страну и планету",
+      "stars": 6
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 2,
+      "extra": true,
+      "title": "Убираем лишнее",
+      "stars": 6
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что делает поисковая система?",
+        "kid": "Что делает поисковая система?",
+        "show": [
+          "magn"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "рисует"
+          ],
+          [
+            "txt",
+            "ищет страницы"
+          ],
+          [
+            "txt",
+            "печатает письма"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какой знак нужен?",
+        "kid": "Какой знак нужен?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Плюс",
+            "color": "#2e9d55",
+            "keys": [
+              "c46_0"
+            ]
+          },
+          {
+            "lab": "Минус",
+            "color": "#e53935",
+            "keys": [
+              "c47_0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Как найти пса Плуто без планеты?",
+        "kid": "Как найти пса Плуто без планеты?",
+        "show": [
+          "dogp"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Планета"
+          ],
+          [
+            "txt",
+            "Плуто − планета"
+          ],
+          [
+            "txt",
+            "Плуто + планета"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как найти ответ? Поставь шаги по порядку",
+        "kid": "Как найти ответ? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s48",
+          "s49",
+          "s50",
+          "s51"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: щёлкни — откроется страница",
+        "kid": "Собери слово: щёлкни — откроется страница",
+        "pic": "globe",
+        "type": "word",
+        "letters": [
+          "Ы",
+          "Л",
+          "С",
+          "А",
+          "К",
+          "С"
+        ],
+        "word": "ССЫЛКА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Найдена столица, выполнен поиск с «+».</li><li><span class=\"stars\">★★</span> Лишнее убрано знаком «−», есть ответ на вопрос о Плутоне.</li><li><span class=\"stars\">★★★</span> Придуман свой вопрос, страница найдена.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Веб-браузеры</h2><p class=\"s-big\">Ходим по сайтам и проверяем их</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌍</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-4-chetvert/scenarios/5-g27.json",
+  "media": [
+    "/content/5-klass-4-chetvert/media/af9653504c06a528.webp"
+  ],
+  "frame": "/content/5-klass-4-chetvert/frames/5-g27.html",
+  "apps": [],
+  "files": []
+}

@@ -1,0 +1,75 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 21–23. Рабочая тетрадь 2026: с. 19–21. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд «Вопросы Умиды» провести устно. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Замер скорости. Основной ряд вслепую»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок отличает интервью от анкеты, подбирает вопросы для анкеты и переносит данные из текста в таблицу.</p>",
+  "words": [
+    "опрос",
+    "интервью",
+    "анкета",
+    "форма"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/297950e14ed022d9.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Представление информации в текстовом виде». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Опрос, анкета, форма</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/178636d9bafebe59.webp\" alt=\"Экран: Опрос, анкета, форма\"></figure><p class=\"note\">Учебник, с. 21–22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Можете ли вы объяснить эти слова? Заполняли ли вы когда-нибудь анкету?</i></blockquote><p class=\"kids\"><span>Дети:</span> Анкета друзей, анкета в кружке, у врача.</p><p><b>Провели опрос, заполнили анкеты, собрали данные в форму.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Интервью и анкета</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/16211072e5fd695e.webp\" alt=\"Экран: Интервью и анкета\"></figure><p class=\"note\">Учебник, с. 21</p><blockquote class=\"say\"><span>Учитель:</span> <i>Журналист спрашивает чемпиона. Это какой опрос? А если раздать листы с вопросами?</i></blockquote><p class=\"kids\"><span>Дети:</span> Устный, интервью. Письменный, анкета.</p><p>Возьмите интервью у одного ученика: два вопроса, микрофон — карандаш.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Форма</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/9ac7f0aa8978db9c.webp\" alt=\"Экран: Форма\"></figure><p class=\"note\">Учебник, с. 22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Удобно ли искать ответ, если анкеты лежат стопкой? А в таблице?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) персиковый; 2) Мадина; 3) о соке и о еде</p><p><b>В таблице каждый столбец — это вопрос анкеты.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Анкета Мадины</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a3ddde451228dc4a.webp\" alt=\"Экран: Анкета Мадины\"></figure><p class=\"note\">Учебник, с. 22, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие данные вы можете узнать из этой анкеты?</i></blockquote><p class=\"kids\"><span>Дети:</span> Фамилию, имя, дату рождения, школу, класс.</p><p class=\"kids\"><span>Ответы:</span> 1) 221; 2) в сентябре; 3) любимый цвет</p><p>Скажите: такую анкету даём только тем, кому доверяем. Свои данные незнакомым не пишем.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопросы Умиды</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5c0406b59b6f818b.webp\" alt=\"Экран: Вопросы Умиды\"></figure><p class=\"note\">Учебник, с. 23, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на столбцы. Какой вопрос задала Умида, чтобы заполнить каждый?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Как тебя зовут?; Твой рост больше 135 cm?; Где ты любишь отдыхать?; Каким спортом ты занимаешься?</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вставь слова</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/0b98c57bada1b0f6.webp\" alt=\"Экран: Вставь слова\"></figure><p class=\"note\">Рабочая тетрадь, с. 19, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышки. Каждое слово нужно один раз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Опрос, письменный, устный, Форма</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Интервью или анкета</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/494b9a1a600f7bae.webp\" alt=\"Экран: Интервью или анкета\"></figure><p class=\"note\">Рабочая тетрадь, с. 19, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Если говорят, это интервью. Если пишут, анкета.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>интервью:</b> Учитель беседует с учеником о его хобби; Журналист спрашивает ученика об успехах; Дедушка по телефону отвечает на вопросы внука. <b>анкета:</b> Ребёнок заполняет лист о любимых мультфильмах; Дети пишут в анкету друзей; Ученики отмечают галочкой любимые игры</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Анкета по рассказу</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d259e17086ec0138.webp\" alt=\"Экран: Анкета по рассказу\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рассказ длинный, а анкета короткая. Найдите в тексте только нужные данные.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>Фамилия:</b> ответ Рахимов; <b>Имя:</b> ответ Тимур; <b>Возраст:</b> ответ 9; <b>Номер школы:</b> ответ 64; <b>Кружок:</b> ответ шахматы; <b>Кличка питомца:</b> ответ Барсик</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Из текста в таблицу</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/e6628e302f56a58c.webp\" alt=\"Экран: Из текста в таблицу\"></figure><p class=\"note\">Рабочая тетрадь, с. 20, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Одна и та же информация: сначала текст, потом таблица. Где искать быстрее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>девочки:</b> плавание 5, шахматы 4, музыка 4, рисование 5; <b>мальчики:</b> плавание 6, шахматы 4, музыка 3, рисование 6; <b>всего:</b> плавание 11, шахматы 8, музыка 7, рисование 11</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/6d0178096a4db1c1.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто лидер</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/52ee9e610a975c0a.webp\" alt=\"Экран: Кто лидер\"></figure><p class=\"note\">Учебник, с. 23, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Верный только один ответ. Проверим каждого: что будет, если лидер Джасур?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 2; 2) 0; 3) 1; 4) Акмаль</p><p>Два ответа верны, ни одного, один. Подходит только Акмаль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Макулатура</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/42aa384f6880ff92.webp\" alt=\"Экран: Макулатура\"></figure><p class=\"note\">Рабочая тетрадь, с. 21, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Остались числа 12, 17 и 20. У кого самое большое?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>1 класс:</b> место 3; <b>2 класс:</b> собрано (kg) 20, место 1; <b>3 класс:</b> собрано (kg) 12, место 4; <b>4 класс:</b> собрано (kg) 17, место 2</p><p>2 класс больше 4, 4 класс больше 3. Значит 20, 17, 12.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверяем анкету</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/ee18889990f4df06.webp\" alt=\"Экран: Проверяем анкету\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Данные нужно проверять. Найдите строки, где написано то, чего быть не может.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Возраст, Школа, Дата рождения</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Анкета для друзей</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/13291be5f11d09fc.webp\" alt=\"Экран: Анкета для друзей\"></figure><p class=\"note\">Рабочая тетрадь, с. 20, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Напишите вопросы полностью. Не забудьте вопросительный знак.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Например: «В какую игру ты любишь играть?», «Какой фильм ты хочешь посмотреть?»; лучший вопрос: «Какой фильм ты хочешь посмотреть?»</p><p>Файл проверяет слово «игра» или «фильм» и знак вопроса. Смысл вопроса посмотрите сами.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопрос и ответ</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b3af5493d94bcb44.webp\" alt=\"Экран: Вопрос и ответ\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите ответ к каждому вопросу анкеты.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Имя — Сардор; Возраст — 9 лет; Дата рождения — 05.03.2017; Школа — №190; Любимый сок — яблочный; Спорт — теннис</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/e534173793bfbee0.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Для чего проводят опросы? Какие виды опросов вы знаете?</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы узнать мнение или данные. Устный — интервью, письменный — анкета.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Составить анкету из четырёх вопросов для друга (рабочая тетрадь, с. 20, задание 4). Анкета пригодится для проекта на уроке 9.</p><p><b>В следующий раз:</b> урок 7, «Представление информации в графическом виде».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает анкету и форму</td><td>Анкету заполняет один человек, форма собирает ответы всех.</td></tr><tr><td>Долго печатает ответ</td><td>Ответ короткий, одно слово. Большие буквы файл не требует.</td></tr><tr><td>Не верит, что лидер Акмаль</td><td>Записать на доске три случая и число верных ответов: 2, 0, 1.</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,214 @@
+{
+  "id": "9-g61",
+  "group": "gos",
+  "num": 61,
+  "title": "Формулы и функции",
+  "sub": "Excel ставит оценки",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 61</div><h1 class=\"h5\">Формулы и функции</h1><p>Excel ставит оценки</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/070de24d8bde04b9.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>применять функции к диапазону</li><li>вкладывать ЕСЛИ в ЕСЛИ</li><li>искать значение в шкале</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/070de24d8bde04b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 257–260</div><h2>Функция</h2><p class=\"s-big\">Готовая формула с именем. В скобках аргументы через точку с запятой</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 700 195\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"195\" href=\"/content/9-klass-4-chetvert/media/138009274dcbb57d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 257–260</div><h2>ВПР</h2><p class=\"s-big\">Ищет число в шкале и берёт ответ из соседнего столбца</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 700 195\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"195\" href=\"/content/9-klass-4-chetvert/media/f169e00e80ae9de0.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Сложи баллы функцией</h2><p class=\"s-hint\">G2: =СУММ(B2:F2), протяни до G9</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 220\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"220\" href=\"/content/9-klass-4-chetvert/media/a60f108aa7a37cb6.webp\"></image><rect class=\"hl\" x=\"94\" y=\"56\" width=\"252\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"351\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"351\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"338\" y=\"56\" width=\"88\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"431\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"431\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Найди средний балл</h2><p class=\"s-hint\">H2: =СРЗНАЧ(B2:F2)</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 220\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"220\" href=\"/content/9-klass-4-chetvert/media/12b534bc4e7b5800.webp\"></image><rect class=\"hl\" x=\"401\" y=\"55\" width=\"70\" height=\"154\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Поставь оценки сами собой</h2><p class=\"s-hint\">I2: ЕСЛИ внутри ЕСЛИ</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 220\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"220\" href=\"/content/9-klass-4-chetvert/media/12b534bc4e7b5800.webp\"></image><rect class=\"hl\" x=\"170\" y=\"1\" width=\"430\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"605\" cy=\"11\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"605\" y=\"15.6\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"460\" y=\"56\" width=\"70\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"535\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"535\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/070de24d8bde04b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Найди лучший и худший результат</h2><p class=\"s-hint\">МАКС, МИН и СЧЁТ</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 270\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"270\" href=\"/content/9-klass-4-chetvert/media/7a50e726a6827fc6.webp\"></image><rect class=\"hl\" x=\"9\" y=\"197\" width=\"146\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Дай диапазону имя</h2><p class=\"s-hint\">Выдели K2:L5 → поле имени слева → Шкала → Enter</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 220\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"220\" href=\"/content/9-klass-4-chetvert/media/2c339b62c77513ec.webp\"></image><rect class=\"hl\" x=\"2\" y=\"-0\" width=\"92\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"99\" cy=\"11\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"99\" y=\"15.6\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"574\" y=\"56\" width=\"120\" height=\"74\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"699\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"699\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Замени длинное ЕСЛИ на ВПР</h2><p class=\"s-hint\">J2: =ВПР(G2;Шкала;2;1)</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 220\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"220\" href=\"/content/9-klass-4-chetvert/media/00c1d4612a82b757.webp\"></image><rect class=\"hl\" x=\"519\" y=\"56\" width=\"122\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"646\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"646\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"574\" y=\"56\" width=\"120\" height=\"74\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"699\" cy=\"53\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"699\" y=\"57.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай результаты",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: все отличники",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Чем ВПР со шкалой удобнее длинного ЕСЛИ, если правила часто меняются?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Сумма и среднее посчитаны у всех.</li><li><span class=\"stars\">★★</span> Оценки ставит ЕСЛИ, есть лучший, худший и имя «Шкала».</li><li><span class=\"stars\">★★★</span> Работает ВПР, опыт с границей 90 объяснён.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/070de24d8bde04b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Тестирование модели данных</h2><p class=\"s-big\">Можно ли верить модели</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/d36f424752eda1b5.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g61.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/070de24d8bde04b9.webp",
+    "/content/9-klass-4-chetvert/media/138009274dcbb57d.webp",
+    "/content/9-klass-4-chetvert/media/f169e00e80ae9de0.webp",
+    "/content/9-klass-4-chetvert/media/a60f108aa7a37cb6.webp",
+    "/content/9-klass-4-chetvert/media/12b534bc4e7b5800.webp",
+    "/content/9-klass-4-chetvert/media/7a50e726a6827fc6.webp",
+    "/content/9-klass-4-chetvert/media/2c339b62c77513ec.webp",
+    "/content/9-klass-4-chetvert/media/00c1d4612a82b757.webp",
+    "/content/9-klass-4-chetvert/media/d36f424752eda1b5.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g61.html",
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "61_Testy.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/61_Testy.xlsx",
+      "size": 5518,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

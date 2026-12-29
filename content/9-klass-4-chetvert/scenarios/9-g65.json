@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Страницы, которые держатся за руки</b>. Ученик связывает страницы меню, ставит закладки, почтовую и внешнюю ссылку и чинит неработающие.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 285–287"
+    },
+    {
+      "label": "Программа",
+      "value": "Редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "удобное меню оценит жюри проекта."
+    }
+  ],
+  "goal": "<p>Ученик связывает страницы меню, ставит закладки, почтовую и внешнюю ссылку и чинит неработающие.</p>",
+  "words": [
+    "гиперссылка",
+    "закладка",
+    "относительный адрес",
+    "абсолютный адрес",
+    "mailto",
+    "target"
+  ],
+  "before": [
+    "Учебник, с. 285–287.",
+    "Ссылки на чужие сайты в редакторе только показывают адрес, интернет не нужен."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! У приюта есть две страницы, но они не знакомы друг с другом. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Что будет с сайтом, если убрать все ссылки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Останется одна страница.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А Интернет без ссылок?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не будет паутины.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Слово web и значит «паутина». Сегодня плетём.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: писать адреса трёх видов; ставить закладки внутри страницы; находить сломанные ссылки.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Адрес» — 4 мин</h4><p>Вопрос классу: как объяснить, где кабинет информатики?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как объясним соседу по коридору?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Вторая дверь направо.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А гостю из другого города?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Страна, город, улица, школа, этаж.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Первый адрес относительный, второй абсолютный. Какой для страницы своего сайта?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Относительный.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А для Википедии?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Абсолютный, с https.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Куда</th><th>Как пишем в href</th></tr><tr><td>страница своего сайта</td><td>pitomcy.html</td></tr><tr><td>место на странице</td><td>#barsik</td></tr><tr><td>почта</td><td>mailto:priyut@example.com</td></tr><tr><td>чужой сайт</td><td>https://ru.wikipedia.org</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Четыре вида адреса</figcaption></figure><h4>Учебник, с. 285–287 — 6 мин</h4><p>Найдите, как сделать закладку и ссылку на почту.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Из каких двух частей состоит закладка?»</i></blockquote><p class=\"kids\"><span>Дети:</span> id в нужном месте и ссылка с решёткой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где пишем решётку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Только в ссылке.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делает target _blank?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Открывает новую вкладку, наш сайт остаётся.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему плохо писать «нажмите сюда»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Непонятно, куда попадёшь.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">Нажать каждую.<br>Попасть куда обещали.<br>Вернуться назад.</p></div></div><figcaption><b>Рисунок 2.</b> Проверка ссылок</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Соедини две страницы</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Дом без дверей. Как перейти из комнаты в комнату?»</i></blockquote><ol class=\"do\"><li>Слева два файла: index.html и pitomcy.html. В каждый после body вставить меню из двух ссылок. Проверить туда и обратно.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/3b67a8cce74ac48a.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Адрес внутри своего сайта: просто имя файла</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Поставь закладки</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Страница длинная. Тишка в самом низу. Листать?»</i></blockquote><ol class=\"do\"><li>pitomcy.html: у первого h2 id barsik, у второго id tishka. Вверху две ссылки: #barsik и #tishka.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 716\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"716\" href=\"/content/9-klass-4-chetvert/media/5b0e6b7404bb19dd.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> id это место, решётка в ссылке это дорога к нему</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Свяжи сайт с миром</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Гость щёлкает «Написать нам», и письмо уже открыто. Как?»</i></blockquote><ol class=\"do\"><li>index.html: ссылка с mailto: на почту приюта и ссылка с https:// на чужой сайт, target _blank.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/d669b5afb097df9a.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Чужой сайт пишем полностью, вместе с https://</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «переходим по ссылкам»: взгляд на дверь, доску, окно, часы, 5 кругов.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Паутина»: по команде «ссылка» показываем рукой на соседа, «закладка», присели, «почта», машем, «чужой сайт», прыжок в сторону.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Преврати логотип в кнопку</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«На всех сайтах логотип ведёт на главную. И у нас будет.»</i></blockquote><ol class=\"do\"><li>pitomcy.html: тег a на index.html, внутри него img с логотипом, ширина 80, alt «На главную».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/eefbdf9a1047faa7.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Внутри ссылки может быть картинка</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Почини четыре ссылки</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Ссылки красивые, но ни одна не работает.»</i></blockquote><ol class=\"do\"><li>Щёлкать ссылки справа, читать адрес. Исправить: имя файла, закладку, почту, чужой сайт.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 663\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"663\" href=\"/content/9-klass-4-chetvert/media/b5dda2a2d909293e.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Сначала нажимаем, потом чиним</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Добавь третью страницу</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сайт растёт. Сколько меню нужно исправить?»</i></blockquote><ol class=\"do\"><li>Слева «+ новый файл», pomosch.html. Меню из трёх ссылок на всех страницах. Внизу новой страницы ссылка «Наверх».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/f5259dc39b162db6.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> С любой страницы на любую за один щелчок</figcaption></figure></div><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) #; 2) mailto; 3) относительный; 4) открывает новую вкладку.</p><p><b>Предскажи, куда ведёт.</b> 1) index.html; 2) прокрутит эту же страницу; 3) kafe@example.com; 4) Вики.</p><p><b>Расследование: ссылка в никуда.</b> 1) такой папки на другом компьютере нет; 2) index.html; 3) https:// в начале; 4) 25.</p><p><b>Своими словами.</b> Чем плоха ссылка с текстом «нажмите сюда»? Предложи лучший вариант для страницы питомцев. Образец: Непонятно, куда она ведёт, особенно если читать только ссылки. Лучше написать «Познакомиться с питомцами»: человек сразу знает, что откроется.</p><p>Кто закончил раньше: детский файл, урок 65, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Сосед идёт от главной до Тишки и обратно. Сколько щелчков?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Все ли ссылки говорят, куда ведут?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как написать адрес закладки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С решёткой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем начинается почтовая ссылка?»</i></blockquote><p class=\"kids\"><span>Дети:</span> mailto.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке сайт получит красивый вид и выйдет в мир.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Логотип-ссылку пропустить, починку ссылок сделать всем.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Две страницы соединены, есть закладки.</td></tr><tr><td class=\"stars\">★★</td><td>Работают почта, чужой сайт и логотип, ссылки починены.</td></tr><tr><td class=\"stars\">★★★</td><td>Три страницы, меню на каждой, есть «Наверх».</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Файл не найден.</td><td>Сравнить имя в ссылке с именем слева, буква за буквой.</td></tr><tr><td>Закладка не прыгает.</td><td>Решётка попала в id или её нет в ссылке.</td></tr><tr><td>Вся страница стала ссылкой.</td><td>Не закрыт тег a.</td></tr></tbody></table>"
+}

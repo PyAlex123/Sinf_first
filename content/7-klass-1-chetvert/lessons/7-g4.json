@@ -1,0 +1,364 @@
+{
+  "id": "7-g4",
+  "group": "gos",
+  "num": 4,
+  "title": "Создание маркированного списка",
+  "sub": "Списки со значками и с номерами",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 4</div><h1 class=\"h5\">Создание маркированного списка</h1><p>Списки со значками и с номерами</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакторы!</h2><p class=\"s-big\">Мышку берём только по команде «Редакторы, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>сделать маркированный список</li><li>поменять значок</li><li>сделать список с номерами</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 16</div><h2>Маркированный список</h2><p class=\"s-big\">Перед каждой строкой стоит значок</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Нарцисс</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Тюльпан</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Ромашка</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 18</div><h2>Нумерованный список</h2><p class=\"s-big\">Когда важен порядок</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">1. Яма</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">2. Цветок</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">3. Вода</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Значок перед строкой",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Нарцисс</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Тюльпан</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">• Ромашка</text></svg>",
+      "word": "МАРКЕР",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Название, название, название: каждое с новой строки",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg>",
+      "word": "СПИСОК",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Когда он важен, ставим цифры",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔢</text></svg>",
+      "word": "ПОРЯДОК",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Напиши вступление и три названия цветов</h2><p class=\"s-hint\">Каждый цветок с новой строки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 420 145\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"420\" height=\"145\" href=\"/content/7-klass-1-chetvert/media/e59b727139cf02f3.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Выдели три строки и нажми «Маркеры»</h2><p class=\"s-hint\">Главная → Маркеры</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 290\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"290\" href=\"/content/7-klass-1-chetvert/media/9bb2c31276a526ba.webp\"></image><rect class=\"hl\" x=\"265\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"305\" cy=\"9\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"305\" y=\"12.5\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"47\" y=\"212\" width=\"82\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"133\" cy=\"210\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"133\" y=\"212.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Поменяй точку на четыре ромбика</h2><p class=\"s-hint\">Стрелка рядом с «Маркерами»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 530 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"530\" height=\"340\" href=\"/content/7-klass-1-chetvert/media/95ba7a87dbc06f2e.webp\"></image><rect class=\"hl\" x=\"466\" y=\"124\" width=\"39\" height=\"39\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Сделай шаги посадки с номерами</h2><p class=\"s-hint\">Главная → Нумерация</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 320\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"320\" href=\"/content/7-klass-1-chetvert/media/8834fd52fcad41e7.webp\"></image><rect class=\"hl\" x=\"38\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"79\" cy=\"12\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"79\" y=\"16.2\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"377\" y=\"181\" width=\"342\" height=\"98\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"724\" cy=\"178\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"724\" y=\"182.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Добавь шаг в середину и посмотри на номера</h2><p class=\"s-hint\">Enter в конце шага 2</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 480 190\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"190\" href=\"/content/7-klass-1-chetvert/media/10a0d91fc3818459.webp\"></image><rect class=\"hl\" x=\"17\" y=\"68\" width=\"176\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Значки или номера?",
+        "kid": "Значки или номера?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Значки",
+            "color": "#2f6fb3",
+            "keys": [
+              "c68_0",
+              "c69_1"
+            ]
+          },
+          {
+            "lab": "Номера",
+            "color": "#2e9d55",
+            "keys": [
+              "c70_0",
+              "c71_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Шаги посадки цветка. Какой список?",
+        "kid": "Шаги посадки цветка. Какой список?",
+        "show": [
+          "e_tulip"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "со значками"
+          ],
+          [
+            "txt",
+            "без списка"
+          ],
+          [
+            "txt",
+            "с номерами"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Что нажать, чтобы появилась новая строка списка?",
+        "kid": "Что нажать, чтобы появилась новая строка списка?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Tab"
+          ],
+          [
+            "txt",
+            "Enter"
+          ],
+          [
+            "txt",
+            "Esc"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "В середину списка добавили шаг. Что с номерами?",
+        "kid": "В середину списка добавили шаг. Что с номерами?",
+        "show": [
+          "e_num"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "исправятся сами"
+          ],
+          [
+            "txt",
+            "их нужно печатать заново"
+          ],
+          [
+            "txt",
+            "исчезнут"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Как закончить список?",
+        "kid": "Как закончить список?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "нажать пробел"
+          ],
+          [
+            "txt",
+            "Enter два раза"
+          ],
+          [
+            "txt",
+            "закрыть Word"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: значок перед строкой",
+        "kid": "Собери слово: значок перед строкой",
+        "pic": "t_bul",
+        "type": "word",
+        "letters": [
+          "К",
+          "А",
+          "Р",
+          "М",
+          "Р",
+          "Е"
+        ],
+        "word": "МАРКЕР"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть маркированный список из трёх цветов.</li><li><span class=\"stars\">★★</span> Значок изменён, шаги посадки с номерами.</li><li><span class=\"stars\">★★★</span> Добавлен шаг в середину, номера сами исправились.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Верхний и нижний колонтитул</h2><p class=\"s-big\">Имя и номер на каждой странице</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🏷️</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-1-chetvert/scenarios/7-g4.json",
+  "media": [
+    "/content/7-klass-1-chetvert/media/e59b727139cf02f3.webp",
+    "/content/7-klass-1-chetvert/media/9bb2c31276a526ba.webp",
+    "/content/7-klass-1-chetvert/media/95ba7a87dbc06f2e.webp",
+    "/content/7-klass-1-chetvert/media/8834fd52fcad41e7.webp",
+    "/content/7-klass-1-chetvert/media/10a0d91fc3818459.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "04_My_Flowers.docx",
+      "url": "/content/7-klass-1-chetvert/files/04_My_Flowers.docx",
+      "size": 373584,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "5-klass-1-chetvert",
+  "title": "5 класс · I четверть",
+  "lessons": [
+    {
+      "id": "5-g1",
+      "group": "gos",
+      "num": 1,
+      "title": "Работа с текстовым документом",
+      "sub": "Открываем Word и печатаем первые строки",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g2",
+      "group": "gos",
+      "num": 2,
+      "title": "Использование мыши и клавиатуры",
+      "sub": "Дружим с мышью и главными клавишами",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⌨️</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g3",
+      "group": "gos",
+      "num": 3,
+      "title": "Разметка и редактирование текста",
+      "sub": "Выделяем, меняем, украшаем",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖍️</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g4",
+      "group": "gos",
+      "num": 4,
+      "title": "Удалить текст. Практическое занятие",
+      "sub": "Убираем лишнее, меняем слова",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g5",
+      "group": "gos",
+      "num": 5,
+      "title": "Копирование текста. Практическое занятие",
+      "sub": "Печатаем один раз, получаем два",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g6",
+      "group": "gos",
+      "num": 6,
+      "title": "Кнопка проверки орфографии. Распечатание документа",
+      "sub": "Word помогает найти ошибки",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g7",
+      "group": "gos",
+      "num": 7,
+      "title": "Кнопка Save и сохранение документа с подходящим именем",
+      "sub": "Даём файлу понятное имя",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g8",
+      "group": "gos",
+      "num": 8,
+      "title": "Вычитка текста",
+      "sub": "Становимся корректорами",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "screens": 18
+    },
+    {
+      "id": "5-g9",
+      "group": "gos",
+      "num": 9,
+      "title": "Контрольная работа. Проектная работа: «Мой любимый день»",
+      "sub": "Контрольная и статья для стенгазеты",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg>",
+      "screens": 19
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "",
+  "styles": "/content/5-klass-1-chetvert/lesson.css",
+  "pics": "/content/5-klass-1-chetvert/pics.json"
+}

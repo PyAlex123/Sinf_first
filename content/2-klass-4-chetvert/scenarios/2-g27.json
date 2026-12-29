@@ -1,0 +1,84 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 72. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите один слайд повторения и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "LEGO WeDo: датчик наклона."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>Ребёнок показывает, что знает фигуры блок-схемы, отличает линейный алгоритм от разветвляющегося и выполняет схему с условием.</p>",
+  "words": [
+    "повторяем слова уроков 22–26"
+  ],
+  "before": [
+    "Лист учёта: фамилии и клетки для числа верных заданий."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/668be5167f871d07.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, архитекторы схем! После каникул вспомним блок-схемы. Сначала вместе, потом каждый сам.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Разминка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/cd5ecc51e41ac622.webp\" alt=\"Экран: Разминка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Овал, прямоугольник, ромб и стрелки. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Блок-схема!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Фигуры</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/bed688f86dc7e5e9.webp\" alt=\"Экран: Фигуры\"></figure><p class=\"note\">Учебник, с. 72</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что пишем в каждой фигуре?</i></blockquote><p class=\"kids\"><span>Дети:</span> Начало и конец. Действие. Условие. Стрелка показывает порядок.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два вида</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/e09d5ec034e0ffb1.webp\" alt=\"Экран: Два вида\"></figure><p class=\"note\">Учебник, с. 72</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие бывают алгоритмы?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Линейный и разветвляющийся».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Развилка</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9bc439cc05d312c4.webp\" alt=\"Экран: Развилка\"></figure><p class=\"note\">Учебник, с. 72</p><blockquote class=\"say\"><span>Учитель:</span> <i>Отвечаем хором: да или нет?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Нет! Берём мяч».</p><p>Скажите: «Дальше каждый работает сам. Ошибся один раз — задание ещё засчитается».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Контрольная, часть 1 · 12–22</h4><p class=\"note\">Каждый работает сам. Задание засчитывается, если ребёнок ошибся не больше одного раза. Учитель ходит и помогает только прочитать вопрос. Верные ответы детям не подсказываем.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>1. Соедини фигуру и её работу</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/d20a674b06a57e5f.webp\" alt=\"Экран: 1. Соедини фигуру и её работу\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Овал — начало, конец; прямоугольник — действие; ромб — условие; стрелка — порядок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>2. Что такое блок-схема?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2368dd1ce2922387.webp\" alt=\"Экран: 2. Что такое блок-схема?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Алгоритм из фигур и стрелок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>3. Собери схему «Посадка цветка»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/43957ed0c224f0b0.webp\" alt=\"Экран: 3. Собери схему «Посадка цветка»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Взять горшок → Насыпать землю → Посадить цветок → Полить</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>4. Линейный или разветвляющийся?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c7f62ce811387d96.webp\" alt=\"Экран: 4. Линейный или разветвляющийся?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>линейный: Встать, умыться, поесть, Взять лист, согнуть, вырезать<br>разветвляющийся: Если холодно — надеть шапку, Если дождь — зонт, иначе кепка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>5. Что можно написать в ромбе?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/90a8ab1e3e8f618d.webp\" alt=\"Экран: 5. Что можно написать в ромбе?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Идёт снег?, Число больше 7?, Дверь закрыта?</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/d912dbd2260b4987.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Контрольная, часть 2 · 26–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>6. Поменяй местами два действия</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/4436e84678460d65.webp\" alt=\"Экран: 6. Поменяй местами два действия\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Бутерброд: Отрезать хлеб → Намазать масло → Положить сыр → Съесть</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>7. Какая ветка сработает?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/74ee13335a33390e.webp\" alt=\"Экран: 7. Какая ветка сработает?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверьте условие и нажмите на нужную ветку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Отнять 5; 2) Прибавить 5</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>8. Доведи робота ровно за 3 команды</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/4370700bf8f58643.webp\" alt=\"Экран: 8. Доведи робота ровно за 3 команды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 2 вправо, 3 вниз, 2 вправо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>9. Подбери условие</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0148791a8cd1402a.webp\" alt=\"Экран: 9. Подбери условие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Темно?; 2) одна</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>10. Собери слово: вопрос внутри ромба</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0e1290c4a0f93c4f.webp\" alt=\"Экран: 10. Собери слово: вопрос внутри ромба\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> УСЛОВИЕ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Для быстрых: нарисуй по командам</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/aca12995aee987bd.webp\" alt=\"Экран: Для быстрых: нарисуй по командам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрим на команду, считаем клетки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дерево</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй свою блок-схему</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/8587ecb7539f1aee.webp\" alt=\"Экран: Нарисуй свою блок-схему\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/7cb43cc0e46359c8.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик. На дипломе видно, сколько заданий вы сделали верно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: какое задание было самым трудным? Разберите его вместе.</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Чем линейный алгоритм отличается от разветвляющегося?</i></blockquote><p class=\"kids\"><span>Дети:</span> «В разветвляющемся есть условие и две ветки».</p><p><b>Дома:</b> задания нет. Можно показать дома свою блок-схему.</p><p><b>В следующий раз:</b> урок 28, «Компьютеры».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — верно 4–6 заданий<br>★★ «4» — верно 7–8 заданий<br>★★★ «5» — верно 9–10 заданий</p><p>Верно — значит, не больше одной ошибки в задании. Итог на последнем экране. «2» сразу не ставим: разберите ошибки и дайте пройти ещё раз.</p><table class=\"tbl\"><tbody><tr><th>Фамилия, имя</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Верно</th><th>Отметка</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает наугад</td><td>«После второй ошибки задание не засчитается. Сначала прочитай вслух шёпотом».</td></tr><tr><td>Плохо читает и не понимает вопрос</td><td>Прочитайте вопрос ему сами: проверяем информатику, а не чтение.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

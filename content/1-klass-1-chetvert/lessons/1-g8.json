@@ -1,0 +1,254 @@
+{
+  "id": "1-g8",
+  "group": "gos",
+  "num": 8,
+  "title": "Мы описываем предмет",
+  "sub": "Исследуем пятью чувствами",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(4 4) scale(6)\"><g fill=\"none\"><path fill=\"#00a6ed\" d=\"M3 13c0 5.523 4.477 10 10 10s10-4.477 10-10S18.523 3 13 3S3 7.477 3 13\"></path><path fill=\"#fff\" d=\"M18.348 7.732c.552.957.419 2.068-.299 2.482c-.717.414-1.747-.025-2.299-.982s-.418-2.068.299-2.482c.718-.414 1.747.025 2.3.982\"></path><path fill=\"#533566\" d=\"M2 13c0 6.075 4.925 11 11 11c2.295 0 4.426-.703 6.19-1.905a3.75 3.75 0 0 0 1.005 3.483l3.182 3.182a3.75 3.75 0 0 0 5.303-5.303l-3.182-3.182a3.75 3.75 0 0 0-3.454-1.012A10.95 10.95 0 0 0 24 13c0-6.075-4.925-11-11-11S2 6.925 2 13m20 0a9 9 0 1 1-18 0a9 9 0 0 1 18 0\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Шоколад и пять чувств",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Исследуем арбуз",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Похожи и отличаются",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Пословица",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Угадай по описанию",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Какие помощники нужны?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Раскрась арбуз",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Разложи по признаку",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Напечатай слово. Жми на горящую клавишу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Что у них общего?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Кто или что лишнее?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Всё перепуталось! Что здесь спряталось?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Три подсказки",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Нарисуй загадочный предмет. Пусть сосед отгадает",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Лови всё красное и круглое!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-1-chetvert/scenarios/1-g8.json",
+  "media": [],
+  "frame": "/content/1-klass-1-chetvert/frames/lessons.html#8",
+  "apps": [],
+  "files": []
+}

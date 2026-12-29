@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 76–77. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Роботы на кубике», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, свой робот. Проверьте его по четырём признакам: вовремя, правильно, до конца, полезно."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок знает четыре признака хорошего результата: вовремя, правильно, до конца, полезно, и оценивает по ним своё дело.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6115f2763bb85342.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Кто сегодня заправил кровать? Сделал до конца или наполовину?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/124b1ac3f2c368f1.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Это пословица. Как вы её понимаете?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Сначала закончить работу, потом играть».</p><p>Спросите: «Когда гулять веселее: когда уроки сделаны или когда ещё нет?»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре признака</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/007a18b755383bf9.webp\" alt=\"Экран: Четыре признака\"></figure><p class=\"note\">Учебник, с. 76</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль сделал уроки, но в полночь. Это хорошо? Чего не хватает?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Будильник — вовремя; да — правильно; пазл — до конца; руки — полезно.</p><p>Повторите четыре слова хором, загибая пальцы.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дела дома</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/513bd30ef025c8c6.webp\" alt=\"Экран: Дела дома\"></figure><p class=\"note\">Учебник, с. 76, вопросы к рисункам</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какую работу вы делаете дома? Что делаете вовремя? Что не до конца?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Протирает зеркало. Акмаль, рисунок 2. Сардор, рисунок 3. Мадина и Джасур. Ответ у каждого свой.</p><p>Не ругайте за честный ответ «не доделал». Спросите, что помешало.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Роботы на кубике</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/10367e12c55ad6c2.webp\" alt=\"Экран: Роботы на кубике\"></figure><p class=\"note\">Учебник, с. 77, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>На кубике только тени. Узнайте роботов.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Сверху круглый жёлтый, на синей стороне летающий, на жёлтой остался зелёный.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Тени роботов</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/ce07380fdc5b022c.webp\" alt=\"Экран: Тени роботов\"></figure><p class=\"note\">Учебник, с. 77, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите тень каждого робота.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева направо: зелёный робот, круглый робот, ракета, летающий робот, робот.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Помощники дома</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/348e4c0c460069bd.webp\" alt=\"Экран: Помощники дома\"></figure><p class=\"note\">Учебник, с. 76, вопросы к рисункам</p><blockquote class=\"say\"><span>Учитель:</span> <i>Носки стираем в машине. А кому миска?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мусорный мешок — пылесос; носки — стиральная машина; тарелка — губка; собака — миска с кормом; цветок в горшке — вода.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>До конца</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/07f91993c98a1d32.webp\" alt=\"Экран: До конца\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что сначала, что потом? Чем закончим?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Семечко → росток → подсолнух → букет; снежинка → снежок → снеговик → шарф.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Хорошо или нет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/de7f5ee4e3cb89dc.webp\" alt=\"Экран: Хорошо или нет\"></figure><p class=\"note\">Учебник, с. 76</p><blockquote class=\"say\"><span>Учитель:</span> <i>Проверяем по четырём словам: вовремя, правильно, до конца, полезно.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Да; нет, не до конца; нет, не вовремя; нет, неправильно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d5699ffd6a6e611a.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — РОБОТ, 2 — РУЧКА, 3 — БОТИНОК, 4 — ТОРТ.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c2edc3b9da851777.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Делаем уборку: подметаем, моем окно, вытираем пыль! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Идём как роботы: ровно и медленно (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Комната</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/de63d9aefcf9abdd.webp\" alt=\"Экран: Комната\"></figure><p class=\"note\">Учебник, с. 77, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мама и сын играют. Что изменилось в комнате?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Цвет штор, пропал цветок, цвет маминой кофты, вместо грузовика мяч.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Полезный подарок</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/aff926680b10d8e4.webp\" alt=\"Экран: Полезный подарок\"></figure><p class=\"note\">Учебник, с. 77, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Хороший подарок тот, что нужен человеку. Что подарим?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Палитра, футбольный мяч, книги, шарф.</p><p>В учебнике спрашивают про подарок девочке и мальчику. Мы выбираем по тому, что человек любит.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот-уборщик</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/8705c36a17536a26.webp\" alt=\"Экран: Робот-уборщик\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Робот должен сделать дело до конца: собрать всё и вернуться.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→→→→→↓↓↓←←←←←←; →→→→↓↓←.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери робота</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b35ff7c0aec01b9d.webp\" alt=\"Экран: Собери робота\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Восемь деталей и одна лишняя. Кто доведёт дело до конца?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лишняя розовая звезда.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d5a51330a6b69814.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Губка, летающий робот, пазл.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6a35133e15f46de0.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй своё полезное дело.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/dcb3b8c18606d9d6.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови мусор, соблюдай чистоту!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7858331c487fba30.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом каждый называет одно дело, которое доведёт до конца сегодня.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Назовите четыре признака хорошего результата.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Вовремя, правильно, до конца, полезно».</p><p><b>Дома, по желанию:</b> сделать одно полезное дело дома и довести его до конца.</p><p><b>В следующий раз:</b> урок 34, итоговая игра «Чему мы научились за год».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит, что дома ничего не делает</td><td>«А игрушки убираешь? Кружку моешь?» Найдите хоть одно дело.</td></tr><tr><td>Бросает задание на середине</td><td>«Осталось две детали. Доведём до конца?»</td></tr><tr><td>Торопится и ошибается</td><td>«Быстро — это хорошо, но ещё и правильно».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

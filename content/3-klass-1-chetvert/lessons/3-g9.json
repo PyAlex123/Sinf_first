@@ -1,0 +1,175 @@
+{
+  "id": "3-g9",
+  "group": "gos",
+  "num": 9,
+  "title": "Проект «Выбор кружка — путь к увлечению»",
+  "sub": "Проведём опрос и поможем учителю",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M58 24h84v52c0 28-18 46-42 46S58 104 58 76Z\" fill=\"#ffc933\"></path><path d=\"M58 40H32c0 34 12 46 30 48M142 40h26c0 34-12 46-30 48\" fill=\"none\" stroke=\"#f0a81c\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"90\" y=\"118\" width=\"20\" height=\"34\" rx=\"0\" fill=\"#f0a81c\"></rect><rect x=\"66\" y=\"150\" width=\"68\" height=\"22\" rx=\"6\" fill=\"#a56f42\"></rect><text x=\"100\" y=\"86\" font-size=\"46\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#c77a00\" font-family=\"Nunito,Arial\">1</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 14,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 14,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 43,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 43,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начало урока",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Задача проекта",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "План",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Шаг 1",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Образец таблицы",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "Шаг 2. Собери анкету",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "Шаг 3. Опроси ребят и заполни таблицу",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Шаг 4. Построй диаграмму",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Шаг 5. Сделай вывод",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": true,
+      "title": "Нарисуй афишу своего кружка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Защита проекта",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-1-chetvert/scenarios/3-g9.json",
+  "media": [],
+  "frame": "/content/3-klass-1-chetvert/frames/lessons.html#9",
+  "apps": [],
+  "files": []
+}

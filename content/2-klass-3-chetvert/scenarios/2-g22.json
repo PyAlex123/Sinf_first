@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 56–58. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите второй вопрос слайда «Читаем блок-схему» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org: практикум, сертификат."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет способы записи алгоритма, знает фигуры блок-схемы и собирает простую блок-схему.</p>",
+  "words": [
+    "блок-схема",
+    "овал",
+    "прямоугольник",
+    "стрелка"
+  ],
+  "before": [
+    "Вырежьте из бумаги овал, три прямоугольника и стрелки: соберёте схему на доске."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d4f3ea72ecce131f.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Шустрик написал длинный рассказ, а мы нарисуем его за минуту. Как? Схемой!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/03e5fbf0b762ddf1.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Четыре угла, две стороны длинные, две покороче. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Лист, прямоугольник».</p><p>Скажите: «Прямоугольник сегодня станет командой».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Способы записи</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/929620e7856d804e.webp\" alt=\"Экран: Способы записи\"></figure><p class=\"note\">Учебник, с. 56</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как можно записать алгоритм?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Словами, рисунками, схемой».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a74905a5a11d9569.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 57</p><blockquote class=\"say\"><span>Учитель:</span> <i>Из чего состоит блок-схема?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Из фигур и стрелок».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Фигуры</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/09c7ba026d2e5385.webp\" alt=\"Экран: Фигуры\"></figure><p class=\"note\">Учебник, с. 57</p><blockquote class=\"say\"><span>Учитель:</span> <i>Где пишем «Начало»? Где действие? Зачем стрелки?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Начало и конец в овале, действие в прямоугольнике, стрелка показывает порядок».</p><p>Соберите на доске схему из бумажных фигур.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Читаем схему</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9186bc524a5f517c.webp\" alt=\"Экран: Читаем схему\"></figure><p class=\"note\">Учебник, с. 57–58</p><blockquote class=\"say\"><span>Учитель:</span> <i>Идём по стрелкам сверху вниз. Что за чем?</i></blockquote><p class=\"kids\"><span>Дети:</span> Читают хором.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Заправляем кровать</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e70d6cc934f7b848.webp\" alt=\"Экран: Заправляем кровать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Перенесите действия в прямоугольники.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Встать с кровати → Расправить простыню → Расстелить одеяло → Положить подушку</p><p>По заданию 1 со с. 56.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соедини фигуру и её работу</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/5bee4ebe7a686ec0.webp\" alt=\"Экран: Соедини фигуру и её работу\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Овал — начало, конец; прямоугольник — действие; стрелка — порядок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исправь: мытьё рук</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b130d53c6efb4a90.webp\" alt=\"Экран: Исправь: мытьё рук\"></figure><p class=\"note\">Учебник, с. 58, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие два действия перепутали? Нажмите на одно, потом на другое.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мытьё рук: Намочить руки → Нанести две капли жидкого мыла → Намылить руки → Ополоснуть руки → Просушить руки полотенцем</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>В овал или в прямоугольник?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bcc1efd0290213a9.webp\" alt=\"Экран: В овал или в прямоугольник?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>в овал: Начало, Конец<br>в прямоугольник: Налить воду, Открыть книгу, Взять ручку, Повернуть направо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bc9fbc1085db06a4.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ОВАЛ, СТРЕЛКА, СХЕМА</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2d7f2afd8967e1eb.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что спряталось под вопросом?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e5c2b1b47214bb8d.webp\" alt=\"Экран: Что спряталось под вопросом?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Посадить семечко; 2) Повернуть ключ; 3) Нарисовать картинку</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исправь две блок-схемы</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/3bbc9c4e035ef8ef.webp\" alt=\"Экран: Исправь две блок-схемы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Посадка дерева: Выкопать яму → Поставить деревце → Засыпать землёй → Полить<br>Подарок другу: Купить подарок → Положить в коробку → Завязать ленту → Прийти в гости → Подарить</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди ошибку в схеме</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/de00a2dae6e62183.webp\" alt=\"Экран: Найди ошибку в схеме\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) нет, нужен овал; 2) порядок действий; 3) каждое в свой прямоугольник</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Самолётик: от картинок к схеме</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bc2ece436ea5f286.webp\" alt=\"Экран: Самолётик: от картинок к схеме\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Взять лист → Загнуть уголки → Сложить пополам → Расправить крылья</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/24fa2e1f580ed0ff.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) конец; 2) схема; 3) начало; 4) овал; 5) стрелка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/eb4c2afdb9d0379e.webp\" alt=\"Экран: Найди пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Овал — начало; прямоугольник — действие; стрелка — порядок; текст — словами; альбом — рисунками</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй блок-схему «Мой обед»</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/771fabd5b539f907.webp\" alt=\"Экран: Нарисуй блок-схему «Мой обед»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/dc9938da81d7c47c.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: что удобнее, рассказ или схема? Почему?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие способы записи алгоритма вы знаете? Что пишут в овале? А в прямоугольнике? Зачем стрелки?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Словами, рисунками, схемой». «Начало и конец». «Действие». «Показать порядок».</p><p><b>Дома:</b> с. 58, задание 3: ответить на вопросы и нарисовать схему «Собираю портфель».</p><p><b>В следующий раз:</b> урок 23, «Линейный алгоритм».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Пишет действие в овале</td><td>«Овал — это двери: вход и выход. Дела делаем внутри, в прямоугольниках».</td></tr><tr><td>Рисует схему без стрелок</td><td>«Куда идти дальше? Покажи стрелкой».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,249 @@
+{
+  "id": "8-g13",
+  "group": "gos",
+  "num": 13,
+  "title": "Выбор дизайна веб-страницы и управление им. Цвета",
+  "sub": "Шрифт, цвет, фон",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 13</div><h1 class=\"h5\">Выбор дизайна веб-страницы и управление им. Цвета</h1><p>Шрифт, цвет, фон</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>менять шрифт, размер и цвет</li><li>выбирать цвет по коду</li><li>делать страницу, которую легко читать</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 71</div><h2>Атрибут style</h2><p class=\"s-big\">свойство : значение ;</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 702\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"702\" href=\"/content/8-klass-2-chetvert/media/ec861c4738198fd4.webp\"></image></svg></div><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/ff52438864d90ca1.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 76</div><h2>Код цвета</h2><p class=\"s-big\">Решётка и шесть знаков: #FF0099</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/72972893a2d4304f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "Сделай заголовок шрифтом Arial, 50pt",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": false,
+      "title": "Сделай заголовок розовым и по центру",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 4,
+      "extra": true,
+      "title": "Исправь ошибки из учебника",
+      "stars": 2
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Оформи заголовок сайта о пчёлах</h2><p class=\"s-hint\">Открой Bees_Homepage.html в Блокноте. Заголовок: шрифт Arial, размер 24pt, тёмно-синий (darkblue), по центру.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/c235bcaf1c9b44bd.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Оформи текст и фон страницы</h2><p class=\"s-hint\">Каждый абзац: Garamond, 18pt, цвет #0000FF, слева. Фон всей страницы #FFCCFF: его пишут в теге &lt;body&gt;.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 840\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"840\" href=\"/content/8-klass-2-chetvert/media/cf4239c2954bbc68.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай фон абзацев белым и проверь всё</h2><p class=\"s-hint\">Добавь абзацам background-color:white. Сохрани, обнови Chrome и сверь со списком: шрифт, размер, цвет, выравнивание, фон.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/46251aa12ee97d71.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": null,
+      "extra": false,
+      "title": "Раскрась всю страницу из файла style.css",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 5,
+      "extra": false,
+      "title": "Упражнение 5.1. Как выглядит текст?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 6,
+      "extra": true,
+      "title": "Скидка, которую никто не видит",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 7,
+      "extra": true,
+      "title": "Почему важно, чтобы дизайн веб-сайта был простым? (Учебник, с. 87)",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Заголовок оформлен: шрифт, размер, цвет, центр.</li><li><span class=\"stars\">★★</span> Исправлены строки из упражнения 5.2, оформлены текст и фон.</li><li><span class=\"stars\">★★★</span> Белый фон у абзацев, страница легко читается.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Размещение сайта в сети Интернет</h2><p class=\"s-big\">Домен, хостинг и списки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-2-chetvert/scenarios/8-g13.json",
+  "media": [
+    "/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp",
+    "/content/8-klass-2-chetvert/media/ec861c4738198fd4.webp",
+    "/content/8-klass-2-chetvert/media/ff52438864d90ca1.webp",
+    "/content/8-klass-2-chetvert/media/72972893a2d4304f.webp",
+    "/content/8-klass-2-chetvert/media/c235bcaf1c9b44bd.webp",
+    "/content/8-klass-2-chetvert/media/cf4239c2954bbc68.webp",
+    "/content/8-klass-2-chetvert/media/46251aa12ee97d71.webp",
+    "/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp"
+  ],
+  "frame": "/content/8-klass-2-chetvert/frames/8-g13.html",
+  "apps": [
+    "notepad"
+  ],
+  "files": [
+    {
+      "name": "Bees_Contact.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Contact.html",
+      "size": 311,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Homepage.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Homepage.html",
+      "size": 405,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Info.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Info.html",
+      "size": 633,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "13_Bees.zip",
+      "url": "/content/8-klass-2-chetvert/files/teacher/13_Bees.zip",
+      "size": 59500,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

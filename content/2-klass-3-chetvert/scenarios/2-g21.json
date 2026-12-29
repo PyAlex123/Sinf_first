@@ -1,0 +1,84 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 54. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите один слайд повторения и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org: Художник."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>Ребёнок показывает, что знает, что такое последовательность действий, алгоритм и исполнитель, расставляет действия по порядку и составляет путь робота.</p>",
+  "words": [
+    "повторяем слова уроков 17–20"
+  ],
+  "before": [
+    "Лист учёта: фамилии и клетки для числа верных заданий."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/94c01c7e9295d196.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, командиры! Сегодня вы покажете, чему научились. Сначала повторим вместе, потом каждый работает сам.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Разминка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e05003d725b68fae.webp\" alt=\"Экран: Разминка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Есть начало и конец, а между ними команды. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Алгоритм!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Повторяем</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a708667a60104195.webp\" alt=\"Экран: Повторяем\"></figure><p class=\"note\">Учебник, с. 54</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие части есть у алгоритма?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Название, начало, действия, конец».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исполнители</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/dcdebf237f9159dc.webp\" alt=\"Экран: Исполнители\"></figure><p class=\"note\">Учебник, с. 54</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто пишет алгоритмы? Кто их исполняет?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Пишут люди. Исполняют люди, некоторые животные, роботы и компьютеры».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Стрелки</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/275077db66f53fe8.webp\" alt=\"Экран: Стрелки\"></figure><p class=\"note\">Учебник, с. 48–49</p><blockquote class=\"say\"><span>Учитель:</span> <i>Отвечаем хором: куда придёт робот?</i></blockquote><p class=\"kids\"><span>Дети:</span> «К яблоку!»</p><p class=\"kids\"><span>Ответы:</span> Яблоко</p><p>Скажите: «Дальше каждый работает сам. Ошибся один раз — задание ещё засчитается».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Контрольная, часть 1 · 12–22</h4><p class=\"note\">Каждый работает сам. Задание засчитывается, если ребёнок ошибся не больше одного раза. Учитель ходит и помогает только прочитать вопрос. Верные ответы детям не подсказываем.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>1. Что такое алгоритм?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/ed3e79949265b34a.webp\" alt=\"Экран: 1. Что такое алгоритм?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Действия в определённом порядке</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>2. Расставь по порядку: чистим зубы</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/5aea78b5720019c8.webp\" alt=\"Экран: 2. Расставь по порядку: чистим зубы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Взять → паста → чистить → полоскать</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>3. Найди команды</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/db14e7392d226a1e.webp\" alt=\"Экран: 3. Найди команды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Закрой дверь, Нарисуй круг, Положи книгу</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>4. Найди исполнителей</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/4b5e0968d16c78ac.webp\" alt=\"Экран: 4. Найди исполнителей\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Собака, робот, Мадина</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>5. Команды робота</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/33646b7a63b1d3cb.webp\" alt=\"Экран: 5. Команды робота\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 4 шага вниз; 2) 3 →</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/ce2ce7e306b3602e.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Контрольная, часть 2 · 26–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>6. Куда придёт робот?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/448cf9416117e761.webp\" alt=\"Экран: 6. Куда придёт робот?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) см. экран, путь: 2 вправо, 1 вниз, 2 вправо, 2 вниз</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>7. Доведи робота до батарейки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2b969660add362a4.webp\" alt=\"Экран: 7. Доведи робота до батарейки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 2 вверх, 4 вправо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>8. Поменяй местами два действия</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fa00fa87040bec45.webp\" alt=\"Экран: 8. Поменяй местами два действия\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Переход дороги: Подойти к светофору → Дождаться зелёного → Посмотреть по сторонам → Перейти дорогу</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>9. Подумай и ответь</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/04671842bf17d014.webp\" alt=\"Экран: 9. Подумай и ответь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) результат; 2) этой команды нет в её наборе</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>10. Собери слово: тот, кто выполняет команды</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fa7530456f88f734.webp\" alt=\"Экран: 10. Собери слово: тот, кто выполняет команды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ИСПОЛНИТЕЛЬ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Для быстрых: нарисуй по командам</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9d0fd598526d0697.webp\" alt=\"Экран: Для быстрых: нарисуй по командам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрим на команду, считаем клетки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй, что тебе запомнилось больше всего</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/5b611f77b71dd35b.webp\" alt=\"Экран: Нарисуй, что тебе запомнилось больше всего\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/41634184d6a0f445.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик. На дипломе видно, сколько заданий вы сделали верно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: какое задание было самым трудным? Разберите его вместе.</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какой урок про алгоритмы понравился больше? Почему?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ответы детей.</p><p><b>Дома:</b> задания нет. Можно научить домашних командам робота.</p><p><b>В следующий раз:</b> урок 22, «Графический способ записи алгоритма».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — верно 4–6 заданий<br>★★ «4» — верно 7–8 заданий<br>★★★ «5» — верно 9–10 заданий</p><p>Верно — значит, не больше одной ошибки в задании. Итог на последнем экране. «2» сразу не ставим: разберите ошибки и дайте пройти ещё раз.</p><table class=\"tbl\"><tbody><tr><th>Фамилия, имя</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Верно</th><th>Отметка</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает наугад</td><td>«После второй ошибки задание не засчитается. Сначала прочитай вслух шёпотом».</td></tr><tr><td>Плохо читает и не понимает вопрос</td><td>Прочитайте вопрос ему сами: проверяем информатику, а не чтение.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,370 @@
+{
+  "id": "7-g29",
+  "group": "gos",
+  "num": 29,
+  "title": "Создание раскрывающегося списка",
+  "sub": "Выбираем ответ, а не печатаем",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 29</div><h1 class=\"h5\">Создание раскрывающегося списка</h1><p>Выбираем ответ, а не печатаем</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, хранители данных!</h2><p class=\"s-big\">Мышку берём только по команде «Хранители данных, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>понять, зачем нужен список</li><li>добавить список «Возрастная группа»</li><li>добавить список «Любимая игра»</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 107</div><h2>Раскрывающийся список</h2><p class=\"s-big\">Готовые варианты. Опечаток не будет</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 107</div><h2>Мастер подстановок</h2><p class=\"s-big\">Помощник, который задаёт вопросы и строит список</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔽</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Готовые варианты под стрелкой",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔽</text></svg>",
+      "word": "СПИСОК",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Помощник, который строит список",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg>",
+      "word": "МАСТЕР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Один ответ из списка",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg>",
+      "word": "ВАРИАНТ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Открой конструктор и добавь поле «Возрастная группа»</h2><p class=\"s-hint\">Режим → Конструктор</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 480 180\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"180\" href=\"/content/7-klass-4-chetvert/media/e1353dbdc62b458d.webp\"></image><rect class=\"hl\" x=\"13\" y=\"138\" width=\"166\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Выбери тип «Мастер подстановок»</h2><p class=\"s-hint\">Последний в списке типов</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 480 380\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"380\" href=\"/content/7-klass-4-chetvert/media/39047bca01cd2fcc.webp\"></image><rect class=\"hl\" x=\"175\" y=\"350\" width=\"138\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Выбери «фиксированный набор» и впиши три группы</h2><p class=\"s-hint\">8-12, 13-17, 18+</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 460 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"460\" height=\"300\" href=\"/content/7-klass-4-chetvert/media/8bc92ddaa23b97b9.webp\"></image><rect class=\"hl\" x=\"21\" y=\"152\" width=\"87\" height=\"43\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"112\" cy=\"150\" r=\"7.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"112\" y=\"152.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"380\" y=\"275\" width=\"77\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"451\" cy=\"273\" r=\"7.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"451\" y=\"275.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Сделай второй список сам</h2><p class=\"s-hint\">Поле «Любимая игра», шесть вариантов</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 460 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"460\" height=\"300\" href=\"/content/7-klass-4-chetvert/media/fba7b09246aee42d.webp\"></image><rect class=\"hl\" x=\"21\" y=\"152\" width=\"87\" height=\"79\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Заполни оба списка у трёх игроков</h2><p class=\"s-hint\">Режим таблицы → стрелка в ячейке</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 740 130\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"130\" href=\"/content/7-klass-4-chetvert/media/0bae3fa42bc2095d.webp\"></image><rect class=\"hl\" x=\"566\" y=\"49\" width=\"86\" height=\"52\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Добавь в список «Любимая игра» ещё один тип игр</h2><p class=\"s-hint\">Конструктор → вкладка «Подстановка»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 560 140\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"140\" href=\"/content/7-klass-4-chetvert/media/ba0aca8e9eef44b6.webp\"></image><rect class=\"hl\" x=\"66\" y=\"11\" width=\"68\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"138\" cy=\"10\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"138\" y=\"13.1\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"9\" y=\"58\" width=\"435\" height=\"11\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"448\" cy=\"55\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"448\" y=\"58.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "От чего защищает раскрывающийся список?",
+        "kid": "От чего защищает раскрывающийся список?",
+        "show": [
+          "e_lst"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "от соседа"
+          ],
+          [
+            "txt",
+            "от вирусов"
+          ],
+          [
+            "txt",
+            "от опечаток"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Подойдёт ли список?",
+        "kid": "Подойдёт ли список?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Подойдёт",
+            "color": "#2e9d55",
+            "keys": [
+              "c63_0",
+              "c64_1",
+              "c65_2"
+            ]
+          },
+          {
+            "lab": "Не подойдёт",
+            "color": "#e53935",
+            "keys": [
+              "c66_0",
+              "c67_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Какой пункт строит список?",
+        "kid": "Какой пункт строит список?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Денежный"
+          ],
+          [
+            "txt",
+            "Гиперссылка"
+          ],
+          [
+            "txt",
+            "Мастер подстановок"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Двое написали «13-17» и «13–17 лет». Для компьютера это…",
+        "kid": "Двое написали «13-17» и «13–17 лет». Для компьютера это…",
+        "show": [
+          "t_lst3"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "одинаковые ответы"
+          ],
+          [
+            "txt",
+            "разные ответы"
+          ],
+          [
+            "txt",
+            "число"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Как создать список?",
+        "kid": "Как создать список?",
+        "type": "story",
+        "cards": [
+          "s68",
+          "s69",
+          "s70",
+          "s71"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: один ответ из списка",
+        "kid": "Собери слово: один ответ из списка",
+        "pic": "t_lst3",
+        "type": "word",
+        "letters": [
+          "А",
+          "А",
+          "В",
+          "И",
+          "Р",
+          "Н",
+          "Т"
+        ],
+        "word": "ВАРИАНТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть список «Возрастная группа» с тремя вариантами.</li><li><span class=\"stars\">★★</span> Есть список «Любимая игра» с шестью вариантами.</li><li><span class=\"stars\">★★★</span> Списки заполнены у трёх игроков, добавлен свой вариант игры.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Создание формы для ввода данных (объект Форма)</h2><p class=\"s-big\">Одна анкета на экране</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧾</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-4-chetvert/scenarios/7-g29.json",
+  "media": [
+    "/content/7-klass-4-chetvert/media/e1353dbdc62b458d.webp",
+    "/content/7-klass-4-chetvert/media/39047bca01cd2fcc.webp",
+    "/content/7-klass-4-chetvert/media/8bc92ddaa23b97b9.webp",
+    "/content/7-klass-4-chetvert/media/fba7b09246aee42d.webp",
+    "/content/7-klass-4-chetvert/media/0bae3fa42bc2095d.webp",
+    "/content/7-klass-4-chetvert/media/ba0aca8e9eef44b6.webp"
+  ],
+  "frame": null,
+  "apps": [],
+  "files": [
+    {
+      "name": "29_Ultimate_League.accdb",
+      "url": "/content/7-klass-4-chetvert/files/29_Ultimate_League.accdb",
+      "size": 360448,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "29_Ultimate_League.xlsx",
+      "url": "/content/7-klass-4-chetvert/files/29_Ultimate_League.xlsx",
+      "size": 6490,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

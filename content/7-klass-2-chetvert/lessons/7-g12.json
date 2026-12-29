@@ -1,0 +1,363 @@
+{
+  "id": "7-g12",
+  "group": "gos",
+  "num": 12,
+  "title": "Добавление эффектов анимации",
+  "sub": "Картинки и текст оживают",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 12</div><h1 class=\"h5\">Добавление эффектов анимации</h1><p>Картинки и текст оживают</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, режиссёры!</h2><p class=\"s-big\">Мышку берём только по команде «Режиссёры, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>отличать переход от анимации</li><li>добавить картинке анимацию</li><li>добавить второй эффект одному объекту</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 45</div><h2>Анимация</h2><p class=\"s-big\">Движение одного объекта на слайде</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 46</div><h2>Три вида анимации</h2><p class=\"s-big\">Вход, выделение, выход</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Вход</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Выделение</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Выход</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Движение объекта на слайде",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg>",
+      "word": "АНИМАЦИЯ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Объект появляется на слайде",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg>",
+      "word": "ВХОД",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Объект исчезает со слайда",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">👋</text></svg>",
+      "word": "ВЫХОД",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Выбери для картинки «Изменение размера»</h2><p class=\"s-hint\">Анимация → жёлтые звёздочки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/421797d8bfa961a7.webp\"></image><rect class=\"hl\" x=\"359\" y=\"257\" width=\"60\" height=\"50\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Найди цифру у картинки и посмотри показ</h2><p class=\"s-hint\">Shift + F5 — показ с этого слайда</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/e1ced08ed2f7caa4.webp\"></image><rect class=\"hl\" x=\"896\" y=\"295\" width=\"28\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Поставь тексту вход «Появление»</h2><p class=\"s-hint\">Щёлкни по тексту, выбери зелёную звёздочку</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/4a76416ba0fb6e1c.webp\"></image><rect class=\"hl\" x=\"357\" y=\"273\" width=\"32\" height=\"128\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Добавь картинке выход</h2><p class=\"s-hint\">Кнопка «Добавить анимацию»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"580\" href=\"/content/7-klass-2-chetvert/media/e490dd468249a82f.webp\"></image><rect class=\"hl\" x=\"142\" y=\"27\" width=\"62\" height=\"64\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"208\" cy=\"25\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"208\" y=\"27.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"147\" y=\"495\" width=\"238\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"389\" cy=\"493\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"389\" y=\"495.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Оживи слайды 3 и 4</h2><p class=\"s-hint\">Не больше двух эффектов на слайд</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/149765271c2981c7.webp\"></image><rect class=\"hl\" x=\"25\" y=\"349\" width=\"180\" height=\"218\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Покажи соседу и исправь один эффект</h2><p class=\"s-hint\">Спроси: что здесь лишнее?</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Хорошо</th><th>Совет</th></tr><tr><td>Строки появляются по одной, легко слушать</td><td>Мяч крутится слишком долго, лучше один раз</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что двигает анимация?",
+        "kid": "Что двигает анимация?",
+        "show": [
+          "e_cat"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "один объект"
+          ],
+          [
+            "txt",
+            "окно программы"
+          ],
+          [
+            "txt",
+            "весь слайд"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Переход или анимация?",
+        "kid": "Переход или анимация?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Переход",
+            "color": "#2f6fb3",
+            "keys": [
+              "c49_0",
+              "c50_1"
+            ]
+          },
+          {
+            "lab": "Анимация",
+            "color": "#2e9d55",
+            "keys": [
+              "c51_0",
+              "c52_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Картинка увеличивается, но остаётся на слайде. Какой это вид?",
+        "kid": "Картинка увеличивается, но остаётся на слайде. Какой это вид?",
+        "show": [
+          "e_cat"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "выход"
+          ],
+          [
+            "txt",
+            "вход"
+          ],
+          [
+            "txt",
+            "выделение"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как добавить второй эффект и не стереть первый?",
+        "kid": "Как добавить второй эффект и не стереть первый?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Добавить анимацию"
+          ],
+          [
+            "txt",
+            "Применить ко всем"
+          ],
+          [
+            "txt",
+            "Просмотр"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Три эффекта одной картинки по порядку",
+        "kid": "Три эффекта одной картинки по порядку",
+        "type": "story",
+        "cards": [
+          "s53",
+          "s54",
+          "s55"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: движение на слайде",
+        "kid": "Собери слово: движение на слайде",
+        "pic": "e_star",
+        "type": "word",
+        "letters": [
+          "А",
+          "М",
+          "И",
+          "И",
+          "Н",
+          "А",
+          "Ц",
+          "Я"
+        ],
+        "word": "АНИМАЦИЯ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Картинка увеличивается, рядом с ней стоит цифра 1.</li><li><span class=\"stars\">★★</span> Текст появляется по строкам, у картинки два эффекта.</li><li><span class=\"stars\">★★★</span> Сосед посмотрел, один эффект исправлен по его совету.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Настраивание анимации и времени</h2><p class=\"s-big\">Кто первый и сколько секунд</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔢</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-2-chetvert/scenarios/7-g12.json",
+  "media": [
+    "/content/7-klass-2-chetvert/media/421797d8bfa961a7.webp",
+    "/content/7-klass-2-chetvert/media/e1ced08ed2f7caa4.webp",
+    "/content/7-klass-2-chetvert/media/4a76416ba0fb6e1c.webp",
+    "/content/7-klass-2-chetvert/media/e490dd468249a82f.webp",
+    "/content/7-klass-2-chetvert/media/149765271c2981c7.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "12_My_Favourite_Things_v2.pptx",
+      "url": "/content/7-klass-2-chetvert/files/12_My_Favourite_Things_v2.pptx",
+      "size": 520138,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

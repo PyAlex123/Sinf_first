@@ -1,0 +1,306 @@
+{
+  "id": "5-g33",
+  "group": "gos",
+  "num": 33,
+  "title": "Итоговая проектная работа. Практическое занятие",
+  "sub": "Исследуем редких животных",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 33</div><h1 class=\"h5\">Итоговая проектная работа. Практическое занятие</h1><p>Исследуем редких животных</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, исследователи!</h2><p class=\"s-big\">Мышку берём только по команде «Исследователи, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>найти сведения двумя способами</li><li>заполнить таблицу о двух животных</li><li>записать источники</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 103</div><h2>Два способа</h2><p class=\"s-big\">Ключевые слова и вопрос</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 392\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"392\" href=\"/content/5-klass-4-chetvert/media/51515bab826bdcda.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Проект</div><h2>Таблица</h2><p class=\"s-big\">Пишем коротко, два-три слова</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 410\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"410\" href=\"/content/5-klass-4-chetvert/media/a2200f717c57ac8a.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Откуда взяли сведения",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📖</text></svg>",
+      "word": "ИСТОЧНИК",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Чужая работа, выданная за свою",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg>",
+      "word": "ПЛАГИАТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Место, где живёт белый медведь",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg>",
+      "word": "АРКТИКА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 1,
+      "extra": false,
+      "title": "Проект: белый медведь",
+      "stars": 7
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 2,
+      "extra": true,
+      "title": "Проект: второе животное",
+      "stars": 6
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Чем питается белый медведь?",
+        "kid": "Чем питается белый медведь?",
+        "show": [
+          "bear"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "тюленями"
+          ],
+          [
+            "txt",
+            "травой"
+          ],
+          [
+            "txt",
+            "пингвинами"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Чьи это сведения?",
+        "kid": "Чьи это сведения?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Белый медведь",
+            "color": "#2f6fb3",
+            "keys": [
+              "c82_0",
+              "c83_1"
+            ]
+          },
+          {
+            "lab": "Снежный барс",
+            "color": "#c79a00",
+            "keys": [
+              "c84_0",
+              "c85_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Какие клавиши меняют окно?",
+        "kid": "Какие клавиши меняют окно?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Ctrl + S"
+          ],
+          [
+            "txt",
+            "Shift + 2"
+          ],
+          [
+            "txt",
+            "Alt + Tab"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как сделать проект? Поставь шаги по порядку",
+        "kid": "Как сделать проект? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s86",
+          "s87",
+          "s88",
+          "s89"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: откуда взяли сведения",
+        "kid": "Собери слово: откуда взяли сведения",
+        "pic": "book",
+        "type": "word",
+        "letters": [
+          "И",
+          "Н",
+          "С",
+          "К",
+          "Т",
+          "Ч",
+          "И",
+          "О"
+        ],
+        "word": "ИСТОЧНИК"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Столбик о белом медведе заполнен.</li><li><span class=\"stars\">★★</span> Заполнены оба столбика, файл сохранён с понятным именем.</li><li><span class=\"stars\">★★★</span> Есть картинки и два источника.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐻‍❄️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Проектная работа</h2><p class=\"s-big\">Контрольная и история по почте</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🏆</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-4-chetvert/scenarios/5-g33.json",
+  "media": [
+    "/content/5-klass-4-chetvert/media/51515bab826bdcda.webp",
+    "/content/5-klass-4-chetvert/media/a2200f717c57ac8a.webp"
+  ],
+  "frame": "/content/5-klass-4-chetvert/frames/5-g33.html",
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "Zhivotnye.docx",
+      "url": "/content/5-klass-4-chetvert/files/Zhivotnye.docx",
+      "size": 37231,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

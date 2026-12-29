@@ -1,0 +1,308 @@
+{
+  "id": "5-g13",
+  "group": "gos",
+  "num": 13,
+  "title": "Копирование, вырезание или вставка частей изображения",
+  "sub": "Из одной пчелы — три",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 13</div><h1 class=\"h5\">Копирование, вырезание или вставка частей изображения</h1><p>Из одной пчелы — три</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>выделить часть рисунка</li><li>скопировать и вставить её</li><li>вырезать лишнее</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 35–37</div><h2>Select, Copy, Paste</h2><p class=\"s-big\">Выделить, копировать, вставить</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"42\" y=\"30\" width=\"116\" height=\"90\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"6\" stroke-dasharray=\"14 9\"></rect><circle cx=\"100\" cy=\"75\" r=\"22\" fill=\"#f2c417\"></circle></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 37</div><h2>Cut</h2><p class=\"s-big\">Вырезать: часть рисунка исчезает с холста</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✂️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Такая же часть рисунка, как оригинал",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg>",
+      "word": "КОПИЯ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Невидимый карман компьютера: … обмена",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg>",
+      "word": "БУФЕР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Пунктирный прямоугольник вокруг выделенного",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"42\" y=\"30\" width=\"116\" height=\"90\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"6\" stroke-dasharray=\"14 9\"></rect><circle cx=\"100\" cy=\"75\" r=\"22\" fill=\"#f2c417\"></circle></svg>",
+      "word": "РАМКА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть файл Bee.png.</li><li>Selection: обвести пчелу рамкой.</li><li>Скопировать: Ctrl + C.</li><li>Вставить: Ctrl + V. Копия появится в углу.</li><li>Перетащить копию на свободное место.</li></ol><p class=\"dl\"><a download=\"Bee.png\" href=\"/content/5-klass-2-chetvert/media/63386398a30880c0.webp\">⬇ Скачать Bee.png</a></p></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 237\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"237\" href=\"/content/5-klass-2-chetvert/media/583804b14f413d1c.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Вставить третью пчелу.</li><li>Выделить одну пчелу и нажать Ctrl + X. Вернуть её: Ctrl + V.</li><li>Fill: голубое небо за пчёлами.</li><li>★★★ Уменьшить одну пчелу: потянуть рамку за уголок. Сделать рой из пяти пчёл разного размера.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/bcd5063c848207c9.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Из одной пчелы сделай две. Поставь шаги по порядку",
+        "kid": "Из одной пчелы сделай две. Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s39",
+          "s40",
+          "s41",
+          "s42"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Что станет с оригиналом?",
+        "kid": "Что станет с оригиналом?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Останется",
+            "color": "#2e9d55",
+            "keys": [
+              "c43_0",
+              "c44_1"
+            ]
+          },
+          {
+            "lab": "Исчезнет",
+            "color": "#e53935",
+            "keys": [
+              "c45_0",
+              "c46_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Сколько раз вставили копию, чтобы получить трёх пчёл?",
+        "kid": "Сколько раз вставили копию, чтобы получить трёх пчёл?",
+        "show": [
+          "p_b3"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "3"
+          ],
+          [
+            "txt",
+            "2"
+          ],
+          [
+            "txt",
+            "1"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Команда Copy серая и не нажимается. Почему?",
+        "kid": "Команда Copy серая и не нажимается. Почему?",
+        "show": [
+          "select"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "нет интернета"
+          ],
+          [
+            "txt",
+            "мало цветов"
+          ],
+          [
+            "txt",
+            "ничего не выделено"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: где лежит копия?",
+        "kid": "Собери слово: где лежит копия?",
+        "pic": "copy",
+        "type": "word",
+        "letters": [
+          "У",
+          "Е",
+          "Р",
+          "Б",
+          "Ф"
+        ],
+        "word": "БУФЕР"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть вторая пчела, она стоит отдельно.</li><li><span class=\"stars\">★★</span> Три пчелы на голубом небе.</li><li><span class=\"stars\">★★★</span> Рой из пяти пчёл, есть пчёлы разного размера.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Инструмент Eraser. Сохранение изображения</h2><p class=\"s-big\">Строим дом и сохраняем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g13.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/63386398a30880c0.webp",
+    "/content/5-klass-2-chetvert/media/583804b14f413d1c.webp",
+    "/content/5-klass-2-chetvert/media/bcd5063c848207c9.webp",
+    "/content/5-klass-2-chetvert/media/05fa178796aed582.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": [
+    {
+      "name": "Bee.png",
+      "url": "/content/5-klass-2-chetvert/files/Bee.png",
+      "size": 10480,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

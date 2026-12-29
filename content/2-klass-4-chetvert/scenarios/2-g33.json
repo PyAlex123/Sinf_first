@@ -1,0 +1,89 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 86–88. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Кнопки меню „Пуск“» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Свой проект: программа и испытание."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок включает и выключает компьютер по алгоритму и показывает на рабочем столе значки, панель задач, кнопку «Пуск» и Корзину.</p>",
+  "words": [
+    "рабочий стол",
+    "значок",
+    "панель задач",
+    "кнопка «Пуск»",
+    "Корзина"
+  ],
+  "before": [
+    "Один компьютер выключите до урока: включите его вместе с детьми.",
+    "Проверьте, где в вашей Windows «Завершение работы»: в новых версиях сначала нажимают значок питания в меню «Пуск»."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/d3d0754aca994bdd.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня вы научитесь будить компьютер и укладывать его спать. Правильно!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/a1b165b73fc86613.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>На этом столе не едят, а значки стоят в ряд. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Рабочий стол компьютера!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Включаем</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3625e4a45a0bb58c.webp\" alt=\"Экран: Включаем\"></figure><p class=\"note\">Учебник, с. 86</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что проверяем сначала? Что нажимаем потом?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Розетка, монитор, системный блок».</p><p>Теперь включите настоящий компьютер вместе с классом. Розетку проверяет только взрослый!</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рабочий стол</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/a9a2b8a8eb435a12.webp\" alt=\"Экран: Рабочий стол\"></figure><p class=\"note\">Учебник, с. 87</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что лежит на вашем столе дома? А на столе компьютера?</i></blockquote><p class=\"kids\"><span>Дети:</span> Значки, панель задач, кнопка «Пуск», Корзина.</p><p><b>Значок — это маленький рисунок с названием.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выключаем</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/463491a29ed744d7.webp\" alt=\"Экран: Выключаем\"></figure><p class=\"note\">Учебник, с. 88, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой здесь алгоритм: линейный или с условием?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Линейный: навести на „Пуск“, нажать левую кнопку, выбрать „Завершение работы“».</p><p><b>Нельзя просто выдернуть вилку: пропадёт то, что не сохранили.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три кнопки</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/488e19e2c05d31ad.webp\" alt=\"Экран: Три кнопки\"></figure><p class=\"note\">Учебник, с. 88</p><blockquote class=\"say\"><span>Учитель:</span> <i>Чем отличаются спящий режим, перезагрузка и завершение работы?</i></blockquote><p class=\"kids\"><span>Дети:</span> Сон — ненадолго. Перезагрузка — выключить и снова включить. Завершение — выключить совсем.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Включи компьютер сам</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/df51319c1ca5fbef.webp\" alt=\"Экран: Включи компьютер сам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Вспомните порядок: розетка, монитор, системный блок.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) розетка → монитор → системный блок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери алгоритм включения</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/35da2c4658ed506e.webp\" alt=\"Экран: Собери алгоритм включения\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Проверить розетку → Включить монитор → Нажать кнопку системного блока → Дождаться рабочего стола</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди на рабочем столе</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5c129837fc86ead4.webp\" alt=\"Экран: Найди на рабочем столе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем задание и нажимаем нужное на картинке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Мои документы; 2) Корзина; 3) Пуск; 4) панель задач; 5) Мой компьютер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подпиши значки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/59fd0c5f8094fff5.webp\" alt=\"Экран: Подпиши значки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Корзина — Корзина; Пуск — Пуск; Блокнот — Блокнот; папка — папка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Узнай кнопку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/616c8c41c7f0a9b5.webp\" alt=\"Экран: Узнай кнопку\"></figure><p class=\"note\">Учебник, с. 86, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Узнаете кнопку включения среди других?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) кнопка включения; 2) перезагрузка; 3) спящий режим</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/1f465da9ddfa96af.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выключи компьютер правильно</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/14f3375e61cfbc06.webp\" alt=\"Экран: Выключи компьютер правильно\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Двойной щелчок помните? Раз-два, а рука стоит на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) двойной щелчок: Блокнот; 2) Пуск → Перезагрузка; 3) Пуск → Завершение работы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исправь алгоритм выключения</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/285c41d08f439f3b.webp\" alt=\"Экран: Исправь алгоритм выключения\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Выключение: Сохранить работу → Закрыть программы → Нажать «Пуск» → Выбрать «Завершение работы» → Выключить монитор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/d4fe5dc711e4a478.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ПУСК, КОРЗИНА, ЗНАЧОК. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что будет, если…</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/8fcf55aeaed6d53d.webp\" alt=\"Экран: Что будет, если…\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) рисунок пропадёт; 2) включён ли монитор; 3) в Корзине; 4) на них лежит то, что нужно для работы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/780391d2851c4bab.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> КОРЗИНА, БЛОКНОТ, ЗНАЧОК</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Наведи порядок на столе</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2be445f19b7a0f65.webp\" alt=\"Экран: Наведи порядок на столе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте задание и выполните действие мышью.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) перемещение; 2) перемещение; 3) перемещение</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй картинку для своего рабочего стола</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/44f925b2fa18b9cd.webp\" alt=\"Экран: Нарисуй картинку для своего рабочего стола\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/408131fa3964b7ea.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: в каком порядке включаем компьютер? А выключаем?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что такое рабочий стол? Что на нём есть? Почему нельзя выдёргивать вилку?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Экран после включения». «Значки, панель задач, „Пуск“, Корзина». «Пропадёт работа».</p><p><b>Дома:</b> с. 88, задание 3: ответить на вопросы. Если дома есть компьютер, выключить его правильно вместе со взрослыми.</p><p><b>В следующий раз:</b> урок 34, «Контрольная работа №5».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает кнопку системного блока, чтобы выключить</td><td>«Этой кнопкой только включаем. Выключаем через „Пуск“».</td></tr><tr><td>Включает всё подряд</td><td>Повесьте у доски три цифры: 1 розетка, 2 монитор, 3 системный блок.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

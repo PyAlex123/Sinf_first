@@ -1,0 +1,76 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 28–29. Рабочая тетрадь 2026: нет страниц. За компьютером 18 минут: два раза по 9. Заданий: 4 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Образец таблицы посчитать устно, на защите два выступления. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Практикум: контрольный замер»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок сам проходит пять шагов: вопросы, анкета, таблица, диаграмма, вывод, и рассказывает о результате.</p>",
+  "words": [
+    "проект",
+    "анкета",
+    "таблица",
+    "диаграмма",
+    "вывод"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/faed37c4526a3ec3.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Проект „Выбор кружка — путь к увлечению“». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Задача проекта</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/f7a11e8e1675414b.webp\" alt=\"Экран: Задача проекта\"></figure><p class=\"note\">Учебник, с. 28</p><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитаем письмо. Что нас просят узнать? Как мы это сделаем?</i></blockquote><p class=\"kids\"><span>Дети:</span> Какой кружок хочет большинство. Провести опрос.</p><p class=\"kids\"><span>Ответы:</span> 1) какой кружок хочет большинство; 2) провести опрос</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>План</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a75a40c6bc191a24.webp\" alt=\"Экран: План\"></figure><p class=\"note\">Учебник, с. 28–29</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что сделаем сначала? А чем закончим?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Составить список вопросов → Разработать анкету → Собрать данные в таблицу → Создать диаграмму → Защитить проект</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаг 1</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/14c3ebaf4e8023d3.webp\" alt=\"Экран: Шаг 1\"></figure><p class=\"note\">Учебник, с. 28</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ответим на три вопроса учебника. Почему вы так думаете?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) готовый список кружков, где ставят галочки; 2) да; 3) да</p><p>Если дети предлагают разрешить свой вариант, согласитесь: можно добавить одну строку для своего ответа. Но считать удобнее готовый список.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Образец таблицы</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/3c0046ce534b192b.webp\" alt=\"Экран: Образец таблицы\"></figure><p class=\"note\">Учебник, с. 29</p><blockquote class=\"say\"><span>Учитель:</span> <i>Плюс — хочет ходить, минус — не хочет. Один человек может выбрать несколько кружков. Сколько плюсов у танцев?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>Всего:</b> танцы 2, шахматы 1, информатика 2, рисование 4</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Проект, шаги 2–3 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаг 2. Анкета</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/58be68cef27e3eb3.webp\" alt=\"Экран: Шаг 2. Анкета\"></figure><p class=\"note\">Учебник, с. 28</p><blockquote class=\"say\"><span>Учитель:</span> <i>Впишите четыре кружка, которые интересны вашему классу. Справа видно, какой получится анкета.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нужно не меньше трёх разных кружков.</p><p>Дети работают за своим компьютером или вдвоём. Опрос лучше провести устно, как интервью: так быстрее.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаг 3. Данные</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d31b6765db5fd571.webp\" alt=\"Экран: Шаг 3. Данные\"></figure><p class=\"note\">Учебник, с. 29</p><blockquote class=\"say\"><span>Учитель:</span> <i>Опросите шестерых: соседей по парте, впереди и сзади. Впишите имя и ставьте плюсы. Внизу посчитайте итоги сами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Файл сверяет итоги с плюсами ребёнка.</p><p>Опрос идёт шёпотом, с места, 5 минут. Кто болел или не успел, нажимает «Пример из учебника» и работает с ним. Нужны хотя бы четыре имени.</p><p><b>Имена не выходят за пределы компьютера: файл работает без интернета.</b></p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/310b5b1bb0a9696f.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Проект, шаги 4–5 · 27–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаг 4. Диаграмма</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a4a951dab45c9e1b.webp\" alt=\"Экран: Шаг 4. Диаграмма\"></figure><p class=\"note\">Учебник, с. 29</p><blockquote class=\"say\"><span>Учитель:</span> <i>Таблица у вас есть. Поднимите каждый столбик до нужного числа.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Столбики сверяются с таблицей ребёнка.</p><p>Спросите: почему мы выбрали столбчатую диаграмму? Потому что сравниваем кружки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаг 5. Вывод</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/515254fabcc01a2c.webp\" alt=\"Экран: Шаг 5. Вывод\"></figure><p class=\"note\">Учебник, с. 29</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на диаграмму. Какой кружок предложим открыть и почему?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Самый высокий и самый низкий столбик своей диаграммы.</p><p>Кнопка «Напечатать проект» выводит на один лист таблицу, диаграмму и вывод. Если несколько столбиков одинаковые, подойдёт любой из них.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Афиша</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/c58eb68e6550c4cf.webp\" alt=\"Экран: Афиша\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуйте афишу кружка, который победил.</i></blockquote><p>Для тех, кто закончил пять шагов.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 7,
+      "range": "36–43",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Защита проекта</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/59e089d3fb1567d4.webp\" alt=\"Экран: Защита проекта\"></figure><p class=\"note\">Учебник, с. 29, шаг 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Расскажите: какие данные получили, что видно на диаграмме, какой вывод сделали.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Я опросил шесть человек. Больше всего выбрали рисование. Предлагаю открыть этот кружок».</p><p>Выступают 3–4 ребёнка по минуте, у остальных смотрите экран. Сравните выводы: у всех ли победил один кружок? Почему могло получиться по-разному?</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 2,
+      "range": "43–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Показать проект родителям и опросить их: какой кружок выбрали бы они. Для желающих.</p><p><b>В следующий раз:</b> II четверть, урок 10, «Компьютерные сети».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: анкета и таблица с итогами<br>★★ «4»: плюс диаграмма<br>★★★ «5»: все четыре задания и вывод</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Опрос превратился в шум</td><td>Разделите класс на группы по шесть, опрашивают только в своей группе.</td></tr><tr><td>Итоги не сходятся</td><td>Считать плюсы по столбцу сверху вниз, минусы не считать.</td></tr><tr><td>Вывод из двух слов</td><td>«Почему именно этот кружок? Покажи на диаграмме».</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

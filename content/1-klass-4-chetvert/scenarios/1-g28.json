@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 66–67. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Два моря», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, первая программа для мотора. Сравните две модели: чем похожи, чем отличаются."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок сравнивает предметы по цвету, форме и размеру, называет, чем они похожи и чем отличаются.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3dc8c6d051702245.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Посмотрите на соседа. Чем вы похожи? Чем отличаетесь?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7acc05979e164a0e.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Два конца, два кольца, посередине гвоздик. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Ножницы!»</p><p>Спросите: «Чем ножницы похожи на нож, а чем отличаются?» Это и есть сравнение.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре признака</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/a8d5154eaefa76c3.webp\" alt=\"Экран: Четыре признака\"></figure><p class=\"note\">Учебник, с. 66</p><blockquote class=\"say\"><span>Учитель:</span> <i>Чем могут отличаться два предмета?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Палитра — цвет; красный треугольник — форма; слон — размер; вертолёт — что умеет.</p><p>На каждый признак попросите пример из класса.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три домика</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/5efa6bb652fd8cdc.webp\" alt=\"Экран: Три домика\"></figure><p class=\"note\">Учебник, с. 67, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Домики похожи. Что у них одинаковое? А что разное?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синяя крыша, красные стены, одно окно. Острая крыша, доски стоят. У него есть труба. Цветом занавесок.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два моря</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/645d802a83201911.webp\" alt=\"Экран: Два моря\"></figure><p class=\"note\">Учебник, с. 67, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала найдём одинаковое, потом разное.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Рыбки, дельфины, осьминог. Одинаково: по три. Краб. На рисунке 2.</p><p>Считайте рыбок вместе. Слова урока: «одинаковые», «разные», «больше», «меньше».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравни цвет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c29151f5b3bd158c.webp\" alt=\"Экран: Сравни цвет\"></figure><p class=\"note\">Учебник, с. 66, «Цвет»</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что одного цвета? Разложите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синее: синий шарик, синяя машина, джинсы. Зелёное: лягушка, огурец, зелёная машина. Красное: роза, клубника, огнетушитель.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравни форму</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3c32e3f4f6e09655.webp\" alt=\"Экран: Сравни форму\"></figure><p class=\"note\">Учебник, с. 66, «Форма»</p><blockquote class=\"say\"><span>Учитель:</span> <i>Диск похож на круг. А кирпич?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Оранжевый квадрат — телевизор; синий круг — диск; красный треугольник — парус; зелёный прямоугольник — кирпич.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравни размер</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/49fbc588f75fe899.webp\" alt=\"Экран: Сравни размер\"></figure><p class=\"note\">Учебник, с. 66, «Размер»</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто меньше всех? Кто больше всех?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Муравей → мышка → собака → слон; мяч → мяч → мяч → мяч.</p><p>Животных сравниваем настоящих, а не рисунки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Другие признаки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/731c5150e318de77.webp\" alt=\"Экран: Другие признаки\"></figure><p class=\"note\">Учебник, с. 66, «Другие признаки»</p><blockquote class=\"say\"><span>Учитель:</span> <i>Трое похожи, один нет. Кто и почему?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Фиолетовая бабочка, вертолёт, жираф, красный круг.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0f941ba08d98a0c7.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — СЛОН, 2 — ЛЕВ, 3 — НОС.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d19b6058a03ff31d.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Станьте большими, как слон. Теперь маленькими, как мышка (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять отличий</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/5cd8c34603770ed4.webp\" alt=\"Экран: Пять отличий\"></figure><p class=\"note\">Учебник, с. 67, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>В учебнике три отличия, здесь пять. Кто найдёт все?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Цвет кофты у девочки, вместо карандаша мелок, пропал глобус, вместо картины часы, другая цифра на доске.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Большие и маленькие</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/ad9690f004bd18e8.webp\" alt=\"Экран: Большие и маленькие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сравните фигуры и раскрасьте по правилу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подсказка с цветами видна слева, неверная краска не ложится.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравни моря</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6c86b3cde56a3467.webp\" alt=\"Экран: Сравни моря\"></figure><p class=\"note\">Учебник, с. 67, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите, что изменилось. Кто уплыл? Кто пропал?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Краб пропал, рыбки уплыли вправо, дельфины переплыли и один исчез, осьминог переполз.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подумай и сравни</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9c1c402ac82b75fa.webp\" alt=\"Экран: Подумай и сравни\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Чем похожи, чем отличаются? Кто не читает, пусть нажмёт синюю кнопку или спросит вас.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мышка, форма, цвет, размер.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9c4bd356bb18d7be.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Трактор, зелёный шарик, красная звезда.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/8a2dd49ea1d8e3c5.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй двух похожих котов.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/a6cc85051e64b46d.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только синих бабочек!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9908c747a5d8e5de.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети сравнивают два предмета на парте: одно сходство и одно отличие.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>По каким признакам можно сравнивать? Сравните ручку и карандаш.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Цвет, форма, размер». «Оба пишут, но карандаш можно стереть».</p><p><b>Дома, по желанию:</b> сравнить дома две ложки или две чашки: что одинаковое, что разное.</p><p><b>В следующий раз:</b> урок 29, «Противоположные признаки».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит только «они разные»</td><td>«Чем именно? Цветом? Размером?»</td></tr><tr><td>Сравнивает размер рисунков, а не животных</td><td>«Представь настоящего слона рядом с собакой».</td></tr><tr><td>Нажимает наугад в отличиях</td><td>«Сначала смотри на левую картинку, потом то же место справа».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

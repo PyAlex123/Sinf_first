@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>360 разделить на число сторон</b>. Ученик вычисляет угол поворота (360 : число сторон) и рисует квадрат, треугольник и восьмиугольник.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 135–140, упражнения 5.1–5.4 и 6.1–6.7"
+    },
+    {
+      "label": "Программа",
+      "value": "Scratch"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 21: условие if похоже на ромб из блок-схемы."
+    }
+  ],
+  "goal": "<p>Ученик вычисляет угол поворота (360 : число сторон) и рисует квадрат, треугольник и восьмиугольник.</p>",
+  "words": [
+    "угол поворота",
+    "градус",
+    "транспортир",
+    "правильная фигура"
+  ],
+  "before": [
+    "Учебник, транспортир у каждого или один на парту, Scratch с начальной программой прошлого урока."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня одной формулой нарисуем любую ровную фигуру. Мышку берём по команде. Программисты, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Встаньте. Повернитесь на месте полностью. На сколько градусов?»</i></blockquote><p class=\"kids\"><span>Дети:</span> На 360.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Если сделать это за 4 одинаковых поворота, по сколько градусов каждый?»</i></blockquote><p class=\"kids\"><span>Дети:</span> По 90.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Вы только что вычислили угол квадрата. С другими фигурами так же.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: измерить угол поворота; вычислить угол по числу сторон; нарисовать три фигуры.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Угол поворота по учебнику — 5 мин</h4><p>С. 136–137. Продолжите линию прямо пунктиром. Угол меряем между пунктиром и новой линией.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 5.1: кот поворачивает влево или вправо? На сколько?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Влево, примерно на 36 градусов.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 5.2?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Вправо, примерно на 104.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><div class=\"two\"><svg viewBox=\"0 0 300 170\" class=\"an\" role=\"img\" aria-label=\"5.1\"><polyline points=\"20,120 150,120 250,48\" fill=\"none\" stroke=\"#1d2733\" stroke-width=\"4\"></polyline><circle cx=\"20\" cy=\"120\" r=\"8\" fill=\"#e08a1e\"></circle><text x=\"150\" y=\"162\" class=\"ft\">5.1</text></svg><svg viewBox=\"0 0 300 170\" class=\"an\" role=\"img\" aria-label=\"5.2\"><polyline points=\"40,30 200,30 172,140\" fill=\"none\" stroke=\"#1d2733\" stroke-width=\"4\"></polyline><circle cx=\"40\" cy=\"30\" r=\"8\" fill=\"#e08a1e\"></circle><text x=\"150\" y=\"162\" class=\"ft\">5.2</text></svg></div><p>Меряй угол между продолжением линии и новой линией.</p></div></div><figcaption><b>Рисунок 1.</b> Куда повернёт кот?</figcaption></figure><h4>Правило — 5 мин</h4><p>С. 138–139. Запишите на доске: «Угол поворота = 360 : число сторон».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Квадрат?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 360 : 4 = 90.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Треугольник?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 360 : 3 = 120.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Восьмиугольник?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 360 : 8 = 45.</p><p class=\"note\">Для учителя: 120° это угол <b>поворота</b> кота. Внутренний угол равностороннего треугольника 60°. Кто знает это из математики, может спорить. Покажите: 180 − 60 = 120.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Фигура</th><th>Сторон</th><th>Угол</th></tr><tr><td>Треугольник</td><td>3</td><td>?</td></tr><tr><td>Квадрат</td><td>4</td><td>?</td></tr><tr><td>Восьмиугольник</td><td>8</td><td>?</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Угол поворота = 360 : число сторон</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Программисты, за работу!»</i></blockquote><p class=\"note\"><b>Вопрос:</b> какие числа поменяли? <b>Ответ:</b> повторов 3 вместо 4, угол 120 вместо 90.</p><div class=\"stepcard\" id=\"step-st\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Начало программы</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Собираем знакомое начало. Место старта: x: −50, y: −50.»</i></blockquote><ol class=\"do\"><li>Открыть прошлую программу или собрать заново.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 733 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"223\" height=\"232\" viewBox=\"325 100 223 232\"><image x=\"325\" y=\"100\" width=\"223\" height=\"232\" href=\"/content/6-klass-3-chetvert/media/2ad3f8bb7f9f1d03.webp\"></image><rect x=\"336\" y=\"161\" width=\"176\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"223\" height=\"232\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"235\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/2265f23511094979.webp\"></image></svg><rect x=\"235\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div><figcaption><b>Рисунок 3.</b> Начало программы</figcaption></figure></div><div class=\"stepcard\" id=\"step-sq\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Квадрат</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнения 6.1–6.2. Сторон четыре, значит повторов четыре. Угол 360 : 4.»</i></blockquote><ol class=\"do\"><li>Повторить 4 раза.</li><li>Идти 100, повернуть ↺ на 90.</li><li>В блоках учебника стоит 50, в задании 100. Берём 100.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 745 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"235\" height=\"389\" viewBox=\"325 100 235 389\"><image x=\"325\" y=\"100\" width=\"235\" height=\"389\" href=\"/content/6-klass-3-chetvert/media/319075c164d8a390.webp\"></image><rect x=\"336\" y=\"302\" width=\"214\" height=\"130\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"235\" height=\"389\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"247\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/e92419caca5b8f68.webp\"></image></svg><rect x=\"247\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div><figcaption><b>Рисунок 4.</b> Упражнение 6.2: квадрат</figcaption></figure></div><div class=\"stepcard\" id=\"step-tr\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Треугольник</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнения 6.3–6.4. Поменяйте в программе два числа и получите треугольник.»</i></blockquote><ol class=\"do\"><li><b>Ответ:</b> повторов 3, угол 120.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 749 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"239\" height=\"389\" viewBox=\"325 100 239 389\"><image x=\"325\" y=\"100\" width=\"239\" height=\"389\" href=\"/content/6-klass-3-chetvert/media/94821144215a1bf3.webp\"></image><rect x=\"336\" y=\"302\" width=\"218\" height=\"130\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"239\" height=\"389\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"251\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/2c5113f5311b2f9c.webp\"></image></svg><rect x=\"251\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div><figcaption><b>Рисунок 5.</b> Упражнение 6.4: треугольник</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: обведите взглядом треугольник, квадрат, круг.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка: повторить 3 раза: 2 шага вперёд, поворот на 120. Вернулись на место?</p><h4>Практика 2 за компьютером — 9 минут</h4><p class=\"note\">Круг получается шириной около 230 шагов. Из середины сцены он уйдёт за верхний край, поэтому начинаем снизу: x: 0 y: −115.</p><div class=\"stepcard\" id=\"step-oc\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Восьмиугольник</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнения 6.5–6.6. Угол вычислите сами.»</i></blockquote><ol class=\"do\"><li>Старт: x: −25 y: −60.</li><li><b>Ответ:</b> повторов 8, угол 45, идти 50.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 745 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"235\" height=\"389\" viewBox=\"325 100 235 389\"><image x=\"325\" y=\"100\" width=\"235\" height=\"389\" href=\"/content/6-klass-3-chetvert/media/4acf672014e3455f.webp\"></image><rect x=\"336\" y=\"302\" width=\"214\" height=\"130\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"235\" height=\"389\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"247\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/61c2207b31fe7206.webp\"></image></svg><rect x=\"247\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div><figcaption><b>Рисунок 7.</b> Упражнение 6.6: восьмиугольник</figcaption></figure></div><div class=\"stepcard\" id=\"step-ci\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Круг</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 6.7. Круг рисуем очень маленькими шагами. Сколько раз повторить?»</i></blockquote><ol class=\"do\"><li>Старт: x: 0 y: −115, иначе круг уйдёт за край.</li><li><b>Ответ:</b> 360 повторов.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 743 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"233\" height=\"389\" viewBox=\"325 100 233 389\"><image x=\"325\" y=\"100\" width=\"233\" height=\"389\" href=\"/content/6-klass-3-chetvert/media/648f72996f35ceb4.webp\"></image><rect x=\"336\" y=\"302\" width=\"212\" height=\"130\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"233\" height=\"389\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"245\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/0ae6fcd86268fed7.webp\"></image></svg><rect x=\"245\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div><figcaption><b>Рисунок 8.</b> Упражнение 6.7: круг</figcaption></figure></div><p class=\"note\"><b>Углы, упражнения 5.3 и 5.4</b> (измерено по рисунку, допуск около 3°). 5.3: влево на 62°, потом вправо на 30°. 5.4: кот идёт справа налево, поворот вправо на 28°, потом влево на 94°.</p><p>Кто закончил раньше: детский файл, урок 21, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Я называю угол поворота, вы фигуру. 90?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Квадрат.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«120? 45? 60?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Треугольник, восьмиугольник, шестиугольник.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как узнали про 60?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 360 : 60 = 6 сторон.</p>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как найти угол поворота?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 360 разделить на число сторон.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько раз повторять?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Столько, сколько сторон.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке нарисуем фигуры с разными сторонами.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Из упражнений 5.1–5.4 разобрать только 5.1.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Нарисованы квадрат и треугольник.</td></tr><tr><td class=\"stars\">★★</td><td>Нарисован восьмиугольник, угол вычислен верно.</td></tr><tr><td class=\"stars\">★★★</td><td>Нарисован круг из 360 шагов.</td></tr></tbody></table><p>Шаг засчитан, если ученик сам запустил программу или показал рисунок и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Для треугольника ставит 60°.</td><td>Это внутренний угол. Коту нужен поворот: 360 : 3 = 120.</td></tr><tr><td>Фигура не замкнулась.</td><td>Проверить: число повторов × угол = 360?</td></tr><tr><td>Поворот стоит вне повтора, получилась прямая.</td><td>Перетащить поворот внутрь.</td></tr></tbody></table>"
+}

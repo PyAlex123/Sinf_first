@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>Буклет о безопасности для родителей</b>. Ученик сам оформляет буклет и меняет слово во всём документе.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 29–31, занятия 1–6; задача 1"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 8: сохранение в PDF. Так буклет можно безопасно отправить родителям."
+    }
+  ],
+  "goal": "<p>Ученик сам оформляет буклет и меняет слово во всём документе.</p>",
+  "words": [
+    "буклет",
+    "аудитория",
+    "найти и заменить"
+  ],
+  "before": [
+    "Файлы 08_Internet_Leaflet.docx, 08_My_Flowers.docx и картинка Internet1 на каждый ПК.",
+    "Готовый пример для вас: 08_Primer_bukleta.docx."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Школа приглашает родителей на встречу о безопасном интернете. Нам доверили буклет. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Незнакомец пишет: «Скажи пароль, подарю игру». Что делаем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не говорим и рассказываем родителям.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А родители знают об этой опасности?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не все.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поэтому школа проводит встречу, а вы сделаете для неё буклет.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: повторить правила безопасного интернета; оформить буклет для родителей; заменить слово во всём тексте сразу.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Безопасно или опасно?» — 4 мин</h4><p>Безопасно — руки вверх, опасно — руки крестом.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сказать пароль другу.»</i></blockquote><p class=\"kids\"><span>Дети:</span> крест: пароль знаю только я и родители.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Искать в интернете картинку для урока.»</i></blockquote><p class=\"kids\"><span>Дети:</span> руки вверх.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Отправить свой адрес новому знакомому из игры.»</i></blockquote><p class=\"kids\"><span>Дети:</span> крест.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Закрыть странное окно и позвать взрослого.»</i></blockquote><p class=\"kids\"><span>Дети:</span> руки вверх.</p><h4>Учебник, с. 29–31 — 6 мин</h4><p>Прочитайте шесть заданий буклета и команду «Найти и заменить».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Для кого буклет?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Для родителей.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Значит, какое оформление?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Спокойное, понятное, крупный текст.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем опасна кнопка «Заменить все»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Она может заменить часть другого слова.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 841 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"841\" height=\"580\" href=\"/content/7-klass-1-chetvert/media/960249cc6bfae24b.webp\"></image></svg></div></div><figcaption><b>Рисунок 1.</b> Пример готового буклета</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-pic\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Заголовок и картинка</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «08_Internet_Leaflet». Сделайте заголовок крупным и вставьте картинку с замком.»</i></blockquote><ol class=\"do\"><li>Заголовок «Безопасный интернет»: свой стиль, размер 24.</li><li>Картинка <b>Internet1</b>, «Квадрат», справа.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 841 285\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"841\" height=\"285\" href=\"/content/7-klass-1-chetvert/media/ea85e8ce52c699f7.webp\"></image></svg></div></div><figcaption><b>Рисунок 2.</b> Занятия 1 и 2: заголовок и картинка</figcaption></figure></div><div class=\"stepcard\" id=\"step-tab\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Когда приходить</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Под словами «Когда приходить» сделайте таблицу.»</i></blockquote><ol class=\"do\"><li>Заголовки: Дата, Время.</li><li>10 июля, 15:30–17:00.</li><li>16 июля, 15:30–17:00.</li><li>20 июля, 12:30–14:00.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Дата</th><th>Время</th></tr><tr><td>10 июля</td><td>15:30–17:00</td></tr><tr><td>16 июля</td><td>15:30–17:00</td></tr><tr><td>20 июля</td><td>12:30–14:00</td></tr></tbody></table></div></div><figcaption><b>Рисунок 3.</b> Занятие 3: таблица</figcaption></figure></div><div class=\"stepcard\" id=\"step-lst\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Список тем</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«О чём будем говорить? Четыре темы. Сделайте их списком.»</i></blockquote><ol class=\"do\"><li>Вирусы и вредоносные программы, социальные сети, интернет для обучения, онлайн-игры.</li><li>Три правила: нумерация.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 205\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"205\" href=\"/content/7-klass-1-chetvert/media/0f6fbdb240754cb5.webp\"></image></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 4: списки</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: закройте глаза на 10 секунд, потом посмотрите в окно, 3 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Замок»: сцепили пальцы, потянули, подняли над головой, повернулись влево и вправо.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-pag\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Страница</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь вся страница. Всё это вы делали на прошлом уроке.»</i></blockquote><ol class=\"do\"><li>«Макет»: «Альбомная», поля «Узкие».</li><li>«Конструктор» → «Границы страниц».</li><li>«Файл» → «Печать»: проверить. Сохранить как: <b>My_Internet_Leaflet</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 841 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"841\" height=\"580\" href=\"/content/7-klass-1-chetvert/media/960249cc6bfae24b.webp\"></image></svg></div></div><figcaption><b>Рисунок 6.</b> Занятия 5 и 6: готовый буклет</figcaption></figure></div><div class=\"stepcard\" id=\"step-rep\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Найти и заменить</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «My_Flowers» или «08_My_Flowers». Автор ошибся: наука о растениях называется ботаника. Слово стоит четыре раза.»</i></blockquote><ol class=\"do\"><li>«Главная» → «Заменить».</li><li>Найти: латынь. Заменить на: ботаника.</li><li>«Заменить все»: Word ответит, что сделал 4 замены.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 550 198\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"550\" height=\"198\" href=\"/content/7-klass-1-chetvert/media/32099d2ebf6fa7d7.webp\"></image><rect class=\"hl\" x=\"77\" y=\"55\" width=\"446\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"527\" cy=\"52\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"527\" y=\"55.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"77\" y=\"108\" width=\"446\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"527\" cy=\"105\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"527\" y=\"108.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"268\" y=\"161\" width=\"98\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"370\" cy=\"158\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"370\" y=\"161.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 7.</b> Задача 1: окно «Найти и заменить»</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 8, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Представьте, что вы мама или папа. Понятно ли, когда приходить?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какое правило безопасности вы расскажете дома сегодня?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Кому можно сказать пароль?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Только родителям.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как заменить слово сразу во всём тексте?»</i></blockquote><p class=\"kids\"><span>Дети:</span> «Главная» → «Заменить».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке контрольная и руководство для родителей.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Замену слова показать на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>В буклете есть картинка и таблица с датами.</td></tr><tr><td class=\"stars\">★★</td><td>Есть список, альбомная страница, рамка.</td></tr><tr><td class=\"stars\">★★★</td><td>В документе о цветах «латынь» заменена на «ботаника».</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Слишком много цветов и шрифтов.</td><td>Аудитория — родители. Хватит двух цветов и одного шрифта.</td></tr><tr><td>Таблица без заголовков.</td><td>Верхняя строка: «Дата» и «Время».</td></tr><tr><td>«Заменить все» изменила лишнее.</td><td>Ctrl + Z. Нажимайте «Заменить» по одному и смотрите на каждое слово.</td></tr></tbody></table>"
+}

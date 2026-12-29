@@ -1,0 +1,214 @@
+{
+  "id": "9-g50",
+  "group": "gos",
+  "num": 50,
+  "title": "Создание и управление диаграммой",
+  "sub": "Настройка каждой детали",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 50</div><h1 class=\"h5\">Создание и управление диаграммой</h1><p>Настройка каждой детали</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/6daf46996b791565.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>подписывать данные и доли</li><li>настраивать шкалу оси</li><li>добавлять вторую ось</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/6daf46996b791565.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 199–203</div><h2>Подписи и доли</h2><p class=\"s-big\">Число или процент прямо на диаграмме</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 567 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"567\" height=\"340\" href=\"/content/9-klass-3-chetvert/media/89e254d7a7cbde42.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 199–203</div><h2>Вторая ось</h2><p class=\"s-big\">Нужна, когда числа двух рядов сильно отличаются</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 895 508\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"895\" height=\"508\" href=\"/content/9-klass-3-chetvert/media/81d0b318b407623a.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Добавь подписи данных</h2><p class=\"s-hint\">Правая кнопка по кругу → Добавить подписи данных</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 637 500\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"637\" height=\"500\" href=\"/content/9-klass-3-chetvert/media/d4744395b354af07.webp\"></image><rect class=\"hl\" x=\"393\" y=\"414\" width=\"130\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Покажи проценты</h2><p class=\"s-hint\">Формат подписей данных → доли</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 516\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"516\" href=\"/content/9-klass-3-chetvert/media/3f4cef819605a1c3.webp\"></image><rect class=\"hl\" x=\"769\" y=\"259\" width=\"52\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"827\" cy=\"255\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"827\" y=\"260.8\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"206\" y=\"214\" width=\"206\" height=\"215\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"419\" cy=\"210\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"419\" y=\"215.3\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Вытащи главный кусок</h2><p class=\"s-hint\">Два отдельных щелчка по сектору, потом тяни</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 516\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"516\" href=\"/content/9-klass-3-chetvert/media/ba1a51aec213bbb9.webp\"></image><rect class=\"hl\" x=\"329\" y=\"223\" width=\"103\" height=\"200\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"439\" cy=\"219\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"439\" y=\"224.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"758\" y=\"259\" width=\"252\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"1016\" cy=\"255\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1016\" y=\"260.8\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/6daf46996b791565.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Настрой шкалу оси</h2><p class=\"s-hint\">Двойной щелчок по числам оси → Деления 10</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1183 561\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1183\" height=\"561\" href=\"/content/9-klass-3-chetvert/media/7803a256d19eedce.webp\"></image><rect class=\"hl\" x=\"38\" y=\"202\" width=\"33\" height=\"267\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.7\"></rect><circle cx=\"79\" cy=\"197\" r=\"15.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"79\" y=\"203.3\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"918\" y=\"200\" width=\"161\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.7\"></rect><circle cx=\"1086\" cy=\"196\" r=\"15.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1086\" y=\"201.8\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"918\" y=\"241\" width=\"161\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.7\"></rect><circle cx=\"1086\" cy=\"237\" r=\"15.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1086\" y=\"242.7\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Добавь вторую ось</h2><p class=\"s-hint\">Вставка → Комбинированная, вторая картинка</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 940 516\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"940\" height=\"516\" href=\"/content/9-klass-3-chetvert/media/a2b9133e0446150f.webp\"></image><rect class=\"hl\" x=\"311\" y=\"202\" width=\"30\" height=\"230\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"348\" cy=\"198\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"348\" y=\"203.0\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"810\" y=\"202\" width=\"52\" height=\"230\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"868\" cy=\"198\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"868\" y=\"203.0\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Проверь диаграмму на честность</h2><p class=\"s-hint\">Минимум оси: 50, потом 0</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Минимум оси</th><th>Вторник 58</th><th>Пятница 84</th><th>Кажется, что больше</th></tr><tr><td>0</td><td>58 делений</td><td>84 деления</td><td>в 1,4 раза</td></tr><tr><td>50</td><td>8 делений</td><td>34 деления</td><td>в 4 раза</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай диаграмму с двумя осями",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: чему верить",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Приведи пример, когда нужна вторая ось, и объясни, что будет без неё.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> На круге есть подписи и проценты.</li><li><span class=\"stars\">★★</span> Главный сектор вынесен, шкала с шагом 10, есть вторая ось.</li><li><span class=\"stars\">★★★</span> Объяснено, как минимум оси меняет впечатление.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/6daf46996b791565.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Проект «Год с приютом»</h2><p class=\"s-big\">Отчёт из всего, что умеем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g50.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/6daf46996b791565.webp",
+    "/content/9-klass-3-chetvert/media/89e254d7a7cbde42.webp",
+    "/content/9-klass-3-chetvert/media/81d0b318b407623a.webp",
+    "/content/9-klass-3-chetvert/media/d4744395b354af07.webp",
+    "/content/9-klass-3-chetvert/media/3f4cef819605a1c3.webp",
+    "/content/9-klass-3-chetvert/media/ba1a51aec213bbb9.webp",
+    "/content/9-klass-3-chetvert/media/7803a256d19eedce.webp",
+    "/content/9-klass-3-chetvert/media/a2b9133e0446150f.webp",
+    "/content/9-klass-3-chetvert/media/9596fe32eb13b02c.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g50.html",
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "48_50_Diagrammy.xlsx",
+      "url": "/content/9-klass-3-chetvert/files/48_50_Diagrammy.xlsx",
+      "size": 8975,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

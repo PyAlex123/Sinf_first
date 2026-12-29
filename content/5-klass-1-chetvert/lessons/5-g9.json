@@ -1,0 +1,397 @@
+{
+  "id": "5-g9",
+  "group": "gos",
+  "num": 9,
+  "title": "Контрольная работа. Проектная работа: «Мой любимый день»",
+  "sub": "Контрольная и статья для стенгазеты",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 9</div><h1 class=\"h5\">Контрольная работа. Проектная работа: «Мой любимый день»</h1><p>Контрольная и статья для стенгазеты</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>написать статью «Мой любимый день»</li><li>проверить и сохранить её</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что показывает мигающий текстовый курсор?",
+        "kid": "Что показывает мигающий текстовый курсор?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "где появится буква"
+          ],
+          [
+            "txt",
+            "где лежит файл"
+          ],
+          [
+            "txt",
+            "сколько времени"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как напечатать одну заглавную букву?",
+        "kid": "Как напечатать одну заглавную букву?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Shift и буква"
+          ],
+          [
+            "txt",
+            "Space и буква"
+          ],
+          [
+            "txt",
+            "Enter и буква"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Какая клавиша начинает новый абзац?",
+        "kid": "Какая клавиша начинает новый абзац?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Enter"
+          ],
+          [
+            "txt",
+            "Caps Lock"
+          ],
+          [
+            "txt",
+            "Backspace"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Что стирает клавиша Backspace?",
+        "kid": "Что стирает клавиша Backspace?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "букву слева от курсора"
+          ],
+          [
+            "txt",
+            "весь документ"
+          ],
+          [
+            "txt",
+            "букву справа от курсора"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Как быстро выделить одно слово?",
+        "kid": "Как быстро выделить одно слово?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "один щелчок"
+          ],
+          [
+            "txt",
+            "Ctrl + S"
+          ],
+          [
+            "txt",
+            "два щелчка"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "После какой команды текст остаётся на старом месте?",
+        "kid": "После какой команды текст остаётся на старом месте?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Копировать"
+          ],
+          [
+            "txt",
+            "Удалить"
+          ],
+          [
+            "txt",
+            "Вырезать"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Где лежит текст до вставки?",
+        "kid": "Где лежит текст до вставки?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в принтере"
+          ],
+          [
+            "txt",
+            "в буфере обмена"
+          ],
+          [
+            "txt",
+            "на ленте"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "На какой вкладке кнопка «Правописание»?",
+        "kid": "На какой вкладке кнопка «Правописание»?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Вставка"
+          ],
+          [
+            "txt",
+            "Главная"
+          ],
+          [
+            "txt",
+            "Рецензирование"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Какое имя файла лучше?",
+        "kid": "Какое имя файла лучше?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Письмо_Моему_Другу"
+          ],
+          [
+            "txt",
+            "Документ1"
+          ],
+          [
+            "txt",
+            "ааа"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Что такое вычитка?",
+        "kid": "Что такое вычитка?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "чтение текста, чтобы найти ошибки"
+          ],
+          [
+            "txt",
+            "удаление файла"
+          ],
+          [
+            "txt",
+            "печать на принтере"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Новый документ. Заголовок: Мой любимый день.</li><li>Заголовок жирный и по центру.</li><li>Ответить на два вопроса: куда вы ездили и с кем.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 222\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"222\" href=\"/content/5-klass-1-chetvert/media/15665117867051df.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Дописать: что делали и какое интересное событие произошло.</li><li>Проверить: Правописание, потом прочитать самому.</li><li>Сохранить: Любимый_день_Имя.</li><li>★★★ Поменяться с соседом, вычитать и ответить на «Подумайте», с. 22–23.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 222\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"222\" href=\"/content/5-klass-1-chetvert/media/db173028b6daeed2.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Проект: есть заголовок и ответы на два вопроса.</li><li><span class=\"stars\">★★</span> Проект: ответы на четыре вопроса, статья сохранена.</li><li><span class=\"stars\">★★★</span> Проект: статья вычитана соседом, ошибок нет.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: рисуем в Paint</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g9.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/15665117867051df.webp",
+    "/content/5-klass-1-chetvert/media/db173028b6daeed2.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": []
+}

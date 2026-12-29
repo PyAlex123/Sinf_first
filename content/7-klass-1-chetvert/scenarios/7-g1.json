@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Один стиль меняет все заголовки</b>. Ученик создаёт свои стили и оформляет ими документ.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 6–9, занятия 1.1–1.4"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 1: техника безопасности и слепая печать. Чем быстрее печатаем, тем больше времени на оформление."
+    }
+  ],
+  "goal": "<p>Ученик создаёт свои стили и оформляет ими документ.</p>",
+  "words": [
+    "стиль",
+    "форматирование",
+    "шрифт",
+    "заголовок"
+  ],
+  "before": [
+    "Файл 01_Newsletter.docx на каждый ПК.",
+    "Проверить провода, стулья и расстояние до экранов: это первый урок года."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! С новым учебным годом! В этой четверти мы редакторы: оформим стенгазету, документ о цветах и буклет для родителей. Мышку берём только по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«В школьной газете двадцать заголовков. Все нужно сделать синими и крупными. Сколько раз вы нажмёте кнопки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Очень много!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если завтра попросят зелёные?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Всё сначала…</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Есть способ нажать один раз. Он называется стиль.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: вспомнить правила работы в кабинете; создать свои стили текста; оформить ими стенгазету.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Правила кабинета и игра «Стиль одежды» — 4 мин</h4><p>Сначала напомнить правила: провода не трогаем, спина прямая, до экрана вытянутая рука. Потом игра.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Называю стиль «Дождь». Что наденем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Плащ, сапоги, зонт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Стиль «Спорт»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Кроссовки и форма.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Одно слово, а вещей сразу несколько. Стиль текста работает так же.»</i></blockquote><h4>Учебник, с. 7–9 — 6 мин</h4><p>Прочитайте ключевые слова «Стиль текста» и «Форматирование».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что входит в стиль текста?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шрифт, размер и цвет.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем давать стилю понятное имя?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы его легко найти.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Мы изменили стиль. Что станет с заголовками?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Изменятся все сразу.</p><p class=\"note\">В учебнике кнопки английские: Styles — «Стили», Create a Style — «Создать стиль», Modify — «Изменить».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><div class=\"two\"><svg viewBox=\"0 0 595 440\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"440\" href=\"/content/7-klass-1-chetvert/media/a0eab36cbd4742d2.webp\"></image></svg><svg viewBox=\"0 0 595 510\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"510\" href=\"/content/7-klass-1-chetvert/media/dbc3866a8e32e0af.webp\"></image></svg></div></div></div><figcaption><b>Рисунок 1.</b> Газета до и после</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-new\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Создаём стиль</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «01_Newsletter». Щёлкните по слову «Стенгазета». Откройте список стилей и нажмите «Создать стиль».»</i></blockquote><ol class=\"do\"><li>Стрелка справа от стилей открывает весь список.</li><li>«Создать стиль», имя: <b>Мой_заголовок</b>.</li><li>Кнопка «Изменить», чтобы выбрать вид.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 540 240\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"540\" height=\"240\" href=\"/content/7-klass-1-chetvert/media/a40a9a5286a7c467.webp\"></image><rect class=\"hl\" x=\"157\" y=\"156\" width=\"101\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 1.1: «Создать стиль»</figcaption></figure></div><div class=\"stepcard\" id=\"step-mod\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Вид заголовка</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В окне выбираем три вещи: шрифт, размер, цвет. Потом ОК.»</i></blockquote><ol class=\"do\"><li>Шрифт Verdana, размер 18, синий.</li><li>Слово «Стенгазета» сразу изменится.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 614 468\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"614\" height=\"468\" href=\"/content/7-klass-1-chetvert/media/c346fb2510f1bd43.webp\"></image><rect class=\"hl\" x=\"13\" y=\"151\" width=\"112\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"130\" cy=\"148\" r=\"9.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"130\" y=\"151.9\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"123\" y=\"151\" width=\"47\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"175\" cy=\"148\" r=\"9.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"175\" y=\"151.9\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"241\" y=\"151\" width=\"104\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"350\" cy=\"148\" r=\"9.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"350\" y=\"151.9\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 1.1: шрифт (1), размер (2), цвет (3)</figcaption></figure></div><div class=\"stepcard\" id=\"step-sub\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Подзаголовки</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Второй стиль для слов «Новости» и «Мероприятия». Создаём один раз, применяем два раза.»</i></blockquote><ol class=\"do\"><li>Поставить курсор в «Новости», создать стиль.</li><li>Щёлкнуть «Мероприятия» и выбрать стиль в списке.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 620 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"620\" height=\"580\" href=\"/content/7-klass-1-chetvert/media/23422efc1cb5c6bf.webp\"></image><rect class=\"hl\" x=\"279\" y=\"8\" width=\"63\" height=\"52\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 1.2: стиль в списке</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: посмотрите на потолок, на пол, влево, вправо, по 4 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Шрифт»: «полужирный» — сжали кулаки, «курсив» — наклонились вбок, «крупный» — встали на носочки.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-cap\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Подпись и текст</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Осталось оформить подпись под рисунком и сам текст.»</i></blockquote><ol class=\"do\"><li><b>Описание_изображения</b>: Bookman Old Style, 10, курсив, чёрный.</li><li><b>Основной_текст</b>: Bookman Old Style, 12, чёрный.</li><li>Сохранить как: <b>My_Newsletter</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 510\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"510\" href=\"/content/7-klass-1-chetvert/media/dbc3866a8e32e0af.webp\"></image></svg></div></div><figcaption><b>Рисунок 6.</b> Занятия 1.3 и 1.4: готовая газета</figcaption></figure></div><div class=\"stepcard\" id=\"step-upd\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Одно изменение на всех</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Главный фокус. Меняем только стиль. Смотрите на оба подзаголовка.»</i></blockquote><ol class=\"do\"><li>Правой кнопкой по «Мой_подзаголовок» → «Изменить».</li><li>Выбрать зелёный, ОК. Изменились «Новости» и «Мероприятия».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 715 530\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"715\" height=\"530\" href=\"/content/7-klass-1-chetvert/media/cea3190d01171038.webp\"></image><rect class=\"hl\" x=\"322\" y=\"59\" width=\"81\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Проверка: стиль меняет все подзаголовки</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 1, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Измените цвет стиля «Мой_заголовок». Сколько заголовков поменялось?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Поднимите большой палец, если стиль оказался быстрее, чем кнопки.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое стиль?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Готовый набор: шрифт, размер и цвет.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда он выручает?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда заголовков много.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке вставим в документ картинки, а текст их красиво обойдёт.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Правила кабинета повторить стоя, изменение стиля показать на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Созданы стили «Мой_заголовок» и «Мой_подзаголовок».</td></tr><tr><td class=\"stars\">★★</td><td>Все четыре стиля применены, документ сохранён.</td></tr><tr><td class=\"stars\">★★★</td><td>Стиль изменён один раз, а поменялись все подзаголовки.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Меняет шрифт кнопками, а не стилем.</td><td>Выделить текст и щёлкнуть по имени стиля. Тогда потом всё меняется сразу.</td></tr><tr><td>Стиль применился не к той строке.</td><td>Ctrl + Z, поставить курсор в нужный абзац и щёлкнуть стиль ещё раз.</td></tr><tr><td>Не нажимает «Изменить» и не может выбрать шрифт.</td><td>Щёлкнуть стиль правой кнопкой → «Изменить».</td></tr></tbody></table>"
+}

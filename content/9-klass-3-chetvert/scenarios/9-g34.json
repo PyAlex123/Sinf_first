@@ -1,0 +1,87 @@
+{
+  "lead": "Тема — <b>Сжатие: ZIP и рисунки</b>. Ученик узнаёт размер файла, сжимает файлы в ZIP и уменьшает документ с фотографиями.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 143–145"
+    },
+    {
+      "label": "Программа",
+      "value": "Проводник Windows, Microsoft Word, Microsoft Excel"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "тяжёлые картинки замедляют сайт, на кружке это пригодится."
+    }
+  ],
+  "goal": "<p>Ученик узнаёт размер файла, сжимает файлы в ZIP и уменьшает документ с фотографиями.</p>",
+  "words": [
+    "сжатие",
+    "архив",
+    "ZIP",
+    "сжатие без потерь",
+    "сжатие с потерями",
+    "пиксели на дюйм"
+  ],
+  "before": [
+    "Учебник, с. 143–145.",
+    "Скопировать на каждый ПК папку 34_Szhatie.",
+    "Проверить, что на диске есть место для копий."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня редакция отправляет приюту отчёт, но почта его не принимает. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Письмо вернулось: «Файл слишком большой». Что делать?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Удалить фотографии. Отправить частями.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если фотографии нужны все?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Сделать файлы меньше.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Проверим два способа и узнаем, какой файл поддаётся, а какой нет.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: узнавать размер файла; сжимать файлы в ZIP; уменьшать документ с фотографиями.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Архиватор» — 4 мин</h4><p>На доске строка: АААААББББВВВВВВ. Ученик-архиватор записывает её короче, второй распаковывает обратно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как записать короче?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 5А4Б6В.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Распакуй. Что-нибудь потеряли?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, всё на месте.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А теперь строка АБВГДЕЖ. Короче получится?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, повторов нет.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th></th><th>Без потерь</th><th>С потерями</th></tr><tr><td>Пример</td><td>ZIP</td><td>JPG, сжатие рисунков в Word</td></tr><tr><td>Вернуть как было</td><td>можно</td><td>нельзя</td></tr><tr><td>Для чего</td><td>тексты, таблицы</td><td>фотографии</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Два вида сжатия</figcaption></figure><h4>Учебник, с. 143–145 — 6 мин</h4><p>Найдите, зачем уменьшают файлы.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Назовите две причины уменьшить файл.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Быстрее отправить, занимает меньше места.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«ZIP сжимает без потерь. Что это значит?»</i></blockquote><p class=\"kids\"><span>Дети:</span> После распаковки файл точно такой же.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А когда Word сжимает рисунки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Лишние точки удаляются навсегда, качество хуже.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поэтому сохраняем под новым именем. Зачем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы остался оригинал.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Качество</th><th>Пикселей на дюйм</th></tr><tr><td>печать</td><td>220</td></tr><tr><td>веб-страница</td><td>150</td></tr><tr><td>электронная почта</td><td>96</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Сколько точек хватит</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Узнай размер файлов</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Почта пропускает письмо до пяти мегабайт. Поместятся ли все файлы вместе?»</i></blockquote><ol class=\"do\"><li>Открыть папку 34_Szhatie, вид «Таблица». Записать три самых больших файла и сложить их размеры.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 523 372\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"523\" height=\"372\" href=\"/content/9-klass-3-chetvert/media/b6727da7f04d1a1a.webp\"></image><rect class=\"hl\" x=\"369\" y=\"80\" width=\"70\" height=\"105\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div><figcaption><b>Рисунок 3.</b> В одном мегабайте 1024 килобайта</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Посмотри точный размер</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем отличаются «Размер» и «На диске»?»</i></blockquote><ol class=\"do\"><li>Выбрать Zhurnal_kormleniya, кнопка «…», «Свойства» (или правая кнопка мыши). Записать размер в байтах.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 364 425\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"364\" height=\"425\" href=\"/content/9-klass-3-chetvert/media/4f8a36ef8cf1dd71.webp\"></image><rect class=\"hl\" x=\"39\" y=\"185\" width=\"234\" height=\"27\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.5\"></rect><circle cx=\"276\" cy=\"183\" r=\"6.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"276\" y=\"185.7\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"85\" y=\"52\" width=\"105\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.5\"></rect><circle cx=\"193\" cy=\"50\" r=\"6.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"193\" y=\"52.3\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div><figcaption><b>Рисунок 4.</b> Точный размер в байтах</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Сожми журнал в ZIP</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В журнале одно и то же повторяется каждый день. Как думаете, сильно ли он сожмётся?»</i></blockquote><ol class=\"do\"><li>Правая кнопка мыши по Zhurnal_kormleniya, «Сжать до», «ZIP-файл» (в части версий пункт называется «Сжать в ZIP-файл»). В Windows 10: «Отправить», «Сжатая ZIP-папка». Записать новый размер.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 523 372\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"523\" height=\"372\" href=\"/content/9-klass-3-chetvert/media/b6727da7f04d1a1a.webp\"></image><rect class=\"hl\" x=\"30\" y=\"153\" width=\"412\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div><figcaption><b>Рисунок 5.</b> Файл до сжатия. Рядом появится zip</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: нарисуйте взглядом в воздухе букву Z, потом I, потом P, 3 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Сжатие»: «сжали», присели и обхватили колени; «распаковали», встали, руки в стороны; ускоряемся, 6 раз.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Сожми фотографию и сравни</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Журнал уменьшился в двадцать с лишним раз. А фотография?»</i></blockquote><ol class=\"do\"><li>Сжать Foto_enot.jpg в ZIP. Размер почти не изменится: JPG уже сжат. Записать вывод одной фразой.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Файл</th><th>Было, КБ</th><th>ZIP, КБ</th></tr><tr><td>Zhurnal_kormleniya.txt</td><td>2 936</td><td>запиши сам</td></tr><tr><td>Foto_enot.jpg</td><td>1 632</td><td>запиши сам</td></tr></tbody></table></div></div><figcaption><b>Рисунок 7.</b> Почему фотография не похудела?</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Уменьши документ с фото</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В фотоотчёте три огромных снимка. Документ весит больше трёх мегабайт. Исправим.»</i></blockquote><ol class=\"do\"><li>Открыть Fotootchet.docx, щёлкнуть фото, «Формат рисунка», «Сжать рисунки». Убрать галочку «Применить только к этому рисунку», выбрать «Электронная почта (96 пикселей на дюйм)», ОК. F12, новое имя Fotootchet_pochta.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 728 470\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"728\" height=\"470\" href=\"/content/9-klass-3-chetvert/media/82aa7b47a1110464.webp\"></image><rect class=\"hl\" x=\"6\" y=\"24\" width=\"24\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"36\" cy=\"21\" r=\"10.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"36\" y=\"25.4\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"226\" y=\"267\" width=\"176\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"407\" cy=\"264\" r=\"10.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"407\" y=\"268.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"212\" y=\"394\" width=\"488\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"706\" cy=\"391\" r=\"10.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"706\" y=\"395.4\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div><figcaption><b>Рисунок 8.</b> Снять первую галочку, выбрать «Электронная почта»</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Посчитай, сколько сэкономили</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто самый упрямый, а кто похудел сильнее всех? Докажите числами.»</i></blockquote><ol class=\"do\"><li>Новая книга: файл, было, стало, экономия. Формула =(B2-C2)/B2, формат «Процентный». Одно предложение с выводом под таблицей.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Файл</th><th>Было</th><th>Стало</th><th>Экономия</th></tr><tr><td>Журнал</td><td>2936</td><td>…</td><td>=(B2-C2)/B2</td></tr><tr><td>Фото</td><td>1632</td><td>…</td><td>=(B3-C3)/B3</td></tr><tr><td>Фотоотчёт</td><td>3347</td><td>…</td><td>=(B4-C4)/B4</td></tr></tbody></table></div></div><figcaption><b>Рисунок 9.</b> Экономия в процентах</figcaption></figure></div><p class=\"note\">У автора вышло: журнал 2 936 → 116 КБ (экономия 96 %), фото 1 632 → 1 627 КБ (0,3 %). Размер фотоотчёта после сжатия зависит от версии Word.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) zip; 2) 1024; 3) текст с повторами; 4) 96.</p><p><b>Посмотри на размеры.</b> 1) fotootchet; 2) 1632; 3) нет, вместе больше 7 МБ; 4) фотографии в Fotootchet.</p><p><b>Расследование: журнал похудел.</b> 1) 25; 2) каждый день повторяются одни и те же слова; 3) он точно такой же, как был; 4) часть точек исчезнет навсегда.</p><p><b>Своими словами.</b> Когда сжатие с потерями подходит, а когда нет? Приведи два примера. Образец: Подходит для фотографий на сайте или в письме: глаз разницы не заметит. Не подходит для текста, таблиц и программ, там нельзя потерять ни одного знака.</p><p>Кто закончил раньше: детский файл, урок 34, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Сравните размеры с соседом. У кого фотоотчёт легче?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Стало ли заметно хуже на экране? Увеличьте до 200 % и посмотрите.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какой файл сжался сильнее всех и почему?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Журнал, в нём много повторов.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему не сжалось фото?»</i></blockquote><p class=\"kids\"><span>Дети:</span> JPG уже сжат.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке поставим фотографию в текст.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Фото сжимает один ряд, журнал другой, результаты сверить на доске. Таблицу (★★★) сделать дома.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Размеры трёх файлов записаны, журнал посмотрен в «Свойствах».</td></tr><tr><td class=\"stars\">★★</td><td>Есть два ZIP и лёгкая копия фотоотчёта.</td></tr><tr><td class=\"stars\">★★★</td><td>Таблица экономии посчитана формулой, вывод написан.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>ZIP с фото почти такой же большой.</td><td>Так и должно быть: JPG уже сжат. Уменьшайте само фото.</td></tr><tr><td>Размер документа не изменился.</td><td>Осталась галочка «Применить только к этому рисунку» или не сохранили после ОК.</td></tr><tr><td>Нет пункта «Сжать до».</td><td>В Windows 10: «Отправить», «Сжатая ZIP-папка».</td></tr></tbody></table>"
+}

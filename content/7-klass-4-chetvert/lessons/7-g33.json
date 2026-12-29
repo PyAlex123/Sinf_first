@@ -1,0 +1,378 @@
+{
+  "id": "7-g33",
+  "group": "gos",
+  "num": 33,
+  "title": "Практические занятия: Школьная библиотека",
+  "sub": "База для школьной библиотеки",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 33</div><h1 class=\"h5\">Практические занятия: Школьная библиотека</h1><p>База для школьной библиотеки</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, хранители данных!</h2><p class=\"s-big\">Мышку берём только по команде «Хранители данных, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>дополнить базу библиотеки</li><li>найти популярные книги запросом</li><li>сделать отчёт для печати</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 129</div><h2>Запрос</h2><p class=\"s-big\">Вопрос к базе с условием</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">&gt;100</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 124</div><h2>ISBN</h2><p class=\"s-big\">Международный номер книги, у каждой свой</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">ISBN</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13 цифр</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 131</div><h2>Отчёт</h2><p class=\"s-big\">Данные, готовые к печати</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📄</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Вопрос к базе с условием",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "word": "ЗАПРОС",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Данные, готовые к печати",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📄</text></svg>",
+      "word": "ОТЧЁТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Вид книги: сказка, детектив",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg>",
+      "word": "ЖАНР",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Добавь поля ISBN и «Возраст читателей»</h2><p class=\"s-hint\">ISBN: короткий текст</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 480 380\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"380\" href=\"/content/7-klass-4-chetvert/media/f959a24ee0f7a626.webp\"></image><rect class=\"hl\" x=\"13\" y=\"123\" width=\"166\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect><circle cx=\"183\" cy=\"121\" r=\"7.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"183\" y=\"123.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"176\" y=\"350\" width=\"138\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect><circle cx=\"318\" cy=\"348\" r=\"7.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"318\" y=\"350.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Введи книгу со своей парты через форму</h2><p class=\"s-hint\">Создание → Форма</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 740 370\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"370\" href=\"/content/7-klass-4-chetvert/media/df5e46060bac1a4e.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Спроси у базы, какие книги брали больше 20 раз</h2><p class=\"s-hint\">Создание → Конструктор запросов</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 380\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"380\" href=\"/content/7-klass-4-chetvert/media/146dd70d63ca05b0.webp\"></image><rect class=\"hl\" x=\"39\" y=\"21\" width=\"57\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"101\" cy=\"18\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"101\" y=\"22.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"463\" y=\"340\" width=\"95\" height=\"13\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"563\" cy=\"337\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"563\" y=\"341.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Прочитай ответ и сохрани запрос</h2><p class=\"s-hint\">Ctrl + S → «Популярные книги»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p class=\"big\">Сколько книг нашёл запрос?<br>Какая самая популярная?</p></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Сделай отчёт со списком книг</h2><p class=\"s-hint\">Создание → Мастер отчётов</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 680 360\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"680\" height=\"360\" href=\"/content/7-klass-4-chetvert/media/2a6ad8d1f2f36f27.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Найди сказки, которые брали больше 28 раз</h2><p class=\"s-hint\">Условия в одной строке</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p class=\"big\">Жанр: сказка<br>Сколько раз брали: &gt;28</p></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Нужны книги, где больше 200 страниц. Какое условие?",
+        "kid": "Нужны книги, где больше 200 страниц. Какое условие?",
+        "show": [
+          "t_crit"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "<200"
+          ],
+          [
+            "txt",
+            "больше"
+          ],
+          [
+            "txt",
+            ">200"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Какой тип у поля ISBN?",
+        "kid": "Какой тип у поля ISBN?",
+        "show": [
+          "t_isbn"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "короткий текст"
+          ],
+          [
+            "txt",
+            "логический"
+          ],
+          [
+            "txt",
+            "дата"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Запрос или отчёт?",
+        "kid": "Запрос или отчёт?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Запрос",
+            "color": "#2f6fb3",
+            "keys": [
+              "c93_0",
+              "c94_1"
+            ]
+          },
+          {
+            "lab": "Отчёт",
+            "color": "#2e9d55",
+            "keys": [
+              "c95_0",
+              "c96_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Условие: жанр «сказка» и страниц <150. Что подойдёт?",
+        "kid": "Условие: жанр «сказка» и страниц <150. Что подойдёт?",
+        "show": [
+          "e_books"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "детектив, 100 страниц"
+          ],
+          [
+            "txt",
+            "сказка, 236 страниц"
+          ],
+          [
+            "txt",
+            "сказка, 112 страниц"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Как сделать запрос?",
+        "kid": "Как сделать запрос?",
+        "type": "story",
+        "cards": [
+          "s97",
+          "s98",
+          "s99",
+          "s100",
+          "s101"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: вопрос к базе",
+        "kid": "Собери слово: вопрос к базе",
+        "pic": "e_find",
+        "type": "word",
+        "letters": [
+          "О",
+          "П",
+          "С",
+          "Р",
+          "З",
+          "А"
+        ],
+        "word": "ЗАПРОС"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Добавлены ISBN и список «Возраст читателей».</li><li><span class=\"stars\">★★</span> Добавлена своя книга, запрос показывает популярные книги.</li><li><span class=\"stars\">★★★</span> Готов отчёт с названием, автором и жанром.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Проектная работа</h2><p class=\"s-big\">Контрольная и касса школьного спектакля</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-4-chetvert/scenarios/7-g33.json",
+  "media": [
+    "/content/7-klass-4-chetvert/media/f959a24ee0f7a626.webp",
+    "/content/7-klass-4-chetvert/media/df5e46060bac1a4e.webp",
+    "/content/7-klass-4-chetvert/media/146dd70d63ca05b0.webp",
+    "/content/7-klass-4-chetvert/media/2a6ad8d1f2f36f27.webp"
+  ],
+  "frame": null,
+  "apps": [],
+  "files": [
+    {
+      "name": "33_School_Library.accdb",
+      "url": "/content/7-klass-4-chetvert/files/33_School_Library.accdb",
+      "size": 364544,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "33_School_Library.xlsx",
+      "url": "/content/7-klass-4-chetvert/files/33_School_Library.xlsx",
+      "size": 6965,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

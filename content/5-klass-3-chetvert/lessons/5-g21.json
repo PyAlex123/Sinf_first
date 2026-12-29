@@ -1,0 +1,297 @@
+{
+  "id": "5-g21",
+  "group": "gos",
+  "num": 21,
+  "title": "Выводы на основе диаграммы. Изменение цвета столбцов гистограммы",
+  "sub": "Что говорит диаграмма",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 21</div><h1 class=\"h5\">Выводы на основе диаграммы. Изменение цвета столбцов гистограммы</h1><p>Что говорит диаграмма</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>находить наибольшее и наименьшее</li><li>писать выводы полными предложениями</li><li>раскрашивать столбцы</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 65</div><h2>Читаем столбцы</h2><p class=\"s-big\">Самый высокий — больше всего, самый низкий — меньше всего</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество каждого цвета\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество каждого цвета</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"206.66666666666669\" y2=\"206.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"211.66666666666669\" text-anchor=\"end\" class=\"fs\">1</text><line x1=\"56\" x2=\"500\" y1=\"173.33333333333334\" y2=\"173.33333333333334\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"178.33333333333334\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">3</text><line x1=\"56\" x2=\"500\" y1=\"106.66666666666669\" y2=\"106.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"111.66666666666669\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"73.33333333333331\" y2=\"73.33333333333331\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"78.33333333333331\" text-anchor=\"end\" class=\"fs\">5</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">6</text><rect x=\"73.2\" y=\"173.3\" width=\"61.6\" height=\"66.7\" fill=\"#d63b34\"></rect><text x=\"104.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Красный</text><rect x=\"161.2\" y=\"73.3\" width=\"61.6\" height=\"166.7\" fill=\"#f2c417\"></rect><text x=\"192.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жёлтый</text><rect x=\"249.2\" y=\"140.0\" width=\"61.6\" height=\"100.0\" fill=\"#7b3fc4\"></rect><text x=\"280.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Фиолетовый</text><rect x=\"337.2\" y=\"40.0\" width=\"61.6\" height=\"200.0\" fill=\"#2e9d55\"></rect><text x=\"368.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Зелёный</text><rect x=\"425.2\" y=\"206.7\" width=\"61.6\" height=\"33.3\" fill=\"#2f6fb3\"></rect><text x=\"456.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Синий</text><text x=\"260.0\" y=\"284\" class=\"ft\">Цвет</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 65</div><h2>Делаем вывод</h2><p class=\"s-big\">«Диаграмма показывает, что зелёного больше всего: 6»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество каждого цвета\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество каждого цвета</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"206.66666666666669\" y2=\"206.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"211.66666666666669\" text-anchor=\"end\" class=\"fs\">1</text><line x1=\"56\" x2=\"500\" y1=\"173.33333333333334\" y2=\"173.33333333333334\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"178.33333333333334\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">3</text><line x1=\"56\" x2=\"500\" y1=\"106.66666666666669\" y2=\"106.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"111.66666666666669\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"73.33333333333331\" y2=\"73.33333333333331\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"78.33333333333331\" text-anchor=\"end\" class=\"fs\">5</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">6</text><rect x=\"73.2\" y=\"173.3\" width=\"61.6\" height=\"66.7\" fill=\"#d63b34\"></rect><text x=\"104.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Красный</text><rect x=\"161.2\" y=\"73.3\" width=\"61.6\" height=\"166.7\" fill=\"#f2c417\"></rect><text x=\"192.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жёлтый</text><rect x=\"249.2\" y=\"140.0\" width=\"61.6\" height=\"100.0\" fill=\"#7b3fc4\"></rect><text x=\"280.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Фиолетовый</text><rect x=\"337.2\" y=\"40.0\" width=\"61.6\" height=\"200.0\" fill=\"#2e9d55\"></rect><text x=\"368.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Зелёный</text><rect x=\"425.2\" y=\"206.7\" width=\"61.6\" height=\"33.3\" fill=\"#2f6fb3\"></rect><text x=\"456.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Синий</text><text x=\"260.0\" y=\"284\" class=\"ft\">Цвет</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Решение на основе данных — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "ВЫВОД",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Меняет цвет внутри столбца",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg>",
+      "word": "ЗАЛИВКА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия вокруг столбца",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg>",
+      "word": "КОНТУР",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 1</h2><ol class=\"stp\"><li>Ввести таблицу: Красный 2, Жёлтый 5, Фиолетовый 3, Зелёный 6, Синий 1.</li><li>Построить гистограмму, добавить название и подписи осей.</li><li>Покрасить каждый столбец в свой цвет. Самому высокому сделать чёрный контур: правая кнопка → Контур.</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество каждого цвета\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество каждого цвета</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"206.66666666666669\" y2=\"206.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"211.66666666666669\" text-anchor=\"end\" class=\"fs\">1</text><line x1=\"56\" x2=\"500\" y1=\"173.33333333333334\" y2=\"173.33333333333334\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"178.33333333333334\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">3</text><line x1=\"56\" x2=\"500\" y1=\"106.66666666666669\" y2=\"106.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"111.66666666666669\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"73.33333333333331\" y2=\"73.33333333333331\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"78.33333333333331\" text-anchor=\"end\" class=\"fs\">5</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">6</text><rect x=\"73.2\" y=\"173.3\" width=\"61.6\" height=\"66.7\" fill=\"#d63b34\"></rect><text x=\"104.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Красный</text><rect x=\"161.2\" y=\"73.3\" width=\"61.6\" height=\"166.7\" fill=\"#f2c417\"></rect><text x=\"192.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жёлтый</text><rect x=\"249.2\" y=\"140.0\" width=\"61.6\" height=\"100.0\" fill=\"#7b3fc4\"></rect><text x=\"280.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Фиолетовый</text><rect x=\"337.2\" y=\"40.0\" width=\"61.6\" height=\"200.0\" fill=\"#2e9d55\"></rect><text x=\"368.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Зелёный</text><rect x=\"425.2\" y=\"206.7\" width=\"61.6\" height=\"33.3\" fill=\"#2f6fb3\"></rect><text x=\"456.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Синий</text><text x=\"260.0\" y=\"284\" class=\"ft\">Цвет</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 2</h2><ol class=\"stp\"><li>Рядом с диаграммой напечатать три вывода: какого цвета больше всего, какого меньше всего, на сколько они отличаются.</li><li>Записать цвета по возрастанию.</li><li>Правая кнопка на числах оси Y → Формат оси. Поменять максимум на 20.</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество каждого цвета\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество каждого цвета</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"206.66666666666669\" y2=\"206.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"211.66666666666669\" text-anchor=\"end\" class=\"fs\">1</text><line x1=\"56\" x2=\"500\" y1=\"173.33333333333334\" y2=\"173.33333333333334\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"178.33333333333334\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">3</text><line x1=\"56\" x2=\"500\" y1=\"106.66666666666669\" y2=\"106.66666666666669\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"111.66666666666669\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"73.33333333333331\" y2=\"73.33333333333331\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"78.33333333333331\" text-anchor=\"end\" class=\"fs\">5</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">6</text><rect x=\"73.2\" y=\"173.3\" width=\"61.6\" height=\"66.7\" fill=\"#d63b34\"></rect><text x=\"104.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Красный</text><rect x=\"161.2\" y=\"73.3\" width=\"61.6\" height=\"166.7\" fill=\"#f2c417\"></rect><text x=\"192.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жёлтый</text><rect x=\"249.2\" y=\"140.0\" width=\"61.6\" height=\"100.0\" fill=\"#7b3fc4\"></rect><text x=\"280.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Фиолетовый</text><rect x=\"337.2\" y=\"40.0\" width=\"61.6\" height=\"200.0\" fill=\"#2e9d55\"></rect><text x=\"368.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Зелёный</text><rect x=\"425.2\" y=\"206.7\" width=\"61.6\" height=\"33.3\" fill=\"#2f6fb3\"></rect><text x=\"456.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Синий</text><text x=\"260.0\" y=\"284\" class=\"ft\">Цвет</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какого цвета больше всего?",
+        "kid": "Какого цвета больше всего?",
+        "show": [
+          "colors"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "красного"
+          ],
+          [
+            "txt",
+            "зелёного"
+          ],
+          [
+            "txt",
+            "жёлтого"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "На сколько жёлтого больше, чем красного?",
+        "kid": "На сколько жёлтого больше, чем красного?",
+        "show": [
+          "colors"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "на 5"
+          ],
+          [
+            "txt",
+            "на 3"
+          ],
+          [
+            "txt",
+            "на 1"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Расставь цвета по убыванию (данные: зелёный 6, жёлтый 5, фиолетовый 3, красный 2)",
+        "kid": "Расставь цвета по убыванию (данные: зелёный 6, жёлтый 5, фиолетовый 3, красный 2)",
+        "type": "story",
+        "cards": [
+          "s42",
+          "s43",
+          "s44",
+          "s45"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Где правильный вывод?",
+        "kid": "Где правильный вывод?",
+        "show": [
+          "colors"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Синего больше всего"
+          ],
+          [
+            "txt",
+            "Синего меньше всего: 1"
+          ],
+          [
+            "txt",
+            "Диаграмма красивая"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: его делает аналитик",
+        "kid": "Собери слово: его делает аналитик",
+        "pic": "e_target",
+        "type": "word",
+        "letters": [
+          "В",
+          "В",
+          "О",
+          "Ы",
+          "Д"
+        ],
+        "word": "ВЫВОД"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Диаграмма построена, столбцы раскрашены.</li><li><span class=\"stars\">★★</span> Есть три верных вывода и порядок по возрастанию.</li><li><span class=\"stars\">★★★</span> Есть круговая и верный ответ про половину круга.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Проектная работа. Практическое занятие: «Хобби моих друзей»</h2><p class=\"s-big\">Опрос и своя диаграмма</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g21.json",
+  "media": [],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": []
+}

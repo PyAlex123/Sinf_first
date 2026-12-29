@@ -1,0 +1,72 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 5–27, 30. Рабочая тетрадь 2026: с. 26–28. За компьютером 18 минут: два раза по 9. Контрольная: 10 вопросов, 2 варианта.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Повторение сократить до «Мы узнали». Время контрольной не трогать."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Цифры, знаки препинания, переключение раскладки»."
+    }
+  ],
+  "goal": "<p>Проверить, как дети усвоили главу «Информация»: данные и информация, носители, опрос, поиск по условию, диаграммы.</p>",
+  "words": [
+    "все слова главы"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/47134dcfe5956aea.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу! Сегодня повторим главу и напишем контрольную работу.</i></blockquote><p>Заранее решите, кто пишет вариант 1, а кто вариант 2: соседям по парте разные.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правила</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/254a3d1d528fc304.webp\" alt=\"Экран: Правила\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вопросы читаем до конца. Вернуться назад и переписать ответ нельзя.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мы узнали</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/8da62fe07d931356.webp\" alt=\"Экран: Мы узнали\"></figure><p class=\"note\">Учебник, с. 30</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вместе. Какое слово пропущено?</i></blockquote><p class=\"kids\"><span>Ответы:</span> обработки, интервью, опросы, таблицы, диаграммы, электронных</p><p>Дети отвечают хором, вы нажимаете. Пропуски «таблицы» и «диаграммы» идут в этом порядке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Верно — встаём</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/55d744520711e60a.webp\" alt=\"Экран: Верно — встаём\"></figure><p class=\"note\">Рабочая тетрадь, с. 28, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Я читаю. Верно — встаём, неверно — сидим.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) верно; 2) неверно; 3) верно; 4) неверно; 5) верно</p><p>После каждого «неверно» спросите: «А как правильно?»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Диаграмма</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/8ed0ffcb437efa16.webp\" alt=\"Экран: Диаграмма\"></figure><p class=\"note\">По рабочей тетради, с. 28, вопрос 10</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как проверить? Прочитать три столбика и сложить два из них.</i></blockquote><p class=\"kids\"><span>Ответы:</span> неверно</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Контрольная, часть 1 · 14–23</h4><p class=\"note\">Каждый работает сам. Ответ засчитан, если он верный с первой или второй попытки.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопросы 1–5</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/c55d785f69519f5c.webp\" alt=\"Экран: Вопросы 1–5\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вариант 1 — те, кто сидит слева, вариант 2 — справа. Начинаем.</i></blockquote><p>Ходите по классу. Подсказывать ответ нельзя, можно прочитать вопрос вслух. Кто закончил раньше, сидит тихо и ждёт отдыха.</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d24877281d232439.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Контрольная, часть 2 · 27–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопросы 6–10</h4><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/9b57f8b63888f5b1.webp\" alt=\"Экран: Вопросы 6–10\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Продолжаем. Здесь таблицы и диаграмма, смотрите внимательно.</i></blockquote><p>В конце на экране появится строка с итогом: ✓1 с первой попытки, ✓2 со второй, ✕ не засчитано. Перепишите её в лист учёта до того, как ребёнок закроет вкладку.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Для быстрых</h4><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/ef55b81d9b02a2d7.webp\" alt=\"Экран: Для быстрых\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто сдал работу, играет тихо.</i></blockquote><p class=\"kids\"><span>Ответы:</span> интервью — устный опрос; анкета — письменный опрос; статистика — наука о сборе данных. К остальным словам подходят рисунки по смыслу</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/8e9498fb387ecd83.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какой вопрос был самым трудным? Что повторим?</i></blockquote><p>Разберите вместе один-два вопроса, где больше всего крестиков.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Подумать, какие кружки интересны классу, и записать четыре названия: они понадобятся для проекта.</p><p><b>В следующий раз:</b> урок 9, проект «Выбор кружка — путь к увлечению».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: засчитано 5–6 ответов<br>★★ «4»: засчитано 7–8<br>★★★ «5»: засчитано 9–10</p><p>«2» сразу не ставим: разбираем ошибки и даём другой вариант на следующем уроке. Итог виден на экране ребёнка.</p><table class=\"tbl\"><tbody><tr><th>№</th><th>Вариант 1</th><th>Вариант 2</th></tr><tr><td>1</td><td>Что здесь информация, а не просто данные?<br><b class=\"gr\">Завтра урок начнётся в 9:00</b></td><td>Что здесь данные, а не информация?<br><b class=\"gr\">12, 7, 30</b></td></tr><tr><td>2</td><td>Мы узнали, что лимон кислый. Какая это информация?<br><b class=\"gr\">вкусовая</b></td><td>Мы узнали, что пряжа мягкая. Какая это информация?<br><b class=\"gr\">осязательная</b></td></tr><tr><td>3</td><td>Какой носитель электронный?<br><b class=\"gr\">флешка</b></td><td>Какой носитель бумажный?<br><b class=\"gr\">блокнот</b></td></tr><tr><td>4</td><td>Кому нужны данные: названия книг, авторы, срок выдачи?<br><b class=\"gr\">библиотеке</b></td><td>Кому нужны данные: названия блюд, цены, состав?<br><b class=\"gr\">кафе</b></td></tr><tr><td>5</td><td>Как называется устный опрос?<br><b class=\"gr\">интервью</b></td><td>Как называется лист с вопросами для письменного опроса?<br><b class=\"gr\">анкета</b></td></tr><tr><td>6</td><td>Сколько ребят ходит на шахматы?<br><b class=\"gr\">3</b></td><td>Сколько ребят ходит на футбол?<br><b class=\"gr\">3</b></td></tr><tr><td>7</td><td>Кто из 3 «А» ходит на шахматы и старше 8 лет? Напиши имя<br><b class=\"gr\">Оля</b></td><td>Кто из 3 «В» ходит на футбол и старше 9 лет? Напиши имя<br><b class=\"gr\">Дамир</b></td></tr><tr><td>8</td><td>На сколько больше ребят выбрали яблоки, чем груши?<br><b class=\"gr\">5</b></td><td>На сколько больше ребят выбрали арбуз, чем дыню?<br><b class=\"gr\">6</b></td></tr><tr><td>9</td><td>Нужно показать, на какие части делится твой день. Какая диаграмма подойдёт?<br><b class=\"gr\">круговая</b></td><td>Нужно сравнить рост пяти учеников. Какая диаграмма подойдёт?<br><b class=\"gr\">столбчатая</b></td></tr><tr><td>10</td><td>Сумма баллов 18. За четыре задания: 5, 4, 5 и пятно краски. Какое число под пятном?<br><b class=\"gr\">4</b></td><td>Сумма баллов 17. За четыре задания: 4, 5, 3 и пятно краски. Какое число под пятном?<br><b class=\"gr\">5</b></td></tr></tbody></table><p>Впишите 1 или 2 (с какой попытки верно) или минус.</p><table class=\"tbl\"><tbody><tr><th>Фамилия</th><th>Вар.</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Итог</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает наугад</td><td>«Прочитай вопрос шёпотом. Что спрашивают?» Помните: попыток только две.</td></tr><tr><td>Не может напечатать ответ</td><td>Прочитайте вопрос вслух, ребёнок отвечает устно, печатать помогите.</td></tr><tr><td>Закрыл вкладку с работой</td><td>Ответы пропали. Дайте другой вариант.</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

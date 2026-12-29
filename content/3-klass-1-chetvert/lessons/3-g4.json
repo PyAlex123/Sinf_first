@@ -1,0 +1,229 @@
+{
+  "id": "3-g4",
+  "group": "gos",
+  "num": 4,
+  "title": "Обработка данных",
+  "sub": "Спросили, записали, посчитали",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"22\" width=\"124\" height=\"164\" rx=\"12\" fill=\"#a56f42\"></rect><rect x=\"50\" y=\"38\" width=\"100\" height=\"138\" rx=\"4\" fill=\"#fff\"></rect><rect x=\"74\" y=\"12\" width=\"52\" height=\"26\" rx=\"8\" fill=\"#8593a8\"></rect><rect x=\"60\" y=\"53\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e4f4e8\" stroke=\"#2e9d55\" stroke-width=\"3\"></rect><path d=\"M64 62l5 5 8-10\" fill=\"none\" stroke=\"#2e9d55\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M90 62h48\" fill=\"none\" stroke=\"#aab6c8\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"60\" y=\"83\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e4f4e8\" stroke=\"#2e9d55\" stroke-width=\"3\"></rect><path d=\"M64 92l5 5 8-10\" fill=\"none\" stroke=\"#2e9d55\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M90 92h48\" fill=\"none\" stroke=\"#aab6c8\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"60\" y=\"113\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e4f4e8\" stroke=\"#2e9d55\" stroke-width=\"3\"></rect><path d=\"M64 122l5 5 8-10\" fill=\"none\" stroke=\"#2e9d55\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M90 122h48\" fill=\"none\" stroke=\"#aab6c8\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><rect x=\"60\" y=\"141\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#e4f4e8\" stroke=\"#2e9d55\" stroke-width=\"3\"></rect><path d=\"M90 150h48\" fill=\"none\" stroke=\"#aab6c8\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 14,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 14,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Начало урока",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Живой опрос",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Три шага",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Статистика",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Голосование",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Экскурсия",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 6,
+      "n": null,
+      "extra": false,
+      "title": "Когда поможет опрос",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 1,
+      "extra": false,
+      "title": "Вставь слова",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 2,
+      "extra": false,
+      "title": "Расставь шаги опроса по порядку",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 3,
+      "extra": false,
+      "title": "Посчитай ответы ребят",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 4,
+      "extra": false,
+      "title": "Какие книги любит класс?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 5,
+      "extra": false,
+      "title": "Какой вопрос что поможет узнать?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": false,
+      "title": "Турнир по шахматам: заполни таблицу",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": false,
+      "title": "Какой вывод верный?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 8,
+      "extra": false,
+      "title": "Объясни своими словами",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 9,
+      "extra": true,
+      "title": "Проведи свой опрос с соседями",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 17,
+      "n": null,
+      "extra": false,
+      "title": "Итог",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-1-chetvert/scenarios/3-g4.json",
+  "media": [],
+  "frame": "/content/3-klass-1-chetvert/frames/lessons.html#4",
+  "apps": [],
+  "files": []
+}

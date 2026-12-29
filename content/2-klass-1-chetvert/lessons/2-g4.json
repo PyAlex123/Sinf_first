@@ -1,0 +1,254 @@
+{
+  "id": "2-g4",
+  "group": "gos",
+  "num": 4,
+  "title": "Приёмники информации",
+  "sub": "Кто получает сведения",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M98 16c-46 0-66 34-62 72 2 18 10 26 14 44 6 28 16 52 42 52 24 0 30-18 34-36 4-20 36-34 38-74C166 38 138 16 98 16Z\" fill=\"#f3b48c\"></path><path d=\"M60 84c-4-30 14-46 40-46 24 0 40 18 36 42-4 22-26 22-28 42M74 88c4-14 22-18 28-6 6 14-10 20-12 32\" fill=\"none\" stroke=\"#cf8157\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Что такое приёмник",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Звонок Азизе",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "На перекрёстке",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "И то и другое",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Кто или что может принимать информацию?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Найди приёмник",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Найди буквы и напечатай слово",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Соедини источник с его приёмником",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Запоминай! Кто исчез?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Источник или приёмник?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Как новость дошла до Азизы?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Снова остров лжецов и правдолюбов",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Верно или нет?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Собери слово из букв",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Найди 6 отличий",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Нарисуй, как ты передаёшь новость другу",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-1-chetvert/scenarios/2-g4.json",
+  "media": [],
+  "frame": "/content/2-klass-1-chetvert/frames/lessons.html#4",
+  "apps": [],
+  "files": []
+}

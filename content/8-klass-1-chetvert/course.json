@@ -1,0 +1,108 @@
+{
+  "id": "8-klass-1-chetvert",
+  "title": "8 класс · I четверть",
+  "lessons": [
+    {
+      "id": "8-g1",
+      "group": "gos",
+      "num": 1,
+      "title": "Введение. Основные понятия программирования",
+      "sub": "Ввод, вывод и управление с клавиатуры",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 18
+    },
+    {
+      "id": "8-g2",
+      "group": "gos",
+      "num": 2,
+      "title": "Практическое занятие. Щелчок по герою и сообщения",
+      "sub": "Один герой командует другим",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g3",
+      "group": "gos",
+      "num": 3,
+      "title": "Переменные и управление ими",
+      "sub": "Программа считает звёзды",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g4",
+      "group": "gos",
+      "num": 4,
+      "title": "Практическое занятие. Игра, в которой растут очки",
+      "sub": "Поймай бабочку",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g5",
+      "group": "gos",
+      "num": 5,
+      "title": "Условное выражение. Сценарий, основанный на столкновениях",
+      "sub": "Динозавр на охоте",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 18
+    },
+    {
+      "id": "8-g6",
+      "group": "gos",
+      "num": 6,
+      "title": "Ввод, получение и валидация данных. Программа про возраст",
+      "sub": "Робот проверяет возраст",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g7",
+      "group": "gos",
+      "num": 7,
+      "title": "Костюмы спрайта. Работа со временем",
+      "sub": "Анимация и таймер",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g8",
+      "group": "gos",
+      "num": 8,
+      "title": "Тестирование и отладка программы",
+      "sub": "Четыре ошибки в игре",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 17
+    },
+    {
+      "id": "8-g9",
+      "group": "gos",
+      "num": 9,
+      "title": "Контрольная работа. Проект «Виртуальный питомец»",
+      "sub": "Контрольная и виртуальный питомец",
+      "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+      "screens": 14
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "",
+  "styles": "/content/8-klass-1-chetvert/lesson.css",
+  "pics": "/content/8-klass-1-chetvert/pics.json"
+}

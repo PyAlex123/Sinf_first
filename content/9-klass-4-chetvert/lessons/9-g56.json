@@ -1,0 +1,234 @@
+{
+  "id": "9-g56",
+  "group": "gos",
+  "num": 56,
+  "title": "База данных: структура и запросы",
+  "sub": "База данных приюта",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 56</div><h1 class=\"h5\">База данных: структура и запросы</h1><p>База данных приюта</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>импортировать таблицу и задать ключ</li><li>связывать таблицы</li><li>искать и считать запросом</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 219–239</div><h2>Ключ и связь</h2><p class=\"s-big\">Первичный ключ не повторяется. Внешний ключ ссылается на другую таблицу</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 500 155\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"155\" href=\"/content/9-klass-4-chetvert/media/3ddb00458b02d501.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 219–239</div><h2>Запрос</h2><p class=\"s-big\">Вопрос к базе: какие поля, какое условие, какой порядок</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 400 100\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"400\" height=\"100\" href=\"/content/9-klass-4-chetvert/media/da53e2dd605a4761.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Возьми питомцев из Excel</h2><p class=\"s-hint\">Внешние данные → Создать источник → Из файла → Excel</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 780 400\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"780\" height=\"400\" href=\"/content/9-klass-4-chetvert/media/d27ec7b0cfedd065.webp\"></image><rect class=\"hl\" x=\"11\" y=\"22\" width=\"94\" height=\"72\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.1\"></rect><circle cx=\"111\" cy=\"19\" r=\"11.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"111\" y=\"23.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"14\" y=\"92\" width=\"172\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.1\"></rect><circle cx=\"192\" cy=\"89\" r=\"11.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"192\" y=\"93.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"185\" y=\"92\" width=\"144\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.1\"></rect><circle cx=\"335\" cy=\"89\" r=\"11.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"335\" y=\"93.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Назначь тип и ключ</h2><p class=\"s-hint\">Код питомца: Длинное целое, потом «определить ключ»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 670 450\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"670\" height=\"450\" href=\"/content/9-klass-4-chetvert/media/0b1f43f68c1204dc.webp\"></image><rect class=\"hl\" x=\"135\" y=\"100\" width=\"250\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.7\"></rect><circle cx=\"390\" cy=\"97\" r=\"9.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"390\" y=\"101.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"490\" y=\"410\" width=\"82\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.7\"></rect><circle cx=\"577\" cy=\"407\" r=\"9.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"577\" y=\"411.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Соедини таблицы</h2><p class=\"s-hint\">Работа с базами данных → Схема данных, тяни код к коду</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 790 260\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"260\" href=\"/content/9-klass-4-chetvert/media/1adf4cc92be3230a.webp\"></image><rect class=\"hl\" x=\"7\" y=\"31\" width=\"122\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"135\" cy=\"28\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"135\" y=\"32.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"309\" y=\"140\" width=\"172\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"487\" cy=\"137\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"487\" y=\"141.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"663\" y=\"46\" width=\"104\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"773\" cy=\"43\" r=\"11.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"773\" y=\"47.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Задай базе вопрос</h2><p class=\"s-hint\">Создание → Конструктор запросов</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 170\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"170\" href=\"/content/9-klass-4-chetvert/media/5dba65bea50c53eb.webp\"></image><rect class=\"hl\" x=\"203\" y=\"69\" width=\"102\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"310\" cy=\"66\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"310\" y=\"70.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"299\" y=\"43\" width=\"102\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"406\" cy=\"40\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"406\" y=\"44.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Посчитай корм на месяц</h2><p class=\"s-hint\">Новое поле: За месяц: [Корм в день]*30</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 790 190\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"190\" href=\"/content/9-klass-4-chetvert/media/93cf1d054db8c89d.webp\"></image><rect class=\"hl\" x=\"394\" y=\"13\" width=\"268\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Access</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай форму и отчёт</h2><p class=\"s-hint\">Выбери «Питомцы» → Создание → Форма, потом Отчет</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 730 440\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"730\" height=\"440\" href=\"/content/9-klass-4-chetvert/media/76d135638cdfcec7.webp\"></image><rect class=\"hl\" x=\"33\" y=\"263\" width=\"674\" height=\"84\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай ответ базы",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: лишний визит",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Почему в «Визитах» пишут код питомца, а не кличку, вес и возраст?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Таблица «Питомцы» в базе, ключ стоит.</li><li><span class=\"stars\">★★</span> Три таблицы связаны, запрос про котов показывает 6 записей.</li><li><span class=\"stars\">★★★</span> Есть поле «За месяц», форма и отчёт.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Правильное размещение объектов</h2><p class=\"s-big\">Всё на своих местах</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/8f62a96d49bad069.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g56.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp",
+    "/content/9-klass-4-chetvert/media/3ddb00458b02d501.webp",
+    "/content/9-klass-4-chetvert/media/da53e2dd605a4761.webp",
+    "/content/9-klass-4-chetvert/media/d27ec7b0cfedd065.webp",
+    "/content/9-klass-4-chetvert/media/0b1f43f68c1204dc.webp",
+    "/content/9-klass-4-chetvert/media/1adf4cc92be3230a.webp",
+    "/content/9-klass-4-chetvert/media/5dba65bea50c53eb.webp",
+    "/content/9-klass-4-chetvert/media/93cf1d054db8c89d.webp",
+    "/content/9-klass-4-chetvert/media/76d135638cdfcec7.webp",
+    "/content/9-klass-4-chetvert/media/8f62a96d49bad069.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g56.html",
+  "apps": [],
+  "files": [
+    {
+      "name": "56_Bez_Access.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/56_Bez_Access.xlsx",
+      "size": 7498,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "56_Pitomcy.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/56_Pitomcy.xlsx",
+      "size": 5693,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "56_Priyut_tri_tablicy.accdb",
+      "url": "/content/9-klass-4-chetvert/files/56_Priyut_tri_tablicy.accdb",
+      "size": 405504,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "56_Priyut.accdb",
+      "url": "/content/9-klass-4-chetvert/files/56_Priyut.accdb",
+      "size": 385024,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

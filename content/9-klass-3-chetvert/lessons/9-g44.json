@@ -1,0 +1,214 @@
+{
+  "id": "9-g44",
+  "group": "gos",
+  "num": 44,
+  "title": "Новый стиль в документе",
+  "sub": "Свой стиль и быстрая правка",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 44</div><h1 class=\"h5\">Новый стиль в документе</h1><p>Свой стиль и быстрая правка</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>создавать свой стиль</li><li>применять его ко всем заголовкам</li><li>менять все заголовки сразу</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 180–184</div><h2>Стиль</h2><p class=\"s-big\">Имя, за которым спрятаны шрифт, размер, цвет и интервалы</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 180–184</div><h2>Висячая строка</h2><p class=\"s-big\">Одинокая строка абзаца внизу или вверху страницы. Её запрещают в настройках</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9c6cfd36e8a22c3c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Создай свой стиль</h2><p class=\"s-hint\">Главная → стрелка в галерее стилей → Создать стиль</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 758 425\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"758\" height=\"425\" href=\"/content/9-klass-3-chetvert/media/99a5a2794799af2b.webp\"></image><rect class=\"hl\" x=\"346\" y=\"35\" width=\"382\" height=\"139\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"733\" cy=\"32\" r=\"10.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"733\" y=\"36.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"376\" y=\"184\" width=\"76\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"457\" cy=\"180\" r=\"10.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"457\" y=\"184.6\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Дай стилю имя</h2><p class=\"s-hint\">Имя: «Заголовок приюта» → Изменить</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 425 182\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"425\" height=\"182\" href=\"/content/9-klass-3-chetvert/media/f3c423c2779abafb.webp\"></image><rect class=\"hl\" x=\"38\" y=\"50\" width=\"346\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.7\"></rect><circle cx=\"387\" cy=\"48\" r=\"7.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"387\" y=\"50.8\" font-size=\"9\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"218\" y=\"138\" width=\"76\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.7\"></rect><circle cx=\"298\" cy=\"136\" r=\"7.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"298\" y=\"138.8\" font-size=\"9\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Настрой вид</h2><p class=\"s-hint\">16 пт, жирный, оранжевый</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 637 470\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"637\" height=\"470\" href=\"/content/9-klass-3-chetvert/media/67e91e8d1acfa5d3.webp\"></image><rect class=\"hl\" x=\"127\" y=\"159\" width=\"39\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"172\" cy=\"156\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"172\" y=\"160.2\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"176\" y=\"159\" width=\"24\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"205\" cy=\"156\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"205\" y=\"160.2\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"249\" y=\"159\" width=\"103\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"357\" cy=\"156\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"357\" y=\"160.2\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Добавь интервалы и запрет висячих строк</h2><p class=\"s-hint\">Формат → Абзац → Положение на странице</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 440 500\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"440\" height=\"500\" href=\"/content/9-klass-3-chetvert/media/2e99c14e3553f2a4.webp\"></image><rect class=\"hl\" x=\"118\" y=\"36\" width=\"121\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"243\" cy=\"34\" r=\"7.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"243\" y=\"37.2\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"26\" y=\"80\" width=\"109\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"139\" cy=\"78\" r=\"7.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"139\" y=\"81.2\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"26\" y=\"99\" width=\"142\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"172\" cy=\"96\" r=\"7.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"172\" y=\"99.4\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Примени стиль ко всем заголовкам</h2><p class=\"s-hint\">Щёлкни заголовок → щёлкни стиль</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 940 667\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"940\" height=\"667\" href=\"/content/9-klass-3-chetvert/media/fec441d0cbee35d5.webp\"></image><rect class=\"hl\" x=\"531\" y=\"35\" width=\"64\" height=\"55\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"601\" cy=\"31\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"601\" y=\"36.2\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"73\" y=\"221\" width=\"127\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"207\" cy=\"218\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"207\" y=\"222.8\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"73\" y=\"352\" width=\"130\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"210\" cy=\"348\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"210\" y=\"353.2\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text><rect class=\"hl\" x=\"73\" y=\"484\" width=\"155\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"234\" cy=\"480\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"234\" y=\"485.1\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">4</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Измени стиль одним движением</h2><p class=\"s-hint\">Правая кнопка по стилю → Изменить</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 971 667\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"971\" height=\"667\" href=\"/content/9-klass-3-chetvert/media/a4bf2d035c6955a6.webp\"></image><rect class=\"hl\" x=\"560\" y=\"83\" width=\"97\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.9\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Разбери документ со стилем",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: заголовок сбежал",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Как объяснить младшему брату, зачем нужен стиль, если можно просто выделить текст и покрасить?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Стиль «Заголовок приюта» создан и назван.</li><li><span class=\"stars\">★★</span> Стиль применён ко всем восьми заголовкам, интервалы настроены.</li><li><span class=\"stars\">★★★</span> Все заголовки изменены одним действием, есть второй стиль.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Программное обеспечение для проверки ошибок</h2><p class=\"s-big\">Проверка ошибок: что умеет Word</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g44.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/9ee37408be7dd829.webp",
+    "/content/9-klass-3-chetvert/media/9c6cfd36e8a22c3c.webp",
+    "/content/9-klass-3-chetvert/media/99a5a2794799af2b.webp",
+    "/content/9-klass-3-chetvert/media/f3c423c2779abafb.webp",
+    "/content/9-klass-3-chetvert/media/67e91e8d1acfa5d3.webp",
+    "/content/9-klass-3-chetvert/media/2e99c14e3553f2a4.webp",
+    "/content/9-klass-3-chetvert/media/fec441d0cbee35d5.webp",
+    "/content/9-klass-3-chetvert/media/a4bf2d035c6955a6.webp",
+    "/content/9-klass-3-chetvert/media/cad5f350ef699cfa.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g44.html",
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "44_Pravila.docx",
+      "url": "/content/9-klass-3-chetvert/files/44_Pravila.docx",
+      "size": 38254,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

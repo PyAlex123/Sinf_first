@@ -1,0 +1,75 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 15–17. Рабочая тетрадь 2026: с. 12–15. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд «Кого и о чём спросить» сократить до одной карточки. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Браузер: вкладки, закладки, загрузки»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок проводит короткий опрос, считает одинаковые ответы, заполняет таблицу и делает вывод.</p>",
+  "words": [
+    "опрос",
+    "обработка данных",
+    "статистика",
+    "вывод"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/cfb55da5a30683c4.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Обработка данных». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Живой опрос</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/751bba53cb8f0979.webp\" alt=\"Экран: Живой опрос\"></figure><p class=\"note\">Учебник, с. 15, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как узнать, сколько в классе любителей мороженого? Спросить каждого! Вы отвечаете «да» или «нет», я нажимаю плюс.</i></blockquote><p>Опросите весь класс, каждый отвечает по одному. Потом спросите: «Сколько ответили «да»? Какой вывод?»</p><p><b>Мы спросили, записали и посчитали. Это и есть обработка данных.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три шага</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/63d0265477924832.webp\" alt=\"Экран: Три шага\"></figure><p class=\"note\">Учебник, с. 15</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что мы сделали сначала? А потом?</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросили, записали, посчитали.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Статистика</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/43bbf81b85da250f.webp\" alt=\"Экран: Статистика\"></figure><p class=\"note\">Учебник, с. 15</p><blockquote class=\"say\"><span>Учитель:</span> <i>Повторим хором: статистика. Статистика любит считать!</i></blockquote><p>Приведите пример рядом: сколько мест в автобусе занято, сколько детей пришло сегодня.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Голосование</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/04fb31643fc7d50a.webp\" alt=\"Экран: Голосование\"></figure><p class=\"note\">Учебник, с. 16, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие здесь данные? Как узнать победителя?</i></blockquote><p class=\"kids\"><span>Дети:</span> Посчитать галочки. У Мадины 8, у Акмаля 7, у Джасура 6.</p><p class=\"kids\"><span>Ответы:</span> 1) 8; 2) за Мадину; 3) 21</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Экскурсия</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/41576a444725ca77.webp\" alt=\"Экран: Экскурсия\"></figure><p class=\"note\">Учебник, с. 16, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие вопросы помогут посчитать всех, а какие здесь лишние?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ты поедешь на экскурсию?; Сколько родных поедет с тобой? Можно и так: Поедет ли с тобой кто-то из родных?</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Когда поможет опрос</h4><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/8bb6e4511399151a.webp\" alt=\"Экран: Когда поможет опрос\"></figure><p class=\"note\">Учебник, с. 17, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Помогите ребятам. Кого спросить? Какой вопрос задать?</i></blockquote><p>Сначала версии детей, потом карточка.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вставь слова</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/4d50b37b429ad628.webp\" alt=\"Экран: Вставь слова\"></figure><p class=\"note\">Рабочая тетрадь, с. 12, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышки. Слова в банке, каждое нужно один раз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> собрать, опроса, обработать, выводы, Статистика</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шаги опроса</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/3d20f1742589be6a.webp\" alt=\"Экран: Шаги опроса\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что делают сначала, а что в конце?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Решить, что мы хотим узнать → Придумать вопрос → Задать вопрос каждому → Записать ответы в таблицу → Посчитать одинаковые ответы → Сделать вывод</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Считаем ответы</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/19fa21f739bce803.webp\" alt=\"Экран: Считаем ответы\"></figure><p class=\"note\">По рабочей тетради, с. 12–13, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Это настоящая работа статистика: были ответы, станет таблица.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>яблоко:</b> сколько 4; <b>банан:</b> сколько 3; <b>арбуз:</b> сколько 5; <b>виноград:</b> сколько 2; <b>всего ребят:</b> сколько 14</p><p>Совет детям: за каждый ответ ставить палочку на листке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Любимые книги</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/f6035e551854ca60.webp\" alt=\"Экран: Любимые книги\"></figure><p class=\"note\">Рабочая тетрадь, с. 13–14, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сосчитайте галочки и ответьте на вопросы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) комиксы; 2) повести; 3) 2; 4) 23</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/33b6b6487e01c12a.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопрос и цель</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/2b779a5cc3e34693.webp\" alt=\"Экран: Вопрос и цель\"></figure><p class=\"note\">Учебник, с. 16, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Вопрос выбирают под цель. Что мы узнаем, если зададим его?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>кто спортсмен:</b> Ты ходишь на тренировки?; Каким спортом ты занимаешься?. <b>кто самый высокий:</b> Какой у тебя рост?; Сколько в тебе сантиметров?. <b>сколько лет большинству:</b> Сколько тебе лет?; В каком году ты родился?. <b>какой кружок интереснее:</b> Какой кружок тебе нравится?; Куда ты хочешь записаться после уроков?</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шахматный турнир</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a57932b0754de243.webp\" alt=\"Экран: Шахматный турнир\"></figure><p class=\"note\">Рабочая тетрадь, с. 15, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Часть клеток уже заполнена. Если один получил 2, другой получил 0.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>Камрон:</b> Мадина 0, очки 2; <b>Солиха:</b> Мадина 2, очки 4; <b>Махмуд:</b> очки 3; <b>Мадина:</b> Камрон 2, Махмуд 1, очки 3</p><p>Это самое трудное задание. Подсказка: Мадина выиграла у Камрона. Первое место — Солиха, 4 очка; у Махмуда и Мадины по 3; вничью закончилась одна партия.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Время года</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/05e0898cd64e94c1.webp\" alt=\"Экран: Время года\"></figure><p class=\"note\">По рабочей тетради, с. 12–13, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Вывод должен подходить к числам. Проверьте каждый.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) лето; 2) зиму; 3) 15; 4) Лето выбрали больше половины ребят</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой мяч купить</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/cea1b271ffd08f37.webp\" alt=\"Экран: Какой мяч купить\"></figure><p class=\"note\">Учебник, с. 17, задание 6</p><blockquote class=\"say\"><span>Учитель:</span> <i>Напишите, как статистика поможет классу договориться.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Провести опрос: спросить каждого, посчитать ответы и купить мяч, который выбрало большинство.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Свой опрос</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/9505628a4d0215a6.webp\" alt=\"Экран: Свой опрос\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Можно изменить вопрос и ответы. Опросите соседей шёпотом, хотя бы четырёх.</i></blockquote></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/80c81ab3e2747533.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что такое статистика? Какие шаги есть у опроса?</i></blockquote><p class=\"kids\"><span>Дети:</span> Наука, которая собирает и изучает данные. Спросить, записать, посчитать, сделать вывод.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Опросить четырёх родных или друзей, какое время года они любят, и заполнить таблицу (рабочая тетрадь, с. 12–13).</p><p><b>В следующий раз:</b> урок 5, «Поиск информации».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Сбивается при счёте</td><td>Ставить палочки на листке, вычёркивать посчитанное.</td></tr><tr><td>Задаёт разным людям разные вопросы</td><td>«Тогда ответы нельзя сравнить. Вопрос для всех один».</td></tr><tr><td>Не справляется с турниром</td><td>Начать со строки Мадины: одна победа, над кем?</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

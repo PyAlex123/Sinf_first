@@ -1,0 +1,84 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 22. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите один слайд повторения и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Практикум: тест на скорость и точность."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>Ребёнок показывает, что различает виды информации, источник и приёмник, способы представления, носители, информационные устройства и помнит правила безопасности.</p>",
+  "words": [
+    "повторяем слова уроков 1–8"
+  ],
+  "before": [
+    "Лист учёта: фамилии и клетки для числа верных заданий."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8a70d979b4d2976f.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня вы покажете всё, что узнали. Сначала повторим вместе, потом каждый работает сам.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Разминка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/dedeadeeb3a4822e.webp\" alt=\"Экран: Разминка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сведения обо всём на свете. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Информация!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Повторяем</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/eb68abc326e8bc1a.webp\" alt=\"Экран: Повторяем\"></figure><p class=\"note\">Учебник, с. 22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто даёт, кто получает, где хранится?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Источник, приёмник, носитель».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Виды информации</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/08e93eb4260aca62.webp\" alt=\"Экран: Виды информации\"></figure><p class=\"note\">Учебник, с. 22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой это вид? Назовите признак.</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети называют вид и слово-признак.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вспоминаем</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/02aa93d7a698b2a8.webp\" alt=\"Экран: Вспоминаем\"></figure><p class=\"note\">Учебник, с. 22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Отвечаем хором.</i></blockquote><p class=\"kids\"><span>Дети:</span> Графическое. Электронный. Мокрые руки.</p><p>Скажите: «Дальше каждый работает сам. Ошибся один раз — задание ещё засчитается».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Контрольная, часть 1 · 12–22</h4><p class=\"note\">Каждый работает сам. Задание засчитывается, если ребёнок ошибся не больше одного раза. Учитель ходит и помогает только прочитать вопрос. Верные ответы детям не подсказываем.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>1. Сколько органов чувств у человека?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/dd6784d945150ac9.webp\" alt=\"Экран: 1. Сколько органов чувств у человека?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 5</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>2. Соедини орган чувств и вид информации</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/d2b941870b183519.webp\" alt=\"Экран: 2. Соедини орган чувств и вид информации\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза — зрительная; уши — звуковая; язык — вкусовая; нос — обонятельная</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>3. Найди источники звуковой информации</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/38dbfda8bfa241ef.webp\" alt=\"Экран: 3. Найди источники звуковой информации\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пианино, радио, колокольчик</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>4. Найди слово-признак</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f3aa3c2ee11d3c5f.webp\" alt=\"Экран: 4. Найди слово-признак\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) мягкий; 2) ароматный</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>5. Источник или приёмник?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/6ab848e558fd9e8f.webp\" alt=\"Экран: 5. Источник или приёмник?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) ученики; 2) то, что даёт информацию</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/d067de7e0b102542.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Контрольная, часть 2 · 26–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>6. Разложи по способам представления</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1b01d311049f1ee7.webp\" alt=\"Экран: 6. Разложи по способам представления\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>символьное: пример, текст<br>звуковое: дойра, разговор<br>графическое: фотография, картина</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>7. Бумажный или электронный носитель?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/3d2bad05e2540f05.webp\" alt=\"Экран: 7. Бумажный или электронный носитель?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>бумажный: синяя книга, тетрадь, альбом<br>электронный: диск, флешка, планшет</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>8. Информационные устройства</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/24e38203f4d1b6c1.webp\" alt=\"Экран: 8. Информационные устройства\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) с графической; 2) телефон</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>9. Найди, где правила нарушены</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/ff5c100854c9f298.webp\" alt=\"Экран: 9. Найди, где правила нарушены\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Телефон в воде, экран близко к глазам, тянет за шнур</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>10. Собери слово: сведения об окружающем мире</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/aad6da00e1e99f85.webp\" alt=\"Экран: 10. Собери слово: сведения об окружающем мире\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ИНФОРМАЦИЯ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пословица</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/92f4e4d1c1ff65ce.webp\" alt=\"Экран: Пословица\"></figure><p class=\"note\">Рабочая тетрадь, с. 21, вопрос 10</p><blockquote class=\"say\"><span>Учитель:</span> <i>Почему так говорят?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза дают больше всего информации</p><p>Для тех, кто закончил раньше. Попросите объяснить своими словами.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй, что тебе запомнилось больше всего</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8678fde4c03df5b7.webp\" alt=\"Экран: Нарисуй, что тебе запомнилось больше всего\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/d7df47015820ae7b.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик. На дипломе видно, сколько заданий вы сделали верно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: какое задание было самым трудным? Разберите его вместе.</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что нового вы узнали за четверть? Какой урок понравился больше?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ответы детей.</p><p><b>Дома:</b> задания нет. Можно показать родителям, что вы узнали.</p><p><b>В следующий раз:</b> вторая четверть, урок 10, «Информационные процессы».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — верно 4–6 заданий<br>★★ «4» — верно 7–8 заданий<br>★★★ «5» — верно 9–10 заданий</p><p>Верно — значит, не больше одной ошибки в задании. Итог на последнем экране. «2» сразу не ставим: разберите ошибки и дайте пройти ещё раз.</p><table class=\"tbl\"><tbody><tr><th>Фамилия, имя</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Верно</th><th>Отметка</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает наугад</td><td>«После второй ошибки задание не засчитается. Сначала прочитай вслух шёпотом».</td></tr><tr><td>Плохо читает и не понимает вопрос</td><td>Прочитайте вопрос ему сами: проверяем информатику, а не чтение.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

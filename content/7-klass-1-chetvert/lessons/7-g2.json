@@ -1,0 +1,389 @@
+{
+  "id": "7-g2",
+  "group": "gos",
+  "num": 2,
+  "title": "Использование параметров обтекания текстом. Обрезка и изменение размера изображения",
+  "sub": "Текст обходит картинку",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 2</div><h1 class=\"h5\">Использование параметров обтекания текстом. Обрезка и изменение размера изображения</h1><p>Текст обходит картинку</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакторы!</h2><p class=\"s-big\">Мышку берём только по команде «Редакторы, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>вставить картинку и обойти её текстом</li><li>попробовать три вида обтекания</li><li>обрезать картинку и не испортить её форму</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 9</div><h2>Обтекание текстом</h2><p class=\"s-big\">Текст обходит картинку, как вода камень</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"20\" y=\"20\" width=\"60\" height=\"70\" rx=\"6\" fill=\"#f3a6c0\"></rect><rect x=\"92\" y=\"20\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"92\" y=\"34\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"92\" y=\"48\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"92\" y=\"62\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"92\" y=\"76\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"92\" y=\"90\" width=\"88\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"20\" y=\"104\" width=\"160\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect><rect x=\"20\" y=\"118\" width=\"160\" height=\"6\" rx=\"3\" fill=\"#7b8794\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 10</div><h2>Три вида обтекания</h2><p class=\"s-big\">Вокруг рамки, по контуру, сквозное</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Вокруг</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">рамки</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">По</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">контуру</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Сквозное</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 12</div><h2>Размер</h2><p class=\"s-big\">Тянем за угол, и форма не портится</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✂️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Убрать лишние края картинки",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✂️</text></svg>",
+      "word": "ОБРЕЗКА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия по краю рисунка",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg>",
+      "word": "КОНТУР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "За эту часть картинки тянем",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖼️</text></svg>",
+      "word": "УГОЛ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Вставь картинку Nartsiss</h2><p class=\"s-hint\">Вставка → Рисунки → Это устройство</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 500 190\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"190\" href=\"/content/7-klass-1-chetvert/media/d8c48b041e517606.webp\"></image><rect class=\"hl\" x=\"111\" y=\"25\" width=\"44\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"159\" cy=\"23\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"159\" y=\"25.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"122\" y=\"116\" width=\"106\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"232\" cy=\"114\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"232\" y=\"116.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Поставь «Квадрат» и сдвинь нарцисс влево</h2><p class=\"s-hint\">Формат рисунка → Обтекание текстом</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 240\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"240\" href=\"/content/7-klass-1-chetvert/media/d90d2ed64506281d.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Вставь тюльпан и поставь «По контуру»</h2><p class=\"s-hint\">Тюльпан стоит справа</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 215\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"215\" href=\"/content/7-klass-1-chetvert/media/2d2dcfda4dd9f76c.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Вставь ромашки и поставь «Сквозное»</h2><p class=\"s-hint\">Ромашки тоже справа</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 275\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"275\" href=\"/content/7-klass-1-chetvert/media/dde17ef1b05a08d7.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Подвинь точки контура, чтобы текст подошёл ближе</h2><p class=\"s-hint\">Изменить контур обтекания</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 225\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"225\" href=\"/content/7-klass-1-chetvert/media/1e412adb992da79f.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>В новом документе обрежь пустое место и увеличь ромашки</h2><p class=\"s-hint\">Формат рисунка → Обрезать</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 870 370\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"870\" height=\"370\" href=\"/content/7-klass-1-chetvert/media/71f244c98872e730.webp\"></image><rect class=\"hl\" x=\"730\" y=\"0\" width=\"53\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"789\" cy=\"13\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"789\" y=\"17.9\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"78\" y=\"165\" width=\"28\" height=\"16\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"112\" cy=\"161\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"112\" y=\"166.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Цветок на прозрачном фоне. Текст должен подойти вплотную. Что выберем?",
+        "kid": "Цветок на прозрачном фоне. Текст должен подойти вплотную. Что выберем?",
+        "show": [
+          "e_tulip"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Сверху и снизу"
+          ],
+          [
+            "txt",
+            "По контуру"
+          ],
+          [
+            "txt",
+            "Квадрат"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как увеличить картинку и не сплющить?",
+        "kid": "Как увеличить картинку и не сплющить?",
+        "show": [
+          "e_pic"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "тянуть за угол"
+          ],
+          [
+            "txt",
+            "нажать Delete"
+          ],
+          [
+            "txt",
+            "тянуть за бок"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Картинка закрыла слова. Какое обтекание стоит?",
+        "kid": "Картинка закрыла слова. Какое обтекание стоит?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "По контуру"
+          ],
+          [
+            "txt",
+            "Квадрат"
+          ],
+          [
+            "txt",
+            "Перед текстом"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Обрезка или размер?",
+        "kid": "Обрезка или размер?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Обрезка",
+            "color": "#2f6fb3",
+            "keys": [
+              "c57_0",
+              "c58_1"
+            ]
+          },
+          {
+            "lab": "Размер",
+            "color": "#2e9d55",
+            "keys": [
+              "c59_0",
+              "c60_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Как поставить картинку в текст?",
+        "kid": "Как поставить картинку в текст?",
+        "type": "story",
+        "cards": [
+          "s61",
+          "s62",
+          "s63"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: линия по краю рисунка",
+        "kid": "Собери слово: линия по краю рисунка",
+        "pic": "e_tulip",
+        "type": "word",
+        "letters": [
+          "Н",
+          "О",
+          "Т",
+          "К",
+          "Р",
+          "У"
+        ],
+        "word": "КОНТУР"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Нарцисс слева, обтекание «Квадрат».</li><li><span class=\"stars\">★★</span> Тюльпан справа «По контуру», ромашки «Сквозное».</li><li><span class=\"stars\">★★★</span> Контур изменён, ромашка обрезана и увеличена без искажения.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌷</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Вставка таблицы</h2><p class=\"s-big\">Афиша праздников в таблице</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📅</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-1-chetvert/scenarios/7-g2.json",
+  "media": [
+    "/content/7-klass-1-chetvert/media/d8c48b041e517606.webp",
+    "/content/7-klass-1-chetvert/media/d90d2ed64506281d.webp",
+    "/content/7-klass-1-chetvert/media/2d2dcfda4dd9f76c.webp",
+    "/content/7-klass-1-chetvert/media/dde17ef1b05a08d7.webp",
+    "/content/7-klass-1-chetvert/media/1e412adb992da79f.webp",
+    "/content/7-klass-1-chetvert/media/71f244c98872e730.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "02_Flowers.docx",
+      "url": "/content/7-klass-1-chetvert/files/02_Flowers.docx",
+      "size": 38044,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Nartsiss.png",
+      "url": "/content/7-klass-1-chetvert/files/Nartsiss.png",
+      "size": 58928,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Romashka.png",
+      "url": "/content/7-klass-1-chetvert/files/Romashka.png",
+      "size": 116416,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Tyulpan.png",
+      "url": "/content/7-klass-1-chetvert/files/Tyulpan.png",
+      "size": 181448,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

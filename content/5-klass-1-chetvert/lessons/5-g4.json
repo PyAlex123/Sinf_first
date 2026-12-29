@@ -1,0 +1,308 @@
+{
+  "id": "5-g4",
+  "group": "gos",
+  "num": 4,
+  "title": "Удалить текст. Практическое занятие",
+  "sub": "Убираем лишнее, меняем слова",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 4</div><h1 class=\"h5\">Удалить текст. Практическое занятие</h1><p>Убираем лишнее, меняем слова</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>удалить букву клавишей Backspace</li><li>удалить целое предложение</li><li>заменить два слова</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 11</div><h2>Backspace</h2><p class=\"s-big\">Стирает букву слева от курсора</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 780 262\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"780\" height=\"262\" rx=\"14\" fill=\"#e3e8ee\"></rect><rect x=\"10\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"33\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ё</text><rect x=\"60\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"83\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">1</text><rect x=\"110\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"133\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">2</text><rect x=\"160\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"183\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">3</text><rect x=\"210\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"233\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">4</text><rect x=\"260\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"283\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">5</text><rect x=\"310\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"333\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">6</text><rect x=\"360\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"383\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">7</text><rect x=\"410\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"433\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">8</text><rect x=\"460\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"483\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">9</text><rect x=\"510\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"533\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">0</text><rect x=\"560\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"583\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">-</text><rect x=\"610\" y=\"10\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"633\" y=\"39\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">=</text><rect x=\"660\" y=\"10\" width=\"106\" height=\"44\" rx=\"7\" fill=\"#ff6a00\" stroke=\"#c94f00\" stroke-width=\"2\"></rect><text x=\"713\" y=\"39\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">Backspace</text><rect x=\"10\" y=\"59\" width=\"76\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"48\" y=\"88\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Tab</text><rect x=\"90\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"113\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Й</text><rect x=\"140\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"163\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ц</text><rect x=\"190\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"213\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">У</text><rect x=\"240\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"263\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">К</text><rect x=\"290\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"313\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Е</text><rect x=\"340\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"363\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Н</text><rect x=\"390\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"413\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Г</text><rect x=\"440\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"463\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ш</text><rect x=\"490\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"513\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Щ</text><rect x=\"540\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"563\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">З</text><rect x=\"590\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"613\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Х</text><rect x=\"640\" y=\"59\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"663\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ъ</text><rect x=\"690\" y=\"59\" width=\"76\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"728\" y=\"88\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\"></text><rect x=\"10\" y=\"108\" width=\"96\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"58\" y=\"137\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Caps Lock</text><rect x=\"110\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"133\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ф</text><rect x=\"160\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"183\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ы</text><rect x=\"210\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"233\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">В</text><rect x=\"260\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"283\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">А</text><rect x=\"310\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"333\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">П</text><rect x=\"360\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"383\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Р</text><rect x=\"410\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"433\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">О</text><rect x=\"460\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"483\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Л</text><rect x=\"510\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"533\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Д</text><rect x=\"560\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"583\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ж</text><rect x=\"610\" y=\"108\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"633\" y=\"137\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Э</text><rect x=\"660\" y=\"108\" width=\"106\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"713\" y=\"137\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Enter</text><rect x=\"10\" y=\"157\" width=\"126\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"73\" y=\"186\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Shift</text><rect x=\"140\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"163\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Я</text><rect x=\"190\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"213\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ч</text><rect x=\"240\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"263\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">С</text><rect x=\"290\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"313\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">М</text><rect x=\"340\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"363\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">И</text><rect x=\"390\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"413\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Т</text><rect x=\"440\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"463\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ь</text><rect x=\"490\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"513\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Б</text><rect x=\"540\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"563\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ю</text><rect x=\"590\" y=\"157\" width=\"46\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"613\" y=\"186\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">.</text><rect x=\"640\" y=\"157\" width=\"126\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"703\" y=\"186\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Shift</text><rect x=\"10\" y=\"206\" width=\"76\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"48\" y=\"235\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ctrl</text><rect x=\"90\" y=\"206\" width=\"56\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"118\" y=\"235\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\"></text><rect x=\"150\" y=\"206\" width=\"66\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"183\" y=\"235\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Alt</text><rect x=\"220\" y=\"206\" width=\"316\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"378\" y=\"235\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Space, пробел</text><rect x=\"540\" y=\"206\" width=\"66\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"573\" y=\"235\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Alt</text><rect x=\"610\" y=\"206\" width=\"56\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"638\" y=\"235\" font-size=\"19\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\"></text><rect x=\"670\" y=\"206\" width=\"96\" height=\"44\" rx=\"7\" fill=\"#fff\" stroke=\"#b9c2cc\" stroke-width=\"2\"></rect><text x=\"718\" y=\"235\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5d6876\">Ctrl</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Практика</div><h2>Лишнее предложение</h2><p class=\"s-big\">Выдели и нажми Delete</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 325\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"325\" href=\"/content/5-klass-1-chetvert/media/255efbc55a203b79.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Убрать текст с листа",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg>",
+      "word": "УДАЛИТЬ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Одно слово вместо другого",
+      "pic": "<svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/cf796f57836f5f58.webp\"></image></svg>",
+      "word": "ЗАМЕНА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Вернуть всё назад, Ctrl + Z",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "ОТМЕНА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Напечатать: Я люблю информатику, потому что это очень интересный и полезный предмет.</li><li>Курсор после слова «интересный».</li><li>Задание 3.1: стереть слово по одной букве, напечатать «захватывающий».</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/cf796f57836f5f58.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Задание 3.2: заменить «полезный» на «действующий».</li><li>Enter. Напечатать: Сегодня урок в Word. На обед был плов. Я учусь печатать.</li><li>Найти лишнее предложение, выделить и удалить.</li><li>★★★ Придумать три предложения, одно лишнее. Сосед находит и удаляет.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/d281fd79c12bf0b8.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какую букву стирает Backspace?",
+        "kid": "Какую букву стирает Backspace?",
+        "show": [
+          "cursor"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "справа от курсора"
+          ],
+          [
+            "txt",
+            "первую в тексте"
+          ],
+          [
+            "txt",
+            "слева от курсора"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какое предложение лишнее?",
+        "kid": "Какое предложение лишнее?",
+        "show": [
+          "p_s"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "На обед был плов."
+          ],
+          [
+            "txt",
+            "Сегодня урок в Word."
+          ],
+          [
+            "txt",
+            "Я учусь печатать."
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Стёр нужное слово. Что нажать?",
+        "kid": "Стёр нужное слово. Что нажать?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Enter"
+          ],
+          [
+            "txt",
+            "Ctrl + Z"
+          ],
+          [
+            "txt",
+            "Caps Lock"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как удалить быстрее?",
+        "kid": "Как удалить быстрее?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Backspace",
+            "color": "#2f6fb3",
+            "keys": [
+              "c68_0"
+            ]
+          },
+          {
+            "lab": "Выделить и Delete",
+            "color": "#e53935",
+            "keys": [
+              "c69_0",
+              "c70_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: новое вместо старого",
+        "kid": "Собери слово: новое вместо старого",
+        "pic": "p_z",
+        "type": "word",
+        "letters": [
+          "М",
+          "А",
+          "Е",
+          "А",
+          "Н",
+          "З"
+        ],
+        "word": "ЗАМЕНА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Слово «интересный» заменено на «захватывающий».</li><li><span class=\"stars\">★★</span> Второе слово заменено, лишнее предложение удалено.</li><li><span class=\"stars\">★★★</span> Придуман свой текст с лишним предложением для соседа.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"10\" y=\"42\" width=\"180\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Backspace</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Копирование текста. Практическое занятие</h2><p class=\"s-big\">Печатаем один раз, получаем два</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g4.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/255efbc55a203b79.webp",
+    "/content/5-klass-1-chetvert/media/cf796f57836f5f58.webp",
+    "/content/5-klass-1-chetvert/media/d281fd79c12bf0b8.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": []
+}

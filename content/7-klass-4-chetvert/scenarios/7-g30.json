@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Одна анкета на экране</b>. Ученик создаёт форму и вводит через неё новых игроков.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 110–112, занятия 6.1–6.2; задача 2, с. 128"
+    },
+    {
+      "label": "Программа",
+      "value": "Access"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 30: там делают меню программы. Форма в Access: такое же удобное окно для человека."
+    }
+  ],
+  "goal": "<p>Ученик создаёт форму и вводит через неё новых игроков.</p>",
+  "words": [
+    "форма",
+    "запись",
+    "клавиши навигации"
+  ],
+  "before": [
+    "База с урока 29.",
+    "Кого не было: 30_Ultimate_League.accdb.",
+    "Список семи новых игроков показать на проекторе или распечатать."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Турнир растёт, приходят новые игроки. Сделаем для них удобную анкету. Мышку берём по команде. Хранители данных, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Представьте: в таблице сто строк и девять столбцов. Легко попасть не в ту клетку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Да!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если на экране только один человек?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не ошибёшься.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Такое окно называется «форма».»</i></blockquote><h4>Цель урока</h4><p>Сегодня: создать форму мастером; научиться листать записи; ввести новых игроков, чтобы стало десять.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Регистратура» — 4 мин</h4><p>Один ученик — регистратор, задаёт вопросы по порядку. Второй отвечает за игрока.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Регистратор, спрашивайте по одному вопросу.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Имя в игре? Имя? Фамилия?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Удобно, когда все вопросы одного человека вместе?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Да, ничего не пропустишь.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Форма: это анкета на экране.»</i></blockquote><h4>Учебник, с. 110–111 — 6 мин</h4><p>Рассмотрите рисунок с кнопками навигации.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что должно быть готово до формы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Таблица.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Куда попадут данные из формы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В таблицу.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Нужен новый игрок. Можно стереть старого и писать поверх?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет! Нажимаем «Новая запись».</p><p class=\"note\">Form Wizard — «Мастер форм», Columnar — «В один столбец», New Record — «Новая (пустая) запись».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Кнопка</th><th>Куда ведёт</th></tr><tr><td>|◀</td><td>первая запись</td></tr><tr><td>◀</td><td>предыдущая</td></tr><tr><td>▶</td><td>следующая</td></tr><tr><td>▶|</td><td>последняя</td></tr><tr><td>▶✳</td><td>новая запись</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Кнопки навигации</figcaption></figure><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\" style=\"font-size:.93em\"><tbody><tr><th>Имя в игре</th><th>Имя</th><th>Фамилия</th><th>Дата рождения</th><th>Опл.</th><th>Игр</th><th>Очки</th><th>Группа</th><th>Любимая игра</th></tr><tr><td>Сова</td><td>Нилуфар</td><td>Рахимова</td><td>30.01.2012</td><td>да</td><td>18</td><td>165</td><td>13-17</td><td>приключение</td></tr><tr><td>Молния</td><td>Дамир</td><td>Юсупов</td><td>14.09.2016</td><td>да</td><td>11</td><td>95</td><td>8-12</td><td>гонка</td></tr><tr><td>Робот</td><td>Анна</td><td>Петрова</td><td>02.02.2011</td><td>да</td><td>15</td><td>130</td><td>13-17</td><td>действие</td></tr><tr><td>Шторм</td><td>Азиз</td><td>Назаров</td><td>19.06.2007</td><td>да</td><td>20</td><td>180</td><td>18+</td><td>битва</td></tr><tr><td>Пиксель</td><td>Мадина</td><td>Саидова</td><td>08.12.2014</td><td>нет</td><td>5</td><td>35</td><td>8-12</td><td>головоломка</td></tr><tr><td>Дракон</td><td>Иван</td><td>Ли</td><td>25.05.2010</td><td>да</td><td>12</td><td>110</td><td>13-17</td><td>приключение</td></tr><tr><td>Капитан</td><td>Шахзод</td><td>Турсунов</td><td>17.10.2017</td><td>да</td><td>8</td><td>60</td><td>8-12</td><td>другое</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Семь новых игроков</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Хранители данных, за работу!»</i></blockquote><p class=\"note\">Нет Access или стоит WPS: возьмите 30_Ultimate_League.xlsx. Формы там нет: вводите игроков в новые строки, группу и игру выбирайте из списка.</p><div class=\"stepcard\" id=\"step-wiz\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Мастер форм</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте базу и щёлкните таблицу «Участники» слева. Теперь «Создание», «Мастер форм».»</i></blockquote><ol class=\"do\"><li>Таблица «Участники» выделена.</li><li>«Создание» → «Мастер форм».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 660 100\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"660\" height=\"100\" href=\"/content/7-klass-4-chetvert/media/f003539ea8324efe.webp\"></image><rect class=\"hl\" x=\"525\" y=\"24\" width=\"86\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect></svg></div></div><figcaption><b>Рисунок 3.</b> Навык 6: «Мастер форм»</figcaption></figure></div><div class=\"stepcard\" id=\"step-fld\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Берём все поля</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Нам нужны все поля. Нажмите двойную стрелку.»</i></blockquote><ol class=\"do\"><li>Кнопка <b>&gt;&gt;</b>, поля переехали вправо.</li><li>«Далее», «в один столбец», «Далее».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 460 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"460\" height=\"300\" href=\"/content/7-klass-4-chetvert/media/d285deb63c2f6295.webp\"></image><rect class=\"hl\" x=\"165\" y=\"180\" width=\"32\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"201\" cy=\"178\" r=\"7.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"201\" y=\"180.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"305\" y=\"274\" width=\"76\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.8\"></rect><circle cx=\"385\" cy=\"272\" r=\"7.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"385\" y=\"274.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 4.</b> Навык 6: двойная стрелка (1), «Далее» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-nam\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Имя формы</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Осталось имя. Нажимаем «Готово», и форма открывается сама.»</i></blockquote><ol class=\"do\"><li>Имя: <b>Участники</b> → «Готово».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 420\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"420\" href=\"/content/7-klass-4-chetvert/media/e4fd970263034333.webp\"></image></svg></div></div><figcaption><b>Рисунок 5.</b> Занятие 6.1: готовая форма</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «навигация»: влево до конца, вправо до конца, 5 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Записи»: «следующая» — шаг вправо, «предыдущая» — шаг влево, «новая» — подпрыгнули.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-nav\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Листаем записи</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Внизу формы кнопки навигации. Полистайте.»</i></blockquote><ol class=\"do\"><li>Следующая, предыдущая, последняя.</li><li>Найти игрока Комета. Сколько у неё очков?</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 330 28\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"330\" height=\"28\" href=\"/content/7-klass-4-chetvert/media/ec8ced3ab1e63b67.webp\"></image><rect class=\"hl\" x=\"108\" y=\"10\" width=\"16\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.3\"></rect><circle cx=\"127\" cy=\"8\" r=\"6.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"127\" y=\"10.6\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"136\" y=\"10\" width=\"19\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.3\"></rect><circle cx=\"158\" cy=\"8\" r=\"6.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"158\" y=\"10.6\" font-size=\"8\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 7.</b> Следующая (1) и новая запись (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-new\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Новые игроки</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Нажмите «Новая запись». Форма стала пустой. Вводите игроков из списка на проекторе.»</i></blockquote><ol class=\"do\"><li>Начать с игрока <b>Сова</b>.</li><li>Переход между полями: Tab.</li><li>Цель: десять записей.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 420\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"420\" href=\"/content/7-klass-4-chetvert/media/89cc42555ef8742e.webp\"></image></svg></div></div><figcaption><b>Рисунок 8.</b> Занятие 6.2: новая запись</figcaption></figure></div><div class=\"stepcard\" id=\"step-des\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Красивая форма</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Форма может быть красивой. Откройте режим макета и поменяйте цвет заголовка и размер букв.»</i></blockquote><ol class=\"do\"><li>«Главная» → «Режим» → «Режим макета».</li><li>Щёлкнуть заголовок, вкладка «Формат»: шрифт и цвет заливки.</li><li>Вернуться: «Режим формы».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"330\" href=\"/content/7-klass-4-chetvert/media/d19980227f89cd9a.webp\"></image><rect class=\"hl\" x=\"195\" y=\"55\" width=\"68\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div><figcaption><b>Рисунок 9.</b> Задача 2: вкладка «Формат»</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 30, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте таблицу «Участники». Появились ли там новые игроки?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что понравилось больше: таблица или форма?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем нужна форма?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Удобно вводить данные об одном человеке.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какая кнопка добавляет игрока?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Новая запись.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз проверим, выдержит ли база ошибки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Каждый вводит трёх игроков, оформление формы показать на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Создана форма «Участники», записи листаются.</td></tr><tr><td class=\"stars\">★★</td><td>Через форму добавлено не меньше трёх игроков.</td></tr><tr><td class=\"stars\">★★★</td><td>В базе десять игроков, форма красиво оформлена.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Напечатал нового игрока поверх старого.</td><td>Esc два раза. Потом кнопка «Новая (пустая) запись».</td></tr><tr><td>В мастере выбрал одно поле.</td><td>«Назад», нажать двойную стрелку &gt;&gt;.</td></tr><tr><td>Ввёл игрока, а в таблице его нет.</td><td>Обновить: закрыть таблицу и открыть снова.</td></tr></tbody></table>"
+}

@@ -1,0 +1,300 @@
+{
+  "id": "5-g29",
+  "group": "gos",
+  "num": 29,
+  "title": "Работа c электронной почтой. Электронная почта",
+  "sub": "Читаем письма и не верим обманщикам",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 29</div><h1 class=\"h5\">Работа c электронной почтой. Электронная почта</h1><p>Читаем письма и не верим обманщикам</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, исследователи!</h2><p class=\"s-big\">Мышку берём только по команде «Исследователи, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>прочитать новое письмо</li><li>найти папки почты</li><li>узнать опасное письмо и удалить его</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 107</div><h2>Адрес почты</h2><p class=\"s-big\">Имя ящика, знак @ и почтовая служба</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 700 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"700\" height=\"250\" rx=\"14\" fill=\"#f3f5f8\"></rect><g font-family=\"Segoe UI,Arial\" font-weight=\"700\" text-anchor=\"middle\"><g font-size=\"46\"><text x=\"190\" y=\"92\" fill=\"#d32f2f\">jamila.a7</text><text x=\"336\" y=\"92\" fill=\"#1a5fb4\">@</text><text x=\"500\" y=\"92\" fill=\"#2e7d32\">pochta.test</text></g><g stroke-width=\"4\" fill=\"none\"><path d=\"M85 110h212M190 110v38\" stroke=\"#d32f2f\"></path><path d=\"M336 110v38\" stroke=\"#1a5fb4\"></path><path d=\"M375 110h250M500 110v38\" stroke=\"#2e7d32\"></path></g><g font-size=\"21\" fill=\"#1f2a37\"><text x=\"170\" y=\"178\">имя ящика</text><text x=\"170\" y=\"206\" font-weight=\"400\">выбираешь сам</text><text x=\"336\" y=\"178\">знак @</text><text x=\"336\" y=\"206\" font-weight=\"400\">«собака»</text><text x=\"520\" y=\"178\">почтовая служба</text><text x=\"520\" y=\"206\" font-weight=\"400\">изменить нельзя</text></g></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 116–119</div><h2>Папки</h2><p class=\"s-big\">Входящие, Отправленные, Черновики, Корзина</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 392\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"392\" href=\"/content/5-klass-4-chetvert/media/f483f6ccd0cb96fd.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Электронное сообщение",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg>",
+      "word": "ПИСЬМО",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Секретное слово для входа",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg>",
+      "word": "ПАРОЛЬ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Сюда попадают удалённые письма",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🗑️</text></svg>",
+      "word": "КОРЗИНА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 1,
+      "extra": false,
+      "title": "Смотрим почту",
+      "stars": 6
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 2,
+      "extra": true,
+      "title": "Почта и безопасность",
+      "stars": 7
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какой адрес написан верно?",
+        "kid": "Какой адрес написан верно?",
+        "show": [
+          "k_at"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "lola.5pochta.test"
+          ],
+          [
+            "txt",
+            "lola 5@pochta.test"
+          ],
+          [
+            "txt",
+            "lola.5@pochta.test"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "В какой папке письмо?",
+        "kid": "В какой папке письмо?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Входящие",
+            "color": "#2f6fb3",
+            "keys": [
+              "c58_0"
+            ]
+          },
+          {
+            "lab": "Отправленные",
+            "color": "#2e9d55",
+            "keys": [
+              "c59_0"
+            ]
+          },
+          {
+            "lab": "Корзина",
+            "color": "#e53935",
+            "keys": [
+              "c60_0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Можно или нельзя?",
+        "kid": "Можно или нельзя?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Можно",
+            "color": "#2e9d55",
+            "keys": [
+              "c61_0",
+              "c62_1"
+            ]
+          },
+          {
+            "lab": "Нельзя",
+            "color": "#e53935",
+            "keys": [
+              "c63_0",
+              "c64_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Пришло письмо от незнакомца. Поставь шаги по порядку",
+        "kid": "Пришло письмо от незнакомца. Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s65",
+          "s66",
+          "s67"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: его держат в секрете",
+        "kid": "Собери слово: его держат в секрете",
+        "pic": "lock",
+        "type": "word",
+        "letters": [
+          "О",
+          "Ь",
+          "Р",
+          "П",
+          "Л",
+          "А"
+        ],
+        "word": "ПАРОЛЬ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Письмо прочитано, названы отправитель и тема.</li><li><span class=\"stars\">★★</span> Найдены папки, опасное письмо удалено.</li><li><span class=\"stars\">★★★</span> Выбран безопасный адрес, ученик объясняет почему.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📧</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Написание нового электронного письма. Практическое занятие</h2><p class=\"s-big\">Пишем вежливое письмо</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📝</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-4-chetvert/scenarios/5-g29.json",
+  "media": [
+    "/content/5-klass-4-chetvert/media/f483f6ccd0cb96fd.webp"
+  ],
+  "frame": "/content/5-klass-4-chetvert/frames/5-g29.html",
+  "apps": [],
+  "files": []
+}

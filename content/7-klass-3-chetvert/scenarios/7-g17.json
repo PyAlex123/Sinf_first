@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Придумываем таблицу для турнира</b>. Ученик проектирует таблицу: подписи, данные, место для расчётов.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 63–69, занятия 1.1–1.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Excel"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 17: имя переменной подсказывает, что в ней лежит, подпись рядом с ячейкой делает то же самое."
+    }
+  ],
+  "goal": "<p>Ученик проектирует таблицу: подписи, данные, место для расчётов.</p>",
+  "words": [
+    "модель",
+    "входные данные",
+    "результат",
+    "формат ячейки"
+  ],
+  "before": [
+    "Пустая книга Excel на каждом ПК.",
+    "На доске условие: турнир «Высшая лига», призы 1&nbsp;000&nbsp;000, 500&nbsp;000 и 200&nbsp;000 сумов, 280 участников, взнос 10&nbsp;000."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! В этой четверти Excel будет считать прибыль, искать ошибки и предсказывать будущее. Мышку берём по команде. Аналитики, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Вы проводите турнир по компьютерной игре. Есть призы и взнос. Как узнать, останутся ли деньги?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Посчитать: сколько собрали и сколько отдали.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если участников станет больше?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Считать заново.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Таблица пересчитает сама. Но сначала её нужно правильно придумать.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: разделить данные на «вводим» и «считаем»; сделать таблицу турнира с подписями; поставить удобный вид чисел.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Вводим или считаем?» — 4 мин</h4><p>Вводим — встали. Считает Excel — сидим.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Количество участников.»</i></blockquote><p class=\"kids\"><span>Дети:</span> встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чистая прибыль.»</i></blockquote><p class=\"kids\"><span>Дети:</span> сидят.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Взнос одного участника.»</i></blockquote><p class=\"kids\"><span>Дети:</span> встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Общая сумма призов.»</i></blockquote><p class=\"kids\"><span>Дети:</span> сидят: это сумма трёх призов.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Вводим сами</th><th>Считает Excel</th></tr><tr><td>Три приза</td><td>Общая сумма призов</td></tr><tr><td>Количество участников</td><td>Общий доход</td></tr><tr><td>Взнос участника</td><td>Чистая прибыль</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> План таблицы: что вводим, что считаем</figcaption></figure><h4>Учебник, с. 63–66 — 6 мин</h4><p>Рассмотрите пример таблицы. Найдите подписи, данные и результаты.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем подпись рядом с числом?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Без неё непонятно, что значит 280.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Пишем «280 чел.» в одной ячейке?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, тогда Excel посчитает это текстом. Слово идёт в подпись.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему не пишем готовый ответ 1&nbsp;700&nbsp;000?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Призы могут измениться, пусть считает формула.</p>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Аналитики, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-lab\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Подписи</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте пустую книгу. Печатаем подписи в столбце A. Следите за номерами строк.»</i></blockquote><ol class=\"do\"><li>A1: Высшая лига. A3–A5: 1 место, 2 место, 3 место.</li><li>A9: Количество участников. A10: Взнос участника.</li><li>A13: Общая сумма призов. A14: Общий доход. A15: Чистая прибыль.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 455\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"455\" href=\"/content/7-klass-3-chetvert/media/d8bc4a8a4fbc8964.webp\"></image><rect class=\"hl\" x=\"35\" y=\"26\" width=\"251\" height=\"415\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 1.1: столбец A готов</figcaption></figure></div><div class=\"stepcard\" id=\"step-dat\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Числа</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь столбец B. Печатаем только числа. B13, B14 и B15 оставляем пустыми.»</i></blockquote><ol class=\"do\"><li>B3: 1000000, B4: 500000, B5: 200000.</li><li>B9: 280, B10: 10000.</li><li>Двойной щелчок по имени «Лист1» внизу → <b>Лига</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 455\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"455\" href=\"/content/7-klass-3-chetvert/media/d8bc4a8a4fbc8964.webp\"></image><rect class=\"hl\" x=\"280\" y=\"80\" width=\"150\" height=\"88\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"434\" cy=\"78\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"434\" y=\"81.2\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"280\" y=\"244\" width=\"150\" height=\"61\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"434\" cy=\"241\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"434\" y=\"244.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"280\" y=\"353\" width=\"150\" height=\"88\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"434\" cy=\"351\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"434\" y=\"353.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 1.1: данные (1, 2) и место для расчётов (3)</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: рисуем взглядом таблицу: слева направо, вниз, справа налево, вверх, 4 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 4.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Строка и столбец»: говорю «строка» — руки в стороны, «столбец» — руки вверх.</p><h4>Практика 2 за компьютером — 9 минут</h4><p class=\"note\">Кнопка «000» ставит пробелы между тысячами. Формат «Денежный» на этих компьютерах может добавить знак рубля, поэтому его не берём.</p><div class=\"stepcard\" id=\"step-sep\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Удобные числа</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«1000000 и 100000 легко спутать. Поставим пробелы.»</i></blockquote><ol class=\"do\"><li>Выделить B3:B5, нажать «000».</li><li>Два раза «Уменьшить разрядность», чтобы убрать нули после запятой.</li><li>То же для B10 и для пустых B13:B15.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-3-chetvert/media/fd5a5af8b410ecab.webp\"></image><rect class=\"hl\" x=\"512\" y=\"57\" width=\"26\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"543\" cy=\"54\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"543\" y=\"58.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"557\" y=\"57\" width=\"28\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"590\" cy=\"54\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"590\" y=\"58.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"280\" y=\"218\" width=\"150\" height=\"88\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"435\" cy=\"215\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"435\" y=\"219.4\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 5.</b> Занятие 1.2: «000» (1), «Уменьшить разрядность» (2), результат (3)</figcaption></figure></div><div class=\"stepcard\" id=\"step-prs\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Вторая таблица</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Вторая задача: копим на игровую приставку. Каждую неделю дают 10&nbsp;000, тратим 3&nbsp;500, приставка стоит 799&nbsp;990.»</i></blockquote><ol class=\"do\"><li>Новый лист назвать <b>Приставка</b>.</li><li>A3–A6: Карманные деньги, Расходы, Накопления за неделю, Недель до покупки.</li><li>B3: 10000, B4: 3500. E3: Цена приставки, F3: 799990.</li><li>Сохранить книгу: <b>Vysshaya_liga</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 880 226\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"880\" height=\"226\" href=\"/content/7-klass-3-chetvert/media/b66e2d4d2072a654.webp\"></image><rect class=\"hl\" x=\"263\" y=\"103\" width=\"131\" height=\"61\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"400\" cy=\"100\" r=\"12.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"400\" y=\"104.6\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"717\" y=\"103\" width=\"138\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"861\" cy=\"100\" r=\"12.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"861\" y=\"104.6\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 1.3: лист «Приставка»</figcaption></figure></div><div class=\"stepcard\" id=\"step-wrd\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Расчёты словами</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Формулы пока не печатаем. Запишите в тетради словами, как получить каждый результат.»</i></blockquote><ol class=\"do\"><li>Всего пять расчётов: три для лиги и два для приставки.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что ищем</th><th>Как считать</th></tr><tr><td>Сумма призов</td><td>1 место + 2 место + 3 место</td></tr><tr><td>Доход</td><td>участники × взнос</td></tr><tr><td>Прибыль</td><td>доход − сумма призов</td></tr><tr><td>Накопления</td><td>деньги − расходы</td></tr><tr><td>Недели</td><td>цена ÷ накопления</td></tr></tbody></table></div></div><figcaption><b>Рисунок 7.</b> Занятие 1.3: ответы для учителя</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 17, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Закройте подписи ладонью. Понятно ли соседу, что значат числа?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто готов показать таблицу, в которой ничего не нужно объяснять?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Из каких частей состоит таблица?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Подписи, данные и место для расчётов.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что пишем раньше, формулы или подписи?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Подписи.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке добавим формулы и узнаем прибыль.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Лист «Приставка» дать готовым: 18_Pristavka.xlsx.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Готова таблица «Лига»: подписи и числа.</td></tr><tr><td class=\"stars\">★★</td><td>Числа с пробелами, есть лист «Приставка».</td></tr><tr><td class=\"stars\">★★★</td><td>Все расчёты записаны словами.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Пишет «280 чел.» или «10000 сум» в ячейку с числом.</td><td>Слово уходит в подпись, в ячейке только число. Иначе формула не посчитает.</td></tr><tr><td>Подпись не видна целиком.</td><td>Двойной щелчок по границе столбцов A и B, и столбец станет шире.</td></tr><tr><td>Ставит данные в другие строки.</td><td>Сверьте номера строк со снимком: формулы следующего урока смотрят на эти ячейки.</td></tr></tbody></table>"
+}

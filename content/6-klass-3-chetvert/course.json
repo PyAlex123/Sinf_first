@@ -1,0 +1,117 @@
+{
+  "id": "6-klass-3-chetvert",
+  "title": "6 класс · III четверть",
+  "lessons": [
+    {
+      "id": "6-g17",
+      "group": "gos",
+      "num": 17,
+      "title": "Алгоритм повторения",
+      "sub": "Много шагов в двух строчках",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg>",
+      "screens": 22
+    },
+    {
+      "id": "6-g18",
+      "group": "gos",
+      "num": 18,
+      "title": "Создание алгоритма с помощью повторения",
+      "sub": "Блок-схема с вопросом",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M100 20L180 75L100 130L20 75Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\" stroke-width=\"4\"></path></svg>",
+      "screens": 20
+    },
+    {
+      "id": "6-g19",
+      "group": "gos",
+      "num": 19,
+      "title": "Использование повторения в Scratch",
+      "sub": "Кот повторяет сам",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐱</text></svg>",
+      "screens": 23
+    },
+    {
+      "id": "6-g20",
+      "group": "gos",
+      "num": 20,
+      "title": "Использование инструмента Pen (Перо)",
+      "sub": "Кот-художник",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✏️</text></svg>",
+      "screens": 23
+    },
+    {
+      "id": "6-g21",
+      "group": "gos",
+      "num": 21,
+      "title": "Работа с фигурами",
+      "sub": "360 разделить на число сторон",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"76.0\" y1=\"133.0\" x2=\"124.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"124.0\" y1=\"133.0\" x2=\"158.0\" y2=\"99.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"99.0\" x2=\"158.0\" y2=\"51.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"51.0\" x2=\"124.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"124.0\" y1=\"17.0\" x2=\"76.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"76.0\" y1=\"17.0\" x2=\"42.0\" y2=\"51.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"51.0\" x2=\"42.0\" y2=\"99.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"99.0\" x2=\"76.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "screens": 21
+    },
+    {
+      "id": "6-g22",
+      "group": "gos",
+      "num": 22,
+      "title": "Рисование новой фигуры с помощью повторения",
+      "sub": "Найди кусок, который повторяется",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "screens": 21
+    },
+    {
+      "id": "6-g23",
+      "group": "gos",
+      "num": 23,
+      "title": "Прогнозирование результата программы с помощью блока повторения",
+      "sub": "Угадай рисунок до запуска",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg>",
+      "screens": 21
+    },
+    {
+      "id": "6-g24",
+      "group": "gos",
+      "num": 24,
+      "title": "Процедуры",
+      "sub": "Своя команда в Scratch",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"100.0\" y1=\"75.0\" x2=\"152.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"152.0\" y1=\"75.0\" x2=\"152.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"152.0\" y1=\"101.0\" x2=\"100.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"101.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"150.2\" y2=\"88.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"150.2\" y1=\"88.5\" x2=\"143.5\" y2=\"113.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"143.5\" y1=\"113.6\" x2=\"93.3\" y2=\"100.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"93.3\" y1=\"100.1\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"145.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"145.0\" y1=\"101.0\" x2=\"132.0\" y2=\"123.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"132.0\" y1=\"123.5\" x2=\"87.0\" y2=\"97.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"87.0\" y1=\"97.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"136.7\" y2=\"111.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"136.7\" y1=\"111.7\" x2=\"118.4\" y2=\"130.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"130.1\" x2=\"81.6\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"93.4\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"126.0\" y2=\"120.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"120.0\" x2=\"103.5\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"103.5\" y1=\"133.0\" x2=\"77.5\" y2=\"88.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"77.5\" y1=\"88.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"113.5\" y2=\"125.2\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.5\" y1=\"125.2\" x2=\"88.4\" y2=\"131.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"88.4\" y1=\"131.9\" x2=\"74.9\" y2=\"81.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"81.7\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"100.0\" y2=\"127.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"127.0\" x2=\"74.0\" y2=\"127.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"127.0\" x2=\"74.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"75.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"86.5\" y2=\"125.2\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"86.5\" y1=\"125.2\" x2=\"61.4\" y2=\"118.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"61.4\" y1=\"118.5\" x2=\"74.9\" y2=\"68.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"68.3\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"74.0\" y2=\"120.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"120.0\" x2=\"51.5\" y2=\"107.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"51.5\" y1=\"107.0\" x2=\"77.5\" y2=\"62.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"77.5\" y1=\"62.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"63.3\" y2=\"111.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"63.3\" y1=\"111.7\" x2=\"44.9\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"44.9\" y1=\"93.4\" x2=\"81.6\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"56.6\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"55.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"55.0\" y1=\"101.0\" x2=\"42.0\" y2=\"78.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"78.5\" x2=\"87.0\" y2=\"52.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"87.0\" y1=\"52.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"49.8\" y2=\"88.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"49.8\" y1=\"88.5\" x2=\"43.1\" y2=\"63.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"43.1\" y1=\"63.4\" x2=\"93.3\" y2=\"49.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"93.3\" y1=\"49.9\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"48.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"48.0\" y1=\"75.0\" x2=\"48.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"48.0\" y1=\"49.0\" x2=\"100.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"49.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"49.8\" y2=\"61.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"49.8\" y1=\"61.5\" x2=\"56.5\" y2=\"36.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"56.5\" y1=\"36.4\" x2=\"106.7\" y2=\"49.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"106.7\" y1=\"49.9\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"55.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"55.0\" y1=\"49.0\" x2=\"68.0\" y2=\"26.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"68.0\" y1=\"26.5\" x2=\"113.0\" y2=\"52.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.0\" y1=\"52.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"63.3\" y2=\"38.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"63.3\" y1=\"38.3\" x2=\"81.6\" y2=\"19.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"19.9\" x2=\"118.4\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"56.6\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"74.0\" y2=\"30.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"30.0\" x2=\"96.5\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"96.5\" y1=\"17.0\" x2=\"122.5\" y2=\"62.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"122.5\" y1=\"62.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"86.5\" y2=\"24.8\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"86.5\" y1=\"24.8\" x2=\"111.6\" y2=\"18.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"111.6\" y1=\"18.1\" x2=\"125.1\" y2=\"68.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"68.3\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"100.0\" y2=\"23.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"23.0\" x2=\"126.0\" y2=\"23.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"23.0\" x2=\"126.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"75.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"113.5\" y2=\"24.8\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.5\" y1=\"24.8\" x2=\"138.6\" y2=\"31.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"138.6\" y1=\"31.5\" x2=\"125.1\" y2=\"81.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"81.7\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"126.0\" y2=\"30.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"30.0\" x2=\"148.5\" y2=\"43.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"148.5\" y1=\"43.0\" x2=\"122.5\" y2=\"88.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"122.5\" y1=\"88.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"136.7\" y2=\"38.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"136.7\" y1=\"38.3\" x2=\"155.1\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"155.1\" y1=\"56.6\" x2=\"118.4\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"93.4\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"145.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"145.0\" y1=\"49.0\" x2=\"158.0\" y2=\"71.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"71.5\" x2=\"113.0\" y2=\"97.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.0\" y1=\"97.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"150.2\" y2=\"61.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"150.2\" y1=\"61.5\" x2=\"156.9\" y2=\"86.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"156.9\" y1=\"86.6\" x2=\"106.7\" y2=\"100.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"106.7\" y1=\"100.1\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line></svg>",
+      "screens": 23
+    },
+    {
+      "id": "6-g25",
+      "group": "gos",
+      "num": 25,
+      "title": "Использование декомпозиции. Переход от решения маленькой задачи к большой",
+      "sub": "Большое из маленького",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"64.9\" y1=\"133.0\" x2=\"135.1\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"135.1\" y1=\"133.0\" x2=\"135.1\" y2=\"77.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"135.1\" y1=\"77.8\" x2=\"64.9\" y2=\"77.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"64.9\" y1=\"77.8\" x2=\"64.9\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"64.9\" y1=\"77.8\" x2=\"135.1\" y2=\"77.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"135.1\" y1=\"77.8\" x2=\"100.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"17.0\" x2=\"64.9\" y2=\"77.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"102.9\" x2=\"90.0\" y2=\"102.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"90.0\" y1=\"102.9\" x2=\"90.0\" y2=\"87.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"90.0\" y1=\"87.9\" x2=\"74.9\" y2=\"87.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"87.9\" x2=\"74.9\" y2=\"102.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"110.0\" y1=\"102.9\" x2=\"125.1\" y2=\"102.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"102.9\" x2=\"125.1\" y2=\"87.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"87.9\" x2=\"110.0\" y2=\"87.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"110.0\" y1=\"87.9\" x2=\"110.0\" y2=\"102.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"94.0\" y1=\"133.0\" x2=\"106.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"106.0\" y1=\"133.0\" x2=\"106.0\" y2=\"110.4\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"106.0\" y1=\"110.4\" x2=\"94.0\" y2=\"110.4\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"94.0\" y1=\"110.4\" x2=\"94.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "screens": 24
+    },
+    {
+      "id": "6-g26",
+      "group": "gos",
+      "num": 26,
+      "title": "Контрольная работа. Практическое занятие: «Кондитерская Шахзоды»",
+      "sub": "Контрольная и логотип кондитерской",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg>",
+      "screens": 21
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "",
+  "styles": "/content/6-klass-3-chetvert/lesson.css",
+  "pics": "/content/6-klass-3-chetvert/pics.json"
+}

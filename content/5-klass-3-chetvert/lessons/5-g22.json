@@ -1,0 +1,284 @@
+{
+  "id": "5-g22",
+  "group": "gos",
+  "num": 22,
+  "title": "Проектная работа. Практическое занятие: «Хобби моих друзей»",
+  "sub": "Опрос и своя диаграмма",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 22</div><h1 class=\"h5\">Проектная работа. Практическое занятие: «Хобби моих друзей»</h1><p>Опрос и своя диаграмма</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>провести опрос класса</li><li>построить и подписать диаграмму</li><li>сделать выводы</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 70–71</div><h2>Проект «Увлечения моих друзей»</h2><p class=\"s-big\">Опрос → таблица → диаграмма → вывод</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Образец</div><h2>Какой кружок открыть?</h2><p class=\"s-big\">Смотрим на самую большую часть круга</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Любимое хобби класса\"><text x=\"260\" y=\"20\" class=\"ft\">Любимое хобби класса</text><path d=\"M160 155L160.0 45.0A110 110 0 0 1 244.8 225.1Z\" fill=\"#2f6fb3\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"75\" width=\"18\" height=\"18\" fill=\"#2f6fb3\"></rect><text x=\"346\" y=\"90\" class=\"fs\">Спорт</text><path d=\"M160 155L244.8 225.1A110 110 0 0 1 75.2 225.1Z\" fill=\"#e08a1e\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"105\" width=\"18\" height=\"18\" fill=\"#e08a1e\"></rect><text x=\"346\" y=\"120\" class=\"fs\">Игры</text><path d=\"M160 155L75.2 225.1A110 110 0 0 1 55.4 121.0Z\" fill=\"#3c9a5f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"135\" width=\"18\" height=\"18\" fill=\"#3c9a5f\"></rect><text x=\"346\" y=\"150\" class=\"fs\">Чтение</text><path d=\"M160 155L55.4 121.0A110 110 0 0 1 107.0 58.6Z\" fill=\"#c9483f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"165\" width=\"18\" height=\"18\" fill=\"#c9483f\"></rect><text x=\"346\" y=\"180\" class=\"fs\">Рисование</text><path d=\"M160 155L107.0 58.6A110 110 0 0 1 160.0 45.0Z\" fill=\"#8a63b8\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"195\" width=\"18\" height=\"18\" fill=\"#8a63b8\"></rect><text x=\"346\" y=\"210\" class=\"fs\">Готовка</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Спросить всех и записать ответы — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg>",
+      "word": "ОПРОС",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Большая самостоятельная работа",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "ПРОЕКТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Рисунок с данными",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg>",
+      "word": "ДИАГРАММА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 1</h2><ol class=\"stp\"><li>Ввести данные своего класса с доски в Excel: «Хобби», «Количество».</li><li>Построить круговую диаграмму, назвать её «Любимое хобби класса».</li><li>Сохранить: «Проект Фамилия».</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 264 242\" class=\"tb\"><rect x=\"1\" y=\"1\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\"></text><rect x=\"41\" y=\"1\" width=\"110\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">A</text><rect x=\"151\" y=\"1\" width=\"110\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">B</text><rect x=\"1\" y=\"35\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">1</text><rect x=\"41\" y=\"35\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">Хобби</text><rect x=\"151\" y=\"35\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">Количество</text><rect x=\"1\" y=\"69\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">2</text><rect x=\"41\" y=\"69\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Спорт</text><rect x=\"151\" y=\"69\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">9</text><rect x=\"1\" y=\"103\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">3</text><rect x=\"41\" y=\"103\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Игры</text><rect x=\"151\" y=\"103\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">7</text><rect x=\"1\" y=\"137\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">4</text><rect x=\"41\" y=\"137\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Чтение</text><rect x=\"151\" y=\"137\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">4</text><rect x=\"1\" y=\"171\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">5</text><rect x=\"41\" y=\"171\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Рисование</text><rect x=\"151\" y=\"171\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">3</text><rect x=\"1\" y=\"205\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"228\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">6</text><rect x=\"41\" y=\"205\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"228\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Готовка</text><rect x=\"151\" y=\"205\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"228\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 2</h2><ol class=\"stp\"><li>По той же таблице построить столбчатую диаграмму, подписать оси.</li><li>Покрасить столбцы в разные цвета.</li><li>Написать три вывода: самое популярное хобби; что выбирают чаще, игры или чтение; какой кружок открыть и почему.</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Любимое хобби класса\"><text x=\"260\" y=\"20\" class=\"ft\">Любимое хобби класса</text><path d=\"M160 155L160.0 45.0A110 110 0 0 1 244.8 225.1Z\" fill=\"#2f6fb3\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"75\" width=\"18\" height=\"18\" fill=\"#2f6fb3\"></rect><text x=\"346\" y=\"90\" class=\"fs\">Спорт</text><path d=\"M160 155L244.8 225.1A110 110 0 0 1 75.2 225.1Z\" fill=\"#e08a1e\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"105\" width=\"18\" height=\"18\" fill=\"#e08a1e\"></rect><text x=\"346\" y=\"120\" class=\"fs\">Игры</text><path d=\"M160 155L75.2 225.1A110 110 0 0 1 55.4 121.0Z\" fill=\"#3c9a5f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"135\" width=\"18\" height=\"18\" fill=\"#3c9a5f\"></rect><text x=\"346\" y=\"150\" class=\"fs\">Чтение</text><path d=\"M160 155L55.4 121.0A110 110 0 0 1 107.0 58.6Z\" fill=\"#c9483f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"165\" width=\"18\" height=\"18\" fill=\"#c9483f\"></rect><text x=\"346\" y=\"180\" class=\"fs\">Рисование</text><path d=\"M160 155L107.0 58.6A110 110 0 0 1 160.0 45.0Z\" fill=\"#8a63b8\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"195\" width=\"18\" height=\"18\" fill=\"#8a63b8\"></rect><text x=\"346\" y=\"210\" class=\"fs\">Готовка</text></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Поставь шаги проекта по порядку",
+        "kid": "Поставь шаги проекта по порядку",
+        "type": "story",
+        "cards": [
+          "s46",
+          "s47",
+          "s48",
+          "s49"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какое хобби самое популярное?",
+        "kid": "Какое хобби самое популярное?",
+        "show": [
+          "hob"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "спорт"
+          ],
+          [
+            "txt",
+            "готовка"
+          ],
+          [
+            "txt",
+            "чтение"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "В классе 25 человек, каждый назвал одно хобби. Сколько всего ответов?",
+        "kid": "В классе 25 человек, каждый назвал одно хобби. Сколько всего ответов?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "25"
+          ],
+          [
+            "txt",
+            "5"
+          ],
+          [
+            "txt",
+            "50"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Каждый назвал все свои хобби. Какая диаграмма подойдёт?",
+        "kid": "Каждый назвал все свои хобби. Какая диаграмма подойдёт?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "гистограмма"
+          ],
+          [
+            "txt",
+            "круговая"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово",
+        "kid": "Собери слово",
+        "pic": "e_target",
+        "type": "word",
+        "letters": [
+          "Е",
+          "П",
+          "Т",
+          "К",
+          "Р",
+          "О"
+        ],
+        "word": "ПРОЕКТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть таблица и одна диаграмма с названием.</li><li><span class=\"stars\">★★</span> Есть две диаграммы, оси подписаны.</li><li><span class=\"stars\">★★★</span> Есть три вывода, и они верны по числам.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🙋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Программирование. Прохождение робота по лабиринту</h2><p class=\"s-big\">Точные команды</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"24\" stroke=\"#1b1b1b\" stroke-width=\"3\"></line><circle cx=\"100\" cy=\"10\" r=\"6\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"72\" y=\"24\" width=\"56\" height=\"38\" rx=\"8\" fill=\"#bdbdbd\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><circle cx=\"88\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><circle cx=\"112\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"88\" y=\"51\" width=\"24\" height=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></rect><rect x=\"62\" y=\"66\" width=\"76\" height=\"52\" fill=\"#039be5\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"80\" y=\"74\" width=\"40\" height=\"18\" fill=\"#b3e5fc\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></rect><circle cx=\"86\" cy=\"104\" r=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"100\" cy=\"104\" r=\"5\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"114\" cy=\"104\" r=\"5\" fill=\"#43a047\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><rect x=\"44\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"140\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"76\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"108\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g22.json",
+  "media": [],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": []
+}

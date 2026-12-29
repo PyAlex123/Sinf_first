@@ -1,0 +1,88 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 74–75. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Умеет или не умеет?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "LEGO WeDo: датчик движения."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет виды компьютеров, части стационарного компьютера и объясняет, что компьютер умеет, а чего пока не умеет.</p>",
+  "words": [
+    "персональный компьютер",
+    "стационарный",
+    "ноутбук",
+    "планшет",
+    "смарт-часы"
+  ],
+  "before": [
+    "Покажите настоящие части компьютера в классе."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/76eaa9d0f4bd32dc.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Начинаем главу про компьютер. Сколько компьютеров вы видели сегодня? Посчитаем в конце урока.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/cbb8dd9a83b651b9.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Считает, рисует, команды выполняет. Кто это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Компьютер!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Виды компьютеров</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/8642dacf8d8fbf94.webp\" alt=\"Экран: Виды компьютеров\"></figure><p class=\"note\">Учебник, с. 74</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как называются эти компьютеры? Чем они отличаются?</i></blockquote><p class=\"kids\"><span>Дети:</span> Стационарный стоит на столе. Ноутбук носят с собой. Планшет маленький. Часы на руке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре части</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3e4588d4aec741c0.webp\" alt=\"Экран: Четыре части\"></figure><p class=\"note\">Учебник, с. 74</p><blockquote class=\"say\"><span>Учитель:</span> <i>Покажите эти части на своём столе.</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети показывают и называют.</p><p><b>«Думает» — это для простоты: системный блок обрабатывает информацию.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Это интересно</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3d95e300912568e7.webp\" alt=\"Экран: Это интересно\"></figure><p class=\"note\">Учебник, с. 75</p><blockquote class=\"say\"><span>Учитель:</span> <i>Почему компьютер назвали персональным?</i></blockquote><p class=\"kids\"><span>Дети:</span> «На нём работает один человек».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Умеет и не умеет</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/1c3433f35c42a1a6.webp\" alt=\"Экран: Умеет и не умеет\"></figure><p class=\"note\">Учебник, с. 75, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что компьютер умеет? А чего пока не умеет?</i></blockquote><p class=\"kids\"><span>Дети:</span> Рисовать, считать, показывать. Не умеет: дружить, обнимать, радоваться.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подпиши компьютеры</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/267d40c3ef27a1e5.webp\" alt=\"Экран: Подпиши компьютеры\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Стационарный компьютер — стационарный; ноутбук — ноутбук; планшет — планшет; умные часы — смарт-часы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Стоит на месте или носим с собой?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c665dff78f9f33d8.webp\" alt=\"Экран: Стоит на месте или носим с собой?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>стоит на месте: стационарный, системный блок, монитор<br>носим с собой: ноутбук, планшет, смарт-часы, смартфон</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди то, что умеет компьютер</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/f7225606545daef6.webp\" alt=\"Экран: Найди то, что умеет компьютер\"></figure><p class=\"note\">Учебник, с. 75</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что умеет компьютер, а что только человек?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Считать, играть музыку, хранить фото, звонить по видео</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/821e2549e138ad30.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> МЫШЬ, НОУТБУК, ПЛАНШЕТ. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Запоминай! Какой части не хватает?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c75c630d069c47bd.webp\" alt=\"Экран: Запоминай! Какой части не хватает?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка исчезнет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Клавиатура, умные часы, колонки</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/87dc3590a5065793.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой компьютер выбрать?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/71e81440f4ea5e15.webp\" alt=\"Экран: Какой компьютер выбрать?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) умные часы; 2) ноутбук; 3) планшет; 4) стационарный компьютер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кому и зачем нужен компьютер?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3380ca2186717b48.webp\" alt=\"Экран: Кому и зачем нужен компьютер?\"></figure><p class=\"note\">Учебник, с. 75, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как люди разных профессий используют компьютер?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Врач — смотрит снимки; Кассир — считает покупки; Архитектор — чертит дома; Учитель — ведёт журнал</p><p>Спросите про профессии родителей.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подумай и ответь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/b09072cbede54c61.webp\" alt=\"Экран: Подумай и ответь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) площадка под клавиатурой; 2) был большим и тяжёлым; 3) работают с информацией</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Задачи про компьютеры</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/e967faabfae6271c.webp\" alt=\"Экран: Задачи про компьютеры\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 8; 2) 12; 3) стационарный</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/fd5f9a1e67b33506.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) ноутбук; 2) планшет; 3) монитор; 4) мышь; 5) компьютер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только компьютеры!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c35996c3f01186d8.webp\" alt=\"Экран: Лови только компьютеры!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: ноутбук, планшет, умные часы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй компьютер будущего</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/20048c4ab0777800.webp\" alt=\"Экран: Нарисуй компьютер будущего\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/b21e3b16bb651b66.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: сколько разных компьютеров вы видели сегодня по дороге в школу и дома?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие бывают компьютеры? Из каких частей состоит стационарный?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Стационарный, ноутбук, планшет, смарт-часы». «Монитор, системный блок, клавиатура, мышь».</p><p><b>Дома:</b> с. 75, задания 2 и 3: узнать, кому в семье нужен компьютер на работе и зачем.</p><p><b>В следующий раз:</b> урок 29, «Устройства вывода».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет компьютером только монитор</td><td>«Монитор только показывает. Если отключить системный блок, что будет?»</td></tr><tr><td>Не считает часы компьютером</td><td>«Внутри маленький компьютер: он считает шаги и пульс».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

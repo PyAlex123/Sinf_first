@@ -1,0 +1,332 @@
+{
+  "id": "5-g11",
+  "group": "gos",
+  "num": 11,
+  "title": "Использование инструментов Pencil и Brush",
+  "sub": "Карандаш и волшебные кисти",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 11</div><h1 class=\"h5\">Использование инструментов Pencil и Brush</h1><p>Карандаш и волшебные кисти</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>нарисовать улыбку карандашом</li><li>найти меню кистей</li><li>раскрасить фигуры тремя кистями</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 29</div><h2>Pencil</h2><p class=\"s-big\">Рисует от руки, как карандаш на бумаге</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✏️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 30–31</div><h2>Brush</h2><p class=\"s-big\">У кисти разные текстуры: мелок, распылитель, акварель</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 244\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"244\" href=\"/content/5-klass-2-chetvert/media/030a25731f5b7b1b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Рисует тонкую линию от руки. По-английски Pencil",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✏️</text></svg>",
+      "word": "КАРАНДАШ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Каким бывает след кисти: гладким или шершавым. Это…",
+      "pic": "<svg viewBox=\"0 0 560 244\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"244\" href=\"/content/5-klass-2-chetvert/media/030a25731f5b7b1b.webp\"></image></svg>",
+      "word": "ТЕКСТУРА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Окно со списком команд",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg>",
+      "word": "МЕНЮ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть файл Face.png.</li><li>Задание 2.1: Pencil, нарисовать улыбку.</li><li>Задание 2.2: убрать улыбку кнопкой Undo. Лицо снова пустое.</li><li>Нарисовать другое настроение: грусть или удивление.</li></ol><p class=\"dl\"><a download=\"Face.png\" href=\"/content/5-klass-2-chetvert/media/b81596e306d14030.webp\">⬇ Скачать Face.png</a></p></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 500 350\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"350\" href=\"/content/5-klass-2-chetvert/media/4403bf4b1c84df8b.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Открыть файл Shapes.png.</li><li>Задание 3.1: Crayon, раскрасить круг.</li><li>Задание 3.2: Airbrush, раскрасить квадрат.</li><li>Задание 3.3: Watercolor, раскрасить треугольник.</li><li>★★★ Задание 2.3: любимый цветок или выдуманное животное.</li></ol><p class=\"dl\"><a download=\"Shapes.png\" href=\"/content/5-klass-2-chetvert/media/bd1b1a16c82c1b55.webp\">⬇ Скачать Shapes.png</a></p></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 244\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"244\" href=\"/content/5-klass-2-chetvert/media/030a25731f5b7b1b.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Найди пару: инструмент и его работа",
+        "kid": "Найди пару: инструмент и его работа",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Pencil",
+            "color": "#2f6fb3",
+            "keys": [
+              "pencil"
+            ]
+          },
+          {
+            "lab": "Crayon, мелок",
+            "color": "#e53935",
+            "keys": [
+              "crayon"
+            ]
+          },
+          {
+            "lab": "Airbrush",
+            "color": "#2e9d55",
+            "keys": [
+              "spray"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Чем раскрашен квадрат в середине?",
+        "kid": "Чем раскрашен квадрат в середине?",
+        "show": [
+          "p_all"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Airbrush"
+          ],
+          [
+            "txt",
+            "Pencil"
+          ],
+          [
+            "txt",
+            "Crayon"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Где лежат разные кисти?",
+        "kid": "Где лежат разные кисти?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в меню File"
+          ],
+          [
+            "txt",
+            "в палитре"
+          ],
+          [
+            "txt",
+            "в меню под стрелкой Brushes"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как сделать цвет распылителя гуще?",
+        "kid": "Как сделать цвет распылителя гуще?",
+        "show": [
+          "spray"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "взять ластик"
+          ],
+          [
+            "txt",
+            "нажать Undo"
+          ],
+          [
+            "txt",
+            "подержать кнопку мыши дольше"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: вид следа кисти",
+        "kid": "Собери слово: вид следа кисти",
+        "pic": "brush",
+        "type": "word",
+        "letters": [
+          "С",
+          "У",
+          "К",
+          "Е",
+          "А",
+          "Т",
+          "Р",
+          "Т"
+        ],
+        "word": "ТЕКСТУРА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> На лице есть улыбка, нарисованная карандашом.</li><li><span class=\"stars\">★★</span> Три фигуры раскрашены тремя разными кистями.</li><li><span class=\"stars\">★★★</span> Есть свой цветок или животное, видно не меньше двух кистей.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖌️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Изменение толщины и цвета линии. Рисование фигур</h2><p class=\"s-big\">Толстые, тонкие, цветные</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g11.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/030a25731f5b7b1b.webp",
+    "/content/5-klass-2-chetvert/media/b81596e306d14030.webp",
+    "/content/5-klass-2-chetvert/media/4403bf4b1c84df8b.webp",
+    "/content/5-klass-2-chetvert/media/bd1b1a16c82c1b55.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": [
+    {
+      "name": "Face.png",
+      "url": "/content/5-klass-2-chetvert/files/Face.png",
+      "size": 11136,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Shapes.png",
+      "url": "/content/5-klass-2-chetvert/files/Shapes.png",
+      "size": 12079,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

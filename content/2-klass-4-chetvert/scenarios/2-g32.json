@@ -1,0 +1,85 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 84–85. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «На кого похож компьютер?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Свой проект: сборка."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, зачем нужен системный блок, находит кнопку включения и называет шесть правил работы с ним.</p>",
+  "words": [
+    "системный блок",
+    "кнопка включения"
+  ],
+  "before": [
+    "Настоящий системный блок. Если есть старый и отключённый, снимите крышку и покажите, что внутри."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/81c39c3a92a197b0.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня познакомимся с самым главным. Он молчит, гудит и всё за всех считает.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c9a312369f53f8d6.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Гудит, огоньком глядит, а без него экран молчит. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Системный блок!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/4f6cff6241bb3417.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 84</p><blockquote class=\"say\"><span>Учитель:</span> <i>Почему системный блок — главная часть?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Он всё обрабатывает и хранит».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравнение</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/4561ad9882fc66f5.webp\" alt=\"Экран: Сравнение\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>У человека мозг, а у компьютера?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Системный блок!»</p><p>Это сравнение для понимания. По-настоящему компьютер не думает.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ноутбук и планшет</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/219b9ea63eafcb18.webp\" alt=\"Экран: Ноутбук и планшет\"></figure><p class=\"note\">Учебник, с. 84, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что общего у ноутбука и планшета? Где у них системный блок?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Всё в одном корпусе, внутри».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шесть НЕ</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/183801f679eda443.webp\" alt=\"Экран: Шесть НЕ\"></figure><p class=\"note\">Учебник, с. 85</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем хором: НЕ… Почему нельзя?</i></blockquote><p class=\"kids\"><span>Дети:</span> Он сломается или ударит током.</p><p><b>Компьютер — сложное устройство. Обращайтесь с ним бережно!</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какое правило на рисунке?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5d3987f7fac223ec.webp\" alt=\"Экран: Какое правило на рисунке?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Не стучите по нему; 2) Не лейте воду; 3) Не ремонтируйте; 4) Не ешьте на нём</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди кнопку включения</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5dc43ae4f0a21039.webp\" alt=\"Экран: Найди кнопку включения\"></figure><p class=\"note\">Учебник, с. 84</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кружок с чёрточкой наверху. Найдите такой на своём компьютере, но не нажимайте!</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) кнопка включения; 2) на системном блоке</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто чем занят?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5f8cfbe87b419075.webp\" alt=\"Экран: Кто чем занят?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Системный блок — обрабатывает; монитор — показывает; клавиатура — вводит буквы; колонки — звучат; принтер — печатает</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/187d6b6189714c35.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БЛОК, КНОПКА, СИСТЕМА</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно или нельзя?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/54f601859fd84863.webp\" alt=\"Экран: Можно или нельзя?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>можно: Нажать кнопку включения, Протереть пыль со взрослым, Позвать учителя, если гудит<br>нельзя: Поставить на него чашку, Открыть крышку самому, Помыть под краном</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/bc56089ad816fe10.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Переставь буквы</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/248f4070120dce6e.webp\" alt=\"Экран: Переставь буквы\"></figure><p class=\"note\">Учебник, с. 85, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Соберите слова. Какое лишнее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> МОНИТОР, МЫШЬ, ПРИНТЕР, МЯЧИК</p><p>Лишнее слово — «мячик»: его нельзя подключить к компьютеру.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что можно подключить к системному блоку?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5bbc7295417a0f20.webp\" alt=\"Экран: Что можно подключить к системному блоку?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор, клавиатура, мышь, принтер, наушники</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Путь буквы от пальца до экрана</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/dbb7c7d9bb26a2a3.webp\" alt=\"Экран: Путь буквы от пальца до экрана\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Мы нажали букву «А». Как она попала на экран?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нажал → клавиатура → системный блок → монитор → увидел</p><p>Так соединяются уроки 29–32: ввод, обработка, вывод.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди причину</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/dfe2dcc7afd0e5b8.webp\" alt=\"Экран: Найди причину\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) системный блок выключен; 2) он перегреется; 3) нет, он только показывает; 4) в системном блоке</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9f9531f269cce78d.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) блок; 2) монитор; 3) кнопка; 4) клавиатура; 5) принтер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди 5 отличий</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/81551b731e2e17df.webp\" alt=\"Экран: Найди 5 отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки похожи, но не совсем. Найдите отличия.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор / телевизор; будильник / синяя книга; ноутбук / планшет; чашка / кактус; мяч / подарок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Придумай и нарисуй свой системный блок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/95ab54b4585fe4d7.webp\" alt=\"Экран: Придумай и нарисуй свой системный блок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5614824a18136c7c.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: что случится, если убрать системный блок?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Для чего нужен системный блок? Назовите шесть НЕ.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Он обрабатывает и хранит информацию». Правила — хором.</p><p><b>Дома:</b> с. 85, задание 3: ответить на вопросы. Нарисовать знак к любому правилу «НЕ».</p><p><b>В следующий раз:</b> урок 33, «Включение и выключение компьютера».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Думает, что главный — монитор</td><td>«Монитор только показывает. Кто присылает ему картинку?»</td></tr><tr><td>Хочет нажать кнопку включения</td><td>«Сегодня только находим. Включать учимся на следующем уроке».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

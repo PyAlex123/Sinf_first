@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Шрифт, цвет, фон</b>. Ученик меняет шрифт, размер, цвет, выравнивание и фон через атрибут style и проверяет читаемость.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 70–81, упражнения 5.1–5.8"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 13: правила цвета и контраста такие же, как в Figma."
+    }
+  ],
+  "goal": "<p>Ученик меняет шрифт, размер, цвет, выравнивание и фон через атрибут style и проверяет читаемость.</p>",
+  "words": [
+    "дизайн",
+    "style",
+    "шрифт",
+    "код цвета",
+    "выравнивание",
+    "фон"
+  ],
+  "before": [
+    "Учебник, с. 70–81.",
+    "Сайт Bees с прошлых уроков."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня мы дизайнеры: шрифт, цвет, фон. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Жёлтый текст на белом фоне. Прочитаете?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Трудно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А тёмно-синий на белом?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Легко.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Дизайн это не украшение. Сначала читается, потом красиво.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: менять шрифт, размер и цвет; выбирать цвет по коду; делать страницу, которую легко читать.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Читается или нет» — 4 мин</h4><p>Учитель называет цвет текста и фона, класс показывает большой палец вверх или вниз.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чёрный на белом. Жёлтый на белом. Белый на тёмно-синем. Красный на зелёном. Серый на голубом.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Вверх, вниз, вверх, вниз, вниз.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Белый на тёмном годится для заголовка. А для целой страницы текста?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, глаза устают.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Свойство</th><th>Что меняет</th><th>Пример</th></tr><tr><td>font-family</td><td>шрифт</td><td>Arial</td></tr><tr><td>font-size</td><td>размер</td><td>24pt</td></tr><tr><td>color</td><td>цвет текста</td><td>#FF0099</td></tr><tr><td>text-align</td><td>выравнивание</td><td>center</td></tr><tr><td>background-color</td><td>фон</td><td>lightblue</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Свойства в style</figcaption></figure><h4>Учебник, с. 71–77 — 6 мин</h4><p>Разберите атрибут style по частям.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что стоит между свойством и значением? А в конце?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Двоеточие. Точка с запятой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой знак ставят перед кодом цвета?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Решётку.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«FF0000 красный, 00FF00 зелёный. А 0000FF?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Синий.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте список шрифтов на с. 73. Почему нельзя взять любой?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Его может не быть на другом компьютере.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Код</th><th>Цвет</th></tr><tr><td>#FF0000</td><td>красный</td></tr><tr><td>#00FF00</td><td>зелёный</td></tr><tr><td>#0000FF</td><td>синий</td></tr><tr><td>#FFFFFF</td><td>белый</td></tr><tr><td>#000000</td><td>чёрный</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Код цвета</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-ff\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Шрифт и размер</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте вслух: семья шрифта двоеточие Arial точка с запятой. Всё это в кавычках.»</i></blockquote><ol class=\"do\"><li>Добавляют font-family и font-size.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/b077a4ce3fd86577.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Заголовок Arial, 50pt</figcaption></figure></div><div class=\"stepcard\" id=\"step-cc\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Цвет и выравнивание</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Попробуйте другие коды: #00AA55, #FF6600. Кто найдёт цвет школьной формы?»</i></blockquote><ol class=\"do\"><li>Добавляют color и text-align, подбирают свой цвет и возвращают розовый.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/5c26a7fd8bb5bce2.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Розовый заголовок по центру</figcaption></figure></div><div class=\"stepcard\" id=\"step-e52\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Упражнение 5.2. Найди ошибки в двух строках</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сначала проверьте кавычки, потом знаки : и ; потом слова. По-американски color пишется без u.»</i></blockquote><ol class=\"do\"><li>Исправляют кавычки, запятую, colour, дефис, косую черту; во второй строке двоеточие и кавычку.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 983\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"983\" href=\"/content/8-klass-2-chetvert/media/773f4bb2c1fb4832.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Обе строки работают</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: найдите в классе по три предмета красного, зелёного и синего цвета, только взглядом.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Выравнивание»: left, наклон влево; right, наклон вправо; center, встали ровно; justify, руки в стороны.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-b1\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Упражнения 5.3, 5.4. Заголовок</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Четыре свойства в одной строке. Сколько точек с запятой?»</i></blockquote><ol class=\"do\"><li>Четыре, по одной после каждого значения.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/c235bcaf1c9b44bd.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Заголовок оформлен</figcaption></figure></div><div class=\"stepcard\" id=\"step-b2\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Упражнения 5.5, 5.6. Текст и фон</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В учебнике код цвета напечатан без решётки. Что нужно добавить?»</i></blockquote><ol class=\"do\"><li>Решётку: #0000FF и #FFCCFF.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 840\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"840\" href=\"/content/8-klass-2-chetvert/media/cf4239c2954bbc68.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Синий текст на светлом фоне</figcaption></figure></div><div class=\"stepcard\" id=\"step-b3\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Упражнения 5.7, 5.8. Белый фон у текста</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Легко ли читать? Отойдите на два шага от экрана.»</i></blockquote><ol class=\"do\"><li>Проверяют читаемость и список из пяти пунктов.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 840\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"840\" href=\"/content/8-klass-2-chetvert/media/15b7ef4069bbbcf1.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Текст на белом фоне легко читать</figcaption></figure></div><div class=\"stepcard\" id=\"step-css\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Дополнительно: стили в отдельном файле</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В учебнике этого нет. Так делают настоящие сайты: HTML отдельно, вид отдельно.»</i></blockquote><ol class=\"do\"><li>Пишут правила в style.css. Отметку не ставим.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1074\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1074\" href=\"/content/8-klass-2-chetvert/media/8eb9c7ea1e87c5a5.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Файл style.css меняет оба заголовка сразу</figcaption></figure></div><p class=\"note\">В упражнении 5.1 в учебнике опечатка: абзац начинается тегом p, а закрыт /h1. Спросите класс, кто заметит. В 5.5 и 5.6 коды цвета напечатаны без решётки.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) font-family; 2) #; 3) ;; 4) center.</p><p><b>Упражнение 5.1. Как выглядит текст?.</b> 1) красный; 2) справа; 3) 18pt; 4) светло-зелёный; 5) &lt;/p&gt;.</p><p><b>Скидка, которую никто не видит.</b> 1) тёмно-синий; 2) синий; 3) нет, цвета похожи; 4) white.</p><p><b>Своими словами.</b> Почему важно, чтобы дизайн веб-сайта был простым? (Учебник, с. 87) Образец: На простом сайте легко найти и прочитать нужное. Много шрифтов, цветов и картинок отвлекают, и человек устаёт.</p><p>Кто закончил раньше: детский файл, урок 13, раздел «Проверь себя» и «Ответь своими словами», потом «Мой редактор» на главном экране.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Отойдите на два шага от экрана. Чей текст легко читать?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы бы поменяли у соседа и почему?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«В каком атрибуте пишут оформление?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В style.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой фон лучше для длинного текста?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Светлый.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке узнаем, как сайт попадает в интернет.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Упражнение 5.7 оставить на дом. Задание про style.css показать на проекторе за минуту.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Заголовок оформлен: шрифт, размер, цвет, центр.</td></tr><tr><td class=\"stars\">★★</td><td>Исправлены строки из упражнения 5.2, оформлены текст и фон.</td></tr><tr><td class=\"stars\">★★★</td><td>Белый фон у абзацев, страница легко читается.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Оформление не действует совсем.</td><td>Проверьте кавычки: весь style стоит в одних кавычках.</td></tr><tr><td>Работает только первое свойство.</td><td>Между свойствами нужна точка с запятой, а не запятая.</td></tr><tr><td>Цвет не меняется.</td><td>Перед кодом нужна решётка: #0000FF.</td></tr></tbody></table>"
+}

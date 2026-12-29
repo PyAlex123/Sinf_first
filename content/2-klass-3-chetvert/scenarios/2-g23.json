@@ -1,0 +1,84 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 59–61. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Линейный или нет?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Scratch: сцена и спрайт."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что такое линейный алгоритм, узнаёт его по блок-схеме и составляет сам.</p>",
+  "words": [
+    "линейный алгоритм"
+  ],
+  "before": [
+    "Лист плотной бумаги и карандаши: дети сделают открытку, если останется время."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0c2bc5625b370f02.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Представьте вагоны поезда: один за другим, и никто никого не обгоняет. Такой сегодня и алгоритм.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1258507e98f949e2.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Внутри добрые слова, снаружи рисунок. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Открытка!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e16c72777ccf168a.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 59</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как идут действия в линейном алгоритме?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Последовательно, одно за другим».</p><p>Слово «линейный» — от слова «линия».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Открытка</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1374bff73b280dd0.webp\" alt=\"Экран: Открытка\"></figure><p class=\"note\">Учебник, с. 59</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем схему сверху вниз. Что за чем?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Взять лист, сложить, сделать рисунок, написать поздравление».</p><p>В учебнике рисунок на первой странице, вторая пустая, поздравление на третьей.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/6965a87a3341925e.webp\" alt=\"Экран: Робот\"></figure><p class=\"note\">Учебник, с. 60</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие команды даны? Куда придёт робот?</i></blockquote><p class=\"kids\"><span>Дети:</span> «К батарейке!»</p><p class=\"kids\"><span>Ответы:</span> К батарейке</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравниваем</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b893a2431ec5e0d5.webp\" alt=\"Экран: Сравниваем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Есть ли здесь выбор? Если нет — алгоритм линейный.</i></blockquote><p class=\"kids\"><span>Дети:</span> Яичница — линейный. Дождь — нет.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алгоритм «Яичница»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/324a039d19ac6a3b.webp\" alt=\"Экран: Алгоритм «Яичница»\"></figure><p class=\"note\">Учебник, с. 60–61</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Собираем алгоритм по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нагреть сковороду с маслом → Разбить два яйца → Посолить → Выложить на тарелку → Украсить зеленью</p><p>Скажите: готовим только со взрослыми.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алгоритм «Открытка»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8ac660342064ee0a.webp\" alt=\"Экран: Алгоритм «Открытка»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Взять лист → сложить → нарисовать → написать → подарить</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Линейный алгоритм или нет?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0c411a07c4dbc927.webp\" alt=\"Экран: Линейный алгоритм или нет?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ищите слово «если». Есть «если» — алгоритм не линейный.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>линейный: Встал, умылся, поел, Взял лист, сложил, вырезал, Открыл, прочитал, закрыл<br>не линейный: Если холодно — надень шапку, Если красный — стой, Если устал — отдохни</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Составь линейный алгоритм</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/34e0da9f36fbdc25.webp\" alt=\"Экран: Составь линейный алгоритм\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 3 вправо, 3 вверх<br>2) например: 2 вверх, 4 влево</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/cfa0ca28fb73131a.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ЛИНИЯ, ШАГИ, ОТКРЫТКА</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0774707a5f071790.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди другой путь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/f2d8a764044c7810.webp\" alt=\"Экран: Найди другой путь\"></figure><p class=\"note\">Учебник, с. 60, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>В учебнике путь: два вправо, три вниз, один вправо. Придумайте свой. Команд снова три.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Например: 1 вправо, 3 вниз, 2 вправо или 1 вниз, 3 вправо, 2 вниз</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Считаем по действиям</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fb9a486ff3838a9f.webp\" alt=\"Экран: Считаем по действиям\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выполняем строго по порядку, сверху вниз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 7; 2) 18; 3) 9 + 1 − 4</p><p>По заданию учебника: выражение в несколько действий — тоже линейный алгоритм.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исправь линейный алгоритм</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9b122a621ee34c95.webp\" alt=\"Экран: Исправь линейный алгоритм\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Письмо: Включить компьютер → Открыть программу → Напечатать текст → Сохранить файл → Выключить компьютер<br>Скворечник: Взять доски → Отпилить детали → Сбить гвоздями → Покрасить → Повесить на дерево</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сколько шагов и команд?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/daf0a33dcc40b8ca.webp\" alt=\"Экран: Сколько шагов и команд?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Можно рисовать клетки на листке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 9; 2) там, откуда начал; 3) 4 →</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2b50c60ecd9ad560.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) робот; 2) открытка; 3) линия; 4) линейный; 5) яичница</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисуй по командам</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a47800173e7fb53c.webp\" alt=\"Экран: Рисуй по командам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Линейный алгоритм рисует картинку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Машина</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй открытку другу</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/4a73760009c45628.webp\" alt=\"Экран: Нарисуй открытку другу\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/01ce64c15b39cb9c.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какой линейный алгоритм вы выполняете вечером?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какой алгоритм называется линейным? Приведите пример. Подходит ли сюда слово «если»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Действия идут одно за другим». «Яичница, открытка». «Нет».</p><p><b>Дома:</b> с. 61: ответить на вопросы. Сделать открытку по алгоритму со с. 59.</p><p><b>В следующий раз:</b> урок 24, «Составляем блок-схему».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Думает, что линейный — это короткий</td><td>«Поезд может быть из ста вагонов. Главное — один за другим».</td></tr><tr><td>Считает, что путь у робота только один</td><td>Покажите два пути на доске: оба ведут к батарейке.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

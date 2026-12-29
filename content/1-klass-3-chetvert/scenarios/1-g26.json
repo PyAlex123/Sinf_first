@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 62–63. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Набор для дома», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: итоговый показ проектов ScratchJr. Разберите проект на части: герои, фон, команды."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет части предмета, находит лишнюю деталь и собирает предмет из частей по образцу.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f9445038bdaa1cad.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Из каких частей состоит ваша ручка? Колпачок, стержень, корпус…</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8a8bb0660fc4573b.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>По кусочкам собираю, целую картинку получаю. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Пазл! Мозаика!»</p><p>Скажите: «Любой предмет можно мысленно разобрать на части. Так делают инженеры и программисты».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Части предметов</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/57565924c9042bef.webp\" alt=\"Экран: Части предметов\"></figure><p class=\"note\">Учебник, с. 62, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Разберём рисунок на части. Из чего состоит домик? А дерево?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Стена, крыша, окна, дверь. Ствол и крона. Круг и лучи. Дверь, крыша, окна.</p><p>Картинка знакома по уроку 3. Тогда называли фигуры, сегодня называем части.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Корабль</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f4e14275f4008d11.webp\" alt=\"Экран: Корабль\"></figure><p class=\"note\">Учебник, с. 63, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Из каких частей собран корабль? Какая самая важная?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Корпус. Каюта с окнами. Труба. Без корпуса.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Набор для дома</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3b33ead213a7a7b9.webp\" alt=\"Экран: Набор для дома\"></figure><p class=\"note\">Учебник, с. 63, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на дом и найдите его детали. Какой набор подходит?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Второй набор: жёлтая стена, красная крыша, коричневая дверь, голубое окно.</p><p>В первом наборе нет двери и окна, в третьем стена круглая, а крыша зелёная.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери корабль</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/bb73314c76055cdb.webp\" alt=\"Экран: Собери корабль\"></figure><p class=\"note\">Учебник, с. 63, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Соберите корабль по образцу. Какая деталь лишняя?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лишний зелёный пятиугольник.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Целое и часть</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d60e5ef6c7d02b8f.webp\" alt=\"Экран: Целое и часть\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>От чего эта часть? Найдите целый предмет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Велосипед — колесо; дерево — жёлтые листья; птица — перо; дом — закрытая дверь; компьютер — клавиатура.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чьи это части</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cdb73468142a4bb2.webp\" alt=\"Экран: Чьи это части\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Все детали перепутались. Разложите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом: окно, закрытая дверь, крыша. Лицо: глаза, нос, уши. Компьютер: клавиатура, компьютерная мышь, принтер.</p><p>Принтер подключают к компьютеру, поэтому он здесь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чего не хватает</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/fd553c292e91f18c.webp\" alt=\"Экран: Чего не хватает\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Предмет без одной части. Без какой?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Парус, колесо, крыша.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Части дома</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/762f2458a595e709.webp\" alt=\"Экран: Части дома\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Крыша, окно, дверь. Напечатайте слова.</i></blockquote><p class=\"kids\"><span>Ответы:</span> КРЫША, ОКНО, ДВЕРЬ.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/c6019b356824abf7.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Покажи: голова, плечи, колени, пальцы ног (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Собираем дом: руки над головой — крыша! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кубик</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/088fa30602d240f1.webp\" alt=\"Экран: Кубик\"></figure><p class=\"note\">Учебник, с. 63, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Если вырезать фигуру и сложить, получится кубик. Какой?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Верх синий, слева зелёный, справа красный; верх жёлтый, слева красный, справа синий; шесть сторон.</p><p>Вырежьте такую развёртку из бумаги заранее и сложите на глазах у детей.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ракета и машина</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/5f3bbb05b2524187.webp\" alt=\"Экран: Ракета и машина\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала большие детали, потом маленькие. Лишнюю не трогаем.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Образец виден в углу экрана, лишняя деталь остаётся в стороне.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Целое и часть</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3564f20c940c6e86.webp\" alt=\"Экран: Целое и часть\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Откройте предмет и его часть.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом и крыша; машина и колесо; парусник и парус; пальто и пуговица; птица и перо.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери набор</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3f96b960b9859a50.webp\" alt=\"Экран: Собери набор\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Из чего состоит велосипед? А суп?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Колесо, колесо, болт; картошка, морковь, лук; крыша, окно, закрытая дверь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/02b19f35c0ba2ee6.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Парус, жёлтый прямоугольник, шестерёнка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/da506740079f7c2e.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Собери рисунок из фигур.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/caca1db6cd3d5e5d.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только колёса!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/5d17411b44f82b9b.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети называют предмет и три его части.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Вы закончили третью четверть! Из каких частей состоит компьютер? Зачем делить предмет на части?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Экран, клавиатура, мышка». «Чтобы понять, как он устроен, и собрать новый».</p><p><b>Дома, по желанию:</b> разобрать вместе со взрослым ручку или фонарик и собрать обратно.</p><p><b>В следующий раз:</b> IV четверть, урок 27, «Сборка из деталей».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет цвет вместо части</td><td>«Это цвет. А как называется эта часть?»</td></tr><tr><td>Берёт лишнюю деталь</td><td>«Найди её на образце. Нет? Значит, она лишняя».</td></tr><tr><td>Не представляет кубик</td><td>Дайте бумажную развёртку в руки.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

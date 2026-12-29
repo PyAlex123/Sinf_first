@@ -1,0 +1,325 @@
+{
+  "id": "5-g25",
+  "group": "gos",
+  "num": 25,
+  "title": "Процесс отладки (обнаружения ошибки)",
+  "sub": "Найди и исправь ошибку",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 25</div><h1 class=\"h5\">Процесс отладки (обнаружения ошибки)</h1><p>Найди и исправь ошибку</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>предсказывать результат</li><li>находить ошибку</li><li>исправлять и проверять</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 84</div><h2>Отладка</h2><p class=\"s-big\">Поиск ошибок в программе для исправления</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✅</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Программа 1. Дино</div><h2>Куда придёт дракон?</h2><p class=\"s-big\">Нужно: вправо 100, потом вверх 50</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 298 210\"><rect x=\"4\" y=\"4\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#ffbf00\"></rect><text x=\"14\" y=\"25\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">когда ⚑ нажат</text><rect x=\"4\" y=\"38\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"59\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">перейти в x: 0 y: 0</text><rect x=\"4\" y=\"72\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"93\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 90</text><rect x=\"4\" y=\"106\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"127\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text><rect x=\"4\" y=\"140\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"161\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуть ↻ на 90 градусов</text><rect x=\"4\" y=\"174\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"195\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 50 шагов</text></svg></div><div class=\"pcard\"><img alt=\"\" style=\"display:block;width:100%;border-radius:10px\" src=\"/content/5-klass-3-chetvert/media/13eab83ff0eb7725.webp\"></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Из-за неё программа работает неверно",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg>",
+      "word": "ОШИБКА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Поиск и исправление ошибок",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "word": "ОТЛАДКА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Набор инструкций для компьютера",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ede7f6\"></rect><path d=\"M30 20 L60 20 L64 25 L76 25 L80 20 L170 20 L170 46 L80 46 L76 51 L64 51 L60 46 L30 46 Z\" fill=\"#fdb52c\"></path><text x=\"100\" y=\"39\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Arial\">старт</text><path d=\"M30 50 L60 50 L64 55 L76 55 L80 50 L170 50 L170 76 L80 76 L76 81 L64 81 L60 76 L30 76 Z\" fill=\"#4c97ff\"></path><text x=\"100\" y=\"69\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Arial\">вперёд 10</text><path d=\"M30 80 L60 80 L64 85 L76 85 L80 80 L170 80 L170 106 L80 106 L76 111 L64 111 L60 106 L30 106 Z\" fill=\"#4c97ff\"></path><text x=\"100\" y=\"99\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Arial\">поворот</text><path d=\"M30 110 L60 110 L64 115 L76 115 L80 110 L170 110 L170 136 L80 136 L76 141 L64 141 L60 136 L30 136 Z\" fill=\"#ffab19\"></path><text x=\"100\" y=\"129\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Arial\">повтори 4</text></svg>",
+      "word": "ПРОГРАММА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Scratch</div><h2>Часть 1</h2><ol class=\"stp\"><li>Файл → Загрузить с компьютера → 25_1_Dino. Запустить, увидеть ошибку, исправить.</li><li>Открыть 25_2_Kim. Сначала сказать соседу, куда придёт дракон Ким, потом запустить.</li><li>Исправить программу 2.</li></ol></div><div class=\"s-fig\"><div class=\"two2\"><div><b>1. Нужно: вправо 100, вверх 50</b><svg viewBox=\"0 0 298 210\"><rect x=\"4\" y=\"4\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#ffbf00\"></rect><text x=\"14\" y=\"25\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">когда ⚑ нажат</text><rect x=\"4\" y=\"38\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"59\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">перейти в x: 0 y: 0</text><rect x=\"4\" y=\"72\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"93\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 90</text><rect x=\"4\" y=\"106\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"127\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text><rect x=\"4\" y=\"140\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"161\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуть ↻ на 90 градусов</text><rect x=\"4\" y=\"174\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"195\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 50 шагов</text></svg></div><div><b>2. Нужно: вправо 100, вниз 100</b><svg viewBox=\"0 0 298 210\"><rect x=\"4\" y=\"4\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#ffbf00\"></rect><text x=\"14\" y=\"25\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">когда ⚑ нажат</text><rect x=\"4\" y=\"38\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"59\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">перейти в x: 0 y: 0</text><rect x=\"4\" y=\"72\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"93\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 90</text><rect x=\"4\" y=\"106\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"127\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text><rect x=\"4\" y=\"140\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"161\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 0</text><rect x=\"4\" y=\"174\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"195\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Scratch</div><h2>Часть 2</h2><ol class=\"stp\"><li>Открыть 25_3_Imani. Помочь оленю Имани дойти до земного шара: x: 150, y: 100.</li><li>★★★ Открыть 25_4_Zamok, «Побег из замка»: найти две ошибки.</li><li>Добавить в начало «говорить “Я готов, поехали!” 2 секунды» (раздел «Внешний вид»). Заменить на «думать». В чём разница?</li></ol></div><div class=\"s-fig\"><div class=\"two2\"><div><b>3. Нужно: x: 150, y: 100</b><svg viewBox=\"0 0 298 210\"><rect x=\"4\" y=\"4\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#ffbf00\"></rect><text x=\"14\" y=\"25\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">когда ⚑ нажат</text><rect x=\"4\" y=\"38\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"59\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">перейти в x: 0 y: 0</text><rect x=\"4\" y=\"72\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"93\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 90</text><rect x=\"4\" y=\"106\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"127\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text><rect x=\"4\" y=\"140\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"161\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуть ↺ на 90 градусов</text><rect x=\"4\" y=\"174\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"195\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 100 шагов</text></svg></div><div><b>4. Ключ x: 100, y: 0, выход x: 100, y: −150</b><svg viewBox=\"0 0 298 278\"><rect x=\"4\" y=\"4\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#ffbf00\"></rect><text x=\"14\" y=\"25\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">когда ⚑ нажат</text><rect x=\"4\" y=\"38\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"59\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">перейти в x: -100 y: 0</text><rect x=\"4\" y=\"72\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"93\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуться в направлении 90</text><rect x=\"4\" y=\"106\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"127\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 150 шагов</text><rect x=\"4\" y=\"140\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#9966ff\"></rect><text x=\"14\" y=\"161\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">говорить «Ключ у меня!» 2 с</text><rect x=\"4\" y=\"174\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"195\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">повернуть ↺ на 90 градусов</text><rect x=\"4\" y=\"208\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#4c97ff\"></rect><text x=\"14\" y=\"229\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">идти 150 шагов</text><rect x=\"4\" y=\"242\" width=\"290\" height=\"31\" rx=\"6\" fill=\"#9966ff\"></rect><text x=\"14\" y=\"263\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">говорить «Свобода!» 2 с</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Дино должен пойти вверх, а идёт вниз. Какой блок исправить?",
+        "kid": "Дино должен пойти вверх, а идёт вниз. Какой блок исправить?",
+        "show": [
+          "prog1"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "повернуть ↻ на 90"
+          ],
+          [
+            "txt",
+            "идти 100 шагов"
+          ],
+          [
+            "txt",
+            "перейти в x: 0 y: 0"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Какое направление смотрит вниз?",
+        "kid": "Какое направление смотрит вниз?",
+        "show": [
+          "e_compass"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "180"
+          ],
+          [
+            "txt",
+            "0"
+          ],
+          [
+            "txt",
+            "90"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Поставь шаги отладки по порядку",
+        "kid": "Поставь шаги отладки по порядку",
+        "type": "story",
+        "cards": [
+          "s58",
+          "s59",
+          "s60",
+          "s61"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Сколько блоков лучше менять за один раз?",
+        "kid": "Сколько блоков лучше менять за один раз?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "все сразу"
+          ],
+          [
+            "txt",
+            "пять"
+          ],
+          [
+            "txt",
+            "один"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово",
+        "kid": "Собери слово",
+        "pic": "e_magnify",
+        "type": "word",
+        "letters": [
+          "К",
+          "Т",
+          "А",
+          "Д",
+          "О",
+          "А",
+          "Л"
+        ],
+        "word": "ОТЛАДКА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Исправлены программы 1 и 2.</li><li><span class=\"stars\">★★</span> Исправлена программа 3.</li><li><span class=\"stars\">★★★</span> Исправлена программа 4, обе ошибки названы словами.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐞</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Проектная работа: «Лошадь Так-тук в зоопарке»</h2><p class=\"s-big\">Контрольная и проект</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g25.json",
+  "media": [
+    "/content/5-klass-3-chetvert/media/13eab83ff0eb7725.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "25_1_Dino.sb3",
+      "url": "/content/5-klass-3-chetvert/files/25_1_Dino.sb3",
+      "size": 13119,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "25_2_Kim.sb3",
+      "url": "/content/5-klass-3-chetvert/files/25_2_Kim.sb3",
+      "size": 323237,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "25_3_Imani.sb3",
+      "url": "/content/5-klass-3-chetvert/files/25_3_Imani.sb3",
+      "size": 29671,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "25_4_Zamok.sb3",
+      "url": "/content/5-klass-3-chetvert/files/25_4_Zamok.sb3",
+      "size": 267457,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 58–60. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Знаки плана», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, игра с касанием. Можно сделать игру «Доведи героя до школы»."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок читает простой план, считает повороты, рассказывает дорогу от дома до школы и выбирает безопасный путь.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/393b28a53d304d9d.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Закройте глаза и пройдите в мыслях от дома до школы. Что вы видели?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9a15ef71fc8e89ac.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Весь город на листке. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Карта! План!»</p><p>План — это рисунок сверху, как видит землю птица.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Дорога Акмаля</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9bb1e311794f2b5d.webp\" alt=\"Экран: Дорога Акмаля\"></figure><p class=\"note\">Учебник, с. 58, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль идёт из дома в школу. Мимо чего он пройдёт? Сколько раз повернёт?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Три раза. Мимо парка, магазина и светофора. У светофора. Школу.</p><p>Считайте повороты вместе: каждый раз хлопок.</p><p><b>Правило: идём по тротуару, через дорогу только по переходу.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два дома</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0dfca551c6b9df67.webp\" alt=\"Экран: Два дома\"></figure><p class=\"note\">Учебник, с. 59, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Джасур и Мадина вышли вместе. Кто придёт быстрее? Почему?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Джасура, жёлтая. Мадины, синяя. Джасур: у него дорога прямая. Мадине.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Знаки плана</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0e57b75f452c3f3e.webp\" alt=\"Экран: Знаки плана\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что нарисовано на плане? Зачем нужен каждый знак?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом — отсюда идём; светофор — осторожно!; остановка — остановка; школа — сюда идём.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>В школу</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cf76627cf677bb2c.webp\" alt=\"Экран: В школу\"></figure><p class=\"note\">Учебник, с. 58, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ведите Акмаля от дома до школы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↓↓→→↑↑→→→→↓↓↓←↓; дорога в лабиринте одна.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По порядку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/c2fe57d83ba864a6.webp\" alt=\"Экран: По порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что сначала? Что потом?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дом → парк → магазин → школа; будильник → хлеб → рюкзак → школа.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Куда и зачем</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/4e9ba7ffad28c49a.webp\" alt=\"Экран: Куда и зачем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>В магазин за хлебом, в больницу на укол. А в парк?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Школа — книга; магазин — хлеб; больница — шприц; парк — мяч; остановка — автобус.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Считаем повороты</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7bbbe01b821ebeb1.webp\" alt=\"Экран: Считаем повороты\"></figure><p class=\"note\">Учебник, с. 58, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ведите пальцем по дороге. Каждый угол — это поворот.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1, 2, 4, 0.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0137828053e5dfe8.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 59, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ВЕЛОСИПЕД, 2 — АВТОБУС, 3 — ТАКСИ.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1d4efde51bc986fa.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Идём в школу: прямо, поворот, ещё поворот (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Безопасный путь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/5c1f540e38f04dae.webp\" alt=\"Экран: Безопасный путь\"></figure><p class=\"note\">Учебник, с. 59, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Где можно перейти? Там, где зелёный свет и нет машин.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↑→→→→→↑↑↑←←←←; →↑→↑↑→→.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Быстро и безопасно</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/fd45dc123793d97e.webp\" alt=\"Экран: Быстро и безопасно\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какую дорогу выберете вы?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Жёлтая; где три стрелки; через парк.</p><p><b>Главная мысль: безопасная дорога важнее короткой.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Тротуар и дорога</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6710f095ce8b6d57.webp\" alt=\"Экран: Тротуар и дорога\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто где должен быть?</i></blockquote><p class=\"kids\"><span>Ответы:</span> По тротуару: Азиза, дедушка, собака, Сардор. По дороге: автобус, такси, грузовик, скорая помощь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Читаем план</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/a79c56758d0b06df.webp\" alt=\"Экран: Читаем план\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>План записан стрелками. Пройдите его глазами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Столбец 3, ряд 2 сверху; столбец 2, ряд 3 сверху; столбец 1, ряд 3 сверху.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/b0d745bbc3fbdd1f.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Магазин, остановка, будильник.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d84acb9aa49f3e75.webp\" alt=\"Экран: Рисунок\"></figure><p class=\"note\">Учебник, с. 58, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй план: твой дом и школа.</i></blockquote><p>Самая ценная работа урока. Посмотрите, отметил ли ребёнок переход и светофор.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9ee4bd0b4f93fc17.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови автобус!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7aac25da794b946f.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка рассказывают свою дорогу в школу словами «прямо», «налево», «направо».</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Глава «Ориентация в пространстве» закончилась. Что вы теперь умеете? Какая дорога лучше: короткая или безопасная?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Находить верх, низ, лево, право, читать план». «Безопасная».</p><p><b>Дома, по желанию:</b> пройти дорогу в школу вместе со взрослым и посчитать повороты и переходы.</p><p><b>В следующий раз:</b> урок 26, «Деление объекта на части».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Не понимает вид сверху</td><td>Поставьте на парту коробку-«дом» и посмотрите на неё сверху.</td></tr><tr><td>Считает не повороты, а отрезки</td><td>«Повернись сам. Сколько раз пришлось повернуться?»</td></tr><tr><td>Выбирает короткую опасную дорогу</td><td>Спросите: «Что скажет мама?»</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

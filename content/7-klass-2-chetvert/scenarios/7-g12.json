@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Картинки и текст оживают</b>. Ученик добавляет объекту анимацию входа, выделения и выхода.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 45–48, занятия 4.1–4.4"
+    },
+    {
+      "label": "Программа",
+      "value": "PowerPoint"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 12: предмет меняет место и форму, а в PowerPoint для этого есть готовые эффекты."
+    }
+  ],
+  "goal": "<p>Ученик добавляет объекту анимацию входа, выделения и выхода.</p>",
+  "words": [
+    "анимация",
+    "вход",
+    "выделение",
+    "выход"
+  ],
+  "before": [
+    "Презентация v2 с урока 11.",
+    "Кого не было: 12_My_Favourite_Things_v2.pptx.",
+    "Переходы в ней уже стоят."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Слайды уже ездят. Сегодня оживут картинка и текст на самом слайде. Мышку берём по команде. Режиссёры, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Как актёр появляется в спектакле?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Выходит на сцену.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что он делает потом?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Играет, машет, а в конце уходит.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«У картинки на слайде всё так же: вход, выделение, выход.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: отличать переход от анимации; добавить картинке анимацию; добавить второй эффект одному объекту.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Вход, выделение, выход» — 4 мин</h4><p>Один ученик играет картинку на слайде, доска — слайд.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Вход!»</i></blockquote><p class=\"kids\"><span>Дети:</span> ученик выходит к доске.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Выделение!»</i></blockquote><p class=\"kids\"><span>Дети:</span> машет руками на месте или подпрыгивает.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Выход!»</i></blockquote><p class=\"kids\"><span>Дети:</span> уходит на место.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда актёра точно видно на сцене, но он привлёк внимание?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Во время выделения.</p><h4>Учебник, с. 45–47 — 6 мин</h4><p>Посмотрите на три группы звёздочек: зелёные, жёлтые, красные.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем анимация отличается от перехода?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Переход двигает весь слайд, анимация — один объект.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какого цвета звёздочки у входа?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Зелёного.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А у выхода?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Красного.</p><p class=\"note\">В учебнике кнопки английские: Entrance — вход, Emphasis — выделение, Exit — выход.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 900 520\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"900\" height=\"520\" href=\"/content/7-klass-2-chetvert/media/a3460ea04fb590cf.webp\"></image><rect class=\"hl\" x=\"75\" y=\"109\" width=\"706\" height=\"92\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect><circle cx=\"787\" cy=\"105\" r=\"12.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"787\" y=\"110.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"75\" y=\"225\" width=\"706\" height=\"98\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect><circle cx=\"787\" cy=\"221\" r=\"12.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"787\" y=\"226.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"75\" y=\"343\" width=\"706\" height=\"98\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect><circle cx=\"787\" cy=\"339\" r=\"12.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"787\" y=\"344.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 1.</b> Три группы анимаций</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Режиссёры, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-grw\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Картинка увеличивается</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте презентацию v2, слайд 2. Щёлкните по картинке. Вкладка «Анимация», эффект «Изменение размера».»</i></blockquote><ol class=\"do\"><li>Сначала выделить картинку: вокруг неё появится рамка.</li><li>Открыть весь список стрелкой справа от звёздочек.</li><li>Группа «Выделение» → «Изменение размера».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/421797d8bfa961a7.webp\"></image><rect class=\"hl\" x=\"359\" y=\"257\" width=\"60\" height=\"50\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 4.1: эффект «Изменение размера»</figcaption></figure></div><div class=\"stepcard\" id=\"step-see\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Смотрим эффект</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Рядом с картинкой появилась цифра 1. Это номер анимации. Запустите показ и щёлкните мышкой.»</i></blockquote><ol class=\"do\"><li>«Просмотр» слева или Shift + F5.</li><li>В показе щёлкнуть один раз: картинка увеличится.</li><li>Выйти из показа: Esc.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/e1ced08ed2f7caa4.webp\"></image><rect class=\"hl\" x=\"896\" y=\"295\" width=\"28\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 4.1: номер анимации</figcaption></figure></div><div class=\"stepcard\" id=\"step-txt\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Текст по строкам</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь текст. Пусть строки появляются по одной. Тогда все слушают, а не читают вперёд.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть по рамке с текстом.</li><li>Группа «Вход» → «Появление».</li><li>Слева от строк появятся цифры 2, 3, 4.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1200 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1200\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/4a76416ba0fb6e1c.webp\"></image><rect class=\"hl\" x=\"357\" y=\"273\" width=\"32\" height=\"128\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 4.2: у каждой строки свой номер</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: крепко зажмурились и широко открыли, 6 раз, это «появление».</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка: «вход» — шаг вперёд, «выделение» — прыжок, «выход» — шаг назад, 5 раз в разном порядке.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-add\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Второй эффект: выход</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Картинка уже увеличивается. Добавим ей второй эффект: выход. Для этого есть отдельная кнопка.»</i></blockquote><ol class=\"do\"><li>Выделить картинку.</li><li>«Добавить анимацию» → красная звёздочка в группе «Выход».</li><li>У картинки теперь две цифры.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"580\" href=\"/content/7-klass-2-chetvert/media/e490dd468249a82f.webp\"></image><rect class=\"hl\" x=\"142\" y=\"27\" width=\"62\" height=\"64\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"208\" cy=\"25\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"208\" y=\"27.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"147\" y=\"495\" width=\"238\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"389\" cy=\"493\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"389\" y=\"495.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 4.3: «Добавить анимацию» (1), группа «Выход» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-two\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Ещё два слайда</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«На слайдах 3 и 4 выберите по одному или два эффекта. Выбирайте те, что помогают рассказу.»</i></blockquote><ol class=\"do\"><li>Например: плов — «Появление», мяч — «Вращение».</li><li>Сохранить: <b>My_Favourite_Things_v3</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/149765271c2981c7.webp\"></image><rect class=\"hl\" x=\"25\" y=\"349\" width=\"180\" height=\"218\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Занятие 4.2: мяч тоже можно оживить</figcaption></figure></div><div class=\"stepcard\" id=\"step-opn\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Мнение соседа</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Посмотрите презентацию соседа. Скажите одно хорошее и один совет. Потом исправьте свою.»</i></blockquote><ol class=\"do\"><li>Вопросы: успел ли прочитать? Что отвлекало?</li><li>Поменять или убрать один эффект. Убрать: щёлкнуть цифру и Delete.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Хорошо</th><th>Совет</th></tr><tr><td>Строки появляются по одной, легко слушать</td><td>Мяч крутится слишком долго, лучше один раз</td></tr></tbody></table></div></div><figcaption><b>Рисунок 8.</b> Занятие 4.4: пример отзыва</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 12, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите слайд соседу. Пусть скажет, что двигается лишнее.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто убрал хотя бы одну анимацию после совета? Стало лучше?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какие бывают анимации?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Вход, выделение и выход.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какая кнопка добавляет второй эффект и не стирает первый?»</i></blockquote><p class=\"kids\"><span>Дети:</span> «Добавить анимацию».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке научимся управлять их порядком и временем.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> В игре один актёр вместо трёх, совет соседа перенести в рефлексию.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Картинка увеличивается, рядом с ней стоит цифра 1.</td></tr><tr><td class=\"stars\">★★</td><td>Текст появляется по строкам, у картинки два эффекта.</td></tr><tr><td class=\"stars\">★★★</td><td>Сосед посмотрел, один эффект исправлен по его совету.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Звёздочки серые, ничего не нажимается.</td><td>Сначала щёлкните по картинке или тексту, потом выбирайте эффект.</td></tr><tr><td>Второй эффект стёр первый.</td><td>Второй эффект всегда ставим кнопкой «Добавить анимацию», а не выбираем в той же ленте.</td></tr><tr><td>Анимаций столько, что показ не кончается.</td><td>Хватит двух на слайд. Если без эффекта всё понятно, он не нужен.</td></tr></tbody></table>"
+}

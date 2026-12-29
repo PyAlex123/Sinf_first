@@ -1,0 +1,213 @@
+{
+  "id": "9-g38",
+  "group": "gos",
+  "num": 38,
+  "title": "Цвет, яркость, контраст и резкость изображения",
+  "sub": "Спасаем фотографии",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 38</div><h1 class=\"h5\">Цвет, яркость, контраст и резкость изображения</h1><p>Спасаем фотографии</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>исправлять яркость и контраст</li><li>менять насыщенность и оттенок</li><li>не портить фото лишней обработкой</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 155–159</div><h2>Яркость и контраст</h2><p class=\"s-big\">Яркость меняет всё сразу, контраст меняет разницу</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 249 164\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"249\" height=\"164\" href=\"/content/9-klass-3-chetvert/media/5e890a5cc6f71d09.webp\"></image></svg></div><div class=\"pcard bl\"><svg viewBox=\"0 0 700 466\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"466\" href=\"/content/9-klass-3-chetvert/media/4c493d103891a52b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 155–159</div><h2>Цвет</h2><p class=\"s-big\">Насыщенность это сила цвета, оттенок это теплее или холоднее</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Осветли тёмное фото</h2><p class=\"s-hint\">Формат рисунка → Настройки → яркость +40 %</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1122 652\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1122\" height=\"652\" href=\"/content/9-klass-3-chetvert/media/8555d6e9f9cd5022.webp\"></image><rect class=\"hl\" x=\"18\" y=\"23\" width=\"58\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect><circle cx=\"83\" cy=\"18\" r=\"14.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"83\" y=\"24.3\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"49\" y=\"185\" width=\"309\" height=\"218\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect><circle cx=\"365\" cy=\"181\" r=\"14.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"365\" y=\"186.6\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"455\" y=\"253\" width=\"264\" height=\"177\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect><circle cx=\"726\" cy=\"249\" r=\"14.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"726\" y=\"254.8\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Добавь контраст</h2><p class=\"s-hint\">Тот же список: нижние строки</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1122 607\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1122\" height=\"607\" href=\"/content/9-klass-3-chetvert/media/54f83b646d55d93d.webp\"></image><rect class=\"hl\" x=\"18\" y=\"23\" width=\"58\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect><circle cx=\"83\" cy=\"18\" r=\"14.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"83\" y=\"24.3\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"49\" y=\"316\" width=\"309\" height=\"88\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect><circle cx=\"365\" cy=\"311\" r=\"14.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"365\" y=\"317.0\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Настрой точно числами</h2><p class=\"s-hint\">Настройки → Параметры настройки рисунка</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1122 607\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1122\" height=\"607\" href=\"/content/9-klass-3-chetvert/media/54f83b646d55d93d.webp\"></image><rect class=\"hl\" x=\"30\" y=\"403\" width=\"176\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Верни цвет бледному еноту</h2><p class=\"s-hint\">Цвет → Насыщенность цвета</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 940 667\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"940\" height=\"667\" href=\"/content/9-klass-3-chetvert/media/977be983df66e953.webp\"></image><rect class=\"hl\" x=\"27\" y=\"23\" width=\"64\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"97\" cy=\"19\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"97\" y=\"24.1\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"56\" y=\"71\" width=\"432\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"495\" cy=\"67\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"495\" y=\"72.6\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"410\" y=\"460\" width=\"262\" height=\"199\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"678\" cy=\"456\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"678\" y=\"460.9\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Перекрась в цвет приюта</h2><p class=\"s-hint\">Цвет → Перекрасить → оранжевый</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 940 607\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"940\" height=\"607\" href=\"/content/9-klass-3-chetvert/media/b995ba57e3ac4153.webp\"></image><rect class=\"hl\" x=\"27\" y=\"23\" width=\"64\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"97\" cy=\"19\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"97\" y=\"24.1\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"56\" y=\"212\" width=\"432\" height=\"133\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"495\" cy=\"209\" r=\"12.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"495\" y=\"213.7\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай чёрно-белое с одним цветом</h2><p class=\"s-hint\">Две копии фото: серая и цветная, обрезанная по фигуре</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Слой</th><th>Что с ним сделать</th></tr><tr><td>Нижний</td><td>насыщенность 0 %, обтекание «Перед текстом»</td></tr><tr><td>Верхний</td><td>обрезать до глаз, цвет оставить</td></tr><tr><td>Оба</td><td>выделить с Ctrl, Группировать</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Поставь диагноз фотографиям",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: рыжий кот стал зелёным",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Журналист сильно изменил цвет неба на фото, чтобы погода казалась страшнее. Это честно? Объясни. (К вопросу 12.01)",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Кота на фото 1 хорошо видно, контраст добавлен.</li><li><span class=\"stars\">★★</span> У енота появился цвет, фото 3 стало оранжевым.</li><li><span class=\"stars\">★★★</span> Серое фото с цветными глазами собрано из двух слоёв.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Макет страницы: титульная страница, WordArt, подложка</h2><p class=\"s-big\">Брошюра: обложка, заголовок, рамка</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/9c6cfd36e8a22c3c.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g38.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/aaa7a10f78b8be4b.webp",
+    "/content/9-klass-3-chetvert/media/5e890a5cc6f71d09.webp",
+    "/content/9-klass-3-chetvert/media/4c493d103891a52b.webp",
+    "/content/9-klass-3-chetvert/media/8555d6e9f9cd5022.webp",
+    "/content/9-klass-3-chetvert/media/54f83b646d55d93d.webp",
+    "/content/9-klass-3-chetvert/media/977be983df66e953.webp",
+    "/content/9-klass-3-chetvert/media/b995ba57e3ac4153.webp",
+    "/content/9-klass-3-chetvert/media/9c6cfd36e8a22c3c.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g38.html",
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "38_Fotografii.docx",
+      "url": "/content/9-klass-3-chetvert/files/38_Fotografii.docx",
+      "size": 261792,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

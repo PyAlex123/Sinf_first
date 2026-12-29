@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 72–73. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Пять животных», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, датчик движения. Датчик тоже отвечает «да» или «нет»: есть кто-то рядом или нет."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок проверяет предложение по рисунку и говорит, истина это или ложь.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3c681589001b865f.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, детективы! Я говорю: «В классе сидит слон». Это правда? Как вы проверили?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/a12c6fa810592389.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Днём спит, ночью летает, тяжелее слона бывает. Кто это? И где здесь неправда?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Сова! Она не тяжелее слона!»</p><p>Введите слова: правда по-научному «истина», неправда — «ложь».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Двое читают</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d441d5d060bc554b.webp\" alt=\"Экран: Двое читают\"></figure><p class=\"note\">Учебник, с. 72, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаю предложение, вы проверяете по рисунку. Истина или ложь?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ложь: детей двое. Истина. Ложь: он открыт. Ложь: книги разные. Истина.</p><p>Каждый раз спрашивайте: «Как докажешь?» Пусть ребёнок покажет на рисунке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Включён или выключен</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/31528fa0e57b13b2.webp\" alt=\"Экран: Включён или выключен\"></figure><p class=\"note\">Учебник, с. 72, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на экран: светится или нет?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ложь; истина; ложь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять животных</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/fcaa267c708d66d7.webp\" alt=\"Экран: Пять животных\"></figure><p class=\"note\">Учебник, с. 73, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто здесь дикий, а кто домашний? Проверим четыре предложения.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ложь: собака, корова и петух домашние. Ложь: их трое. Истина: слон и зебра. Ложь: зебра полосатая.</p><p>Слова урока: «все», «некоторые», «только», «ни одного».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Да или нет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/ec49fba64a03fe06.webp\" alt=\"Экран: Да или нет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Зелёная галочка — истина, красный крестик — ложь.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Истина; ложь; истина; истина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дикие и домашние</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b32887148a8b7f94.webp\" alt=\"Экран: Дикие и домашние\"></figure><p class=\"note\">Учебник, с. 73, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто живёт с человеком, а кто сам?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дикие: слон, зебра, лев, лиса. Домашние: собака, корова, петух, лошадь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ёжик на клетках</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/65f8d6985b8335b5.webp\" alt=\"Экран: Ёжик на клетках\"></figure><p class=\"note\">Учебник, с. 73, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Проверяем слова по клеткам. Идите пальцем.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Столбец 1, ряд 1 сверху; столбец 5, ряд 1 сверху.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ёжик и яблоки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/555591172c98d11b.webp\" alt=\"Экран: Ёжик и яблоки\"></figure><p class=\"note\">Учебник, с. 73, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ёжик стоит на зелёной клетке. Проверьте оба предложения.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Первое истина. Второе ложь: до синей две клетки вправо и одна вверх.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/77d8b0771820b8a5.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ЗЕБРА, 2 — ЗАЯЦ, 3 — РЫБА.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/2a632ef3c589cab0.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Истина — хлопни. Ложь — топни! Слушай учителя (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Двор и гость</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/4aa17da0ebfac0e6.webp\" alt=\"Экран: Двор и гость\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слон пришёл в гости. Слушайте и находите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слон; собака, кошка, лошадь, корова; птица.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правда о них</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/fef4b4c0d6f86761.webp\" alt=\"Экран: Правда о них\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверяйте каждую картинку: правда или нет?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пчела, самолёт, оранжевая бабочка; компьютер включён, лампа, телевизор; кит, рыба, осьминог.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто прав</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/e9bb50fa1a3823fa.webp\" alt=\"Экран: Кто прав\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Один сказал истину, другой ошибся. Кто прав?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Азиза; Зара; Мадина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дорога правды</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/19bafab0788bef9f.webp\" alt=\"Экран: Дорога правды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Крестик — это ложь, туда нельзя. Найдите дорогу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога в лабиринте одна; ↓→→↑→→↓↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0df8e2a02745356b.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зебра, клавиатура, ноутбук.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/e4dbee970571dbcd.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй правду и неправду.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/18c5c6bfd170f15a.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только диких животных!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/84263895362acf62.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом каждый говорит одну истину и одну ложь, класс отгадывает.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Как узнать, истина это или ложь?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Проверить: посмотреть, посчитать, спросить».</p><p><b>Дома, по желанию:</b> сыграть с семьёй: сказать три предложения, одно из них ложь. Кто найдёт?</p><p><b>В следующий раз:</b> урок 32, «Оптимальный вариант».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Обижается на слово «ложь»</td><td>Скажите: «Это не обман, а просто неверное предложение».</td></tr><tr><td>Отвечает не глядя на рисунок</td><td>«Докажи! Покажи пальцем».</td></tr><tr><td>Путает «все» и «некоторые»</td><td>Встаньте: «Все стоят? Некоторые стоят?» Покажите на детях.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

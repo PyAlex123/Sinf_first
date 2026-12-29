@@ -1,0 +1,485 @@
+{
+  "id": "3-g10",
+  "group": "gos",
+  "num": 10,
+  "title": "Компьютерные сети",
+  "sub": "Локальная, глобальная, wi-fi",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M66 70 L58 24 M134 70 L142 24\" stroke=\"#455a64\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"44\" y=\"70\" width=\"112\" height=\"44\" rx=\"10\" fill=\"#eceff1\" stroke=\"#607d8b\" stroke-width=\"4\"></rect><circle cx=\"70\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"86\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"102\" cy=\"96\" r=\"4\" fill=\"#fdd835\"></circle><circle cx=\"118\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><g transform=\"translate(100 40) scale(1.1)\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M-30 -14 Q0 -40 30 -14\"></path><path d=\"M-19 -3 Q0 -20 19 -3\"></path></g><circle cx=\"100\" cy=\"49.9\" r=\"5.5\" fill=\"#1e63d6\"></circle></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">3 класс · Урок 10</div><h1>Компьютерные сети</h1><p>Локальная, глобальная, wi-fi</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 474 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><path d=\"M44 62 L44 104 L100 104 M100 62 L100 116 M156 62 L156 104 L100 104\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"4\"></path><g transform=\"translate(44 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(156 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><rect x=\"78\" y=\"110\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#455a64\"></rect><circle cx=\"86\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"95\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"104\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"113\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">локальная</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">глобальная</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, юные связисты!</h2><p class=\"s-big\">Мышку берём только по команде «Связисты, за работу!»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 300\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><g transform=\"translate(60 40) scale(3.4)\"><path d=\"M30 4 C12 4 2 16 2 30 C2 46 16 56 30 56 C36 56 38 52 36 48 C34 44 36 40 42 40 L48 40 C55 40 58 35 58 28 C58 14 46 4 30 4 Z\" fill=\"#f6e2bd\" stroke=\"#a57a3e\" stroke-width=\"2\"></path><circle cx=\"18\" cy=\"22\" r=\"5\" fill=\"#e53935\"></circle><circle cx=\"30\" cy=\"14\" r=\"5\" fill=\"#fdd835\"></circle><circle cx=\"43\" cy=\"20\" r=\"5\" fill=\"#1e63d6\"></circle><circle cx=\"16\" cy=\"38\" r=\"5\" fill=\"#43a047\"></circle><circle cx=\"28\" cy=\"44\" r=\"4\" fill=\"#fff\" stroke=\"#a57a3e\" stroke-width=\"1.5\"></circle></g><g transform=\"translate(430 40)\"><rect x=\"0\" y=\"0\" width=\"70\" height=\"110\" rx=\"35\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"2.5\"></rect><path d=\"M35 0 L35 44 L0 44 L0 35 A35 35 0 0 1 35 0 Z\" fill=\"#e9edf2\" stroke=\"#6b7480\" stroke-width=\"2.5\"></path><line x1=\"35\" y1=\"0\" x2=\"35\" y2=\"44\" stroke=\"#6b7480\" stroke-width=\"2.5\"></line><text x=\"35\" y=\"150\" font-size=\"20\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">только по команде</text></g></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Загадка</div><h2>Как играть вместе за разными компьютерами?</h2><p class=\"s-big\">Соединить компьютеры в сеть!</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 240 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#ede7f6\"></rect><path d=\"M58 96 Q100 132 142 96\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"5\"></path><g transform=\"translate(58 98) scale(1.25)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#fff\"></rect><rect x=\"-11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(142 98) scale(1.25)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#fff\"></rect><rect x=\"-11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><circle cx=\"54\" cy=\"58\" r=\"4\" fill=\"#e53935\"></circle><circle cx=\"146\" cy=\"66\" r=\"4\" fill=\"#fdd835\"></circle></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>объяснять, что такое сеть</li><li>отличать локальную сеть от глобальной</li><li>знать, зачем нужен роутер</li><li>печатать слова</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 474 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><path d=\"M44 62 L44 104 L100 104 M100 62 L100 116 M156 62 L156 104 L100 104\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"4\"></path><g transform=\"translate(44 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(156 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><rect x=\"78\" y=\"110\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#455a64\"></rect><circle cx=\"86\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"95\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"104\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"113\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">локальная</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">глобальная</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Игра</div><h2>Паутинка</h2><p class=\"s-big\">Мы — компьютеры, нитка — провод!</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 240 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#f3e5f5\"></rect><line x1=\"100\" y1=\"75\" x2=\"180\" y2=\"75\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"157\" y2=\"120\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"100\" y2=\"139\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"43\" y2=\"120\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"20\" y2=\"75\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"43\" y2=\"30\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"100\" y2=\"11\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><line x1=\"100\" y1=\"75\" x2=\"157\" y2=\"30\" stroke=\"#90a4ae\" stroke-width=\"2\"></line><ellipse cx=\"100\" cy=\"75\" rx=\"26\" ry=\"21\" fill=\"none\" stroke=\"#90a4ae\" stroke-width=\"2\"></ellipse><ellipse cx=\"100\" cy=\"75\" rx=\"50\" ry=\"40\" fill=\"none\" stroke=\"#90a4ae\" stroke-width=\"2\"></ellipse><ellipse cx=\"100\" cy=\"75\" rx=\"74\" ry=\"59\" fill=\"none\" stroke=\"#90a4ae\" stroke-width=\"2\"></ellipse><g transform=\"translate(174.0 87.0) scale(0.5)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100.0 146.0) scale(0.5)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(26.0 87.00000000000001) scale(0.5)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(99.99999999999999 28.0) scale(0.5)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><circle cx=\"100\" cy=\"75\" r=\"14\" fill=\"#42a5f5\"></circle><path d=\"M90 70 Q100 64 110 70 M90 80 Q100 86 110 80\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"></path></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 32</div><h2>Зачем соединять компьютеры?</h2><p class=\"s-big\">Чтобы вместе играть, смотреть фильмы и общаться</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 240 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#ede7f6\"></rect><path d=\"M58 96 Q100 132 142 96\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"5\"></path><g transform=\"translate(58 98) scale(1.25)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#fff\"></rect><rect x=\"-11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(142 98) scale(1.25)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#fff\"></rect><rect x=\"-11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-46.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-38.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"11\" y=\"-31.0\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"0\" y=\"-23.5\" width=\"11\" height=\"7.5\" fill=\"#37474f\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><circle cx=\"54\" cy=\"58\" r=\"4\" fill=\"#e53935\"></circle><circle cx=\"146\" cy=\"66\" r=\"4\" fill=\"#fdd835\"></circle></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 33</div><h2>Локальная и глобальная сеть</h2><p class=\"s-big\">В одном здании — локальная. По всему миру — глобальная</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 474 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><path d=\"M44 62 L44 104 L100 104 M100 62 L100 116 M156 62 L156 104 L100 104\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"4\"></path><g transform=\"translate(44 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(156 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><rect x=\"78\" y=\"110\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#455a64\"></rect><circle cx=\"86\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"95\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"104\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"113\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">локальная</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">глобальная</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 34, задание 2</div><h2>Провод или wi-fi?</h2><p class=\"s-big\">Роутер соединяет устройства в беспроводную сеть</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 942 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M66 70 L58 24 M134 70 L142 24\" stroke=\"#455a64\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"44\" y=\"70\" width=\"112\" height=\"44\" rx=\"10\" fill=\"#eceff1\" stroke=\"#607d8b\" stroke-width=\"4\"></rect><circle cx=\"70\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"86\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"102\" cy=\"96\" r=\"4\" fill=\"#fdd835\"></circle><circle cx=\"118\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><g transform=\"translate(100 40) scale(1.1)\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M-30 -14 Q0 -40 30 -14\"></path><path d=\"M-19 -3 Q0 -20 19 -3\"></path></g><circle cx=\"100\" cy=\"49.9\" r=\"5.5\" fill=\"#1e63d6\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">роутер</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><g transform=\"translate(100 75) scale(1.0)\"><rect x=\"-32\" y=\"-62\" width=\"64\" height=\"124\" rx=\"12\" fill=\"#263238\"></rect><rect x=\"-27\" y=\"-52\" width=\"54\" height=\"100\" rx=\"4\" fill=\"#64b5f6\"></rect><rect x=\"-10\" y=\"53\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#78909c\"></rect><rect x=\"-20\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fdd835\"></rect><rect x=\"-5\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#e53935\"></rect><rect x=\"10\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#43a047\"></rect><rect x=\"-20\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fff\"></rect><rect x=\"-5\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#ff7043\"></rect><rect x=\"10\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#ab47bc\"></rect><rect x=\"-20\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#26c6da\"></rect><rect x=\"-5\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fff\"></rect><rect x=\"10\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fdd835\"></rect></g></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">телефон</text><svg x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M40 112 L160 112 L176 132 L24 132 Z\" fill=\"#b0bec5\" stroke=\"#546e7a\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><rect x=\"52\" y=\"44\" width=\"96\" height=\"66\" rx=\"6\" fill=\"#64b5f6\" stroke=\"#546e7a\" stroke-width=\"4\"></rect><rect x=\"62\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fff\"></rect><rect x=\"104\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"62\" y=\"84\" width=\"76\" height=\"16\" rx=\"3\" fill=\"#fff\"></rect></svg><rect x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"588.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">ноутбук</text><svg x=\"722\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eceff1\"></rect><rect x=\"30\" y=\"18\" width=\"140\" height=\"96\" rx=\"8\" fill=\"#37474f\"></rect><rect x=\"38\" y=\"25\" width=\"124\" height=\"80\" fill=\"#e3f2fd\"></rect><rect x=\"38\" y=\"25\" width=\"124\" height=\"80\" fill=\"#3b7fd9\"></rect><rect x=\"46\" y=\"32\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#eceff1\"></rect><rect x=\"46\" y=\"54\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"46\" y=\"76\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffcc80\"></rect><rect x=\"38\" y=\"98\" width=\"124\" height=\"7\" fill=\"#1d2633\"></rect><rect x=\"88\" y=\"114\" width=\"24\" height=\"14\" fill=\"#546e7a\"></rect><rect x=\"66\" y=\"128\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#546e7a\"></rect></svg><rect x=\"722\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"822.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">компьютер</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 35, задание 3</div><h2>Что можно передать по сети?</h2><p class=\"s-big\">Тексты, видео, рисунки, музыку, числа. А запахи — нельзя!</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 708 438.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><rect x=\"56\" y=\"14\" width=\"88\" height=\"122\" rx=\"6\" fill=\"#fff\" stroke=\"#90a4ae\" stroke-width=\"3\"></rect><text x=\"80\" y=\"46\" font-size=\"22\" font-weight=\"800\" fill=\"#1e63d6\" text-anchor=\"middle\" font-family=\"Arial\">Аа</text><rect x=\"70\" y=\"60\" width=\"60\" height=\"5\" rx=\"2\" fill=\"#b0bec5\"></rect><rect x=\"70\" y=\"73\" width=\"60\" height=\"5\" rx=\"2\" fill=\"#b0bec5\"></rect><rect x=\"70\" y=\"86\" width=\"60\" height=\"5\" rx=\"2\" fill=\"#b0bec5\"></rect><rect x=\"70\" y=\"99\" width=\"60\" height=\"5\" rx=\"2\" fill=\"#b0bec5\"></rect><rect x=\"70\" y=\"112\" width=\"36\" height=\"5\" rx=\"2\" fill=\"#b0bec5\"></rect></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">тексты</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#ffebee\"></rect><rect x=\"30\" y=\"26\" width=\"140\" height=\"96\" rx=\"12\" fill=\"#e53935\"></rect><path d=\"M86 52 L122 74 L86 96 Z\" fill=\"#fff\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">видео</text><svg x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff3e0\"></rect><path d=\"M70 140 L92 30 M130 140 L108 30 M100 120 L100 146\" stroke=\"#8d6e63\" stroke-width=\"6\" stroke-linecap=\"round\"></path><rect x=\"56\" y=\"22\" width=\"88\" height=\"80\" fill=\"#fff\" stroke=\"#8d6e63\" stroke-width=\"5\"></rect><path d=\"M88 92 L84 70 L116 70 L112 92 Z\" fill=\"#7e57c2\"></path><path d=\"M100 70 L100 50 M100 62 L88 48 M100 62 L112 48\" stroke=\"#43a047\" stroke-width=\"3\"></path><circle cx=\"100\" cy=\"44\" r=\"7\" fill=\"#e53935\"></circle><circle cx=\"86\" cy=\"44\" r=\"6\" fill=\"#fdd835\"></circle><circle cx=\"114\" cy=\"44\" r=\"6\" fill=\"#42a5f5\"></circle><rect x=\"48\" y=\"102\" width=\"104\" height=\"8\" rx=\"3\" fill=\"#8d6e63\"></rect></svg><rect x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"588.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">рисунки</text><svg x=\"20\" y=\"228.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"14\" y1=\"40\" x2=\"186\" y2=\"40\" stroke=\"#455a64\" stroke-width=\"2\"></line><line x1=\"14\" y1=\"54\" x2=\"186\" y2=\"54\" stroke=\"#455a64\" stroke-width=\"2\"></line><line x1=\"14\" y1=\"68\" x2=\"186\" y2=\"68\" stroke=\"#455a64\" stroke-width=\"2\"></line><line x1=\"14\" y1=\"82\" x2=\"186\" y2=\"82\" stroke=\"#455a64\" stroke-width=\"2\"></line><line x1=\"14\" y1=\"96\" x2=\"186\" y2=\"96\" stroke=\"#455a64\" stroke-width=\"2\"></line><ellipse cx=\"36\" cy=\"110\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 36 110)\" fill=\"#e53935\"></ellipse><line x1=\"44\" y1=\"108\" x2=\"44\" y2=\"70\" stroke=\"#e53935\" stroke-width=\"3\"></line><ellipse cx=\"58\" cy=\"101\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 58 101)\" fill=\"#fb8c00\"></ellipse><line x1=\"66\" y1=\"99\" x2=\"66\" y2=\"61\" stroke=\"#fb8c00\" stroke-width=\"3\"></line><ellipse cx=\"80\" cy=\"92\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 80 92)\" fill=\"#fdd835\"></ellipse><line x1=\"88\" y1=\"90\" x2=\"88\" y2=\"52\" stroke=\"#fdd835\" stroke-width=\"3\"></line><ellipse cx=\"102\" cy=\"83\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 102 83)\" fill=\"#43a047\"></ellipse><line x1=\"110\" y1=\"81\" x2=\"110\" y2=\"43\" stroke=\"#43a047\" stroke-width=\"3\"></line><ellipse cx=\"124\" cy=\"74\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 124 74)\" fill=\"#26c6da\"></ellipse><line x1=\"132\" y1=\"72\" x2=\"132\" y2=\"34\" stroke=\"#26c6da\" stroke-width=\"3\"></line><ellipse cx=\"146\" cy=\"65\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 146 65)\" fill=\"#1e63d6\"></ellipse><line x1=\"154\" y1=\"63\" x2=\"154\" y2=\"25\" stroke=\"#1e63d6\" stroke-width=\"3\"></line><ellipse cx=\"168\" cy=\"56\" rx=\"9\" ry=\"7\" transform=\"rotate(-20 168 56)\" fill=\"#8e44ad\"></ellipse><line x1=\"176\" y1=\"54\" x2=\"176\" y2=\"16\" stroke=\"#8e44ad\" stroke-width=\"3\"></line></svg><rect x=\"20\" y=\"228.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"412.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">музыку</text><svg x=\"254\" y=\"228.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff8e1\"></rect><text x=\"52\" y=\"98\" font-size=\"64\" font-weight=\"800\" fill=\"#e53935\" text-anchor=\"middle\" font-family=\"Arial\">1</text><text x=\"100\" y=\"98\" font-size=\"64\" font-weight=\"800\" fill=\"#43a047\" text-anchor=\"middle\" font-family=\"Arial\">2</text><text x=\"148\" y=\"98\" font-size=\"64\" font-weight=\"800\" fill=\"#1e63d6\" text-anchor=\"middle\" font-family=\"Arial\">3</text></svg><rect x=\"254\" y=\"228.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"412.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">числа</text><svg x=\"488\" y=\"228.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fce4ec\"></rect><circle cx=\"86\" cy=\"80\" r=\"56\" fill=\"#ffcc80\"></circle><circle cx=\"66\" cy=\"66\" r=\"6\" fill=\"#3e2723\"></circle><circle cx=\"106\" cy=\"66\" r=\"6\" fill=\"#3e2723\"></circle><path d=\"M86 66 Q78 92 82 98 Q92 104 98 96\" fill=\"#ffb74d\" stroke=\"#c8874a\" stroke-width=\"4\" stroke-linecap=\"round\"></path><path d=\"M70 114 Q86 122 102 114\" fill=\"none\" stroke=\"#3e2723\" stroke-width=\"4\" stroke-linecap=\"round\"></path><path d=\"M150 104 Q140 92 150 80 Q160 68 150 56 M168 100 Q158 88 168 76 Q178 64 168 52\" fill=\"none\" stroke=\"#43a047\" stroke-width=\"4\" stroke-linecap=\"round\"></path></svg><rect x=\"488\" y=\"228.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"588.0\" y=\"412.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">запахи?</text></svg></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Самая известная глобальная сеть — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg>",
+      "word": "ИНТЕРНЕТ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Главный компьютер в локальной сети — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ede7f6\"></rect><rect x=\"58\" y=\"16\" width=\"84\" height=\"26\" rx=\"4\" fill=\"#37474f\"></rect><circle cx=\"72\" cy=\"29\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"84\" cy=\"29\" r=\"4\" fill=\"#fdd835\"></circle><rect x=\"98\" y=\"25\" width=\"34\" height=\"8\" rx=\"2\" fill=\"#78909c\"></rect><rect x=\"58\" y=\"46\" width=\"84\" height=\"26\" rx=\"4\" fill=\"#37474f\"></rect><circle cx=\"72\" cy=\"59\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"84\" cy=\"59\" r=\"4\" fill=\"#fdd835\"></circle><rect x=\"98\" y=\"55\" width=\"34\" height=\"8\" rx=\"2\" fill=\"#78909c\"></rect><rect x=\"58\" y=\"76\" width=\"84\" height=\"26\" rx=\"4\" fill=\"#37474f\"></rect><circle cx=\"72\" cy=\"89\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"84\" cy=\"89\" r=\"4\" fill=\"#fdd835\"></circle><rect x=\"98\" y=\"85\" width=\"34\" height=\"8\" rx=\"2\" fill=\"#78909c\"></rect><rect x=\"58\" y=\"106\" width=\"84\" height=\"26\" rx=\"4\" fill=\"#37474f\"></rect><circle cx=\"72\" cy=\"119\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"84\" cy=\"119\" r=\"4\" fill=\"#fdd835\"></circle><rect x=\"98\" y=\"115\" width=\"34\" height=\"8\" rx=\"2\" fill=\"#78909c\"></rect></svg>",
+      "word": "СЕРВЕР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Устройство с антеннами, которое раздаёт wi-fi",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M66 70 L58 24 M134 70 L142 24\" stroke=\"#455a64\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"44\" y=\"70\" width=\"112\" height=\"44\" rx=\"10\" fill=\"#eceff1\" stroke=\"#607d8b\" stroke-width=\"4\"></rect><circle cx=\"70\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"86\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"102\" cy=\"96\" r=\"4\" fill=\"#fdd835\"></circle><circle cx=\"118\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><g transform=\"translate(100 40) scale(1.1)\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M-30 -14 Q0 -40 30 -14\"></path><path d=\"M-19 -3 Q0 -20 19 -3\"></path></g><circle cx=\"100\" cy=\"49.9\" r=\"5.5\" fill=\"#1e63d6\"></circle></svg>",
+      "word": "РОУТЕР",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какое устройство раздаёт wi-fi — подключает телефоны и ноутбуки к интернету без проводов?",
+        "kid": "Что раздаёт wi-fi?",
+        "hint": "У него антенны",
+        "do": [
+          "Один щелчок по правильной картинке."
+        ],
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "tv"
+          ],
+          [
+            "pic",
+            "router"
+          ],
+          [
+            "pic",
+            "radio"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Сеть из компьютеров в одном кабинете — какая это сеть?",
+        "kid": "Сеть в кабинете — это…",
+        "hint": "В одном здании",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "lan"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "локальная"
+          ],
+          [
+            "txt",
+            "глобальная"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Самая известная глобальная сеть — это…",
+        "kid": "Самая известная глобальная сеть",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "globe"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Интернет"
+          ],
+          [
+            "txt",
+            "телевизор"
+          ],
+          [
+            "txt",
+            "радио"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Мадина за компьютером 1 отправляет сообщение по сети. Какой компьютер его НЕ получит?",
+        "kid": "Кто не получит сообщение?",
+        "hint": "У какого компьютера нет провода?",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "net_task"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "6"
+          ],
+          [
+            "txt",
+            "3"
+          ],
+          [
+            "txt",
+            "5"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><ul class=\"s-list\"><li>Wi-fi включён — машем!</li><li>Выключен — замерли!</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Протягиваем провода глазами</text></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Что можно передать по компьютерной сети? Разложи картинки.",
+        "kid": "Что передаётся по сети?",
+        "hint": "Нос — это запах",
+        "do": [
+          "Перетащить каждую картинку в свою корзину."
+        ],
+        "cap": "Что передаётся по сети?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Можно передать ✓",
+            "color": "#2e9d55",
+            "keys": [
+              "textdoc",
+              "video",
+              "painting",
+              "notes",
+              "numbers"
+            ]
+          },
+          {
+            "lab": "Нельзя ✗",
+            "color": "#e53935",
+            "keys": [
+              "nose"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 2,
+        "say": "Как ноутбук подключится к интернету без проводов?",
+        "kid": "Без проводов — это…",
+        "hint": "Вайфай",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "router"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "по wi-fi"
+          ],
+          [
+            "txt",
+            "по почте"
+          ],
+          [
+            "txt",
+            "по радио"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 7,
+      "level": {
+        "stars": 2,
+        "say": "Как называется главный компьютер в локальной сети?",
+        "kid": "Главный компьютер в сети",
+        "hint": "С-…",
+        "do": [
+          "Нажать на правильный ответ."
+        ],
+        "show": [
+          "lan"
+        ],
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "сервер"
+          ],
+          [
+            "txt",
+            "принтер"
+          ],
+          [
+            "txt",
+            "монитор"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 8,
+      "level": {
+        "stars": 3,
+        "say": "Локальная или глобальная? Разложи картинки.",
+        "kid": "Локальная или глобальная?",
+        "hint": "Школа — одно здание",
+        "do": [
+          "Перетащить каждую картинку в свою корзину."
+        ],
+        "cap": "Локальная или глобальная?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Локальная",
+            "color": "#1e63d6",
+            "keys": [
+              "lan",
+              "school"
+            ]
+          },
+          {
+            "lab": "Глобальная",
+            "color": "#8e44ad",
+            "keys": [
+              "globe",
+              "web"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 9,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово из букв.",
+        "kid": "Д, О, В, О, Р, П — собери слово",
+        "hint": "Им подключают компьютер к сети",
+        "do": [
+          "Перетащить буквы в окошки по порядку.",
+          "Прочитать слово."
+        ],
+        "cap": "Слово ПРОВОД",
+        "pic": "cable",
+        "type": "word",
+        "letters": [
+          "Д",
+          "О",
+          "В",
+          "О",
+          "Р",
+          "П"
+        ],
+        "word": "ПРОВОД"
+      }
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 13,
+      "level": "free",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 13</div><span class=\"stars free\">свободное</span><h2>Сети вокруг нас</h2><p class=\"s-hint\">Где ты видел роутер или wi-fi?</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 942 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M66 70 L58 24 M134 70 L142 24\" stroke=\"#455a64\" stroke-width=\"7\" stroke-linecap=\"round\"></path><rect x=\"44\" y=\"70\" width=\"112\" height=\"44\" rx=\"10\" fill=\"#eceff1\" stroke=\"#607d8b\" stroke-width=\"4\"></rect><circle cx=\"70\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"86\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><circle cx=\"102\" cy=\"96\" r=\"4\" fill=\"#fdd835\"></circle><circle cx=\"118\" cy=\"96\" r=\"4\" fill=\"#43a047\"></circle><g transform=\"translate(100 40) scale(1.1)\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M-30 -14 Q0 -40 30 -14\"></path><path d=\"M-19 -3 Q0 -20 19 -3\"></path></g><circle cx=\"100\" cy=\"49.9\" r=\"5.5\" fill=\"#1e63d6\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">роутер</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><g transform=\"translate(100 75) scale(1.0)\"><rect x=\"-32\" y=\"-62\" width=\"64\" height=\"124\" rx=\"12\" fill=\"#263238\"></rect><rect x=\"-27\" y=\"-52\" width=\"54\" height=\"100\" rx=\"4\" fill=\"#64b5f6\"></rect><rect x=\"-10\" y=\"53\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#78909c\"></rect><rect x=\"-20\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fdd835\"></rect><rect x=\"-5\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#e53935\"></rect><rect x=\"10\" y=\"-42\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#43a047\"></rect><rect x=\"-20\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fff\"></rect><rect x=\"-5\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#ff7043\"></rect><rect x=\"10\" y=\"-26\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#ab47bc\"></rect><rect x=\"-20\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#26c6da\"></rect><rect x=\"-5\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fff\"></rect><rect x=\"10\" y=\"-10\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#fdd835\"></rect></g></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">телефон</text><svg x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><path d=\"M40 112 L160 112 L176 132 L24 132 Z\" fill=\"#b0bec5\" stroke=\"#546e7a\" stroke-width=\"3\" stroke-linejoin=\"round\"></path><rect x=\"52\" y=\"44\" width=\"96\" height=\"66\" rx=\"6\" fill=\"#64b5f6\" stroke=\"#546e7a\" stroke-width=\"4\"></rect><rect x=\"62\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fff\"></rect><rect x=\"104\" y=\"54\" width=\"34\" height=\"24\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"62\" y=\"84\" width=\"76\" height=\"16\" rx=\"3\" fill=\"#fff\"></rect></svg><rect x=\"488\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"588.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">ноутбук</text><svg x=\"722\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eceff1\"></rect><rect x=\"30\" y=\"18\" width=\"140\" height=\"96\" rx=\"8\" fill=\"#37474f\"></rect><rect x=\"38\" y=\"25\" width=\"124\" height=\"80\" fill=\"#e3f2fd\"></rect><rect x=\"38\" y=\"25\" width=\"124\" height=\"80\" fill=\"#3b7fd9\"></rect><rect x=\"46\" y=\"32\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#eceff1\"></rect><rect x=\"46\" y=\"54\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#fdd835\"></rect><rect x=\"46\" y=\"76\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#ffcc80\"></rect><rect x=\"38\" y=\"98\" width=\"124\" height=\"7\" fill=\"#1d2633\"></rect><rect x=\"88\" y=\"114\" width=\"24\" height=\"14\" fill=\"#546e7a\"></rect><rect x=\"66\" y=\"128\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#546e7a\"></rect></svg><rect x=\"722\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"822.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">компьютер</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Моя сеть</div><h2>Какие сети я знаю?</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 474 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><path d=\"M44 62 L44 104 L100 104 M100 62 L100 116 M156 62 L156 104 L100 104\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"4\"></path><g transform=\"translate(44 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(156 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><rect x=\"78\" y=\"110\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#455a64\"></rect><circle cx=\"86\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"95\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"104\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"113\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">локальная</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">глобальная</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Покажи пальцем, как у тебя получилось</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><circle cx=\"110\" cy=\"105\" r=\"78\" fill=\"#43a047\"></circle><g transform=\"translate(110 105) scale(2.4)\"><path d=\"M0 18 L0 -18 M-14 -4 L0 -18 L14 -4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"110\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">всё получилось</text><circle cx=\"320\" cy=\"105\" r=\"78\" fill=\"#f2a516\"></circle><g transform=\"translate(320 105) scale(2.4)\"><path d=\"M-18 0 L18 0 M4 -14 L18 0 L4 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"320\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">почти</text><circle cx=\"530\" cy=\"105\" r=\"78\" fill=\"#e53935\"></circle><g transform=\"translate(530 105) scale(2.4)\"><path d=\"M0 -18 L0 18 M-14 4 L0 18 L14 4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"530\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">было трудно</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">Итог</div><h2>Компьютерные сети</h2><ul class=\"s-list\"><li>Сеть — соединённые устройства</li><li>Локальная — в одном здании</li><li>Глобальная — по всему миру, Интернет</li><li>Роутер раздаёт wi-fi</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 474 224.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><path d=\"M44 62 L44 104 L100 104 M100 62 L100 116 M156 62 L156 104 L100 104\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"4\"></path><g transform=\"translate(44 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(100 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><g transform=\"translate(156 62) scale(0.95)\"><rect x=\"-26\" y=\"-50\" width=\"52\" height=\"38\" rx=\"4\" fill=\"#37474f\"></rect><rect x=\"-22\" y=\"-46\" width=\"44\" height=\"30\" fill=\"#64b5f6\"></rect><rect x=\"-4\" y=\"-12\" width=\"8\" height=\"8\" fill=\"#546e7a\"></rect><rect x=\"-14\" y=\"-5\" width=\"28\" height=\"5\" rx=\"2\" fill=\"#546e7a\"></rect></g><rect x=\"78\" y=\"110\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#455a64\"></rect><circle cx=\"86\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"95\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"104\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle><circle cx=\"113\" cy=\"119\" r=\"2.5\" fill=\"#43a047\"></circle></svg><rect x=\"20\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">локальная</text><svg x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg><rect x=\"254\" y=\"14.0\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"354.0\" y=\"198.0\" font-size=\"24\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">глобальная</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Кодирование информации</h2><p class=\"s-big\">Смайлики, пиктограммы и коды</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><circle cx=\"100\" cy=\"75\" r=\"56\" fill=\"#fdd835\" stroke=\"#f2a516\" stroke-width=\"5\"></circle><ellipse cx=\"80\" cy=\"62\" rx=\"7\" ry=\"10\" fill=\"#4e342e\"></ellipse><ellipse cx=\"120\" cy=\"62\" rx=\"7\" ry=\"10\" fill=\"#4e342e\"></ellipse><path d=\"M70 88 Q100 120 130 88\" fill=\"none\" stroke=\"#4e342e\" stroke-width=\"7\" stroke-linecap=\"round\"></path></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><circle cx=\"100\" cy=\"75\" r=\"62\" fill=\"#43a047\"></circle><g transform=\"translate(100 76) scale(1.5)\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M-30 -14 Q0 -40 30 -14\"></path><path d=\"M-19 -3 Q0 -20 19 -3\"></path></g><circle cx=\"100\" cy=\"89.5\" r=\"7.5\" fill=\"#fff\"></circle></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><rect x=\"96\" y=\"118\" width=\"8\" height=\"32\" fill=\"#90a4ae\"></rect><path d=\"M100 10 L156 112 L44 112 Z\" fill=\"#fff\" stroke=\"#e53935\" stroke-width=\"10\" stroke-linejoin=\"round\"></path><g transform=\"translate(88 78) scale(0.85)\" stroke=\"#1b1b1b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><circle cx=\"3\" cy=\"-31\" r=\"7\" fill=\"#1b1b1b\" stroke=\"none\"></circle><path d=\"M1 -21 L-3 0 L-13 19 M-3 0 L9 19 M0 -15 L-13 -5 M0 -15 L13 -9\"></path></g><g transform=\"translate(114 86) scale(0.6)\" stroke=\"#1b1b1b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><circle cx=\"3\" cy=\"-31\" r=\"7\" fill=\"#1b1b1b\" stroke=\"none\"></circle><path d=\"M1 -21 L-3 0 L-13 19 M-3 0 L9 19 M0 -15 L-13 -5 M0 -15 L13 -9\"></path></g></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-2-chetvert/scenarios/3-g10.json",
+  "media": [],
+  "frame": null,
+  "apps": [],
+  "files": []
+}

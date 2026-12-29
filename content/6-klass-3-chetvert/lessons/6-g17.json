@@ -1,0 +1,336 @@
+{
+  "id": "6-g17",
+  "group": "gos",
+  "num": 17,
+  "title": "Алгоритм повторения",
+  "sub": "Много шагов в двух строчках",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 17</div><h1 class=\"h5\">Алгоритм повторения</h1><p>Много шагов в двух строчках</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>узнать, что такое повторение</li><li>найти в алгоритме одинаковые шаги</li><li>записать длинный алгоритм коротко</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 122</div><h2>Повторение</h2><p class=\"s-big\">Делать что-либо более одного раза</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍽️</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 125</div><h2>Лестница</h2><p class=\"s-big\">Два шага повторяются снова и снова</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 326 462\" class=\"gd\" role=\"img\" aria-label=\"клетки\"><rect width=\"326\" height=\"462\" fill=\"#eef1f4\"></rect><text x=\"34.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">A</text><text x=\"54.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">B</text><text x=\"74.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">C</text><text x=\"94.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">D</text><text x=\"114.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">E</text><text x=\"134.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">F</text><text x=\"154.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">G</text><text x=\"174.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">H</text><text x=\"194.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">I</text><text x=\"214.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">J</text><text x=\"234.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">K</text><text x=\"254.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">L</text><text x=\"274.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">M</text><text x=\"294.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">N</text><text x=\"314.0\" y=\"15\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">O</text><text x=\"12\" y=\"35\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">1</text><rect x=\"24\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"21\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"55\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">2</text><rect x=\"24\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"41\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"41\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"41\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"41\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"41\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"75\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">3</text><rect x=\"24\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"61\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"61\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"95\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">4</text><rect x=\"24\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"81\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"81\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"115\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">5</text><rect x=\"24\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"101\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"101\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"135\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">6</text><rect x=\"24\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"121\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"121\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"155\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">7</text><rect x=\"24\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"141\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"141\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"141\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"141\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"141\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"175\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">8</text><rect x=\"24\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"161\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"161\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"195\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">9</text><rect x=\"24\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"181\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"181\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"215\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">10</text><rect x=\"24\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"201\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"201\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"235\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">11</text><rect x=\"24\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"221\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"221\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"255\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">12</text><rect x=\"24\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"241\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"241\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"241\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"241\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"241\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"275\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">13</text><rect x=\"24\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"261\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"261\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"295\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">14</text><rect x=\"24\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"281\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"281\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"315\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">15</text><rect x=\"24\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"301\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"301\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"335\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">16</text><rect x=\"24\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"321\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"321\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"355\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">17</text><rect x=\"24\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"341\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"341\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"341\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"341\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"341\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"375\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">18</text><rect x=\"24\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"361\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"361\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"395\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">19</text><rect x=\"24\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"381\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"381\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"415\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">20</text><rect x=\"24\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"401\" width=\"20\" height=\"20\" fill=\"#ffd84d\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"401\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"435\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">21</text><rect x=\"24\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"421\" width=\"20\" height=\"20\" fill=\"#e08a1e\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"421\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"12\" y=\"455\" text-anchor=\"middle\" style=\"font-size:12px\" fill=\"#4b5a6b\">22</text><rect x=\"24\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"44\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"64\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"84\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"104\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"124\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"144\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"164\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"184\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"204\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"224\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"244\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"264\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"284\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><rect x=\"304\" y=\"441\" width=\"20\" height=\"20\" fill=\"#fff\" stroke=\"#93a0ae\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Вымыть 20 тарелок: одно и то же действие. Это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍽️</text></svg>",
+      "word": "ПОВТОРЕНИЕ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Последовательность команд",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg>",
+      "word": "АЛГОРИТМ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Повторить 4 … Какое слово пропущено?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg>",
+      "word": "РАЗА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Сделай столбцы узкими</h2><p class=\"s-hint\">Выдели A–O → Формат → Ширина столбца → 2,14</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1270 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1270\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/d60d613bcecc5a7c.webp\"></image><rect class=\"hl\" x=\"30\" y=\"177\" width=\"1234\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"1253\" cy=\"172\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1253\" y=\"178.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"819\" y=\"108\" width=\"76\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"903\" cy=\"103\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"903\" y=\"109.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"829\" y=\"203\" width=\"196\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"1033\" cy=\"198\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1033\" y=\"204.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>5 клеток вверх, 3 вправо</h2><p class=\"s-hint\">B21 уже считается</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/5de0d7e4e138e41d.webp\"></image><rect class=\"hl\" x=\"54\" y=\"588\" width=\"31\" height=\"127\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"93\" cy=\"584\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"93\" y=\"589.9\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"79\" y=\"588\" width=\"81\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"168\" cy=\"584\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"168\" y=\"589.9\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"219\" y=\"98\" width=\"36\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"263\" cy=\"93\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"263\" y=\"99.6\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Ещё 3 раза то же самое</h2><p class=\"s-hint\">Угол считаем один раз</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/75e31be23f680945.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Запиши лестницу двумя шагами</h2><p class=\"s-hint\">Начни: «Повторить … раза»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/75e31be23f680945.webp\"></image><rect class=\"hl\" x=\"486\" y=\"224\" width=\"87\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Нарисуй стену и запиши её алгоритм</h2><p class=\"s-hint\">Начни с клетки B5</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 480\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"480\" href=\"/content/6-klass-3-chetvert/media/c96fc962719c8963.webp\"></image><rect class=\"hl\" x=\"54\" y=\"297\" width=\"31\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">свободное</span><h2>Придумай узор, а сосед нарисует</h2><p class=\"s-hint\">Дай соседу только алгоритм</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"300\" href=\"/content/6-klass-3-chetvert/media/020b140bb43d5990.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Повторить 4 раза: встать, обернуться, сесть. Сколько всего действий?",
+        "kid": "Повторить 4 раза: встать, обернуться, сесть. Сколько всего действий?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "4"
+          ],
+          [
+            "txt",
+            "12"
+          ],
+          [
+            "txt",
+            "7"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Взять ручку, положить, взять, положить, взять, положить. Как записать короче?",
+        "kid": "Взять ручку, положить, взять, положить, взять, положить. Как записать короче?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Повторить 3 раза: взять, положить"
+          ],
+          [
+            "txt",
+            "Повторить 2 раза: взять"
+          ],
+          [
+            "txt",
+            "Повторить 6 раз: взять, положить"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Сколько ступеней у лестницы?",
+        "kid": "Сколько ступеней у лестницы?",
+        "show": [
+          "ladder"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "5"
+          ],
+          [
+            "txt",
+            "3"
+          ],
+          [
+            "txt",
+            "4"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Что повторяется в узоре?",
+        "kid": "Что повторяется в узоре?",
+        "show": [
+          "wall"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "вправо, вниз"
+          ],
+          [
+            "txt",
+            "вверх, вправо"
+          ],
+          [
+            "txt",
+            "вверх, вправо, вниз, вправо"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: последовательность команд",
+        "kid": "Собери слово: последовательность команд",
+        "pic": "e_target",
+        "type": "word",
+        "letters": [
+          "Р",
+          "Л",
+          "М",
+          "О",
+          "Т",
+          "А",
+          "Г",
+          "И"
+        ],
+        "word": "АЛГОРИТМ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Лестница нарисована верно: 4 ступени.</li><li><span class=\"stars\">★★</span> Записан короткий алгоритм лестницы.</li><li><span class=\"stars\">★★★</span> Нарисована стена и записан её алгоритм.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Создание алгоритма с помощью повторения</h2><p class=\"s-big\">Блок-схема с вопросом</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M100 20L180 75L100 130L20 75Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\" stroke-width=\"4\"></path></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-3-chetvert/scenarios/6-g17.json",
+  "media": [
+    "/content/6-klass-3-chetvert/media/d60d613bcecc5a7c.webp",
+    "/content/6-klass-3-chetvert/media/5de0d7e4e138e41d.webp",
+    "/content/6-klass-3-chetvert/media/75e31be23f680945.webp",
+    "/content/6-klass-3-chetvert/media/c96fc962719c8963.webp",
+    "/content/6-klass-3-chetvert/media/020b140bb43d5990.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": []
+}

@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Сначала цель, потом поля</b>. Ученик определяет, зачем нужна база, и выбирает для неё поля.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 98–104, занятия 1.1–1.4, 2.1–2.2"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 27: там таблицу книг создают кодом, а продумывают её так же, как сегодня."
+    }
+  ],
+  "goal": "<p>Ученик определяет, зачем нужна база, и выбирает для неё поля.</p>",
+  "words": [
+    "база данных",
+    "таблица",
+    "поле",
+    "распределённая база данных"
+  ],
+  "before": [
+    "Файл 27_Plan_bazy.docx на каждый ПК.",
+    "Ответы для вас: 27_Plan_bazy_otvety.docx. Access сегодня не нужен.",
+    "Карточки с полями для игры: имя, телефон, рост, любимый цвет, эл. почта, очки."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! В этой четверти мы хранители данных. Сделаем базу для турнира, для школьной библиотеки и для спектакля. Мышку берём только по команде. Хранители данных, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«В поликлинике тысяча пациентов. Врач находит вашу карточку за секунду. Как?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Ищет в компьютере.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если искать в стопке бумаг?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Долго…</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Данные лежат в базе. Сегодня придумаем свою базу для турнира по играм.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: понять, зачем людям базы данных; записать цель своей базы; выбрать для неё поля.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Нужно или лишнее» — 4 мин</h4><p>Учитель показывает карточку с полем. Нужно турниру — встали, лишнее — сидим.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Имя в игре?»</i></blockquote><p class=\"kids\"><span>Дети:</span> встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Рост?»</i></blockquote><p class=\"kids\"><span>Дети:</span> сидят.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько очков?»</i></blockquote><p class=\"kids\"><span>Дети:</span> встают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему не спросить всё подряд?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Лишние личные данные собирать нельзя.</p><h4>Учебник, с. 99–103 — 6 мин</h4><p>Прочитайте ключевые слова и рамку «Осторожно!».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что решаем первым, до компьютера?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Зачем нужна база.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое поле?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один кусочек данных: имя или дата рождения.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему страну записывают отдельным полем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы найти всех, кто там живёт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какое имя поля лучше: «Дата рождения» или «день рождения человека, месяц и год»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Первое, оно короткое и понятное.</p><p class=\"note\">Обычная текстовая база: одна таблица. Распределённая: данные лежат на разных компьютерах. Flying High и Ultimate League — названия клуба и турнира из учебника.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Чья база</th><th>Что хранит</th><th>Зачем</th></tr><tr><td>Спортклуб</td><td>имя, адрес, эл. почта</td><td>выдать карту, написать письмо</td></tr><tr><td>Интернет-магазин</td><td>товары, заказы</td><td>найти товар, доставить покупку</td></tr><tr><td>Больница</td><td>имя, дата рождения, лечение</td><td>правильно лечить</td></tr><tr><td>Турнир</td><td>имя в игре, очки</td><td>найти победителя</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Кому нужна база</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Хранители данных, за работу!»</i></blockquote><p class=\"note\">Ответы для проверки: 27_Plan_bazy_otvety.docx. У детей ответы могут быть другими, главное, чтобы у каждого поля была цель.</p><div class=\"stepcard\" id=\"step-clb\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Клуб Flying High</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «27_Plan_bazy». Спортивный клуб записывает нового участника. Зачем ему каждая строчка? Напишите цель.»</i></blockquote><ol class=\"do\"><li>Имя уже заполнено. Осталось четыре строки.</li><li>В пустую строку добавить свои данные, например телефон.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Данные</th><th>Цель</th></tr><tr><td>Имя</td><td>выдать карту участника</td></tr><tr><td>Адрес</td><td>отправить письмо</td></tr><tr><td>Эл. почта</td><td>отправить электронное письмо</td></tr><tr><td>Уровень</td><td>знать, что доступно участнику</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Занятие 1.1: у каждых данных есть цель</figcaption></figure></div><div class=\"stepcard\" id=\"step-aim\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Цель турнира</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Люди платят за участие и полгода играют. Победит тот, у кого больше очков. Что должны знать организаторы?»</i></blockquote><ol class=\"do\"><li>Какая цель у базы?</li><li>Чьи это данные и кто ими пользуется?</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Вопрос</th><th>Ответ</th></tr><tr><td>Какая цель у базы?</td><td>знать, кто играет и сколько очков набрал</td></tr><tr><td>Чьи это данные?</td><td>участников</td></tr><tr><td>Кто пользуется базой?</td><td>организаторы</td></tr></tbody></table></div></div><figcaption><b>Рисунок 3.</b> Занятие 1.4: цель базы</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: посмотрите на дверь, на окно, на доску, по 3 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 4.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Поле»: «текст» — пишем буквы в воздухе, «число» — показываем пальцами, «дата» — листаем календарь руками.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-fld\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Поля турнира</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Каждое поле с новой строки. Имя короткое. Рядом пример.»</i></blockquote><ol class=\"do\"><li>Нужны: имя в игре, игры, очки.</li><li>Имя и фамилия: два разных поля.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Название поля</th><th>Пример</th></tr><tr><td>Имя в игре</td><td>Барс</td></tr><tr><td>Имя</td><td>Тимур</td></tr><tr><td>Фамилия</td><td>Алиев</td></tr><tr><td>Дата рождения</td><td>12.03.2013</td></tr><tr><td>Оплачено</td><td>да</td></tr><tr><td>Игр сыграно</td><td>14</td></tr><tr><td>Очки</td><td>120</td></tr></tbody></table></div></div><figcaption><b>Рисунок 5.</b> Занятие 2.2: поля и примеры</figcaption></figure></div><div class=\"stepcard\" id=\"step-chk\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Лишнее поле</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Организатор придумал такие поля. Какие нужно убрать?»</i></blockquote><ol class=\"do\"><li>Записать под таблицей, что лишнее и почему.</li><li>Сохранить как: <b>My_Database_Plan</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">Имя в игре · Рост · Очки<br>Цвет глаз · Игр сыграно<br>Адрес школы · Оплачено</p></div></div><figcaption><b>Рисунок 6.</b> Лишние: рост, цвет глаз, адрес школы</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 27, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Поменяйтесь планами с соседом. Найдите у него одно лишнее поле.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Поднимите руку, у кого получилось больше шести нужных полей.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«С чего начинается база?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С цели.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое поле?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один вид данных, например имя.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке создадим эту базу в Access.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Клуб разобрать вместе у доски, самим заполнить только таблицу турнира.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Для клуба записано, зачем нужны данные.</td></tr><tr><td class=\"stars\">★★</td><td>Записана цель базы Ultimate League.</td></tr><tr><td class=\"stars\">★★★</td><td>Подобрано не меньше шести полей с примерами, лишних нет.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Пишет в одно поле имя, фамилию и адрес.</td><td>Разделить. Спросите: «А как найти всех Каримовых?»</td></tr><tr><td>Добавляет лишнее: рост, вес, любимый цвет.</td><td>Спросите: «Зачем это турниру?» Нет цели, значит, нет поля.</td></tr><tr><td>Название поля длинное.</td><td>Одно-три слова. Подробности в таблице не нужны.</td></tr></tbody></table>"
+}

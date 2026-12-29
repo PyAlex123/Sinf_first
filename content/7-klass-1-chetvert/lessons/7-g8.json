@@ -1,0 +1,394 @@
+{
+  "id": "7-g8",
+  "group": "gos",
+  "num": 8,
+  "title": "Практическое задание: Обеспечение безопасности при работе с интернетом",
+  "sub": "Буклет о безопасности для родителей",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 8</div><h1 class=\"h5\">Практическое задание: Обеспечение безопасности при работе с интернетом</h1><p>Буклет о безопасности для родителей</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакторы!</h2><p class=\"s-big\">Мышку берём только по команде «Редакторы, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>повторить правила безопасного интернета</li><li>оформить буклет для родителей</li><li>заменить слово во всём тексте сразу</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 29</div><h2>Наша аудитория</h2><p class=\"s-big\">Родители: крупно, спокойно, понятно</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">👨‍👩‍👧</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 30</div><h2>Найти и заменить</h2><p class=\"s-big\">Меняет слово во всём тексте сразу</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">латынь →</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">ботаника</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Его нельзя говорить даже другу",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg>",
+      "word": "ПАРОЛЬ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Небольшой лист с приглашением",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📄</text></svg>",
+      "word": "БУКЛЕТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Вредная программа",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "word": "ВИРУС",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Оформи заголовок и вставь Internet1</h2><p class=\"s-hint\">Обтекание «Квадрат»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 841 285\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"841\" height=\"285\" href=\"/content/7-klass-1-chetvert/media/ea85e8ce52c699f7.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Вставь таблицу с датами встреч</h2><p class=\"s-hint\">2 столбца, 4 строки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Дата</th><th>Время</th></tr><tr><td>10 июля</td><td>15:30–17:00</td></tr><tr><td>16 июля</td><td>15:30–17:00</td></tr><tr><td>20 июля</td><td>12:30–14:00</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Сделай темы списком со значками, а правила — с номерами</h2><p class=\"s-hint\">Главная → Маркеры</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 205\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"205\" href=\"/content/7-klass-1-chetvert/media/0f6fbdb240754cb5.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Сделай страницу альбомной, поля узкими, добавь рамку</h2><p class=\"s-hint\">Макет и Конструктор</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 841 580\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"841\" height=\"580\" href=\"/content/7-klass-1-chetvert/media/960249cc6bfae24b.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Замени слово «латынь» на «ботаника»</h2><p class=\"s-hint\">Главная → Заменить</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 550 198\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"550\" height=\"198\" href=\"/content/7-klass-1-chetvert/media/32099d2ebf6fa7d7.webp\"></image><rect class=\"hl\" x=\"77\" y=\"55\" width=\"446\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"527\" cy=\"52\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"527\" y=\"55.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"77\" y=\"108\" width=\"446\" height=\"21\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"527\" cy=\"105\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"527\" y=\"108.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"268\" y=\"161\" width=\"98\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"370\" cy=\"158\" r=\"8.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"370\" y=\"161.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Безопасно или опасно?",
+        "kid": "Безопасно или опасно?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Безопасно",
+            "color": "#2e9d55",
+            "keys": [
+              "c80_0",
+              "c81_1"
+            ]
+          },
+          {
+            "lab": "Опасно",
+            "color": "#e53935",
+            "keys": [
+              "c82_0",
+              "c83_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Слово написано с ошибкой 20 раз. Что поможет?",
+        "kid": "Слово написано с ошибкой 20 раз. Что поможет?",
+        "show": [
+          "e_find"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Обрезка"
+          ],
+          [
+            "txt",
+            "Колонки"
+          ],
+          [
+            "txt",
+            "Найти и заменить"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Буклет читают родители. Какой вид лучше?",
+        "kid": "Буклет читают родители. Какой вид лучше?",
+        "show": [
+          "e_people"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "спокойный и понятный"
+          ],
+          [
+            "txt",
+            "очень мелкий текст"
+          ],
+          [
+            "txt",
+            "семь цветов"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Меняем «кот» на «пёс» кнопкой «Заменить все». Что станет со словом «который»?",
+        "kid": "Меняем «кот» на «пёс» кнопкой «Заменить все». Что станет со словом «который»?",
+        "show": [
+          "e_find"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "кот"
+          ],
+          [
+            "txt",
+            "который"
+          ],
+          [
+            "txt",
+            "пёсорый"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Незнакомец в игре просит твоё фото. Что делать?",
+        "kid": "Незнакомец в игре просит твоё фото. Что делать?",
+        "show": [
+          "e_lock"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "не отправлять и сказать родителям"
+          ],
+          [
+            "txt",
+            "попросить его фото"
+          ],
+          [
+            "txt",
+            "отправить"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: его никому не говорят",
+        "kid": "Собери слово: его никому не говорят",
+        "pic": "e_lock",
+        "type": "word",
+        "letters": [
+          "Р",
+          "А",
+          "Л",
+          "П",
+          "О",
+          "Ь"
+        ],
+        "word": "ПАРОЛЬ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> В буклете есть картинка и таблица с датами.</li><li><span class=\"stars\">★★</span> Есть список, альбомная страница, рамка.</li><li><span class=\"stars\">★★★</span> В документе о цветах «латынь» заменена на «ботаника».</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Практическое занятие</h2><p class=\"s-big\">Контрольная и руководство для родителей</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📘</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-1-chetvert/scenarios/7-g8.json",
+  "media": [
+    "/content/7-klass-1-chetvert/media/ea85e8ce52c699f7.webp",
+    "/content/7-klass-1-chetvert/media/0f6fbdb240754cb5.webp",
+    "/content/7-klass-1-chetvert/media/960249cc6bfae24b.webp",
+    "/content/7-klass-1-chetvert/media/32099d2ebf6fa7d7.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "08_Internet_Leaflet.docx",
+      "url": "/content/7-klass-1-chetvert/files/08_Internet_Leaflet.docx",
+      "size": 37159,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "08_My_Flowers.docx",
+      "url": "/content/7-klass-1-chetvert/files/08_My_Flowers.docx",
+      "size": 374289,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Internet1.png",
+      "url": "/content/7-klass-1-chetvert/files/Internet1.png",
+      "size": 124181,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "08_Primer_bukleta.docx",
+      "url": "/content/7-klass-1-chetvert/files/teacher/08_Primer_bukleta.docx",
+      "size": 155784,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "9-g67",
+  "group": "gos",
+  "num": 67,
+  "title": "Проект: выбери своё дело",
+  "sub": "Своя работа для приюта",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 67</div><h1 class=\"h5\">Проект: выбери своё дело</h1><p>Своя работа для приюта</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>планировать свою работу</li><li>собирать проект из данных</li><li>проверять и защищать результат</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Проект</div><h2>Три команды</h2><p class=\"s-big\">Письма гостям, итоги года или сайт приюта</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/3a24be5c92244225.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Проект</div><h2>Сначала работает, потом красиво</h2><p class=\"s-big\">План, основа, данные, проверка, защита</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/d36f424752eda1b5.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Выбери проект и запиши план</h2><p class=\"s-hint\">Рассылка с базой, презентация или сайт</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проект</th><th>Что сдаём</th><th>Программы</th></tr><tr><td>А. Письма гостям</td><td>шаблон и 8 писем с датой</td><td>Word, Excel</td></tr><tr><td>Б. Итоги года</td><td>4 слайда с диаграммой и кнопкой</td><td>PowerPoint, Excel</td></tr><tr><td>В. Сайт приюта</td><td>2 страницы, стили, меню</td><td>«Мой редактор»</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Собери основу</h2><p class=\"s-hint\">Главное сначала, украшения потом</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>А</th><th>Б</th><th>В</th></tr><tr><td>4 поля в письме</td><td>4 слайда с выводами</td><td>2 страницы, меню</td></tr><tr><td>все 8 гостей</td><td>текст с последней парты виден</td><td>все ссылки работают</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Добавь то, чего ждёт заказчик</h2><p class=\"s-hint\">Данные, фото, оформление</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>А</th><th>Б</th><th>В</th></tr><tr><td>отбор по взносу</td><td>диаграмма и выноска</td><td>таблица и фото</td></tr><tr><td>дата в письме</td><td>логотип на образце</td><td>внешний CSS</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Проверь по плану</h2><p class=\"s-hint\">Обычное, границы, ошибки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что проверяем</th><th>Нашли</th><th>Исправили</th></tr><tr><td>орфография</td><td>…</td><td>☐</td></tr><tr><td>числа совпадают с таблицей</td><td>…</td><td>☐</td></tr><tr><td>кнопки, ссылки, поля</td><td>…</td><td>☐</td></tr><tr><td>видно с последней парты</td><td>…</td><td>☐</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Подготовь защиту</h2><p class=\"s-hint\">Одна минута: для кого, что сделал, чем горжусь</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Секунды</th><th>Говорим</th></tr><tr><td>0–15</td><td>для кого проект</td></tr><tr><td>15–40</td><td>показываю главное</td></tr><tr><td>40–60</td><td>что было трудно и как решил</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Свяжи два проекта в один</h2><p class=\"s-hint\">Сайт с диаграммой, письмо со ссылкой на сайт…</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Берём</th><th>Добавляем</th><th>Получаем</th></tr><tr><td>письмо</td><td>адрес сайта</td><td>гость узнаёт больше</td></tr><tr><td>сайт</td><td>диаграмму рисунком</td><td>видно, куда идут деньги</td></tr><tr><td>слайды</td><td>снимок сайта</td><td>зал запомнит адрес</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Выбери программу",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: провал проекта",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Расскажи о своём проекте: для кого он и что было труднее всего?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Выбран проект, есть план, основа работает.</li><li><span class=\"stars\">★★</span> Добавлены данные и оформление, исправлены две ошибки соседа.</li><li><span class=\"stars\">★★★</span> Связаны два проекта, защита уложилась в минуту.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа</h2><p class=\"s-big\">Десять вопросов и три задания</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g67.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/9596fe32eb13b02c.webp",
+    "/content/9-klass-4-chetvert/media/3a24be5c92244225.webp",
+    "/content/9-klass-4-chetvert/media/d36f424752eda1b5.webp",
+    "/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g67.html",
+  "apps": [
+    "word",
+    "excel",
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "barsik.jpg",
+      "url": "/content/9-klass-4-chetvert/files/barsik.jpg",
+      "size": 42215,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Dannye.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/Dannye.xlsx",
+      "size": 6969,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "enot.jpg",
+      "url": "/content/9-klass-4-chetvert/files/enot.jpg",
+      "size": 74457,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "logo.png",
+      "url": "/content/9-klass-4-chetvert/files/logo.png",
+      "size": 20748,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Tekst.txt",
+      "url": "/content/9-klass-4-chetvert/files/Tekst.txt",
+      "size": 424,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

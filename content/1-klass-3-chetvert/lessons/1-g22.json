@@ -1,0 +1,254 @@
+{
+  "id": "1-g22",
+  "group": "gos",
+  "num": 22,
+  "title": "Длинный — короткий",
+  "sub": "Измеряем и сравниваем",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(4 4) scale(6)\"><g fill=\"none\"><path fill=\"#bebebe\" d=\"M21.913 29.37L2.653 10.11c-.87-.87-.87-2.27 0-3.13l4.31-4.3a2.206 2.206 0 0 1 2.808-.27l-.11.754l.803-.112l1.672 1.671v.692h.692l1.746 1.746l-.113.816l.799-.13l1.689 1.69l-.127.8l.784-.144l1.752 1.752l-.118.81l.792-.135l1.66 1.66l-.08.744l.743-.081l1.776 1.775l-.073.752l.753-.072l1.677 1.678l-.087.737l.738-.086l1.833 1.833v.678h.628a2.2 2.2 0 0 1-.258 2.822l-4.3 4.3c-.86.87-2.27.87-3.13.01\"></path><path fill=\"#8d65c5\" d=\"m28.93 21.517l.413.413q.15.151.266.32l-1.903 1.904a.5.5 0 1 1-.707-.707zm-2.48-2.48l.707.707l-1.175 1.214a.5.5 0 0 1-.719-.696zm-2.34-2.34l.706.707l-1.93 1.93a.5.5 0 1 1-.707-.707zm-2.44-2.44l.707.707l-1.175 1.214a.5.5 0 0 1-.719-.696zm-2.34-2.34l.706.707l-1.93 1.93a.5.5 0 1 1-.707-.707zm-2.42-2.42l.706.707l-1.187 1.207a.5.5 0 1 1-.713-.702zm-2.35-2.35l.706.707l-1.93 1.93a.5.5 0 1 1-.707-.707zm-2.43-2.43l.706.707l-1.175 1.205a.5.5 0 1 1-.716-.698zm-1.644-1.643l-1.93 1.93a.5.5 0 0 1-.707-.707l1.9-1.9q.183.12.344.283z\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Две дороги",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Дороги из частей",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Черепахи",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Меряем клетками",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Какая линия длиннее?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Разложи: длинное и короткое",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Расставь по длине",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Найди самый короткий путь",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Кроссворд: напечатай слова по картинкам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Глаза могут ошибиться. Проверь линейкой!",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Измерь клетками",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Длинное к длинному. Перетащи",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Задачи про длину",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Нарисуй самую длинную змею",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Лови только длинных змеек!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-3-chetvert/scenarios/1-g22.json",
+  "media": [],
+  "frame": "/content/1-klass-3-chetvert/frames/lessons.html#22",
+  "apps": [],
+  "files": []
+}

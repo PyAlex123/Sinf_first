@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 16–17. Рабочая тетрадь, с. 15–16. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Самый горький и лишний», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: code.org, первые команды в лабиринте. «Азиза собирает фрукты» — та же мысль: герой идёт по стрелкам."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок говорит, что язык — орган вкуса, называет четыре вкуса (сладкий, солёный, кислый, горький) и приводит пример к каждому.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b85adce85636f3cc.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, повара! Поднимите руку, кто сегодня завтракал. Что было вкусного?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ba4adc9c0d97c379.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Отгадайте загадку: всегда во рту, а не проглотишь.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Язык!»</p><p>Скажите: «Сегодня узнаем, какие вкусы чувствует язык».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Язык — орган вкуса</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/85c5aa68f6f3db33.webp\" alt=\"Экран: Язык — орган вкуса\"></figure><p class=\"note\">Учебник, с. 16</p><blockquote class=\"say\"><span>Учитель:</span> <i>Язык — это орган вкуса. Какая на вкус конфета? А лимон?</i></blockquote><p class=\"kids\"><span>Дети:</span> Конфета сладкая, лимон кислый, лук горький, соль солёная.</p><p>Попросите показать лицом: «Съели лимон! Съели конфету!»</p><p><b>Правило: незнакомые ягоды, таблетки и порошки пробовать нельзя.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сладкое и горькое</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/1efe623f98d41c2f.webp\" alt=\"Экран: Сладкое и горькое\"></figure><p class=\"note\">Учебник, с. 16, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие фрукты сладкие? Какие овощи горькие? Что солёное? Что кислое?</i></blockquote><p class=\"kids\"><span>Дети:</span> Сладкие: арбуз, виноград, банан. Горькие и жгучие: лук, чеснок, перец. Солёные: огурцы из банки. Кислый: лимон.</p><p class=\"kids\"><span>Ответы:</span> Арбуз, виноград, банан; лук, чеснок, острый перец.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Самый горький и лишний</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/539390fdff700426.webp\" alt=\"Экран: Самый горький и лишний\"></figure><p class=\"note\">Учебник, с. 17, задания 2 и 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите самый горький овощ. А что лишнее в другом ряду?</i></blockquote><p class=\"kids\"><span>Дети:</span> Самый горький — лук. Лишний огурец: он не сладкий.</p><p class=\"kids\"><span>Ответы:</span> Лук, огурец.</p><p>В учебнике в задании 3 нарисованы малина, персик, оливки и груша. Лишние там оливки: они не сладкие.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выражение</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/4d02428782a1a70a.webp\" alt=\"Экран: Выражение\"></figure><p class=\"note\">Учебник, с. 17, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что значит «держи язык за зубами»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Молчать», «не рассказывать секрет».</p><p>Уточните: опасный секрет, от которого страшно или больно, всегда рассказывают родителям.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре корзинки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f9bdb808d60a6586.webp\" alt=\"Экран: Четыре корзинки\"></figure><p class=\"note\">Учебник, с. 16, задание 1. Рабочая тетрадь, с. 16, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Разложите продукты по четырём корзинкам, как в учебнике.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Сладкое: шоколад, мёд, арбуз. Солёное: полная банка, сыр. Горькое: чеснок, острый перец. Кислое: зелёное яблоко, киви.</p><p>В банке солёные огурцы. Жгучий перец учебник кладёт к горькому, мы сделали так же.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бинокль на кухне</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8ea9d32e9d29de87.webp\" alt=\"Экран: Бинокль на кухне\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Виден только кусочек продукта. Что это?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Арбуз, киви, ананас, печенье.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вкусные пары</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b86564898b9dd3f6.webp\" alt=\"Экран: Вкусные пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подберите пару: к чаю лимон, к хлебу масло.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Горячий чай — лимон; хлеб — масло; картошка фри — соль; ложка — суп; торт — свеча.</p><p>Дома могут есть иначе. Здесь просто самые привычные пары.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Азиза собирает фрукты</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/12df337c1ef9bd14.webp\" alt=\"Экран: Азиза собирает фрукты\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проведите Азизу стрелками. Сначала все фрукты, потом корзина.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↑↑↑→↓→→→→↓↓; дорога в лабиринте одна.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b978d618a580660a.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лук, соль и сыр. Кто какой на вкус?</i></blockquote><p class=\"kids\"><span>Ответы:</span> ЛУК, СОЛЬ, СЫР.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/adf2815f929473db.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Моргай быстро-быстро вместе с совой (20 с). Съели лимон — сморщились. Съели мёд — улыбнулись! (40 с). Тянемся за яблоком на самую верхнюю ветку (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Угадай по описанию</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/0b05350d0cdf61bc.webp\" alt=\"Экран: Угадай по описанию\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте описание и найдите продукт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Арбуз, лимон, лук, соль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Тени на столе</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/d20868224a1b37be.webp\" alt=\"Экран: Тени на столе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Узнайте фрукты и овощи по тени.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева направо: груша, банан, виноград, морковь, вишня.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Парные карточки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9bc31b4faabee5f6.webp\" alt=\"Экран: Парные карточки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите одинаковые картинки. Запоминайте, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Клубника; лимон; мёд; сыр; острый перец.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно или нельзя</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/fc8619936a65bde7.webp\" alt=\"Экран: Можно или нельзя\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Можно ли это пробовать? Зелёная галочка — да, красный крестик — нет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет, да, нет, нет, нет.</p><p><b>Правило: пробуем только знакомую и чистую еду.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/1925f12d316ae0d3.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Запомните всё, что лежит на столе.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Киви, мёд, мандарин.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Любимая еда</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/87ba98234e269add.webp\" alt=\"Экран: Любимая еда\"></figure><p class=\"note\">Рабочая тетрадь, с. 15, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль любит йогурт. А вы? Нарисуйте и скажите, какой у еды вкус.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови сладкое</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/33e8e7f7d01a4d7d.webp\" alt=\"Экран: Лови сладкое\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите конфеты, торт и мёд.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/bab2d3b3c4cbd8b3.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка называют любимую еду и её вкус.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Как называется язык? Какие вкусы вы запомнили?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Орган вкуса». «Сладкий, солёный, кислый, горький».</p><p><b>Дома, по желанию:</b> за ужином назвать вкус трёх продуктов. Если есть рабочая тетрадь 2026 года, подойдут с. 15–16.</p><p><b>В следующий раз:</b> урок 7, «Наши ощущения».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Спорит о вкусе: «Помидор сладкий!»</td><td>«Бывает и так». В корзинки мы взяли только продукты с ясным вкусом.</td></tr><tr><td>Азиза стоит у корзины, а игра не идёт дальше</td><td>Остались несобранные фрукты. Внизу экрана есть подсказка.</td></tr><tr><td>Есть ребёнок с аллергией</td><td>Не предлагайте настоящую еду для пробы без разрешения родителей.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

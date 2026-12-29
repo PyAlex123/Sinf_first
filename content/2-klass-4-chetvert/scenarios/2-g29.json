@@ -1,0 +1,89 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 76–78. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Что нельзя посмотреть на мониторе?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "LEGO WeDo: «Шлагбаум»."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет устройства вывода (монитор, колонки, принтер, наушники, проектор) и шесть правил работы с монитором.</p>",
+  "words": [
+    "устройство вывода",
+    "монитор",
+    "экран",
+    "колонки",
+    "принтер"
+  ],
+  "before": [
+    "Если есть колонки или принтер, включите и покажите.",
+    "В КТП урок назван «Устройства ввода», а в учебнике на этих страницах — «Устройства вывода». Урок сделан по учебнику. Ввод разбираем на уроках 30 и 31."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/caa641ceee44b75a.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! У компьютера нет рта и рук. Как же он отвечает нам? Сегодня узнаем.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/83ecc18178f738e1.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Похож на телевизор, показывает работу компьютера. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Монитор!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/33d177985e872258.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 76</p><blockquote class=\"say\"><span>Учитель:</span> <i>Чем монитор отличается от экрана?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Монитор — всё устройство, экран — его поверхность».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Другие устройства вывода</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/40a0cb6e430696b3.webp\" alt=\"Экран: Другие устройства вывода\"></figure><p class=\"note\">Учебник, с. 78</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как называются эти устройства? Что они выводят?</i></blockquote><p class=\"kids\"><span>Дети:</span> Колонки — звук. Принтер — бумагу. Наушники — звук. Проектор — картинку на стену.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вопрос учебника</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/61303006e3fe7f09.webp\" alt=\"Экран: Вопрос учебника\"></figure><p class=\"note\">Учебник, с. 76, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Пейзаж, ноты, газета. А музыку можно увидеть?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Нет, её слушают».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шесть НЕ</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5e95ce65c9bdf966.webp\" alt=\"Экран: Шесть НЕ\"></figure><p class=\"note\">Учебник, с. 77</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем хором: НЕ… К чему приведёт нарушение?</i></blockquote><p class=\"kids\"><span>Дети:</span> Крошки, пятна, испорченное зрение, поломка.</p><p>Каждый ряд читает два правила.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что делает устройство?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/02d678950db2529b.webp\" alt=\"Экран: Что делает устройство?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор — показывает; колонки — звучат громко; принтер — печатает; наушники — звук для одного; проектор — светит на стену</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди все устройства вывода</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/82e3859781aaf6d3.webp\" alt=\"Экран: Найди все устройства вывода\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Через что компьютер отдаёт нам информацию?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор, колонки, принтер, проектор</p><p>Клавиатура, мышь и микрофон работают наоборот: через них мы сообщаем компьютеру.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какое правило на рисунке?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/94829e8ee027a5ba.webp\" alt=\"Экран: Какое правило на рисунке?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Не сидите близко; 2) Не ешьте перед монитором; 3) Не работайте в темноте; 4) Не вытирайте мокрой тряпкой</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0f3be568942c82d8.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> МОНИТОР, ПРИНТЕР, ЭКРАН. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какую информацию выводит?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9ab716dc575b83af.webp\" alt=\"Экран: Какую информацию выводит?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>видим: монитор, принтер, проектор<br>слышим: колонки, наушники</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3c1c03aba0cccc91.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>К чему приведёт нарушение?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/a3051440e49de5bf.webp\" alt=\"Экран: К чему приведёт нарушение?\"></figure><p class=\"note\">Учебник, с. 77, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что случится, если нарушить правило?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Сидеть близко — устанут глаза; есть у монитора — крошки на столе; трогать экран грязными руками — пятна на экране; ремонтировать монитор — ударит током; вытирать мокрой тряпкой — попадёт вода</p><p>Попросите придумать седьмое НЕ.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что подключить к компьютеру?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/dec5d5fe95d12582.webp\" alt=\"Экран: Что подключить к компьютеру?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) проектор; 2) принтер; 3) наушники; 4) колонки</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5a7812bda6dfc2b6.webp\" alt=\"Экран: Найди пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор — монитор; колонки — колонки; принтер — принтер; наушники — наушники; проектор — проектор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подумай и ответь</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/33dc40c9753d2175.webp\" alt=\"Экран: Подумай и ответь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) включены ли колонки; 2) бумаги; 3) своим экраном; 4) экран и колонки</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9756e360ac1d8fb0.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) колонки; 2) принтер; 3) проектор; 4) наушники; 5) монитор</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только устройства вывода!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/84dbc5d37c231a93.webp\" alt=\"Экран: Лови только устройства вывода!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: монитор, колонки, принтер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй знак для своего седьмого НЕ</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/08f6ea016c8a9d87.webp\" alt=\"Экран: Нарисуй знак для своего седьмого НЕ\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/277c31b975a6d7ec.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какое правило «НЕ» самое важное? Почему?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие устройства вывода вы узнали? Назовите шесть НЕ для монитора.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Монитор, колонки, принтер, наушники, проектор». Правила — хором.</p><p><b>Дома:</b> с. 78, задание 4: ответить на вопросы и рассказать дома правила шести НЕ.</p><p><b>В следующий раз:</b> урок 30, «Клавиатура».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает монитор и экран</td><td>«Экран — как стекло у окна. Монитор — всё окно с рамой».</td></tr><tr><td>Считает микрофон устройством вывода</td><td>«Микрофон слушает нас, а колонки говорят нам. Кто выводит?»</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

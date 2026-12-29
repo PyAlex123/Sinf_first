@@ -1,0 +1,306 @@
+{
+  "id": "5-g7",
+  "group": "gos",
+  "num": 7,
+  "title": "Кнопка Save и сохранение документа с подходящим именем",
+  "sub": "Даём файлу понятное имя",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 7</div><h1 class=\"h5\">Кнопка Save и сохранение документа с подходящим именем</h1><p>Даём файлу понятное имя</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>сохранить документ в папку класса</li><li>придумать понятное имя</li><li>переименовать файл</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 16–17</div><h2>Сохранить</h2><p class=\"s-big\">Первый раз даём имя. Потом хватает Ctrl + S</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 640 153\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"153\" href=\"/content/5-klass-1-chetvert/media/f10650daba556422.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 18</div><h2>Хорошее имя</h2><p class=\"s-big\">Короткое, понятное, со знаком _ вместо пробелов</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"65\" y=\"42\" width=\"70\" height=\"66\" rx=\"12\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"6\"></rect><text x=\"100\" y=\"85\" font-size=\"27\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">_</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📁</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "В ней лежат файлы",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📁</text></svg>",
+      "word": "ПАПКА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Документ в памяти компьютера",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+      "word": "ФАЙЛ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "По нему находят файл",
+      "pic": "<svg viewBox=\"0 0 640 153\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"153\" href=\"/content/5-klass-1-chetvert/media/f10650daba556422.webp\"></image></svg>",
+      "word": "ИМЯ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Напечатать письмо другу: приветствие, два предложения, подпись. Или открыть Letter.docx.</li><li>Нажать «Сохранить» (дискета наверху).</li><li>Стереть предложенное имя, написать своё: Письмо_Имя друга.</li><li>Выбрать папку класса → «Сохранить».</li></ol><p class=\"dl\"><a download=\"Letter.docx\">⬇ Скачать Letter.docx</a></p></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 153\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"153\" href=\"/content/5-klass-1-chetvert/media/f10650daba556422.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Дописать предложение. Ctrl + S: окно уже не появляется.</li><li>Закрыть Word. Найти файл в папке и открыть.</li><li>Закрыть. Переименовать: правая кнопка на файле → «Переименовать».</li><li>★★★ Задание 5.1 в тетрадь: какое имя лучше и почему не подходят другие.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/cfcba63a4a0f49d2.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какое имя файла хорошее?",
+        "kid": "Какое имя файла хорошее?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Хорошее",
+            "color": "#2e9d55",
+            "keys": [
+              "c87_0",
+              "c88_1"
+            ]
+          },
+          {
+            "lab": "Плохое",
+            "color": "#e53935",
+            "keys": [
+              "c89_0",
+              "c90_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какие клавиши сохраняют документ?",
+        "kid": "Какие клавиши сохраняют документ?",
+        "show": [
+          "save"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Ctrl + V"
+          ],
+          [
+            "txt",
+            "Ctrl + Z"
+          ],
+          [
+            "txt",
+            "Ctrl + S"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Чем заменить пробел в имени файла?",
+        "kid": "Чем заменить пробел в имени файла?",
+        "show": [
+          "k_us"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "знаком _"
+          ],
+          [
+            "txt",
+            "точкой"
+          ],
+          [
+            "txt",
+            "запятой"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Сохраняем первый раз. Поставь шаги по порядку",
+        "kid": "Сохраняем первый раз. Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s91",
+          "s92",
+          "s93",
+          "s94"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: в ней лежат файлы",
+        "kid": "Собери слово: в ней лежат файлы",
+        "pic": "folder",
+        "type": "word",
+        "letters": [
+          "А",
+          "П",
+          "А",
+          "К",
+          "П"
+        ],
+        "word": "ПАПКА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Документ сохранён в папке класса.</li><li><span class=\"stars\">★★</span> Файл найден, открыт и переименован.</li><li><span class=\"stars\">★★★</span> В тетради ответ на задание 5.1 с объяснением.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Вычитка текста</h2><p class=\"s-big\">Становимся корректорами</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g7.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/f10650daba556422.webp",
+    "/content/5-klass-1-chetvert/media/cfcba63a4a0f49d2.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "Letter.docx",
+      "url": "/content/5-klass-1-chetvert/files/Letter.docx",
+      "size": 36797,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "id": "6-g12",
+  "group": "gos",
+  "num": 12,
+  "title": "Создание графика. Проектная работа",
+  "sub": "Числа становятся рисунком",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 12</div><h1 class=\"h5\">Создание графика. Проектная работа</h1><p>Числа становятся рисунком</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>построить диаграмму по таблице</li><li>подписать её и её оси</li><li>посчитать расходы на поход в музей</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 66</div><h2>Гистограмма</h2><p class=\"s-big\">Столбиками удобно сравнивать</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 68</div><h2>Круговая диаграмма</h2><p class=\"s-big\">Показывает части целого</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M100 75L100.0 13.0A62 62 0 0 1 146.9 115.6Z\" fill=\"#4472c4\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L146.9 115.6A62 62 0 0 1 53.1 115.6Z\" fill=\"#ed7d31\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L53.1 115.6A62 62 0 0 1 53.1 34.4Z\" fill=\"#ffc000\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L53.1 34.4A62 62 0 0 1 100.0 13.0Z\" fill=\"#5b9bd5\" stroke=\"#fff\" stroke-width=\"2\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 80</div><h2>Поход в музей</h2><p class=\"s-big\">Число учеников стоит в одной ячейке</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🏛️</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💰</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Рисунок по числам",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg>",
+      "word": "ДИАГРАММА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия с подписями внизу или слева",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg>",
+      "word": "ОСЬ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Диаграмма в виде круга",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M100 75L100.0 13.0A62 62 0 0 1 146.9 115.6Z\" fill=\"#4472c4\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L146.9 115.6A62 62 0 0 1 53.1 115.6Z\" fill=\"#ed7d31\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L53.1 115.6A62 62 0 0 1 53.1 34.4Z\" fill=\"#ffc000\" stroke=\"#fff\" stroke-width=\"2\"></path><path d=\"M100 75L53.1 34.4A62 62 0 0 1 100.0 13.0Z\" fill=\"#5b9bd5\" stroke=\"#fff\" stroke-width=\"2\"></path></svg>",
+      "word": "КРУГОВАЯ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Введи семь чисел</h2><p class=\"s-hint\">Дробь через запятую: 22,5</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 900 480\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"900\" height=\"480\" href=\"/content/6-klass-2-chetvert/media/89119322759eb00e.webp\"></image><rect class=\"hl\" x=\"165\" y=\"231\" width=\"129\" height=\"197\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Выдели таблицу → Вставка → значок со столбиками</h2><p class=\"s-hint\">Выделяй вместе с днями</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 800 480\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"800\" height=\"480\" href=\"/content/6-klass-2-chetvert/media/185d41e617d1bdc6.webp\"></image><rect class=\"hl\" x=\"35\" y=\"204\" width=\"259\" height=\"224\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"300\" cy=\"200\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"300\" y=\"204.9\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"109\" y=\"38\" width=\"60\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"175\" cy=\"35\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"175\" y=\"39.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"536\" y=\"61\" width=\"38\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"580\" cy=\"58\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"580\" y=\"62.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text><rect class=\"hl\" x=\"542\" y=\"112\" width=\"46\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"594\" cy=\"109\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"594\" y=\"113.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">4</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Название и две подписи осей</h2><p class=\"s-hint\">Кнопка «+» справа от диаграммы</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 970 540\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"970\" height=\"540\" href=\"/content/6-klass-2-chetvert/media/a6fde4731906967e.webp\"></image><rect class=\"hl\" x=\"755\" y=\"113\" width=\"30\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.9\"></rect><circle cx=\"792\" cy=\"109\" r=\"13.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"792\" y=\"114.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"785\" y=\"153\" width=\"136\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.9\"></rect><circle cx=\"928\" cy=\"149\" r=\"13.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"928\" y=\"154.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Посчитай E6, E7 и B9</h2><p class=\"s-hint\">Раздели на H1, потом сложи</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"620\" href=\"/content/6-klass-2-chetvert/media/a848974edc1989c7.webp\"></image><rect class=\"hl\" x=\"780\" y=\"340\" width=\"109\" height=\"61\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"897\" cy=\"335\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"897\" y=\"341.7\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"294\" y=\"422\" width=\"109\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"411\" cy=\"417\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"411\" y=\"423.5\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"975\" y=\"204\" width=\"133\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"1116\" cy=\"199\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1116\" y=\"205.4\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Поменяй H1 на 40</h2><p class=\"s-hint\">Формулы не трогай</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 620\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"620\" href=\"/content/6-klass-2-chetvert/media/59a896a689a91556.webp\"></image><rect class=\"hl\" x=\"1072\" y=\"204\" width=\"36\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Выдели D3–E7 → Вставка → значок с кругом</h2><p class=\"s-hint\">На что уходит больше всего?</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 950 470\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"950\" height=\"470\" href=\"/content/6-klass-2-chetvert/media/077fb2d3e6e9a380.webp\"></image><rect class=\"hl\" x=\"489\" y=\"258\" width=\"400\" height=\"142\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"895\" cy=\"254\" r=\"12.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"895\" y=\"259.6\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"109\" y=\"38\" width=\"60\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"175\" cy=\"34\" r=\"12.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"175\" y=\"39.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"536\" y=\"105\" width=\"38\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"580\" cy=\"101\" r=\"12.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"580\" y=\"106.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text><rect class=\"hl\" x=\"542\" y=\"155\" width=\"46\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.8\"></rect><circle cx=\"594\" cy=\"151\" r=\"12.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"594\" y=\"156.3\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">4</text></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Где гистограмма?",
+        "kid": "Где гистограмма?",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "bars"
+          ],
+          [
+            "pic",
+            "line"
+          ],
+          [
+            "pic",
+            "pie"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как показать, на что ушли все деньги?",
+        "kid": "Как показать, на что ушли все деньги?",
+        "show": [
+          "pie"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "круговой диаграммой"
+          ],
+          [
+            "txt",
+            "списком имён"
+          ],
+          [
+            "txt",
+            "текстом"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Наставник стоит 50 000 сумов, учеников 20. Сколько платит один?",
+        "kid": "Наставник стоит 50 000 сумов, учеников 20. Сколько платит один?",
+        "show": [
+          "e_money"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "5 000"
+          ],
+          [
+            "txt",
+            "2 500"
+          ],
+          [
+            "txt",
+            "1 000"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Учеников стало больше. Что станет с ценой для одного?",
+        "kid": "Учеников стало больше. Что станет с ценой для одного?",
+        "show": [
+          "e_museum"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "не изменится"
+          ],
+          [
+            "txt",
+            "увеличится"
+          ],
+          [
+            "txt",
+            "уменьшится"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Как построить диаграмму?",
+        "kid": "Как построить диаграмму?",
+        "type": "story",
+        "cards": [
+          "s53",
+          "s54",
+          "s55",
+          "s56"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: рисунок по числам",
+        "kid": "Собери слово: рисунок по числам",
+        "pic": "bars",
+        "type": "word",
+        "letters": [
+          "А",
+          "М",
+          "М",
+          "Г",
+          "А",
+          "А",
+          "Р",
+          "Д",
+          "И"
+        ],
+        "word": "ДИАГРАММА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Диаграмма погоды с названием и подписями осей.</li><li><span class=\"stars\">★★</span> Расходы посчитаны: 29 500 и 27 750 сумов.</li><li><span class=\"stars\">★★★</span> Построена круговая диаграмма расходов.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"24\" y=\"70\" width=\"22\" height=\"60\" fill=\"#4472c4\"></rect><rect x=\"56\" y=\"35\" width=\"22\" height=\"95\" fill=\"#4472c4\"></rect><rect x=\"88\" y=\"85\" width=\"22\" height=\"45\" fill=\"#4472c4\"></rect><rect x=\"120\" y=\"20\" width=\"22\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"55\" width=\"22\" height=\"75\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H190\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Виды и базы данных, определение полей</h2><p class=\"s-big\">Поля, записи и типы данных</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🗂️</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-2-chetvert/scenarios/6-g12.json",
+  "media": [
+    "/content/6-klass-2-chetvert/media/89119322759eb00e.webp",
+    "/content/6-klass-2-chetvert/media/185d41e617d1bdc6.webp",
+    "/content/6-klass-2-chetvert/media/a6fde4731906967e.webp",
+    "/content/6-klass-2-chetvert/media/a848974edc1989c7.webp",
+    "/content/6-klass-2-chetvert/media/59a896a689a91556.webp",
+    "/content/6-klass-2-chetvert/media/077fb2d3e6e9a380.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "12_muzey.xlsx",
+      "url": "/content/6-klass-2-chetvert/files/12_muzey.xlsx",
+      "size": 6014,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

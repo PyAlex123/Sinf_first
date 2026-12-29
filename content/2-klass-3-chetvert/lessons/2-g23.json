@@ -1,0 +1,254 @@
+{
+  "id": "2-g23",
+  "group": "gos",
+  "num": 23,
+  "title": "Линейный алгоритм",
+  "sub": "Одно действие за другим",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"18\" y=\"40\" width=\"164\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#d9c8a8\" stroke-width=\"4\"></rect><rect x=\"28\" y=\"50\" width=\"144\" height=\"100\" rx=\"4\" fill=\"#ffe9f0\"></rect><g transform=\"translate(26 66) scale(0.31)\"><path d=\"M100 100v88\" fill=\"none\" stroke=\"#3aa655\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M100 160c-30 4-44-10-48-30 28-2 44 8 48 30ZM100 172c26 2 40-10 44-28-24-2-40 8-44 28Z\" fill=\"#5cc26e\"></path><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(0 100 72)\"></ellipse><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(60 100 72)\"></ellipse><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(120 100 72)\"></ellipse><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(180 100 72)\"></ellipse><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(240 100 72)\"></ellipse><ellipse cx=\"100\" cy=\"36\" rx=\"19\" ry=\"28\" fill=\"#f0608f\" transform=\"rotate(300 100 72)\"></ellipse><circle cx=\"100\" cy=\"72\" r=\"20\" fill=\"#ffd23c\"></circle></g><text x=\"124\" y=\"96\" font-size=\"23\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#c0305a\" font-family=\"Nunito,Arial\">С днём</text><text x=\"124\" y=\"122\" font-size=\"18\" font-weight=\"900\" text-anchor=\"middle\" fill=\"#c0305a\" font-family=\"Nunito,Arial\">рождения</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Правило",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Открытка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Робот",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Сравниваем",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Алгоритм «Яичница»",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Алгоритм «Открытка»",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Линейный алгоритм или нет?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Составь линейный алгоритм",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Найди буквы и напечатай слово",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Найди другой путь",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Считаем по действиям",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Исправь линейный алгоритм",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Сколько шагов и команд?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Разгадай кроссворд",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Рисуй по командам",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Нарисуй открытку другу",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-3-chetvert/scenarios/2-g23.json",
+  "media": [],
+  "frame": "/content/2-klass-3-chetvert/frames/lessons.html#23",
+  "apps": [],
+  "files": []
+}

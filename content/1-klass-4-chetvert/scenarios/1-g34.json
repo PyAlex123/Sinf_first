@@ -1,0 +1,82 @@
+{
+  "lead": "В учебнике этого урока нет: итог глав 1–4. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Праздник», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: выставка моделей LEGO WeDo. Пригласите родителей на оба показа."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "В плане этот урок назван дополнительным, в учебнике его нет. Все игры составлены нами по четырём главам учебника."
+    }
+  ],
+  "goal": "<p>Ребёнок вспоминает главное за год: органы чувств, порядок действий, направления, сравнение, истину и ложь, и видит, чему научился.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3939727f4561a0fb.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Сегодня последний урок года. Что вы помните лучше всего?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/2947a0af0128e528.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Экран горит, мышка бежит, клавиши стучат. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Компьютер!»</p><p>Спросите: «Чему вы научились за компьютером?» Печатать, перетаскивать, составлять дорогу.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре главы</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/36372ceeb3e142e1.webp\" alt=\"Экран: Четыре главы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Мы прошли четыре главы. Что помните из каждой?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза — пять чувств; будильник — по порядку; план — дороги; пазл — детали и целое.</p><p>Дайте детям полистать учебник и найти любимую страницу.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Праздник</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/ac60312899cc6a6a.webp\" alt=\"Экран: Праздник\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Наши герои празднуют конец года. Проверим глаза и память.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Четверо. Азиза. Мадина. Ложь: все рады. Кубок.</p><p>Азиза в розовом, Джасур в зелёном, Мадина в фиолетовом, Акмаль в красном.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 1. Пять чувств</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c784e348d28af897.webp\" alt=\"Экран: Глава 1. Пять чувств\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Радугу видим глазами. А звон колокольчика?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза — радуга; уши — колокольчик; нос — букет; язык — мороженое; руки — кактус.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 1. Звуки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3ef38aab897f3933.webp\" alt=\"Экран: Глава 1. Звуки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вспомните урок «Что мы слышим». Кто или что так звучит?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ж-ж-ж! — пчела; Гав-гав! — собака; Тик-так! — часы.</p><p>Нужны колонки или наушники. Если звука нет, прочитайте звук вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 2. Порядок</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/db2fcbeba3d4d93a.webp\" alt=\"Экран: Глава 2. Порядок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что раньше, что позже? Расставьте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Тюльпан → солнце → жёлтые листья → снеговик; яйцо → цыплёнок → курица; 2 → 5 → 7 → 9.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 3. Дороги</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/bf03d587f4e426b7.webp\" alt=\"Экран: Глава 3. Дороги\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вспоминаем стрелки: вверх, вниз, влево, вправо.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→↓↓→→↑↑↓↓↓↓→→→; →→↑↑→→↓↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд года</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c42f808a76eda756.webp\" alt=\"Экран: Кроссворд года\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Самое длинное слово года! Наш урок называется…</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ИНФОРМАТИКА, 2 — НОС, 3 — РАКЕТА, 4 — ТОРТ, 5 — КОТ.</p><p>Слово «информатика» продиктуйте по буквам или напишите на доске.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/96087c401f991172.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Вспоминаем: руки вверх, вниз, влево, вправо! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Потанцуем! Мы закончили первый класс! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 4. Истина и ложь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/df40d3cf30e16606.webp\" alt=\"Экран: Глава 4. Истина и ложь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверяем каждое предложение.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Истина; истина; ложь; ложь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глава 3. Полка</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/89a61e708a8eaf4f.webp\" alt=\"Экран: Глава 3. Полка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Верх, низ, лево, право: всё сразу!</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кот; лиса; заяц, пчела; енот.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Безопасное лето</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0ad639c901cad853.webp\" alt=\"Экран: Безопасное лето\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Скоро лето. Что можно брать самому, а что опасно?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Можно: мишка, карандаш, яблоко, футбольный мяч. Опасно!: розетка, огонь, таблетка, нож.</p><p>Напомните номера: 101 пожарные, 102 милиция, 103 скорая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Путаница</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/f36b6b8b92ab9878.webp\" alt=\"Экран: Путаница\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисунки легли друг на друга. Кто найдёт все?</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/762739ef91f99720.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Будильник, Мадина, звезда.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/8c6be7fd5d06ffdc.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй своё лето.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b910b4b8fc631765.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови звёзды и медали!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/dcb6ae73bc8fcd21.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом каждый говорит, какой урок года понравился больше всего.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какой урок года вам запомнился? Чему научились?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ответы свои у каждого.</p><p><b>Дома, по желанию:</b> показать родителям диплом и рассказать, что умеете. Хорошего лета!</p><p><b>В следующий раз:</b> во 2 классе, до встречи!</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит «я ничего не помню»</td><td>Откройте учебник на картинке: «А это что было?»</td></tr><tr><td>Устал в конце года</td><td>Пусть выберет любые четыре игры, этого хватит на звезду.</td></tr><tr><td>Расстроился из-за ошибки</td><td>«Весь год мы учились на ошибках. Попробуй ещё раз».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

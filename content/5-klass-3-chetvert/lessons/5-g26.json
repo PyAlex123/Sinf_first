@@ -1,0 +1,400 @@
+{
+  "id": "5-g26",
+  "group": "gos",
+  "num": 26,
+  "title": "Контрольная работа. Проектная работа: «Лошадь Так-тук в зоопарке»",
+  "sub": "Контрольная и проект",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 26</div><h1 class=\"h5\">Контрольная работа. Проектная работа: «Лошадь Так-тук в зоопарке»</h1><p>Контрольная и проект</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>собрать программу для лошади Так-тук</li><li>отладить её</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что такое классификация?",
+        "kid": "Что такое классификация?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "разбиение данных на группы"
+          ],
+          [
+            "txt",
+            "рисование диаграммы"
+          ],
+          [
+            "txt",
+            "удаление данных"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Символ (ключ) пиктограммы: 1 значок = 2 яблока. Нарисовано 4 значка. Сколько яблок?",
+        "kid": "Символ (ключ) пиктограммы: 1 значок = 2 яблока. Нарисовано 4 значка. Сколько яблок?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "8"
+          ],
+          [
+            "txt",
+            "6"
+          ],
+          [
+            "txt",
+            "4"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Как называется одна клетка таблицы Excel?",
+        "kid": "Как называется одна клетка таблицы Excel?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "ячейка"
+          ],
+          [
+            "txt",
+            "строка"
+          ],
+          [
+            "txt",
+            "легенда"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Какая диаграмма лучше показывает части целого?",
+        "kid": "Какая диаграмма лучше показывает части целого?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "столбчатая"
+          ],
+          [
+            "txt",
+            "круговая"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Где находится ось X?",
+        "kid": "Где находится ось X?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "внизу, горизонтально"
+          ],
+          [
+            "txt",
+            "в центре круга"
+          ],
+          [
+            "txt",
+            "слева, вертикально"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Лев 5, тигр 2, жираф 3. Какой столбец самый низкий?",
+        "kid": "Лев 5, тигр 2, жираф 3. Какой столбец самый низкий?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "лев"
+          ],
+          [
+            "txt",
+            "жираф"
+          ],
+          [
+            "txt",
+            "тигр"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Что такое алгоритм?",
+        "kid": "Что такое алгоритм?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "ошибка в программе"
+          ],
+          [
+            "txt",
+            "последовательность команд"
+          ],
+          [
+            "txt",
+            "герой в Scratch"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Робот смотрит вверх и поворачивает направо на 90°. Куда он смотрит?",
+        "kid": "Робот смотрит вверх и поворачивает направо на 90°. Куда он смотрит?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "вниз"
+          ],
+          [
+            "txt",
+            "влево"
+          ],
+          [
+            "txt",
+            "вправо"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Какой фигурой в блок-схеме показывают начало и конец?",
+        "kid": "Какой фигурой в блок-схеме показывают начало и конец?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "прямоугольником"
+          ],
+          [
+            "txt",
+            "звездой"
+          ],
+          [
+            "txt",
+            "овалом"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Что такое отладка?",
+        "kid": "Что такое отладка?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "поиск и исправление ошибок"
+          ],
+          [
+            "txt",
+            "сохранение файла"
+          ],
+          [
+            "txt",
+            "запуск программы"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Scratch</div><h2>Часть 1</h2><ol class=\"stp\"><li>На листе набросать блок-схему пути лошади.</li><li>Файл → Загрузить с компьютера → 26_Zoopark.</li><li>Собрать начало: «перейти в x: −150 y: −100», «повернуться в направлении 90».</li><li>Довести её до тигров.</li></ol></div><div class=\"s-fig\"><img alt=\"\" style=\"display:block;width:100%;border-radius:10px\" src=\"/content/5-klass-3-chetvert/media/a127bda7ade22211.webp\"><p class=\"wl\" style=\"font-size:clamp(15px,1.4vw,22px)\">Старт: x: −150, y: −100<br>Тигры: x: 50, y: −100<br>Пингвины: x: 50, y: 50<br>Обезьяны: x: −150, y: 50</p></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Scratch</div><h2>Часть 2</h2><ol class=\"stp\"><li>Повернуть лошадь и довести до пингвинов.</li><li>Добавить «говорить» у каждого животного.</li><li>Запустить, отладить, сохранить: «Зоопарк Фамилия».</li><li>★★★ Добавить третью остановку: обезьяны в точке x: −150, y: 50.</li></ol></div><div class=\"s-fig\"><img alt=\"\" style=\"display:block;width:100%;border-radius:10px\" src=\"/content/5-klass-3-chetvert/media/a127bda7ade22211.webp\"><p class=\"wl\" style=\"font-size:clamp(15px,1.4vw,22px)\">Старт: x: −150, y: −100<br>Тигры: x: 50, y: −100<br>Пингвины: x: 50, y: 50<br>Обезьяны: x: −150, y: 50</p></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Проект: лошадь дошла до тигров.</li><li><span class=\"stars\">★★</span> Проект: лошадь дошла до пингвинов.</li><li><span class=\"stars\">★★★</span> Проект: есть третья остановка.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐴</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: интернет и электронная почта</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><circle cx=\"100\" cy=\"75\" r=\"58\" fill=\"#42a5f5\" stroke=\"#1565c0\" stroke-width=\"4\"></circle><path d=\"M62 46 Q78 34 92 44 Q96 58 84 64 Q76 76 64 70 Q52 60 62 46 Z M108 34 Q130 30 140 46 Q150 62 136 72 Q120 66 116 54 Q104 48 108 34 Z M96 88 Q114 84 122 98 Q120 116 104 124 Q92 116 94 104 Q84 96 96 88 Z\" fill=\"#66bb6a\"></path><ellipse cx=\"100\" cy=\"75\" rx=\"24\" ry=\"58\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></ellipse><path d=\"M44 60 Q100 52 156 60 M44 92 Q100 100 156 92 M42 75 L158 75\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".7\"></path></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g26.json",
+  "media": [
+    "/content/5-klass-3-chetvert/media/a127bda7ade22211.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "26_Zoopark.sb3",
+      "url": "/content/5-klass-3-chetvert/files/26_Zoopark.sb3",
+      "size": 43428,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

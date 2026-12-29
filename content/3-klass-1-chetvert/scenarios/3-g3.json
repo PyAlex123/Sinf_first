@@ -1,0 +1,76 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 12–14. Рабочая тетрадь 2026: с. 9–11. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд «Чьи это данные» провести устно, без карточек. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Установка и удаление программ»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет бумажные и электронные носители, выбирает носитель для своей задачи и находит ответ в таблице.</p>",
+  "words": [
+    "хранение",
+    "носитель",
+    "бумажный",
+    "электронный",
+    "таблица"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/49f0e397ace16cf7.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Хранение данных». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Зачем сохранять</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a6034acc9e20ed05.webp\" alt=\"Экран: Зачем сохранять\"></figure><p class=\"note\">Учебник, с. 12</p><blockquote class=\"say\"><span>Учитель:</span> <i>Для чего нам нужно сохранять данные? Какие данные сохраняет ваша семья?</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы не забыть, чтобы воспользоваться потом. Телефоны, фотографии, рецепты.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Носители</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/fcf56a0ef48575f7.webp\" alt=\"Экран: Носители\"></figure><p class=\"note\">Учебник, с. 12</p><blockquote class=\"say\"><span>Учитель:</span> <i>Предмет, на котором хранятся данные, называется носитель. Какие носители бумажные, а какие электронные?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>бумажные носители:</b> тетрадь; книга; папка с бумагами. <b>электронные носители:</b> флешка; телефон; ноутбук</p><p>Вызывайте детей к доске. Спросите, чем удобна бумага, а чем флешка.</p><p><b>Носитель выбираем по тому, как будем пользоваться данными.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Школа и больница</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/382471e2c2426893.webp\" alt=\"Экран: Школа и больница\"></figure><p class=\"note\">Учебник, с. 12</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие данные нужны школе? А больнице? Нужны ли больнице ваши оценки?</i></blockquote><p class=\"kids\"><span>Дети:</span> Школе нужны имена, классы, оценки. Больнице — болезни и лекарства. Оценки ей не нужны.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Где это используют</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a1e00c44dfd3d942.webp\" alt=\"Экран: Где это используют\"></figure><p class=\"note\">Учебник, с. 13, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Банк слов: библиотека, кафе, магазин, банк. Прочитайте список и угадайте место.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>День рождения</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/aefbc93f27387065.webp\" alt=\"Экран: День рождения\"></figure><p class=\"note\">Учебник, с. 13, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Без каких данных поздравить не получится? А какие лишние?</i></blockquote><p class=\"kids\"><span>Дети:</span> Нужны имя, фамилия, дата рождения. Пригодятся хобби и возраст. Рост, вес, оценки и расходы не нужны.</p><p class=\"kids\"><span>Ответы:</span> имя; фамилия; дата рождения. Можно и так: возраст; отчество; хобби; характер; умения</p><p><b>Лишние данные о людях не собираем.</b></p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бумага или электроника</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/3ac11d23af02e067.webp\" alt=\"Экран: Бумага или электроника\"></figure><p class=\"note\">Рабочая тетрадь, с. 10, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Разложите примеры. Есть третья группа: то, что хранят и так, и так.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>бумажный:</b> рецепт торта в тетради; картина, которую ты нарисовал красками; записка на холодильнике. <b>электронный:</b> электронный дневник; снимки в телефоне; домашнее видео. <b>можно и так, и так:</b> расписание уроков; список покупок</p><p>Если ребёнок возразит, что рецепт бывает и в телефоне, это верно: на карточке сказано «в тетради».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шифр</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5f5b5aacaf7b772f.webp\" alt=\"Экран: Шифр\"></figure><p class=\"note\">Рабочая тетрадь, с. 9, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите знак в нижнем ряду, буква стоит над ним. Слово печатаем в окошко.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БЛОКНОТ, НОСИТЕЛЬ, ТЕЛЕФОН</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лишний предмет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5d6da5c7aa86bd68.webp\" alt=\"Экран: Лишний предмет\"></figure><p class=\"note\">Рабочая тетрадь, с. 9, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>В каждом ряду один лишний. Скажите соседу шёпотом почему.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Тарелка не хранит данные, остальное — носители. Джойстиком управляют игрой, данные на нём не хранят. Телефон — электронный носитель, остальные бумажные</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Клиника</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/00be916e5ec99528.webp\" alt=\"Экран: Клиника\"></figure><p class=\"note\">Учебник, с. 14, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Таблица — удобный способ хранить данные. Найдите ответы в ней.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 6; 2) кошек; 3) попугаев; 4) Малыш; 5) Перси</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a435e1f1b793cd0c.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка про хранение</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/909811744573bd8e.webp\" alt=\"Экран: Загадка про хранение\"></figure><p class=\"note\">Рабочая тетрадь, с. 11, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие здесь носители бумажные? Тетрадь и альбом. Начните с Акмаля.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Акмаль — альбом, Джасур — телефон, Мадина — тетрадь, Азиза — компьютер</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три организации</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b646b4e13e701aef.webp\" alt=\"Экран: Три организации\"></figure><p class=\"note\">Рабочая тетрадь, с. 10, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Каждой организации нужны свои данные.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>спортивный клуб:</b> расписание тренировок; имена тренеров; результаты соревнований. <b>почта:</b> адрес получателя; номер посылки; вес посылки. <b>кинотеатр:</b> названия фильмов; время сеансов; номера мест в зале</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Журнал библиотеки</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/585ecdd35874ad5a.webp\" alt=\"Экран: Журнал библиотеки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Электронную таблицу можно попросить показать только нужные строки. Выбирайте условия над таблицей.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 4; 2) Тимур; 3) 3; 4) «Динозавры»</p><p>Покажите один раз: в списке «возврат» выберите «не вернул(а)». Кнопка «Сбросить» возвращает всю таблицу.</p><p><b>В бумажном журнале пришлось бы читать все строки, электронный нашёл сам.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выбираем носитель</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/fdd98c7a4811a480.webp\" alt=\"Экран: Выбираем носитель\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>У каждого носителя есть плюсы и минусы. Подумайте, что удобнее.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) флешку; 2) сделать копию; 3) на бумаге; 4) носитель</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Спортсмены</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/e8cda6a856d66678.webp\" alt=\"Экран: Спортсмены\"></figure><p class=\"note\">Учебник, с. 14, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите только нужные данные.</i></blockquote><p class=\"kids\"><span>Ответы:</span> имя; фамилия; вид спорта. Можно и так: сколько лет занимается; победы</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/0a0172dea03661e1.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какие бывают носители? Назовите два бумажных и два электронных. Почему школа не хранит данные о ценах на хлеб?</i></blockquote><p class=\"kids\"><span>Дети:</span> Бумажные и электронные. Они ей не нужны.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Найти дома три носителя и записать, какие данные на них хранятся. По желанию вопрос 4 на с. 14 учебника.</p><p><b>В следующий раз:</b> урок 4, «Обработка данных».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет носителем саму информацию</td><td>«Флешка — это коробка. Фильм — то, что в коробке. Носитель — коробка».</td></tr><tr><td>Не находит строку в таблице</td><td>Приложить к экрану линейку или вести пальцем по строке.</td></tr><tr><td>Забыл сбросить условия в журнале</td><td>Нажать «Сбросить» и выбрать заново.</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

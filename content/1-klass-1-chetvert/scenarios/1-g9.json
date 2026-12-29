@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 22–24. Рабочая тетрадь, с. 22–23. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 9 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Два дома», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: зачётные уровни. Здесь тоже итог четверти, звёзды можно посчитать вместе."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок вспоминает все пять чувств, рассказывает по рисунку, каким художник видит мир, и сам рисует «Мир моими глазами».</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/907effcffa8a46ec.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Это последний урок четверти. Сегодня покажем всё, что умеем.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/977b0cfcddf26fc5.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто эти пять ребят? Вспомните, о ком мы говорили всю четверть.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Глаза, уши, нос, язык, руки!»</p><p>Попросите назвать, что умеет каждый. Скажите: «Сегодня посмотрим, как разные люди видят мир».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунки Согдианы и Сафии</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/7a43772f0973c29a.webp\" alt=\"Экран: Рисунки Согдианы и Сафии\"></figure><p class=\"note\">Учебник, с. 22 и с. 23, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как на рисунках дети изобразили свой мир? Опишите свой мир.</i></blockquote><p class=\"kids\"><span>Дети:</span> Согдиана показала две половины: чистую и грязную. Сафия нарисовала семью и дом.</p><p>На экране наши рисунки по мотивам детских. Откройте с. 22 учебника и покажите настоящие.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Два дома</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/af1492021c84d777.webp\" alt=\"Экран: Два дома\"></figure><p class=\"note\">Учебник, с. 23, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что можно сказать о людях, в доме которых вы увидите эти предметы?</i></blockquote><p class=\"kids\"><span>Дети:</span> В одном доме кто-то болеет. В другом праздник.</p><p><b>Вывод: мы смотрим на предметы и догадываемся о том, чего не видим.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выражение</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/d0dfcd71621f0e0c.webp\" alt=\"Экран: Выражение\"></figure><p class=\"note\">Учебник, с. 23, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как вы понимаете: красота спасёт мир?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Надо беречь природу», «надо делать красиво и добро».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Теперь мы знаем</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ddbe185a365d6d72.webp\" alt=\"Экран: Теперь мы знаем\"></figure><p class=\"note\">Учебник, с. 24</p><blockquote class=\"say\"><span>Учитель:</span> <i>Повторим: у человека пять чувств. Назовите их.</i></blockquote><p class=\"kids\"><span>Дети:</span> Зрение, слух, вкус, обоняние, осязание.</p><p>Называйте орган, дети хором называют чувство. Потом наоборот.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Фрукты и ягоды по тени</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/e8ccf02bcfd5c60f.webp\" alt=\"Экран: Фрукты и ягоды по тени\"></figure><p class=\"note\">Учебник, с. 23, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите фрукты и ягоды по их тени.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева направо: яблоко, груша, лимон, вишня, клубника.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Орган и чувство</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8700cd72565c6ed9.webp\" alt=\"Экран: Орган и чувство\"></figure><p class=\"note\">Учебник, с. 24</p><blockquote class=\"say\"><span>Учитель:</span> <i>Подберите к каждому органу его чувство.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза — зрение; уши — слух; нос — обоняние; язык — вкус; руки — осязание.</p><p>Кто ещё не читает, слушает ваше чтение и ищет слово по первой букве.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверяем слух</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/eb2f7b63102596c3.webp\" alt=\"Экран: Проверяем слух\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверим слух. Кто или что так звучит?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Бум-бум! — барабан; Пи-пи-пи! — цыплёнок; Ш-ш-ш! — дождь; Дзынь! — телефон.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре корзинки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9dc4091ae4dc7342.webp\" alt=\"Экран: Четыре корзинки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какое чувство расскажет об этом больше всего?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зрение: радуга, картина. Слух: нота, радио. Обоняние: духи, чеснок. Осязание: лёд, подушка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/a505af79d0b20a80.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Мир, дом, мама.</i></blockquote><p class=\"kids\"><span>Ответы:</span> МИР, ДОМ, МАМА.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9a6886f6ef9de791.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Назову орган — покажи его. Глаза! Нос! Уши! (40 с). Обними себя: это я! Раскинь руки: это весь мир! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверь себя: восемь вопросов</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/d738ba562bf4a8c4.webp\" alt=\"Экран: Проверь себя: восемь вопросов\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Это проверка за четверть. Каждый работает сам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза, нос, жёлтый круг, скорая помощь, лимон, горячая плита, банан, мама.</p><p>Пройдите по рядам и отметьте, на каком вопросе ребёнок ошибся с первого раза. Отметок в 1 классе нет, это для вас.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Прогулка Джасура</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b853863d7b496cdc.webp\" alt=\"Экран: Прогулка Джасура\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проведите Джасура по городу. Сначала соберите цветы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↑↑↑↑→→↓→→↓↑↑→→.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Большие пары</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/984d76aa4525d612.webp\" alt=\"Экран: Большие пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь пар пять. Откройте орган и подходящий предмет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза и радуга; уши и барабан; нос и роза; язык и конфета; руки и лёд.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мир моими глазами</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/129f065ef15eae59.webp\" alt=\"Экран: Мир моими глазами\"></figure><p class=\"note\">Учебник, с. 23, задание 1. Рабочая тетрадь, с. 22</p><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуйте свой мир: что вы любите видеть, слышать, пробовать?</i></blockquote><p>Главная работа урока, дайте на неё 4–5 минут. Звезда ставится за первый же рисунок, сравнивать работы не нужно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/37e7e923c4045b61.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Для самых внимательных: картинок много.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лимон, кот.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови звёзды</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9b2e14cc60f01859.webp\" alt=\"Экран: Лови звёзды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите только звёзды.</i></blockquote><p>Нужно поймать 12.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b78897e455533b4c.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом устройте выставку: дети показывают рисунки на экранах и ходят по классу.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие пять чувств вы знаете? Какой урок четверти запомнился?</i></blockquote><p class=\"kids\"><span>Дети:</span> Каждый называет своё.</p><p><b>Дома, по желанию:</b> показать родителям рисунок «Мир моими глазами» и рассказать о нём. Если есть рабочая тетрадь 2026 года, подойдут с. 22–23.</p><p><b>В следующий раз:</b> новая глава «Последовательность», урок 10, «Предыдущий — последующий».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 9 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит «я не умею рисовать»</td><td>Предложите картинки-штампы внизу: поставить дом, солнце, семью.</td></tr><tr><td>Нарисовал мрачный мир</td><td>Спросите спокойно, что на рисунке. Если тревожно, скажите классному учителю.</td></tr><tr><td>Путает названия чувств</td><td>Пусть показывает орган: зрение — глаза, слух — уши.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

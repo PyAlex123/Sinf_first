@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 46–47. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Как записать алгоритм?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org, Курс C: циклы."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что такое алгоритм, называет его части и расставляет действия известной сказки по порядку.</p>",
+  "words": [
+    "алгоритм",
+    "команда",
+    "начало",
+    "конец"
+  ],
+  "before": [
+    "Вспомните сказку «Каша из топора»."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1e68cf2153bcd00d.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня узнаем главное слово информатики. Подсказка: Шустрик без него не сделает ни шагу.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка-сказка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/81f7a665583e087e.webp\" alt=\"Экран: Загадка-сказка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какая это сказка? Что положил солдат в котёл?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Топор! „Каша из топора“».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d1598dcb30100a24.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 46</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие слова пропущены?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Последовательность», «порядке».</p><p>Скажите хором: ал-го-ритм.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Части алгоритма</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d63e7a1c6556cfe3.webp\" alt=\"Экран: Части алгоритма\"></figure><p class=\"note\">Учебник, с. 46</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что есть у каждого алгоритма?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Название, начало, действия и конец».</p><p><b>Название, начало, последовательность действий, конец.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три способа</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/08d478f46c19afdc.webp\" alt=\"Экран: Три способа\"></figure><p class=\"note\">Учебник, с. 46</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как передать алгоритм другому?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Рассказать, записать, нарисовать».</p><p>Действия в алгоритме называют командами: «Возьми», «Налей», «Открой».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверяем сказку</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/76c606a06c5abaae.webp\" alt=\"Экран: Проверяем сказку\"></figure><p class=\"note\">Учебник, с. 47, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Правильно ли стоят картинки?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Нет! Сначала топор, потом вода».</p><p>Верный порядок: 1, 6, 4, 3, 5, 2. Не называйте его сразу: дети расставят сами в первом задании.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Исправь порядок в сказке</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bfd86275ca26556f.webp\" alt=\"Экран: Исправь порядок в сказке\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Расставьте картинки, как было в сказке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Топор → вода → огонь → соль → крупа → масло</p><p>Задание 1 со с. 47. В учебнике это номера 1, 6, 4, 3, 5, 2.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алгоритм или нет?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/51124d828afae781.webp\" alt=\"Экран: Алгоритм или нет?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) алгоритм; 2) не алгоритм; 3) не алгоритм; 4) алгоритм</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кого встретил Колобок?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0b4d30d8a7ed3242.webp\" alt=\"Экран: Кого встретил Колобок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вспомните сказку. Кто был первым?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Заяц → волк → медведь → лиса</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди все команды</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9f51b3d7103b86cf.webp\" alt=\"Экран: Найди все команды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Команда говорит, что сделать.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Возьми мел, Открой окно, Налей воды, Включи свет</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9ffee626be9b0cb0.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> АЛГОРИТМ, КОМАНДА, КОНЕЦ</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2acbe7171be9e9c8.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери алгоритм «Бутерброд»</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/85093d1f9215a041.webp\" alt=\"Экран: Собери алгоритм «Бутерброд»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Действия стоят между словами «Начало» и «Конец». Первая команда — помыть руки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Помыть руки → Отрезать хлеб → Намазать масло → Положить сыр → Съесть бутерброд</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дай алгоритму название</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fd4772b22ff0beec.webp\" alt=\"Экран: Дай алгоритму название\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Возьми яйцо. Разбей на сковороду. Посоли — Яичница; Подожди зелёный. Посмотри по сторонам. Иди — Переход дороги; Открой кран. Намыль руки. Смой пену — Мытьё рук; Возьми семечко. Закопай. Полей — Посадка цветка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какая это сказка? Действия идут с конца!</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b5c3473d6ef9d69f.webp\" alt=\"Экран: Какая это сказка? Действия идут с конца!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сказка рассказана задом наперёд. Угадайте её.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) «Репка»; 2) «Колобок»; 3) «Каша из топора»</p><p>По заданию 2 со с. 47. Потом дети могут загадать так же свою сказку соседу.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сколько действий? Каких частей не хватает?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/61eecc679978d4d0.webp\" alt=\"Экран: Сколько действий? Каких частей не хватает?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вспомните четыре части алгоритма.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 4; 2) сколько нужно; 3) конца</p><p>Вопросы со с. 47, задание 3.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e21582c159b781ae.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) начало; 2) топор; 3) алгоритм; 4) каша; 5) команда</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди 5 отличий</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a456169c4bc1894f.webp\" alt=\"Экран: Найди 5 отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки похожи, но не совсем. Найдите отличия.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Заяц / волк; лиса / медведь; дерево / ёлка; солнце / луна; цветок / гриб</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй алгоритм «Как стать весёлым»</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bce0ddca83b7a8c6.webp\" alt=\"Экран: Нарисуй алгоритм «Как стать весёлым»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e90dc9d7672dead0.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какой алгоритм вы выполняете каждый день?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что такое алгоритм? Из каких частей он состоит? Сколько в нём может быть действий?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Последовательность действий по порядку». «Название, начало, действия, конец». «Сколько нужно».</p><p><b>Дома:</b> с. 47, задания 2 и 3: рассказать сказку с конца, пусть дома угадают.</p><p><b>В следующий раз:</b> урок 19, «Составляем алгоритм».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Любой рассказ называет алгоритмом</td><td>«Есть ли тут команды? Что надо сделать?»</td></tr><tr><td>Считает «Начало» и «Конец» действиями</td><td>«Это как старт и финиш. Действия — то, что между ними».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

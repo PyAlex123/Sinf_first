@@ -1,0 +1,86 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 44–45. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Расскажи по порядку» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org, Курс C: последовательность."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что такое последовательность действий, расставляет действия по порядку и показывает на примере, что от порядка зависит результат.</p>",
+  "words": [
+    "последовательность действий",
+    "порядок",
+    "результат"
+  ],
+  "before": [
+    "Зубная щётка, тюбик и стакан. Можно сухие, для показа."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b9996b7f0cf1d204.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Шустрик сегодня обулся, а потом надел носки. Что получилось?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/5a647723ef26718c.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Хвостик из щетинок, утром и вечером зубы блестят. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Зубная щётка!»</p><p>Спросите: «Что вы делаете сначала: чистите зубы или выдавливаете пасту?»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Чистка зубов</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0c382e0797fb618c.webp\" alt=\"Экран: Чистка зубов\"></figure><p class=\"note\">Учебник, с. 44, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Расскажите по рисункам, что идёт за чем.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Сначала берём щётку, потом кладём пасту…»</p><p>Просите говорить словами «сначала», «потом», «в конце».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/4c53279c956e5609.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 44</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие слова пропущены?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Порядку», «результату».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Меняем порядок</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e4e70a79fdf2a0ba.webp\" alt=\"Экран: Меняем порядок\"></figure><p class=\"note\">Учебник, с. 45</p><blockquote class=\"say\"><span>Учитель:</span> <i>Действия те же. Почему результат другой?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Поменялся порядок».</p><p><b>Если изменить порядок действий, может измениться результат.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре дела</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8cbab3f444f7e235.webp\" alt=\"Экран: Четыре дела\"></figure><p class=\"note\">Учебник, с. 45, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите дело и расскажите, что сначала, что потом.</i></blockquote><p class=\"kids\"><span>Дети:</span> Например, звонок: взять телефон, найти номер, нажать «Вызов», поговорить, закончить звонок.</p><p>Дайте каждому ряду своё дело.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чистим зубы: расставь по порядку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/77085f1860e11a1f.webp\" alt=\"Экран: Чистим зубы: расставь по порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Что было сначала? Поставьте на первое место.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Взять → паста → чистить → полоскать → помыть → поставить</p><p>Это задание 1 со с. 44, только рисунки перемешаны.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что было раньше?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/621f9f30164b3690.webp\" alt=\"Экран: Что было раньше?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) яйцо; 2) косточка; 3) бабочка; 4) самолётик</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Как растёт вишня?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/361afc96e995fa67.webp\" alt=\"Экран: Как растёт вишня?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Косточка → росток → дерево → цветы → вишни</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/c12827386b99bf66.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ПОРЯДОК, ПАСТА, ИТОГ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>День Джасура</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/23c9eb2b689f1d01.webp\" alt=\"Экран: День Джасура\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Проснулся → зарядка → завтрак → школа → сон</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/956b6823b99e1ff9.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что дальше?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0d9138551b235786.webp\" alt=\"Экран: Что дальше?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) нажать «Вызов»; 2) читать; 3) положить подушку на место; 4) ботинки</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какого действия не хватает?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/1d76c7c045f39c70.webp\" alt=\"Экран: Какого действия не хватает?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите, что стоит до пропуска и после него. Что между ними?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) положить пасту; 2) открыть книгу; 3) намылить руки</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди ошибку в порядке и исправь</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/48e3163941c13fe3.webp\" alt=\"Экран: Найди ошибку в порядке и исправь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Два действия стоят не на своих местах. Нажмите на одно, потом на другое.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Письмо другу: Взять лист и ручку → Написать письмо → Положить в конверт → Заклеить конверт → Отправить письмо<br>Рисунок: Достать краски → Нарисовать картину → Помыть кисточку → Убрать краски</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Важен ли здесь порядок?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/872d923c9af3e2ce.webp\" alt=\"Экран: Важен ли здесь порядок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подумайте, что получится. Иногда порядок не важен!</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) нет, получится неправильно; 2) да, результат тот же; 3) нет, урожая ещё нет; 4) результат тот же: 10</p><p>Учебник говорит: «может измениться». Здесь видно, почему сказано «может».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e3f674055d0789a4.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ПОРЯДОК, РЕЗУЛЬТАТ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди слова в буквах</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/38d055dbc1a75dd7.webp\" alt=\"Экран: Найди слова в буквах\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на первую букву слова и ведите до последней.</i></blockquote><p class=\"kids\"><span>Ответы:</span> НАЧАЛО, ПОТОМ, КОНЕЦ, ИТОГ, ШАГ, ДЕЛО</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй своё утро: три действия по порядку</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/ddb5e1a931adf544.webp\" alt=\"Экран: Нарисуй своё утро: три действия по порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/7f795c8087506308.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: где в вашей жизни порядок действий важен?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что называется последовательностью действий? Может ли результат измениться, если поменять порядок? Приведите пример.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Действия по порядку, которые ведут к результату». «Да: если сначала обуться, носки не надеть».</p><p><b>Дома:</b> с. 45, задание 3: ответить на вопросы и рассказать дома, как заправить кровать.</p><p><b>В следующий раз:</b> урок 18, «Что такое алгоритм».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Ставит картинки как попало</td><td>«Представь, что делаешь это сам. С чего начнёшь?»</td></tr><tr><td>Думает, что порядок важен всегда</td><td>Вспомните полив цветка и корм коту: дела не связаны, порядок любой.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

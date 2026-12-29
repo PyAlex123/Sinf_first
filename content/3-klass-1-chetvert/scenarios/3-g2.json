@@ -1,0 +1,75 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 9–11. Рабочая тетрадь 2026: с. 6–8. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд «Составь предложение» разобрать только по одной карточке. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Диспетчер задач: как правильно закрыть зависшую программу»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок отличает данные от информации, делает простой вывод из данных таблицы и восстанавливает пропущенные числа.</p>",
+  "words": [
+    "данные",
+    "информация",
+    "обработка",
+    "вывод"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/2e9f6959622d5ce5.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Данные и информация». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто победил</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/4eac56e6f8982609.webp\" alt=\"Экран: Кто победил\"></figure><p class=\"note\">Учебник, с. 9</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрите на доску. Здесь написано, что Азиза победила?</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, там только имена и баллы. Но мы поняли сами.</p><p class=\"kids\"><span>Ответы:</span> 1) Азиза; 2) данные</p><p><b>Мы обработали данные и получили информацию.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Данные и информация</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/05d800e43af448a7.webp\" alt=\"Экран: Данные и информация\"></figure><p class=\"note\">Учебник, с. 9</p><blockquote class=\"say\"><span>Учитель:</span> <i>37 — это данные или информация? А «у Сардора температура 37»?</i></blockquote><p class=\"kids\"><span>Дети:</span> Просто 37 — данные. С пояснением — информация.</p><p>Повторите хором: «Данные обработали — получили информацию».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре строки</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b69b64eb6316c506.webp\" alt=\"Экран: Четыре строки\"></figure><p class=\"note\">Учебник, с. 10, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте строку. Узнали что-то новое или просто увидели слова и числа?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>данные:</b> 4, 8, 19; линейка, карандаш. <b>информация:</b> 2 + 2 = 4; Для построения чертежей нужно использовать линейку и карандаш</p><p>Вызывайте детей к доске по одному.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Схема кабинета</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/28db9fdf3906d75d.webp\" alt=\"Экран: Схема кабинета\"></figure><p class=\"note\">Учебник, с. 10, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие данные есть на схеме? Что мы можем из неё узнать?</i></blockquote><p class=\"kids\"><span>Дети:</span> Имена и места. Можно узнать, сколько детей, кто с кем сидит, сколько столов и стульев (их тоже 9).</p><p class=\"kids\"><span>Ответы:</span> 1) 8; 2) Сардор; 3) 9; 4) нет</p><p><b>Из данных можно узнать только то, что в них есть.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Составляем предложения</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/71c7e3bd2b52236d.webp\" alt=\"Экран: Составляем предложения\"></figure><p class=\"note\">Учебник, с. 11, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала придумайте своё предложение, потом перевернём карточку.</i></blockquote><p>Подойдёт любой верный вывод, на карточке только пример.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Данные или информация</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5924d0d6005f4323.webp\" alt=\"Экран: Данные или информация\"></figure><p class=\"note\">По учебнику, с. 10, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышки. Восемь карточек, две группы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>данные:</b> 12, 15, 9; М, И, Р; понедельник, 8:30; красный, круглый. <b>информация:</b> Завтра будет контрольная; 5 больше, чем 3; Урок начнётся в 8:30; Ташкент — столица Узбекистана</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вставь слова</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/41a941eda4be635a.webp\" alt=\"Экран: Вставь слова\"></figure><p class=\"note\">Рабочая тетрадь, с. 7, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на пропуск, потом на слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> данные, данные, данные, информация, данные, информация</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Листья и семена</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/cb302f0d088d1689.webp\" alt=\"Экран: Листья и семена\"></figure><p class=\"note\">Рабочая тетрадь, с. 6, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль собрал листья и семена. Помогите ему узнать деревья по таблице.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) дуб; 2) клён; 3) тополь; 4) данные</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пятна краски</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b93fec00146b210b.webp\" alt=\"Экран: Пятна краски\"></figure><p class=\"note\">Учебник, с. 11, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>За задание дают от 1 до 5 баллов. Начните с Мадины и Умиды, у Акмаля придётся подумать.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>Мадина:</b> сумма 21; <b>Акмаль:</b> №4 5, №5 5, сумма 20; <b>Умида:</b> №5 5</p><p>Ход мысли про Акмаля: второе место, значит сумма больше 19 и меньше 21, это 20. Уже есть 10, осталось 10, это 5 и 5.</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a880f334a1793fb2.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка про кружки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/70db6ee8ecf93750.webp\" alt=\"Экран: Загадка про кружки\"></figure><p class=\"note\">Рабочая тетрадь, с. 8, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читайте подсказки по порядку. Не подходит — крестик, подходит — галочка.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Акмаль — рисование, Мадина — танцы, Джасур — шахматы, Сардор — музыка</p><p>Начните вместе с Джасура: у него галочка в шахматах, значит у остальных там крестик.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Превращаем данные</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/906dcaacbd4a2fcf.webp\" alt=\"Экран: Превращаем данные\"></figure><p class=\"note\">Рабочая тетрадь, с. 7, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Были просто числа и слова. Сделайте так, чтобы мы что-то узнали.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 8 : 2 = 4, 2 × 4 = 8 и другие верные примеры; кот; Акмаль; любое предложение с двумя словами.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Погода за неделю</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/69d476dd5bb4f053.webp\" alt=\"Экран: Погода за неделю\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>В таблице данные. Выводы сделаете вы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) вторник; 2) 2; 3) 7; 4) Когда шёл дождь, было прохладнее</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чего не хватает</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/7e8d364b57cdbcef.webp\" alt=\"Экран: Чего не хватает\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте, что нашли такой листок. Что вы из него узнали?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Непонятно, что произойдёт в 8:30. Нужно пояснение, например «урок начнётся в 8:30».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Данные и вывод</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/cf94b97bb3191ba9.webp\" alt=\"Экран: Данные и вывод\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите к данным вывод, который из них получается.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 30 и 31 — в октябре больше дней; К, О, Т — слово «КОТ»; 2, 2, 4 — 2 + 2 = 4; Азиза – 5, Сардор – 3 — победила Азиза; 17° и дождь — возьми зонт; зелёный свет — можно идти</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/03687f80d7f71b9e.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Чем данные отличаются от информации? Где вы встречали данные сегодня?</i></blockquote><p class=\"kids\"><span>Дети:</span> Данные — просто числа и слова, информация — когда мы поняли смысл. В расписании, в дневнике, на ценниках.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Вопрос 5 на с. 11 учебника: привести три примера данных из жизни и к каждому придумать вывод.</p><p><b>В следующий раз:</b> урок 3, «Хранение данных».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Считает любое число информацией</td><td>«Прочитал 12. Что ты узнал?» Если ничего, это данные.</td></tr><tr><td>Застрял на пятнах у Акмаля</td><td>Спросите: какое место у Акмаля? Больше 19, меньше 21. Какое это число?</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,254 @@
+{
+  "id": "2-g20",
+  "group": "gos",
+  "num": 20,
+  "title": "Исполнители алгоритмов",
+  "sub": "Кто выполняет команды",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"100\" cy=\"158\" rx=\"48\" ry=\"32\" fill=\"#c98b54\"></ellipse><ellipse cx=\"100\" cy=\"162\" rx=\"26\" ry=\"24\" fill=\"#f3dcc0\"></ellipse><path d=\"M144 160c26 0 30-22 24-36\" fill=\"none\" stroke=\"#c98b54\" stroke-width=\"12\" stroke-linecap=\"round\"></path><ellipse cx=\"100\" cy=\"84\" rx=\"54\" ry=\"50\" fill=\"#d99c62\"></ellipse><path d=\"M52 52c-24 0-34 30-30 58 14 6 28-6 34-28ZM148 52c24 0 34 30 30 58-14 6-28-6-34-28Z\" fill=\"#8a5a33\"></path><ellipse cx=\"100\" cy=\"104\" rx=\"28\" ry=\"22\" fill=\"#f7e6d0\"></ellipse><circle cx=\"78\" cy=\"78\" r=\"8\" fill=\"#33231a\"></circle><circle cx=\"122\" cy=\"78\" r=\"8\" fill=\"#33231a\"></circle><circle cx=\"81\" cy=\"75\" r=\"3\" fill=\"#fff\"></circle><circle cx=\"125\" cy=\"75\" r=\"3\" fill=\"#fff\"></circle><ellipse cx=\"100\" cy=\"94\" rx=\"11\" ry=\"8\" fill=\"#33231a\"></ellipse><path d=\"M100 102v8M86 110c6 8 14 6 14 0 0 6 8 8 14 0\" fill=\"none\" stroke=\"#33231a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M94 116h12v8c0 9-12 9-12 0Z\" fill=\"#f0708a\"></path><rect x=\"74\" y=\"126\" width=\"52\" height=\"10\" rx=\"5\" fill=\"#e5484d\"></rect><circle cx=\"100\" cy=\"138\" r=\"8\" fill=\"#ffc933\"></circle><ellipse cx=\"74\" cy=\"184\" rx=\"18\" ry=\"10\" fill=\"#f3dcc0\"></ellipse><ellipse cx=\"126\" cy=\"184\" rx=\"18\" ry=\"10\" fill=\"#f3dcc0\"></ellipse></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Правило",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Четыре группы",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Набор команд",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Точные команды",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Найди тех, кто может быть исполнителем",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Чья это команда?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Алгоритм для пешехода",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Какая команда точнее?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Посмотри на рисунок и напечатай исполнителя",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Робот умеет рисовать только круг и квадрат. Что он сможет?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Почему робот не справился?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Выполни алгоритм, как робот",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Козу не оставляй с волком и с капустой. Волк едет раньше капусты",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Разгадай кроссворд",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Лови только исполнителей!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Нарисуй робота-помощника. Какие у него команды?",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-3-chetvert/scenarios/2-g20.json",
+  "media": [],
+  "frame": "/content/2-klass-3-chetvert/frames/lessons.html#20",
+  "apps": [],
+  "files": []
+}

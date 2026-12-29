@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 52–53. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Дороги из частей», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, повторение движений. Длинную дорогу удобно делать повтором."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок сравнивает длину дорог и предметов словами «длиннее», «короче» и измеряет предмет клетками.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/836e7497573730db.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Разведите руки: покажите длинную змею. А теперь короткую.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/89a247e3d92242d5.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лежит. А если бы встала, до неба бы достала. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Дорога!»</p><p>Скажите: «Дорога длинная. А бывает короткая?» Так подойдёте к теме.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Две дороги</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6edaab9ae9251ccc.webp\" alt=\"Экран: Две дороги\"></figure><p class=\"note\">Учебник, с. 52, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>К дому ведут две дороги. Какая короче?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Чёрная, прямая. Жёлтая, извилистая. По чёрной.</p><p>Положите на рисунок нитку: по жёлтой дороге нитки нужно больше.</p><p><b>Вывод: прямая дорога самая короткая.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дороги из частей</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f7deee93de6c7675.webp\" alt=\"Экран: Дороги из частей\"></figure><p class=\"note\">Учебник, с. 52, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Каждая дорога сложена из трёх частей. Какая самая длинная?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Первая, красная. Третья, зелёная. По три части.</p><p>Складывать большие числа не нужно, сравниваем глазами: кто протянулся дальше.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Черепахи</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f664e619884ee28a.webp\" alt=\"Экран: Черепахи\"></figure><p class=\"note\">Учебник, с. 53, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Черепахи стартовали вместе. Кто прошёл больше? Значит, кто быстрее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красной черепахи. Красная: она прошла больше всех. Жёлтая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Меряем клетками</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/db244badc356d4c0.webp\" alt=\"Экран: Меряем клетками\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сколько клеток под карандашом? Считаем хором.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 3, 5.</p><p>Клетки начинаются там же, где карандаш. Это главное правило линейки.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сравни линии</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/5d7b89b8d58f8d8c.webp\" alt=\"Экран: Сравни линии\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Все линии начинаются вместе. Смотрим, где они кончаются.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синяя; жёлтая; голубая; зелёная.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Длинное и короткое</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/4533b4252694916a.webp\" alt=\"Экран: Длинное и короткое\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Две змейки, два шарфа, два поезда. Кто длиннее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Длинное: длинная змейка, длинный шарф, длинный поезд. Короткое: короткая змейка, короткий шарф, короткий поезд.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По длине</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1227cbf4b0d85f89.webp\" alt=\"Экран: По длине\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала самый короткий. Во второй части наоборот!</i></blockquote><p class=\"kids\"><span>Ответы:</span> Самый короткий карандаш → короткий карандаш → длинный карандаш → самый длинный карандаш; длинная змейка → средняя змейка → короткая змейка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Короткий путь</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/445786e8543bb010.webp\" alt=\"Экран: Короткий путь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>К арбузу ведут две дороги: верхняя и нижняя. Посчитайте клетки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→↓→→↑→→; ↑↑↑→→→.</p><p>Нижняя короче: 8 шагов, а верхняя 10. Игра примет любую, поэтому попросите сосчитать.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/325a4a7dd766ca13.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 53, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ЧЕРЕПАХА, 2 — ЧЕРВЯК, 3 — ПЕТУХ.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e3305e4020da5c77.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Длинные шаги на месте. Теперь короткие! (40 с). Потянись, как жираф. Сожмись в комочек! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверяем линейкой</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/2d5da262992d09c3.webp\" alt=\"Экран: Проверяем линейкой\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Глазам кажется, что полоски разные. Проверим линейкой?</i></blockquote><p class=\"kids\"><span>Ответы:</span> В первом рисунке полоски одинаковые, во втором красная длиннее.</p><p>Дети видели это в первой четверти. Сегодня просите объяснить: чем проверили?</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сколько клеток</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e4051ce39c3a829a.webp\" alt=\"Экран: Сколько клеток\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Считаем только закрашенные клетки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 4, 2, 6, 4.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подбери по длине</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d4dee6d4a28ef02b.webp\" alt=\"Экран: Подбери по длине\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Жирафу нужен длинный шарф, а мышке короткий.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Жираф — длинный шарф; мышка — короткий шарф; поезд — длинный поезд; линейка — самый длинный карандаш; червяк — короткая змейка.</p><p>Паровоз — длинный состав, линейка — длинный карандаш, червяк — короткая змейка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подумай</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/84cbf2c1cc9ce79a.webp\" alt=\"Экран: Подумай\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте внимательно и представьте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красная полоска, заяц, синяя полоска.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3e30b22294d6457a.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Длинный шарф, лестница, зелёная полоска.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/89691442d767e2bc.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй самую длинную змею.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/c8afabc9d38fce2f.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только длинных змеек!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8274c6df59451cb5.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети находят в классе один длинный и один короткий предмет.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какая дорога самая короткая: прямая или извилистая? Чем измеряют длину?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Прямая». «Линейкой, клетками, шагами».</p><p><b>Дома, по желанию:</b> измерить шагами комнату и сказать, что длиннее: комната или коридор.</p><p><b>В следующий раз:</b> урок 23, «Безопасное пространство».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Смотрит на толщину, а не на длину</td><td>Проведите пальцем от начала до конца: «Где палец шёл дольше?»</td></tr><tr><td>Меряет не от начала</td><td>Приложите карандаш к первой клетке.</td></tr><tr><td>Не может пройти за 6 шагов</td><td>«Каждый шаг должен приближать к клубнике».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

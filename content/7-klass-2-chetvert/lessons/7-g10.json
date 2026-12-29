@@ -1,0 +1,364 @@
+{
+  "id": "7-g10",
+  "group": "gos",
+  "num": 10,
+  "title": "Разработка спецификации проекта",
+  "sub": "Сначала план, потом слайды",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 10</div><h1 class=\"h5\">Разработка спецификации проекта</h1><p>Сначала план, потом слайды</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, режиссёры!</h2><p class=\"s-big\">Мышку берём только по команде «Режиссёры, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>узнать, зачем нужен план презентации</li><li>заполнить план из четырёх слайдов</li><li>сделать слайды по своему плану</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 36</div><h2>Спецификация проекта</h2><p class=\"s-big\">Подробный план: что будет на каждом слайде</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 38</div><h2>Версия файла</h2><p class=\"s-big\">v1 — первая, v2 — вторая, старую не стираем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">v1 → v2</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Подробный план проекта",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg>",
+      "word": "СПЕЦИФИКАЦИЯ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Где на слайде заголовок, текст и картинка",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg>",
+      "word": "МАКЕТ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Одна страница презентации",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎬</text></svg>",
+      "word": "СЛАЙД",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Впиши в план четыре слайда</h2><p class=\"s-hint\">Что написано и какая картинка</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 860 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"860\" height=\"330\" href=\"/content/7-klass-2-chetvert/media/8bf49b2729efa5a2.webp\"></image><rect class=\"hl\" x=\"119\" y=\"112\" width=\"346\" height=\"200\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Допиши размер букв и макет</h2><p class=\"s-hint\">Заголовок 44, текст 28</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 860 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"860\" height=\"330\" href=\"/content/7-klass-2-chetvert/media/8bf49b2729efa5a2.webp\"></image><rect class=\"hl\" x=\"459\" y=\"112\" width=\"174\" height=\"200\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"639\" cy=\"108\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"639\" y=\"113.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"629\" y=\"112\" width=\"174\" height=\"200\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"809\" cy=\"108\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"809\" y=\"113.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Сделай титульный слайд и добавь второй</h2><p class=\"s-hint\">Кнопка «Создать слайд»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/8bad35f9de743a0c.webp\"></image><rect class=\"hl\" x=\"102\" y=\"27\" width=\"50\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect><circle cx=\"159\" cy=\"23\" r=\"13.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"159\" y=\"28.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"149\" y=\"25\" width=\"64\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect><circle cx=\"220\" cy=\"21\" r=\"13.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"220\" y=\"26.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Заполни слайды 2, 3 и 4</h2><p class=\"s-hint\">Три короткие строки на слайд</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"560\" href=\"/content/7-klass-2-chetvert/media/149765271c2981c7.webp\"></image><rect class=\"hl\" x=\"25\" y=\"120\" width=\"180\" height=\"448\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Вставь картинку на каждый слайд</h2><p class=\"s-hint\">Вставка → Рисунки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1300 640\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1300\" height=\"640\" href=\"/content/7-klass-2-chetvert/media/0b05c90b1f793103.webp\"></image><rect class=\"hl\" x=\"113\" y=\"0\" width=\"52\" height=\"27\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.2\"></rect><circle cx=\"173\" cy=\"18\" r=\"16.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"173\" y=\"24.5\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"125\" y=\"27\" width=\"44\" height=\"60\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.2\"></rect><circle cx=\"177\" cy=\"22\" r=\"16.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"177\" y=\"28.7\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"967\" y=\"317\" width=\"241\" height=\"231\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.2\"></rect><circle cx=\"1216\" cy=\"312\" r=\"16.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1216\" y=\"318.7\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сравни слайды с планом и поставь галочки</h2><p class=\"s-hint\">Не совпало? Исправь слайд</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Слайд</th><th>Текст</th><th>Шрифт</th><th>Макет</th><th>Картинка</th></tr><tr><td>1</td><td>✔</td><td>✔</td><td>✔</td><td>нет</td></tr><tr><td>2</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>3</td><td>✔</td><td>исправить</td><td>✔</td><td>✔</td></tr><tr><td>4</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что делаем раньше?",
+        "kid": "Что делаем раньше?",
+        "show": [
+          "e_plan"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "слайды"
+          ],
+          [
+            "txt",
+            "план"
+          ],
+          [
+            "txt",
+            "звук"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какая запись в плане лучше?",
+        "kid": "Какая запись в плане лучше?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Заголовок 44, фото кошки справа"
+          ],
+          [
+            "txt",
+            "Что-нибудь про кошку"
+          ],
+          [
+            "txt",
+            "Красивый слайд"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Что пишут в план слайда?",
+        "kid": "Что пишут в план слайда?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Пишут",
+            "color": "#2e9d55",
+            "keys": [
+              "c36_0",
+              "c37_1",
+              "c38_2"
+            ]
+          },
+          {
+            "lab": "Не пишут",
+            "color": "#e53935",
+            "keys": [
+              "c39_0",
+              "c40_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Был файл Plan_v1. Мы его исправили. Как назовём новый?",
+        "kid": "Был файл Plan_v1. Мы его исправили. Как назовём новый?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Plan_v1"
+          ],
+          [
+            "txt",
+            "План новый самый"
+          ],
+          [
+            "txt",
+            "Plan_v2"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Как сделать презентацию?",
+        "kid": "Как сделать презентацию?",
+        "type": "story",
+        "cards": [
+          "s41",
+          "s42",
+          "s43",
+          "s44"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: где что стоит на слайде",
+        "kid": "Собери слово: где что стоит на слайде",
+        "pic": "e_brush",
+        "type": "word",
+        "letters": [
+          "М",
+          "Т",
+          "К",
+          "Е",
+          "А"
+        ],
+        "word": "МАКЕТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Заполнен план из четырёх строк.</li><li><span class=\"stars\">★★</span> Готовы четыре слайда с картинками, всё как в плане.</li><li><span class=\"stars\">★★★</span> Слайды проверены по плану, есть своё фото с разрешением.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📋</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Переходы, время и звук</h2><p class=\"s-big\">Слайды сменяются красиво</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎬</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-2-chetvert/scenarios/7-g10.json",
+  "media": [
+    "/content/7-klass-2-chetvert/media/8bf49b2729efa5a2.webp",
+    "/content/7-klass-2-chetvert/media/8bad35f9de743a0c.webp",
+    "/content/7-klass-2-chetvert/media/149765271c2981c7.webp",
+    "/content/7-klass-2-chetvert/media/0b05c90b1f793103.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word",
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "10_Design_Specification_Example.docx",
+      "url": "/content/7-klass-2-chetvert/files/10_Design_Specification_Example.docx",
+      "size": 37151,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "10_Design_Specification.docx",
+      "url": "/content/7-klass-2-chetvert/files/10_Design_Specification.docx",
+      "size": 37010,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "9-g55",
+  "group": "gos",
+  "num": 55,
+  "title": "Слияние и рассылка писем",
+  "sub": "Одно письмо, восемь адресатов",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 55</div><h1 class=\"h5\">Слияние и рассылка писем</h1><p>Одно письмо, восемь адресатов</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>подключать список к письму</li><li>вставлять поля и проверять письма</li><li>отбирать получателей</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 214–216</div><h2>Слияние</h2><p class=\"s-big\">Один текст и таблица превращаются в много именных писем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 446 248\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"446\" height=\"248\" href=\"/content/9-klass-4-chetvert/media/392a9642123a1c1f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 214–216</div><h2>Поле слияния</h2><p class=\"s-big\">Окошко, куда Word подставляет данные из строки таблицы</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 500 260\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"260\" href=\"/content/9-klass-4-chetvert/media/32b332c988c98d73.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Подключи список гостей</h2><p class=\"s-hint\">Рассылки → Начать слияние → Письма, потом Выбрать получателей</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1020 400\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1020\" height=\"400\" href=\"/content/9-klass-4-chetvert/media/c3592243ac86b2d7.webp\"></image><rect class=\"hl\" x=\"179\" y=\"23\" width=\"72\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"258\" cy=\"19\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"258\" y=\"24.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"194\" y=\"113\" width=\"212\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"413\" cy=\"109\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"413\" y=\"114.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Вставь поля в письмо</h2><p class=\"s-hint\">Курсор на место → Вставить поле слияния</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 800 440\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"800\" height=\"440\" href=\"/content/9-klass-4-chetvert/media/8203b6b5a3656bc9.webp\"></image><rect class=\"hl\" x=\"264\" y=\"20\" width=\"70\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"340\" cy=\"17\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"340\" y=\"21.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"268\" y=\"90\" width=\"110\" height=\"140\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"384\" cy=\"87\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"384\" y=\"91.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Посмотри результат</h2><p class=\"s-hint\">Просмотреть результаты, стрелки вправо</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 560 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/abbc65f4ecf802f8.webp\"></image><rect class=\"hl\" x=\"240\" y=\"23\" width=\"72\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"316\" cy=\"20\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"316\" y=\"23.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"316\" y=\"25\" width=\"126\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect><circle cx=\"446\" cy=\"22\" r=\"8.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"446\" y=\"25.9\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Отбери нужных гостей</h2><p class=\"s-hint\">Изменить список получателей → стрелка у «Район»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 500 400\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"400\" href=\"/content/9-klass-4-chetvert/media/58f3ac8ff41874ca.webp\"></image><rect class=\"hl\" x=\"332\" y=\"74\" width=\"22\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"358\" cy=\"72\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"358\" y=\"74.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"293\" y=\"153\" width=\"180\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"477\" cy=\"151\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"477\" y=\"153.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Собери готовые письма</h2><p class=\"s-hint\">Найти и объединить → Изменить отдельные документы → Все</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 720 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"720\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/0a94f8685e18f6e6.webp\"></image><rect class=\"hl\" x=\"449\" y=\"23\" width=\"74\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"528\" cy=\"20\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"528\" y=\"24.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"450\" y=\"90\" width=\"222\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.9\"></rect><circle cx=\"677\" cy=\"87\" r=\"10.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"677\" y=\"91.0\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Добавь дату и поздравь за большой взнос</h2><p class=\"s-hint\">Вставка → Дата и время, потом Правила → IF…THEN…ELSE</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 520 330\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"330\" href=\"/content/9-klass-4-chetvert/media/33175f4e80417db1.webp\"></image><rect class=\"hl\" x=\"-3\" y=\"54\" width=\"126\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"127\" cy=\"52\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"127\" y=\"54.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"323\" y=\"267\" width=\"146\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"473\" cy=\"265\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"473\" y=\"267.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"336\" y=\"294\" width=\"82\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"422\" cy=\"292\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"422\" y=\"294.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай готовые письма",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: странное письмо",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Почему список гостей хранят в таблице, а не печатают имена прямо в письме?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Список подключён, четыре поля стоят в письме.</li><li><span class=\"stars\">★★</span> Письма проверены, есть отбор, собран новый документ.</li><li><span class=\"stars\">★★★</span> Есть дата и строка по условию для взноса от 100 000.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>База данных: структура и запросы</h2><p class=\"s-big\">База данных приюта</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g55.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp",
+    "/content/9-klass-4-chetvert/media/392a9642123a1c1f.webp",
+    "/content/9-klass-4-chetvert/media/32b332c988c98d73.webp",
+    "/content/9-klass-4-chetvert/media/c3592243ac86b2d7.webp",
+    "/content/9-klass-4-chetvert/media/8203b6b5a3656bc9.webp",
+    "/content/9-klass-4-chetvert/media/abbc65f4ecf802f8.webp",
+    "/content/9-klass-4-chetvert/media/58f3ac8ff41874ca.webp",
+    "/content/9-klass-4-chetvert/media/0a94f8685e18f6e6.webp",
+    "/content/9-klass-4-chetvert/media/33175f4e80417db1.webp",
+    "/content/9-klass-4-chetvert/media/60f9a4cee46cf297.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g55.html",
+  "apps": [
+    "word",
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "55_Gosti.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/55_Gosti.xlsx",
+      "size": 5580,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "55_Pismo.docx",
+      "url": "/content/9-klass-4-chetvert/files/55_Pismo.docx",
+      "size": 36861,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

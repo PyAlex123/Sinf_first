@@ -1,0 +1,78 @@
+{
+  "lead": "Учебник «Информатика», 4 класс, 2026, с. 49–53. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 8 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Сократите рефлексию и заключение до 4 минут вместе, цель урока до 2 минут. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Школьная лавка, потерянные заголовки и спортивный день придуманы нами. Задания учебника: погода, вещества, животные, логическая задача про месяцы."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок показывает строку, столбец, ячейку и запись, находит ответ в таблице, превращает текст в таблицу и объясняет, зачем нужны заголовки.</p>",
+  "words": [],
+  "before": [
+    "Детям понадобятся тетрадь и ручка."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начинаем</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/df1664239b74b389.webp\" alt=\"Экран: Начинаем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня узнаем, как навести порядок, когда данных много.</i></blockquote></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Сегодня тема «Таблица данных». Где легче найти ответ: в тексте или в таблице?</i></blockquote><p>Попросите двоих ответить на вопрос без подсказок. К ответу вернёмся в конце урока.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "5–13",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Погода в тексте</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/47d37588d881876d.webp\" alt=\"Экран: Погода в тексте\"></figure><p class=\"note\">Учебник, с. 49, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль записал погоду обычным текстом. Засекаем, как быстро найдём ответы.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 2 дня, +11°.</p><p>Считайте секунды вслух, потом сравните с таблицей.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Погода в таблице</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/57733c360aef6dbc.webp\" alt=\"Экран: Погода в таблице\"></figure><p class=\"note\">Учебник, с. 49, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>А теперь ответы в таблице Мадины. Стало быстрее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Среда, +16° (понедельник и четверг), 2 дня, в таблице.</p><p><b>Таблица — это запись данных в виде строк и столбцов. Она помогает быстро находить и сравнивать.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Части таблицы</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/f469abd935ff2271.webp\" alt=\"Экран: Части таблицы\"></figure><p class=\"note\">Учебник, с. 50</p><blockquote class=\"say\"><span>Учитель:</span> <i>Покажите рукой: столбец сверху вниз, строка слева направо.</i></blockquote><p>Нажимайте кнопки по одной, часть таблицы закрасится. Последняя кнопка прячет заголовки: спросите, что значит «+16».</p><p><b>Запись — это все данные об одном объекте. Одна строка — одна запись.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три правила</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/81de4b83cc8da379.webp\" alt=\"Экран: Три правила\"></figure><p class=\"note\">Учебник, с. 53</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что нужно, чтобы вашу таблицу понял любой человек?</i></blockquote><p>Откройте три карточки, к каждой попросите пример.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "13–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 13–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает, программа подсказывает. Если задание нужно пропустить, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди в таблице</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/1a5d36935d01f000.webp\" alt=\"Экран: Найди в таблице\"></figure><p class=\"note\">По таблице со с. 50</p><blockquote class=\"say\"><span>Учитель:</span> <i>Шесть вопросов. Читайте внимательно: нужна строка, столбец или одна ячейка.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Строка «среда»; столбец «Погода»; +12°; заголовок «Температура»; +11°; пятница.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вещества</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/41b75e680a29c199.webp\" alt=\"Экран: Вещества\"></figure><p class=\"note\">Учебник, с. 51, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала найдите нужный столбец, потом сравните числа.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 4 записи. Ртуть. Ацетон (самая высокая у ртути). −114. Спирт и ацетон жидкие, вода и ртуть замёрзнут.</p><p>Отрицательные числа могут быть новыми. Помогите линейкой термометра: чем дальше вниз от нуля, тем холоднее. Скажите: ртуть и ацетон ядовиты, их не трогают.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Школьная лавка</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/990226e5546296fb.webp\" alt=\"Экран: Школьная лавка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите в тексте данные и разложите по ячейкам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Тетрадь 25, 3&nbsp;000; ручка 40, 2&nbsp;500; ластик 12, 1&nbsp;500; линейка 18, 4&nbsp;000.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Потерянные заголовки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/85e50f258f83c71d.webp\" alt=\"Экран: Потерянные заголовки\"></figure><p class=\"note\">Учебник, с. 51, вопросы о названиях столбцов</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что значат эти числа? Догадайтесь и верните заголовки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Имя; возраст, лет; рост, см; размер обуви; питомец.</p><p><b>Заголовок объясняет, какие данные в столбце. Без него 34 может быть чем угодно.</b></p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/42163d9be220544a.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений: бабочка 40 секунд, моргаем 20, палец и окно 40, круги руками 40, «сова спит» 60. Полоска показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 27–37</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился. Быстрые после последней звезды берут задания для быстрых.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Животные</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/85586b38cf95c9f7.webp\" alt=\"Экран: Животные\"></figure><p class=\"note\">Учебник, с. 52, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие данные есть о каждом животном? Какие столбцы получились?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кролик: 5–8 лет, трава и овощи. Собака: 10–30 кг, 30–60 см, 10–15 лет, мясо и корм. Лошадь: 400–700 кг, 150–170 см, 20–30 лет, трава, сено, зерно.</p><p>Текст учебника сокращён. Пишем два числа через чёрточку: 10-30. В столбце «Еда» хватит одного слова.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Месяц рождения</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/7c8d783a723f8e5d.webp\" alt=\"Экран: Месяц рождения\"></figure><p class=\"note\">Учебник, с. 53, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ставьте минус, если месяц точно не подходит, и плюс, если подходит. Начните с самой простой подсказки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мадина — январь, Акмаль — март, Джасур — июль, Азиза — октябрь.</p><p>Рассуждение: 4 месяца только между мартом и июлем. Джасур позже, значит Акмаль март, Джасур июль. Азизе остаётся октябрь.</p><p><b>В таблице видно, что уже исключили. В голове это удержать трудно.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Спортивный день</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/8a06282af1a77674.webp\" alt=\"Экран: Спортивный день\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Щёлкните по заголовку столбца, и таблица сама встанет по порядку. Второй щелчок — в обратном порядке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Камила: 145. Дальше всех Мадина. Быстрее всех Джасур, 10 секунд. Плавают 5. На 24 см.</p><p><b>В беге победил тот, у кого число меньше. Поэтому важно прочитать заголовок.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Почему таблицей удобнее</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/2495e52a0591c8af.webp\" alt=\"Экран: Почему таблицей удобнее\"></figure><p class=\"note\">Учебник, с. 53, задание 4, последний вопрос</p><blockquote class=\"say\"><span>Учитель:</span> <i>Объясните своими словами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Сразу видно, что исключили, ничего не забываем, данные не путаются.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Слова урока</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/7f014255e5522285.webp\" alt=\"Экран: Слова урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Соедините слово и его смысл.</i></blockquote><p>Для быстрых.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Расписание мечты</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/52c1a1ff19961163.webp\" alt=\"Экран: Расписание мечты\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Придумайте своё расписание. Минуты пишем цифрами.</i></blockquote><p>Открытое задание. Проверяется, что ячейки не пустые и в последнем столбце числа.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/9a68e39bb81f0ff3.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, были затруднения или сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка рассказывают: что получилось? где ошиблись и как исправили?</p><p>Посмотрите дипломы на экранах, поставьте отметки по звёздам.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Из каких частей состоит таблица? Что такое запись? Зачем нужны названия столбцов?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Строки, столбцы, ячейки». «Все данные об одном объекте, одна строка». «Чтобы понять, какие данные в столбце».</p><p><b>Дома:</b> пять дней записывать погоду в таблицу: день, погода, температура.</p><p><b>В следующий раз:</b> урок 13, «Типы данных».</p>"
+    }
+  ],
+  "grading": "<p>★ выполнено 4 задания и больше: отметка 3<br>★★ выполнено 6 заданий и больше: отметка 4<br>★★★ выполнены все 8: отметка 5</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает строку и столбец</td><td>«Столб стоит, строчку читаем». Показать рукой.</td></tr><tr><td>Не понимает отрицательные числа</td><td>Нарисуйте термометр: −114 гораздо ниже, чем −50.</td></tr><tr><td>Застрял в задаче про месяцы</td><td>«Начни с Мадины. Где между месяцами ровно 4 шага?»</td></tr><tr><td>Ответ своими словами верный, а программа не принимает</td><td>Она ищет главные слова. Прочитайте ответ сами. Если он верный, скажите дописать слово из подсказки.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

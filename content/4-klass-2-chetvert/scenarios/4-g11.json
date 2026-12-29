@@ -1,0 +1,78 @@
+{
+  "lead": "Учебник «Информатика», 4 класс, 2026, с. 44–48. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 8 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Сократите рефлексию и заключение до 4 минут вместе, цель урока до 2 минут. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Опыт на память, гонка, школьная библиотека и «Чей зонт?» придуманы нами. Задания учебника: фотоальбом, контакты и блокнот, книжка дедушки и дневник сестры, круги Эйлера–Венна, вопрос о бумажной базе. Дни рождения и фамилии вымышленные."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что такое база данных, отличает бумажную от цифровой, сам находит, добавляет, исправляет и удаляет записи в цифровой базе.</p>",
+  "words": [],
+  "before": [
+    "Детям понадобятся тетрадь и ручка."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начинаем</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/5beff3edfbacce3d.webp\" alt=\"Экран: Начинаем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня вы станете библиотекарями и сыщиками. Помогать вам будет база данных.</i></blockquote></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Сегодня тема «База данных». Можно ли держать все важные данные в голове?</i></blockquote><p>Попросите двоих ответить на вопрос без подсказок. К ответу вернёмся в конце урока.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "5–13",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно ли хранить всё в голове?</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/50af8b09ae66c2ce.webp\" alt=\"Экран: Можно ли хранить всё в голове?\"></figure><p class=\"note\">Учебник, с. 44, вопросы в начале урока</p><blockquote class=\"say\"><span>Учитель:</span> <i>У вас 12 секунд. Запомните шесть дней рождения.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 27 июня.</p><p>Обычно помнят два-три. Ошибиться здесь можно, это опыт.</p><p><b>Голова устаёт, листочки теряются. Нужно место, где всё лежит по порядку.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>База данных</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/ee6c262366a04eff.webp\" alt=\"Экран: База данных\"></figure><p class=\"note\">Учебник, с. 44</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что можно делать с данными в базе?</i></blockquote><p class=\"kids\"><span>Дети:</span> Хранить, находить, добавлять, изменять.</p><p><b>Определение записываем в тетрадь: «База данных — организованное хранилище, где данные удобно хранить, находить, добавлять и изменять».</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бумажные и цифровые</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/159605cd42299b1e.webp\" alt=\"Экран: Бумажные и цифровые\"></figure><p class=\"note\">Учебник, с. 46–48</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие базы данных есть у вас дома? Они бумажные или цифровые?</i></blockquote><p>Спросите, что случается с бумагой со временем: рвётся, выцветает, теряется, занимает целую полку.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три базы данных</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/742529d7c9e2628c.webp\" alt=\"Экран: Три базы данных\"></figure><p class=\"note\">Учебник, с. 45, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>По какому признаку упорядочены данные? Легко ли добавить новое и найти нужное?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Альбом по событиям и датам, контакты по алфавиту. Телефон сам ставит контакт на место, в альбоме придётся перекладывать. Быстрее найти в контактах.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "13–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 13–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает, программа подсказывает. Если задание нужно пропустить, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бумажная или цифровая</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/d5112850f4dedfed.webp\" alt=\"Экран: Бумажная или цифровая\"></figure><p class=\"note\">Учебник, с. 46–47</p><blockquote class=\"say\"><span>Учитель:</span> <i>Разложите базы данных по двум группам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Бумажные: книжка, карточки, печатный альбом, медкарточка, рецепты. Цифровые: контакты, музыка, электронный журнал, сайт, галерея.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Гонка</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/3af7227ee6adfa61.webp\" alt=\"Экран: Гонка\"></figure><p class=\"note\">Учебник, с. 44: где удобнее искать?</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала ищем человека в бумажной книжке, потом другого в телефоне. Программа засечёт время.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Парвиз Аминов на странице 4. Во второй части в поиске печатаем «Феруза».</p><p>Сравните время у трёх-четырёх учеников.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Находка Акмаля</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/abc9d650ba7257fa.webp\" alt=\"Экран: Находка Акмаля\"></figure><p class=\"note\">Учебник, с. 46, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Это базы данных? Почему? Какие данные в них хранятся?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Да, данные записаны по порядку. На букве М. 3 мая. Две пятёрки. В телефоне.</p><p>Записи на экране придуманы, в учебнике их нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Диаграмма Эйлера–Венна</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/793e580952f07dd1.webp\" alt=\"Экран: Диаграмма Эйлера–Венна\"></figure><p class=\"note\">Учебник, с. 47, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте два круга, которые пересекаются. Что останется только в одном, а что попадёт в середину?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Бумажная: без электричества, занимает полку. Обе: хранит, есть порядок, можно добавить, может потеряться. Цифровая: находит за секунду, нужна зарядка, легко сделать копию.</p><p>Потом дети рисуют два круга в тетради и вписывают по одному признаку.</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/0abc6a12ae0a0f0c.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений: бабочка 40 секунд, моргаем 20, палец и окно 40, круги руками 40, «сова спит» 60. Полоска показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 27–37</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился. Быстрые после последней звезды берут задания для быстрых.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Школьная библиотека</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/d0ed6ddba0efba66.webp\" alt=\"Экран: Школьная библиотека\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перед вами настоящая цифровая база. Справа шесть заданий. Поиск сверху, исправить — карандаш, удалить — корзина, добавить — форма справа внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 3 книги. «Живая шляпа». «Пеппи»: полка 3 вместо 33. Лишний «Винни-Пух». «Золушка», Перро, 4, да. 10 записей.</p><p>Если таблица «опустела», проверьте строку поиска: её надо очистить.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чей зонт?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/65704ddcc8dbbead.webp\" alt=\"Экран: Чей зонт?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вы сыщики. Ищите по одной подсказке, с каждым шагом подозреваемых меньше.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 5 человек, 3 человека, зонт Малики, ещё Диана или Лола.</p><p>Щелчок по названию столбца сортирует таблицу.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Если данные потерялись</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/d4577c78d724576e.webp\" alt=\"Экран: Если данные потерялись\"></figure><p class=\"note\">Учебник, с. 46–47, вопросы в рамках</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что будет, если телефон потеряется? А если намокнет книжка?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Пропадут вместе с телефоном. Сделать копию. Только если переписали. Пароль или код.</p><p><b>У важных данных должна быть копия.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Когда удобнее бумага</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/f9796bf6a1cad234.webp\" alt=\"Экран: Когда удобнее бумага\"></figure><p class=\"note\">Учебник, с. 48, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Цифровая база быстрее. Но иногда выручает бумажная. Когда?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет электричества, сел телефон, поход, записей совсем мало.</p><p>Программа ищет главные слова, поэтому несколько ответов прочитайте вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Действия с базой</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/9ec44384446fd59e.webp\" alt=\"Экран: Действия с базой\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Соедините действие и пример.</i></blockquote><p>Для быстрых.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Своя база данных</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/746dcc7035d8603d.webp\" alt=\"Экран: Своя база данных\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Соберите базу о том, что любите: игры, книги, марки, футболисты.</i></blockquote><p>Открытое задание. Проверяется только, что всё заполнено.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img src=\"/content/4-klass-2-chetvert/media/f635f426178e0eb6.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, были затруднения или сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка рассказывают: что получилось? где ошиблись и как исправили?</p><p>Посмотрите дипломы на экранах, поставьте отметки по звёздам.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что такое база данных? Какие бывают базы? Чем цифровая удобнее?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Хранилище, где данные лежат по порядку». «Бумажные и цифровые». «Быстро искать, легко добавить и исправить».</p><p><b>Дома:</b> найти дома одну бумажную и одну цифровую базу данных и записать, какие данные в них хранятся.</p><p><b>В следующий раз:</b> урок 12, «Таблица данных».</p>"
+    }
+  ],
+  "grading": "<p>★ выполнено 4 задания и больше: отметка 3<br>★★ выполнено 6 заданий и больше: отметка 4<br>★★★ выполнены все 8: отметка 5</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>В библиотеке «пропали» книги</td><td>В строке поиска осталось слово. Нажать «Очистить».</td></tr><tr><td>Не сохраняется исправление</td><td>После правки надо нажать галочку в той же строке.</td></tr><tr><td>В поиске ничего не находит</td><td>Проверьте раскладку и буквы. Достаточно первых трёх-четырёх.</td></tr><tr><td>Ответ своими словами верный, а программа не принимает</td><td>Она ищет главные слова. Прочитайте ответ сами. Если он верный, скажите дописать слово из подсказки.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

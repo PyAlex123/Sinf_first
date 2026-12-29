@@ -1,0 +1,99 @@
+{
+  "id": "7-klass-4-chetvert",
+  "title": "7 класс · IV четверть",
+  "lessons": [
+    {
+      "id": "7-g27",
+      "group": "gos",
+      "num": 27,
+      "title": "Определение цели для базы данных. Выбор поля для базы данных",
+      "sub": "Сначала цель, потом поля",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🗄️</text></svg>",
+      "screens": 22
+    },
+    {
+      "id": "7-g28",
+      "group": "gos",
+      "num": 28,
+      "title": "Виды данных. Создание таблиц базы данных",
+      "sub": "У каждого поля свой тип",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Число</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">120</text></svg>",
+      "screens": 24
+    },
+    {
+      "id": "7-g29",
+      "group": "gos",
+      "num": 29,
+      "title": "Создание раскрывающегося списка",
+      "sub": "Выбираем ответ, а не печатаем",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"50\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">8-12</text><text x=\"100\" y=\"85\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">13-17</text><text x=\"100\" y=\"120\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">18+</text></svg>",
+      "screens": 23
+    },
+    {
+      "id": "7-g30",
+      "group": "gos",
+      "num": 30,
+      "title": "Создание формы для ввода данных (объект Форма)",
+      "sub": "Одна анкета на экране",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧾</text></svg>",
+      "screens": 23
+    },
+    {
+      "id": "7-g31",
+      "group": "gos",
+      "num": 31,
+      "title": "Тестирование базы данных. Безопасность данных",
+      "sub": "Ломаем базу, чтобы сделать крепче",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧪</text></svg>",
+      "screens": 24
+    },
+    {
+      "id": "7-g32",
+      "group": "gos",
+      "num": 32,
+      "title": "Отправка данных в программу обработки текстов. Отправка данных в программу для работы с электронными таблицами",
+      "sub": "Не перепечатываем, а отправляем",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📤</text></svg>",
+      "screens": 24
+    },
+    {
+      "id": "7-g33",
+      "group": "gos",
+      "num": 33,
+      "title": "Практические занятия: Школьная библиотека",
+      "sub": "База для школьной библиотеки",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📚</text></svg>",
+      "screens": 24
+    },
+    {
+      "id": "7-g34",
+      "group": "gos",
+      "num": 34,
+      "title": "Контрольная работа. Проектная работа",
+      "sub": "Контрольная и касса школьного спектакля",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg>",
+      "screens": 21
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "",
+  "styles": "/content/7-klass-4-chetvert/lesson.css",
+  "pics": "/content/7-klass-4-chetvert/pics.json"
+}

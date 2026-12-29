@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 44–45. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Дорога в школу», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, запуск по флажку и касанию. Герои бегут друг за другом, как в «Догонялках»."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок говорит, что находится впереди, позади и между предметами, и понимает, какая фигура лежит ближе к нему.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cee505902ad21ec1.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Кто сидит впереди вас? А кто позади? Обернитесь и посмотрите.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/af3ae7211cddea4e.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто бежит впереди всех вагонов?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Паровоз! Поезд!»</p><p>Спросите: «А где вагоны?» Позади. Скажите тему урока.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Дорога в школу</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ca3412cf26b678f9.webp\" alt=\"Экран: Дорога в школу\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Джасур вышел из дома и идёт в школу. Что впереди? Что позади?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Школа — школа впереди; дом — дом позади; глаза — смотрят вперёд; рюкзак — за спиной.</p><p>Попросите детей показать, что у них впереди, а что за спиной.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дети во дворе</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d32b807effe547e8.webp\" alt=\"Экран: Дети во дворе\"></figure><p class=\"note\">Учебник, с. 44, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что находится впереди Азизы? А позади неё? А у Акмаля?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мяч. Дерево. Собака. Дом.</p><p>Дети смотрят на нас. Впереди них то, что ближе к нам.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Забор</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3d15a644ce0e8a03.webp\" alt=\"Экран: Забор\"></figure><p class=\"note\">Учебник, с. 45, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто спрятался позади забора? Сколько петухов вы видите?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Петухи. Четыре. Кот и два цыплёнка.</p><p>В учебнике за забором куры. Забор закрывает часть петуха, потому что стоит впереди.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Фигуры друг за другом</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/161427103477147f.webp\" alt=\"Экран: Фигуры друг за другом\"></figure><p class=\"note\">Учебник, с. 45, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какого цвета фигура впереди? А позади всех?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зелёный ромб, голубой прямоугольник.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто за кем</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6cde0ee104b417ac.webp\" alt=\"Экран: Кто за кем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Стрелка показывает, куда идут звери. Кто первый?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слон, лиса, пингвин, овца.</p><p>Первый тот, кто ближе к острому концу стрелки.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто кого закрыл</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0b6402da6ef289f0.webp\" alt=\"Экран: Кто кого закрыл\"></figure><p class=\"note\">Учебник, с. 45, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Целая фигура впереди. Если фигуру закрыли, она позади.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подсказка с цветами видна слева, неверная краска не ложится.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>По местам</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cea3488153fffd9e.webp\" alt=\"Экран: По местам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто будет впереди? Кто придёт последним?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Самолёт, машина, велосипед, улитка. Мишки от большого к маленькому.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Двор</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/649c5c08d3c3ab78.webp\" alt=\"Экран: Двор\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто впереди, а кто дальше?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Корова; собака, кошка, утка; лошадь; петух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f6012af4d64da38a.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 45, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — НАУШНИКИ, 2 — ДИСК, 3 — ФЛЕШКА.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/78ba2029ea5b2310.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Шаг вперёд, шаг назад. Ещё раз! (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Встали паровозиком и поехали! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Стопка фигур</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3994787b5b3e2f32.webp\" alt=\"Экран: Стопка фигур\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рассмотрите, кто кого закрывает.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синий треугольник, жёлтая звезда, розовый квадрат.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять отличий</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8a685d71e38b00db.webp\" alt=\"Экран: Пять отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что изменилось в комнате?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Цвет машинки, вместо барабана мяч, пропал будильник, вместо собаки кот, цвет шарика.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Догонялки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/95ba853c436307c3.webp\" alt=\"Экран: Догонялки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кот впереди, собака позади. Помогите догнать.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→↓↓→→↑↑→→→; →↓→→→↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Задачи на смекалку</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f7fc12dc23020df7.webp\" alt=\"Экран: Задачи на смекалку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки нет, представьте всё в голове. Кто впереди?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Азиза, автобус, ёжик, Мадина.</p><p>Если трудно, поставьте трёх детей у доски и разыграйте.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0e65d98832d431ae.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Автобус, лошадь, жёлтая звезда.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0053fcf1d6ca189d.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй поезд и вагоны.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/051b03a79b62f326.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только машины!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7d7435cd4dd6140b.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети встают в ряд, и каждый говорит, кто впереди него и кто позади.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Кто впереди тебя сейчас? А позади? Какая фигура закрывает другую: передняя или задняя?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Передняя».</p><p><b>Дома, по желанию:</b> по дороге домой назвать три предмета впереди и один позади.</p><p><b>В следующий раз:</b> урок 19, «Слева — справа».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает, кто из зверей первый</td><td>Покажите стрелку: звери идут туда. Кто дойдёт первым, тот впереди.</td></tr><tr><td>Красит обе фигуры одной краской</td><td>«Проведи пальцем по краю. Линия целая? Значит, эта фигура впереди».</td></tr><tr><td>Спорит, кто впереди на рисунке</td><td>Разыграйте сценку с двумя детьми.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

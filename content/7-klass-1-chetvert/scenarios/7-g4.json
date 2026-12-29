@@ -1,0 +1,84 @@
+{
+  "lead": "Тема — <b>Списки со значками и с номерами</b>. Ученик делает список со значками и список с номерами.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 16–18, занятия 5.1–5.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 4: там настраивают разные колонтитулы, у нас они будут на следующем уроке."
+    }
+  ],
+  "goal": "<p>Ученик делает список со значками и список с номерами.</p>",
+  "words": [
+    "список",
+    "маркер",
+    "маркированный список",
+    "нумерованный список"
+  ],
+  "before": [
+    "Документ My_Flowers с урока 2.",
+    "Кого не было: 04_My_Flowers.docx."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня научимся писать списки так, чтобы их хотелось читать. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Мама просит купить: хлеб, молоко, рис, лук, яйца и чай. Как лучше записать?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Каждый продукт с новой строки.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Легче проверить, ничего не забудем.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если это рецепт, где важен порядок? Тогда нужны номера.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: сделать маркированный список; поменять значок; сделать список с номерами.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Значок или номер?» — 4 мин</h4><p>Называю список. Важен порядок — показываем один палец, не важен — кулак.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Фрукты в корзине.»</i></blockquote><p class=\"kids\"><span>Дети:</span> кулак.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как почистить зубы.»</i></blockquote><p class=\"kids\"><span>Дети:</span> один палец: порядок важен.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Мои друзья.»</i></blockquote><p class=\"kids\"><span>Дети:</span> кулак.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как посадить цветок.»</i></blockquote><p class=\"kids\"><span>Дети:</span> один палец.</p><h4>Учебник, с. 16–18 — 6 мин</h4><p>Сравните два списка фруктов. Какой читать легче?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется значок перед строкой?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Маркер.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делаем раньше: пишем строки или нажимаем кнопку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Можно написать строки, выделить их и нажать.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда берём номера?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда важен порядок.</p><p class=\"note\">Bullets — «Маркеры», Numbering — «Нумерация».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><div class=\"two\"><svg viewBox=\"0 0 520 290\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"290\" href=\"/content/7-klass-1-chetvert/media/9bb2c31276a526ba.webp\"></image><rect class=\"hl\" x=\"265\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"305\" cy=\"9\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"305\" y=\"12.5\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"47\" y=\"212\" width=\"82\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"133\" cy=\"210\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"133\" y=\"212.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg><svg viewBox=\"0 0 760 320\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"320\" href=\"/content/7-klass-1-chetvert/media/8834fd52fcad41e7.webp\"></image><rect class=\"hl\" x=\"38\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"79\" cy=\"12\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"79\" y=\"16.2\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"377\" y=\"181\" width=\"342\" height=\"98\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"724\" cy=\"178\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"724\" y=\"182.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div></div><figcaption><b>Рисунок 1.</b> Сначала значки, потом номера</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-txt\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Пишем строки</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «My_Flowers». В начале, под заголовком, напечатайте вступление и три названия.»</i></blockquote><ol class=\"do\"><li>«Список цветов, включённых в этот документ:»</li><li>Нарцисс, Enter, Тюльпан, Enter, Ромашка.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 420 145\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"420\" height=\"145\" href=\"/content/7-klass-1-chetvert/media/e59b727139cf02f3.webp\"></image></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 5.1: текст будущего списка</figcaption></figure></div><div class=\"stepcard\" id=\"step-bul\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Маркеры</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Выделите только три названия, без вступления.»</i></blockquote><ol class=\"do\"><li>«Главная» → «Маркеры».</li><li>Перед каждой строкой появится точка.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 520 290\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"290\" href=\"/content/7-klass-1-chetvert/media/9bb2c31276a526ba.webp\"></image><rect class=\"hl\" x=\"265\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"305\" cy=\"9\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"305\" y=\"12.5\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"47\" y=\"212\" width=\"82\" height=\"70\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect><circle cx=\"133\" cy=\"210\" r=\"8.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"133\" y=\"212.8\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 5.1: кнопка (1) и список (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-sym\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Другой значок</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Точка — не единственный значок. Откройте библиотеку маркеров.»</i></blockquote><ol class=\"do\"><li>Выделить список, нажать стрелку справа от кнопки.</li><li>Выбрать значок из четырёх ромбиков.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 530 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"530\" height=\"340\" href=\"/content/7-klass-1-chetvert/media/95ba7a87dbc06f2e.webp\"></image><rect class=\"hl\" x=\"466\" y=\"124\" width=\"39\" height=\"39\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 5.2: библиотека маркеров</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: рисуем взглядом точку, квадрат и ромб, по 3 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «По номерам»: 1 — встать, 2 — руки вверх, 3 — наклон, 4 — сесть, потом в другом порядке.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-num\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Номера</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«В конце документа есть пять шагов. Там порядок важен, а стоят точки. Исправим.»</i></blockquote><ol class=\"do\"><li>Выделить пять шагов.</li><li>«Нумерация» → 1, 2, 3.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 320\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"320\" href=\"/content/7-klass-1-chetvert/media/8834fd52fcad41e7.webp\"></image><rect class=\"hl\" x=\"38\" y=\"6\" width=\"36\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"79\" cy=\"12\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"79\" y=\"16.2\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"377\" y=\"181\" width=\"342\" height=\"98\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"724\" cy=\"178\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"724\" y=\"182.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 5.3: кнопка (1) и номера (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-add\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Новый шаг</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Мы забыли шаг: «Принесите лопату и лейку». Вставьте его между другими.»</i></blockquote><ol class=\"do\"><li>Поставить курсор в конец строки, Enter, напечатать.</li><li>Номера ниже изменились сами. Сохранить.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 480 190\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"190\" href=\"/content/7-klass-1-chetvert/media/10a0d91fc3818459.webp\"></image><rect class=\"hl\" x=\"17\" y=\"68\" width=\"176\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"2.9\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Проверка: номера пересчитались</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 4, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте соседу шаги посадки не по порядку. Что вырастет?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Где в вашем дневнике есть список?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Когда ставим маркеры?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда порядок не важен.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А когда номера?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда делаем шаг за шагом.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз подпишем каждую страницу.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Добавление шага в середину показать на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Есть маркированный список из трёх цветов.</td></tr><tr><td class=\"stars\">★★</td><td>Значок изменён, шаги посадки с номерами.</td></tr><tr><td class=\"stars\">★★★</td><td>Добавлен шаг в середину, номера сами исправились.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ставит точки и цифры сам, с клавиатуры.</td><td>Выделить строки и нажать кнопку. Тогда номера пересчитаются сами.</td></tr><tr><td>Весь список в одной строке.</td><td>После каждого названия нажимаем Enter.</td></tr><tr><td>Список не заканчивается.</td><td>Нажать Enter два раза.</td></tr></tbody></table>"
+}

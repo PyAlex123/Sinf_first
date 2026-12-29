@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>Много шагов в двух строчках</b>. Ученик находит в алгоритме повторяющиеся шаги и записывает их коротко: «повторить … раз».",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 122–125, упражнения 1.1–1.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Excel (клетки вместо миллиметровки)"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 17: программа платы тоже повторяет одни и те же команды по кругу."
+    }
+  ],
+  "goal": "<p>Ученик находит в алгоритме повторяющиеся шаги и записывает их коротко: «повторить … раз».</p>",
+  "words": [
+    "повторение",
+    "зацикливание",
+    "алгоритм"
+  ],
+  "before": [
+    "Учебник, тетрадь.",
+    "На ПК открыт Excel."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Начинаем новую главу: программирование. К концу четверти вы запрограммируете рисунок для логотипа кондитерской. Мышку берём только по команде. Программисты, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Как вы моете посуду? Назовите шаги.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Взять тарелку, намылить, вымыть, вытереть.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если тарелок двадцать? Будем записывать все шаги двадцать раз?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, долго.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Верно. Скажем короче: «повторить 20 раз». Сегодня научимся так записывать алгоритмы.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: узнать, что такое повторение; найти в алгоритме одинаковые шаги; записать длинный алгоритм коротко.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Встань, обернись, сядь» — 4 мин</h4><p>Учебник, упражнение 1.1.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Повторите 4 раза: встаньте, обернитесь назад, сядьте. Считаем хором.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько команд я назвал? А сколько действий вы сделали?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Команд три, действий двенадцать.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что поменять, чтобы повторить 6 раз?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Только число: вместо 4 сказать 6.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">Повторите 4 раза:<br>1. Встаньте<br>2. Обернитесь назад<br>3. Сядьте</p></div></div><figcaption><b>Рисунок 1.</b> Живой алгоритм</figcaption></figure><h4>Учебник, с. 123–124 — 6 мин</h4><p>Прочитайте пример про посуду. Запишите на доске: «Повторение — делать что-либо более одного раза».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 1.2: взять ручку, положить на место, и так три раза. Сколько строк в учебнике?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шесть.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Запишите в тетради с повторением.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Повторить 3 раза: 1) взять ручку, 2) положить на место.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Стало две команды вместо шести. Это называется зацикливание.»</i></blockquote>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Программисты, за работу!»</i></blockquote><p class=\"note\">Упражнение 1.3 в Excel. В учебнике шаги по 10 и 5 клеток, здесь по 5 и 3, чтобы лестница вся была видна на экране.</p><p class=\"note\"><b>Ответ:</b> последняя клетка N2, всего закрашено 32 клетки: (5 + 3) × 4.</p><div class=\"stepcard\" id=\"step-kl\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Делаем клетки</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Выделите столбцы от A до O и сузьте их, чтобы клетки стали квадратными. Клетку B21 закрасьте: это начало.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть по букве A и провести до O.</li><li>Потянуть границу между буквами влево. Или точно: Главная → «Формат» → «Ширина столбца» → 2,14.</li><li>Клетка B21: Главная → «Цвет заливки» (ведёрко).</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1270 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1270\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/d60d613bcecc5a7c.webp\"></image><rect class=\"hl\" x=\"30\" y=\"177\" width=\"1234\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"1253\" cy=\"172\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1253\" y=\"178.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"819\" y=\"108\" width=\"76\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"903\" cy=\"103\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"903\" y=\"109.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"829\" y=\"203\" width=\"196\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"6.1\"></rect><circle cx=\"1033\" cy=\"198\" r=\"16.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1033\" y=\"204.6\" font-size=\"21\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 2.</b> Ширина столбцов через «Формат»: выделить A–O, «Ширина столбца», 2,14</figcaption></figure></div><div class=\"stepcard\" id=\"step-one\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Первая ступень</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Закрашиваем 5 клеток вверх. B21 первая. Потом 3 клетки вправо.»</i></blockquote><ol class=\"do\"><li>Вверх: B21–B17.</li><li>Вправо: C17–E17.</li><li>Проще выделить сразу несколько клеток и нажать «Цвет заливки».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/5de0d7e4e138e41d.webp\"></image><rect class=\"hl\" x=\"54\" y=\"588\" width=\"31\" height=\"127\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"93\" cy=\"584\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"93\" y=\"589.9\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"79\" y=\"588\" width=\"81\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"168\" cy=\"584\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"168\" y=\"589.9\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"219\" y=\"98\" width=\"36\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect><circle cx=\"263\" cy=\"93\" r=\"15.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"263\" y=\"99.6\" font-size=\"20\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div><figcaption><b>Рисунок 3.</b> Одна ступень: 5 вверх, 3 вправо</figcaption></figure></div><div class=\"stepcard\" id=\"step-lad\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Повторяем</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Повторите те же два шага, пока не получится 4 ступени.»</i></blockquote><ol class=\"do\"><li>Снова 5 вверх и 3 вправо.</li><li>Всего 4 ступени.</li><li>Проверка: последняя клетка N2, закрашено 32 клетки.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/75e31be23f680945.webp\"></image></svg></div></div><figcaption><b>Рисунок 4.</b> Упражнение 1.3: лестница готова</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: пройдите взглядом по лестнице вверх и вниз, 4 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка с повторением: «Повторить 3 раза: 2 хлопка, 1 прыжок». Сколько всего хлопков? (6)</p><h4>Практика 2 за компьютером — 9 минут</h4><p class=\"note\"><b>Для быстрых:</b> придумать свой узор, записать алгоритм и дать соседу нарисовать по нему.</p><div class=\"stepcard\" id=\"step-txt\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Пишем алгоритм коротко</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Рядом, в столбце Q, запишите алгоритм лестницы. Сколько раз повторяем и что повторяем?»</i></blockquote><ol class=\"do\"><li>Щёлкнуть по клетке Q2 и напечатать.</li><li><b>Ответ:</b> «Повторить 4 раза: 1) закрасить 5 клеток вверх, 2) закрасить 3 клетки вправо».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1190 740\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1190\" height=\"740\" href=\"/content/6-klass-3-chetvert/media/3b766cebb2521180.webp\"></image><rect class=\"hl\" x=\"486\" y=\"224\" width=\"251\" height=\"79\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.8\"></rect></svg></div></div><figcaption><b>Рисунок 6.</b> Лестница, для которой пишем алгоритм</figcaption></figure></div><div class=\"stepcard\" id=\"step-wall\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Стена крепости</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Новый лист. Нарисуйте стену. Найдите кусок, который повторяется.»</i></blockquote><ol class=\"do\"><li>Новый лист: кнопка «+» внизу.</li><li>Закрасить B5, дальше по рисунку.</li><li><b>Ответ:</b> «Закрасить B5. Повторить 3 раза: 2 клетки вверх, 2 вправо, 2 вниз, 2 вправо».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1000 480\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1000\" height=\"480\" href=\"/content/6-klass-3-chetvert/media/c96fc962719c8963.webp\"></image><rect class=\"hl\" x=\"54\" y=\"297\" width=\"31\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.0\"></rect></svg></div></div><figcaption><b>Рисунок 7.</b> Стена крепости</figcaption></figure></div><div class=\"stepcard\" id=\"step-own\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Свой узор</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто успел: придумайте свой узор, запишите алгоритм и отдайте соседу.»</i></blockquote><ol class=\"do\"><li>Записать алгоритм с повторением.</li><li>Сосед рисует только по записи, без рисунка.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 300\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна Excel\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"300\" href=\"/content/6-klass-3-chetvert/media/020b140bb43d5990.webp\"></image></svg></div></div><figcaption><b>Рисунок 8.</b> Узор для примера</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 17, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте соседу свой короткий алгоритм. Сосед показывает рукой в воздухе, куда идёт рисунок.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто нашёл повторение сразу? Кому помогло посчитать ступени?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое повторение?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда действие делают больше одного раза.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем короткая запись лучше?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Меньше писать, легко поменять число повторов.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке нарисуем повторение в виде блок-схемы.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Упражнение 1.2 разобрать устно, на рефлексии спросить двоих.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Лестница нарисована верно: 4 ступени.</td></tr><tr><td class=\"stars\">★★</td><td>Записан короткий алгоритм лестницы.</td></tr><tr><td class=\"stars\">★★★</td><td>Нарисована стена и записан её алгоритм.</td></tr></tbody></table><p>Шаг засчитан, если ученик сам запустил программу или показал рисунок и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Считает угловую клетку дважды.</td><td>Договоритесь: после поворота считаем только новые клетки.</td></tr><tr><td>Пишет «повторить 8 раз».</td><td>Спросите: «Сколько команд внутри повтора?» Две команды по 4 раза.</td></tr><tr><td>Закрашивает каждую клетку отдельно и не успевает.</td><td>Покажите: выделить сразу 5 клеток, потом нажать «Цвет заливки».</td></tr></tbody></table>"
+}

@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Десять вопросов и три задачи</b>. Ученик показывает, чему научился за четверть: отвечает на вопросы и собирает страницу сам.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 54–87"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 16: в следующей четверти начинаются сети, пригодится Packet Tracer."
+    }
+  ],
+  "goal": "<p>Ученик показывает, чему научился за четверть: отвечает на вопросы и собирает страницу сам.</p>",
+  "words": [
+    "тег",
+    "ссылка",
+    "изображение",
+    "style",
+    "список",
+    "домен"
+  ],
+  "before": [
+    "Контрольная внутри него: 10 вопросов и 3 задачи в редакторе."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня контрольная: десять вопросов и три задачи. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой тег вы пишете уже не глядя?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Называют теги.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А где ошибаетесь чаще всего?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Кавычки, косая черта.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Хорошо. Сейчас повторим и начнём.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: повторить теги и свойства; ответить на десять вопросов; собрать страницу без подсказок.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Разминка «Подумайте», с. 87 — 6 мин</h4><p>Три вопроса учебника, отвечаем устно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему дизайн сайта должен быть простым?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы легко найти нужное и прочитать.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как сделать сайт официальным на вид?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один шрифт, спокойные цвета, чёткие картинки, текст без ошибок.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему код пишут без ошибок?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Одна ошибка может испортить всю страницу.</p><h4>Правила контрольной — 4 мин</h4><p>Десять вопросов на двух экранах. Проверить можно два раза, потом экран закрывается. Затем три задачи в редакторе, там галочки появляются сразу. Работаем молча.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Тег</th><th>Зачем</th></tr><tr><td>&lt;title&gt;</td><td>имя вкладки</td></tr><tr><td>&lt;h1&gt;, &lt;h2&gt;, &lt;p&gt;</td><td>текст</td></tr><tr><td>&lt;a href&gt;</td><td>ссылка</td></tr><tr><td>&lt;img src&gt;</td><td>картинка</td></tr><tr><td>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td><td>списки</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Повторяем теги</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Контрольная — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><p class=\"note\">Контрольная в детском файле, урок 16: два экрана по 5 вопросов. Итог показан после второго, запишите его в лист учёта. Ответы: 1) title; 2) &lt;/p&gt;; 3) html; 4) href; 5) Images/robot.png; 6) style; 7) синий; 8) ol; 9) 200; 10) домен.</p><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: посмотрите в окно на самый дальний предмет, 20 секунд.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 2.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Обновить страницу»: F5, обернулись вокруг себя; Ctrl + S, хлопок; ошибка, присели; работает, подпрыгнули.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-e1\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Задача 1. Страница с текстом</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Работаем сами, без учебника. Подсказок в редакторе сегодня нет.»</i></blockquote><ol class=\"do\"><li>Собирают страницу с нуля.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 945\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"945\" href=\"/content/8-klass-2-chetvert/media/23ed7091b288e873.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Образец решения задачи 1</figcaption></figure></div><div class=\"stepcard\" id=\"step-e2\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Задача 2. Картинка и ссылка</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Проверьте ссылку щелчком.»</i></blockquote><ol class=\"do\"><li>Добавляют img и a.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 983\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"983\" href=\"/content/8-klass-2-chetvert/media/40db00b078fcc645.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Образец решения задачи 2</figcaption></figure></div><div class=\"stepcard\" id=\"step-e3\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Задача 3. Дизайн и список</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда всё готово, скачайте сайт и сохраните в папку класса.»</i></blockquote><ol class=\"do\"><li>Добавляют style и список, скачивают архив.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 945\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"945\" href=\"/content/8-klass-2-chetvert/media/509e1e79ab348c1e.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Образец решения задачи 3</figcaption></figure></div><h4>Ответы к заданиям детского файла</h4><p><b>Своими словами.</b> Какой сайт ты хочешь сделать дальше? Для кого он и какие страницы в нём будут? Образец: Сайт школьной футбольной команды для учеников и родителей. Страницы: главная, расписание игр, игроки, контакты.</p><p>Кто закончил раньше: детский файл, урок 16, «Ответь своими словами».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какая задача была самой трудной?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какую тему вы хотите повторить?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы теперь умеете?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Делать сайт из нескольких страниц.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующей четверти узнаем, как компьютеры соединяются в сеть.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Разминку сократить до одного вопроса. Задачу 3 дать тем, кто решил первые две.</p>"
+    }
+  ],
+  "grading": "<p>За урок две отметки: контрольная (9–10 верных «5», 7–8 «4», 5–6 «3», меньше 5: разбор и вторая попытка) и три задачи по звёздам: ★ «3», ★★ «4», ★★★ «5».</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Решена задача 1: страница с текстом.</td></tr><tr><td class=\"stars\">★★</td><td>Решена задача 2: картинка и ссылка.</td></tr><tr><td class=\"stars\">★★★</td><td>Решена задача 3: оформление и список.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ученик закрыл экран контрольной раньше времени.</td><td>Пока файл открыт, ответы сданного экрана сохраняются. После обновления страницы контрольная начнётся заново: итог запишите сразу.</td></tr><tr><td>Галочка не появляется.</td><td>Прочитайте сообщение под кодом: там номер строки.</td></tr><tr><td>Набрали всё в style.css.</td><td>Щёлкните слева по index.html.</td></tr></tbody></table>"
+}

@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 68–69. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Скажи наоборот», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, скорость и направление мотора. Быстро и медленно, вперёд и назад: те же противоположности."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок находит предметы с противоположными признаками и называет пары слов: горячий — холодный, полный — пустой, открытый — закрытый.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/95af4b71231a5638.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Играем: я говорю «встать», вы делаете наоборот. Садимся! Встаём!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/54e72866f9f17516.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Бывает горячая и холодная, на кухне бежит из крана. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Вода!»</p><p>Скажите: «Горячая и холодная — это противоположные признаки».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Пары наоборот</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9bea90e1faa5b2b2.webp\" alt=\"Экран: Пары наоборот\"></figure><p class=\"note\">Учебник, с. 68, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите признак каждого предмета. У кого он противоположный?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Огонь: холодный и горячий. Пустая банка. Закрытая дверь. Пустая чашка.</p><p>Говорите парами: «лёд холодный, огонь горячий».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Скажи наоборот</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/72dabbbb0f186d6f.webp\" alt=\"Экран: Скажи наоборот\"></figure><p class=\"note\">Учебник, с. 69, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Перо лёгкое, а камень? Днём светло, а ночью?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Перо — лёгкое; камень — тяжёлый; день за окном — светло; ночь за окном — темно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мягкое и твёрдое</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/4a583670656f141c.webp\" alt=\"Экран: Мягкое и твёрдое\"></figure><p class=\"note\">Учебник, с. 69, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Потрогайте в мыслях каждый предмет. Какой не такой, как все?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Книга: она твёрдая, а подушка, шапка и мишка мягкие.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пара наоборот</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0812e39ef78c301e.webp\" alt=\"Экран: Пара наоборот\"></figure><p class=\"note\">Учебник, с. 68 и с. 69, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>К каждому предмету найдите противоположный.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лёд — огонь; открытая дверь — закрытая дверь; полная банка — пустая банка; день за окном — ночь за окном; перо — камень.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Горячее и холодное</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9acf895dbdf3aff3.webp\" alt=\"Экран: Горячее и холодное\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Чем можно обжечься, а что холодит руку?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Холодное: лёд, мороженое, снеговик, снежок. Горячее: огонь, суп, горячий чай, горячая плита.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выбери признак</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6f042156d4d54529.webp\" alt=\"Экран: Выбери признак\"></figure><p class=\"note\">Учебник, с. 68–69</p><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте признак и выбирайте картинку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Жучок на свободе, пустая чашка, торт, ночь за окном.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пары наоборот</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/aa31b686b6f3f020.webp\" alt=\"Экран: Пары наоборот\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Громко и тихо, большой и маленький. Откройте пару.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Громко и тихо; большой и маленький; полная чашка и пустая чашка; снежинка и солнце; черепаха и ракета.</p><p>Черепаха медленная, ракета быстрая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>День и ночь</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/ddc60463287a1060.webp\" alt=\"Экран: День и ночь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>День и ночь — слова наоборот. Напечатайте их.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ДЕНЬ, НОЧЬ, ОГОНЬ.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/a09f061682204811.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Делай наоборот: руки вверх — опусти, сядь — встань! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Шагай громко. Теперь тихо, как мышка (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто лишний</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/12470a1c3c869220.webp\" alt=\"Экран: Кто лишний\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>У троих признак одинаковый, у четвёртого наоборот.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кирпич, улитка, перо, лимон.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дорога «наоборот»</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/535e423f11c01fc1.webp\" alt=\"Экран: Дорога «наоборот»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>После холодного идёт горячее, потом опять холодное. Ведите ёжика к домику.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→↓↓→↓→→.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди по признаку</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9e522ea6fac282e6.webp\" alt=\"Экран: Найди по признаку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте признак. Открытая дверь не подойдёт к закрытым.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Закрытая дверь, замок, подарок; перо, красный шарик, снежинка; улитка, черепаха, червяк.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Между «наоборот»</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9f44307828ee83dc.webp\" alt=\"Экран: Между «наоборот»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Между холодным и горячим есть тёплое. Расставьте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Лёд → вода → горячий чай → огонь; улитка → собака → машина → ракета.</p><p>Чай горячий, но огонь горячее.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9f4c6900a31b1c3c.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Камень, ночь за окном, громко.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/4357839334c04100.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй день и ночь.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/518f881d466a640a.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только холодное!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/68ef7d2f7fe9424a.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети находят в классе две пары предметов наоборот (с. 69, задание 3).</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Найдите в классе предметы с противоположными признаками.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Дверь закрыта, окно открыто». «Шкаф большой, ластик маленький».</p><p><b>Дома, по желанию:</b> назвать взрослому пять пар слов наоборот.</p><p><b>В следующий раз:</b> урок 30, «Правильно — неправильно».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит «не горячий» вместо «холодный»</td><td>«А каким словом это назвать, без „не“?»</td></tr><tr><td>Путает похожее и противоположное</td><td>«Похожее — такое же. Противоположное — совсем наоборот».</td></tr><tr><td>Не понимает «лёгкий» и «тяжёлый»</td><td>Дайте в руки листок и стопку книг.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

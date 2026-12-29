@@ -1,0 +1,235 @@
+{
+  "id": "9-g35",
+  "group": "gos",
+  "num": 35,
+  "title": "Размещение изображений",
+  "sub": "Фото в тексте и сертификат",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 35</div><h1 class=\"h5\">Размещение изображений</h1><p>Фото в тексте и сертификат</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>вставлять фото в нужное место</li><li>выбирать обтекание текстом</li><li>делать из рисунка бледный фон</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 146–150</div><h2>Источники изображений</h2><p class=\"s-big\">Компьютер, интернет, сканер, камера. Чужое фото берём с разрешения</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/f7a6bae0ffe17c5c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 146–150</div><h2>Обтекание текстом</h2><p class=\"s-big\">Решает, где встанет текст: рядом, над или поверх</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 595 425\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"425\" href=\"/content/9-klass-3-chetvert/media/84c28b6d313cf47d.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Вставь фото Барсика</h2><p class=\"s-hint\">Вставка → Рисунки → Это устройство</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1062 485\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1062\" height=\"485\" href=\"/content/9-klass-3-chetvert/media/111dcbd539386a81.webp\"></image><rect class=\"hl\" x=\"112\" y=\"2\" width=\"55\" height=\"27\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"174\" cy=\"15\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"174\" y=\"20.9\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"211\" y=\"29\" width=\"45\" height=\"61\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"263\" cy=\"25\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"263\" y=\"30.3\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"226\" y=\"117\" width=\"100\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"333\" cy=\"113\" r=\"14.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"333\" y=\"118.2\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Уменьши фото за угол</h2><p class=\"s-hint\">Тяни за угловой кружок, ширина 6 см</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 576\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"576\" href=\"/content/9-klass-3-chetvert/media/407ae0eca9eb01bf.webp\"></image><rect class=\"hl\" x=\"393\" y=\"284\" width=\"23\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"422\" cy=\"279\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"422\" y=\"285.0\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"393\" y=\"498\" width=\"23\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"422\" cy=\"493\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"422\" y=\"498.9\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"872\" y=\"53\" width=\"67\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"946\" cy=\"49\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"946\" y=\"54.5\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Пусть текст обтекает фото</h2><p class=\"s-hint\">Обтекание текстом → Квадрат</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1031 576\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1031\" height=\"576\" href=\"/content/9-klass-3-chetvert/media/407ae0eca9eb01bf.webp\"></image><rect class=\"hl\" x=\"570\" y=\"23\" width=\"55\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"632\" cy=\"19\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"632\" y=\"24.2\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"579\" y=\"115\" width=\"127\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"714\" cy=\"111\" r=\"13.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"714\" y=\"116.7\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Сделай сертификат: лапка за текстом</h2><p class=\"s-hint\">Обтекание текстом → За текстом</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 849 716\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"716\" href=\"/content/9-klass-3-chetvert/media/9164299862abcd00.webp\"></image><rect class=\"hl\" x=\"206\" y=\"220\" width=\"440\" height=\"440\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Преврати рисунок в фон</h2><p class=\"s-hint\">Цвет → Перекрасить → Подложка</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 872 660\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"872\" height=\"660\" href=\"/content/9-klass-3-chetvert/media/ed00246e043acebd.webp\"></image><rect class=\"hl\" x=\"12\" y=\"24\" width=\"64\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"82\" cy=\"21\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"82\" y=\"25.5\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"223\" y=\"253\" width=\"70\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"299\" cy=\"250\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"299\" y=\"254.5\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Оформи сертификат для друга</h2><p class=\"s-hint\">Имя, подпись, дата и вторая картинка</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 849 607\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"607\" href=\"/content/9-klass-3-chetvert/media/3bc653b3b8927e0c.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Разбери объявление",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: сертификат не читается",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Почему нельзя просто скачать любое фото и поставить в школьную газету? Что сделать вместо этого?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Фото Барсика вставлено и уменьшено без искажений.</li><li><span class=\"stars\">★★</span> Текст обтекает фото, лапка стала бледным фоном.</li><li><span class=\"stars\">★★★</span> Сертификат заполнен, выровнен, есть замещающий текст.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Точное размещение изображения, соотношение сторон</h2><p class=\"s-big\">Точный размер, место и пропорции</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-3-chetvert/media/ca3a5f9119cad7a8.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-3-chetvert/scenarios/9-g35.json",
+  "media": [
+    "/content/9-klass-3-chetvert/media/bd89ab174f1b7cfe.webp",
+    "/content/9-klass-3-chetvert/media/f7a6bae0ffe17c5c.webp",
+    "/content/9-klass-3-chetvert/media/84c28b6d313cf47d.webp",
+    "/content/9-klass-3-chetvert/media/111dcbd539386a81.webp",
+    "/content/9-klass-3-chetvert/media/407ae0eca9eb01bf.webp",
+    "/content/9-klass-3-chetvert/media/9164299862abcd00.webp",
+    "/content/9-klass-3-chetvert/media/ed00246e043acebd.webp",
+    "/content/9-klass-3-chetvert/media/3bc653b3b8927e0c.webp",
+    "/content/9-klass-3-chetvert/media/ca3a5f9119cad7a8.webp"
+  ],
+  "frame": "/content/9-klass-3-chetvert/frames/9-g35.html",
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "35_Barsik.docx",
+      "url": "/content/9-klass-3-chetvert/files/35_Barsik.docx",
+      "size": 37311,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "35_Foto_Barsik.jpg",
+      "url": "/content/9-klass-3-chetvert/files/35_Foto_Barsik.jpg",
+      "size": 106976,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "35_Lapka.png",
+      "url": "/content/9-klass-3-chetvert/files/35_Lapka.png",
+      "size": 191854,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "35_Sertifikat.docx",
+      "url": "/content/9-klass-3-chetvert/files/35_Sertifikat.docx",
+      "size": 36800,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

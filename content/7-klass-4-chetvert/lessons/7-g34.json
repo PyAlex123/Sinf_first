@@ -1,0 +1,425 @@
+{
+  "id": "7-g34",
+  "group": "gos",
+  "num": 34,
+  "title": "Контрольная работа. Проектная работа",
+  "sub": "Контрольная и касса школьного спектакля",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 34</div><h1 class=\"h5\">Контрольная работа. Проектная работа</h1><p>Контрольная и касса школьного спектакля</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, хранители данных!</h2><p class=\"s-big\">Мышку берём только по команде «Хранители данных, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>поставить правило: не больше 10 билетов</li><li>найти покупателей запросом</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "С чего начинается база данных?",
+        "kid": "С чего начинается база данных?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "с цвета"
+          ],
+          [
+            "txt",
+            "с пароля"
+          ],
+          [
+            "txt",
+            "с цели"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Что такое поле?",
+        "kid": "Что такое поле?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "один вид данных"
+          ],
+          [
+            "txt",
+            "имя файла"
+          ],
+          [
+            "txt",
+            "вся база"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Какой тип у номера телефона?",
+        "kid": "Какой тип у номера телефона?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "текст"
+          ],
+          [
+            "txt",
+            "числовой"
+          ],
+          [
+            "txt",
+            "логический"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "«Оплачено: да или нет». Какой тип?",
+        "kid": "«Оплачено: да или нет». Какой тип?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "дата"
+          ],
+          [
+            "txt",
+            "денежный"
+          ],
+          [
+            "txt",
+            "логический"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Зачем нужен раскрывающийся список?",
+        "kid": "Зачем нужен раскрывающийся список?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "чтобы не было опечаток"
+          ],
+          [
+            "txt",
+            "чтобы спрятать данные"
+          ],
+          [
+            "txt",
+            "чтобы печатать"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Где удобно вводить данные об одном человеке?",
+        "kid": "Где удобно вводить данные об одном человеке?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в форме"
+          ],
+          [
+            "txt",
+            "в запросе"
+          ],
+          [
+            "txt",
+            "в отчёте"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Билетов может быть от 1 до 10. Какое правило?",
+        "kid": "Билетов может быть от 1 до 10. Какое правило?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            ">=1 Or <=10"
+          ],
+          [
+            "txt",
+            ">=1 And <=10"
+          ],
+          [
+            "txt",
+            "<1"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Как называется отправка данных из программы?",
+        "kid": "Как называется отправка данных из программы?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "импорт"
+          ],
+          [
+            "txt",
+            "пароль"
+          ],
+          [
+            "txt",
+            "экспорт"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Нужны покупатели, у которых больше двух билетов. Что сделать?",
+        "kid": "Нужны покупатели, у которых больше двух билетов. Что сделать?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "форму"
+          ],
+          [
+            "txt",
+            "запрос"
+          ],
+          [
+            "txt",
+            "новую базу"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Какой пароль надёжнее?",
+        "kid": "Какой пароль надёжнее?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Длинный, с цифрами и знаками"
+          ],
+          [
+            "txt",
+            "12345"
+          ],
+          [
+            "txt",
+            "Своё имя"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Запрети продавать больше 10 билетов</h2><p class=\"s-hint\">Конструктор → Билетов → Правило проверки</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 560 165\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"165\" href=\"/content/7-klass-4-chetvert/media/b0a61c1fa70359c4.webp\"></image><rect class=\"hl\" x=\"9\" y=\"98\" width=\"300\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.2\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Создай форму и продай два билета</h2><p class=\"s-hint\">Создание → Форма</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 290\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"290\" href=\"/content/7-klass-4-chetvert/media/1b5ae61936483b2a.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Найди покупателей, у которых больше двух билетов</h2><p class=\"s-hint\">Конструктор запросов → &gt;2</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p class=\"big\">Поля: Имя, Фамилия, Билетов<br>Условие: &gt;2</p></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Напиши письмо с датой спектакля</h2><p class=\"s-hint\">Внешние данные → Слияние в Word</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 740 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"340\" href=\"/content/7-klass-4-chetvert/media/882bbb29e26cfeca.webp\"></image><rect class=\"hl\" x=\"532\" y=\"26\" width=\"200\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Правило не пускает одиннадцать билетов.</li><li><span class=\"stars\">★★</span> Через форму проданы билеты, запрос находит нужных покупателей.</li><li><span class=\"stars\">★★★</span> Готово письмо покупателям со слиянием.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Впереди летние каникулы!</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-4-chetvert/scenarios/7-g34.json",
+  "media": [
+    "/content/7-klass-4-chetvert/media/b0a61c1fa70359c4.webp",
+    "/content/7-klass-4-chetvert/media/1b5ae61936483b2a.webp",
+    "/content/7-klass-4-chetvert/media/882bbb29e26cfeca.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "34_School_Play.accdb",
+      "url": "/content/7-klass-4-chetvert/files/34_School_Play.accdb",
+      "size": 364544,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "34_School_Play.xlsx",
+      "url": "/content/7-klass-4-chetvert/files/34_School_Play.xlsx",
+      "size": 6738,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

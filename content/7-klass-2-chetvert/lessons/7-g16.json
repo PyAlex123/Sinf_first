@@ -1,0 +1,494 @@
+{
+  "id": "7-g16",
+  "group": "gos",
+  "num": 16,
+  "title": "Контрольная работа. Проектная работа: «Добро пожаловать в наш зоопарк!»",
+  "sub": "Контрольная и свой зоопарк",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 16</div><h1 class=\"h5\">Контрольная работа. Проектная работа: «Добро пожаловать в наш зоопарк!»</h1><p>Контрольная и свой зоопарк</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, режиссёры!</h2><p class=\"s-big\">Мышку берём только по команде «Режиссёры, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>сделать презентацию с меню</li><li>поставить ссылки и показ по времени</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что такое спецификация проекта?",
+        "kid": "Что такое спецификация проекта?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "подробный план"
+          ],
+          [
+            "txt",
+            "вид анимации"
+          ],
+          [
+            "txt",
+            "звук"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как один слайд сменяет другой, это…",
+        "kid": "Как один слайд сменяет другой, это…",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "макет"
+          ],
+          [
+            "txt",
+            "переход"
+          ],
+          [
+            "txt",
+            "анимация"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Как поставить один переход на все слайды?",
+        "kid": "Как поставить один переход на все слайды?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Применить ко всем"
+          ],
+          [
+            "txt",
+            "Просмотр"
+          ],
+          [
+            "txt",
+            "Добавить анимацию"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Слайд должен смениться сам. Что включаем?",
+        "kid": "Слайд должен смениться сам. Что включаем?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "По щелчку"
+          ],
+          [
+            "txt",
+            "Звук"
+          ],
+          [
+            "txt",
+            "После"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Картинка появляется на слайде. Какой это вид анимации?",
+        "kid": "Картинка появляется на слайде. Какой это вид анимации?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "вход"
+          ],
+          [
+            "txt",
+            "переход"
+          ],
+          [
+            "txt",
+            "выход"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Как добавить картинке второй эффект?",
+        "kid": "Как добавить картинке второй эффект?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Макет"
+          ],
+          [
+            "txt",
+            "Применить ко всем"
+          ],
+          [
+            "txt",
+            "Добавить анимацию"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Анимация идёт сама, когда закончилась первая. Какой запуск?",
+        "kid": "Анимация идёт сама, когда закончилась первая. Какой запуск?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "По щелчку"
+          ],
+          [
+            "txt",
+            "С предыдущим"
+          ],
+          [
+            "txt",
+            "После предыдущего"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Кто такая аудитория?",
+        "kid": "Кто такая аудитория?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "те, кто смотрит презентацию"
+          ],
+          [
+            "txt",
+            "те, кто делает слайды"
+          ],
+          [
+            "txt",
+            "ведущий"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Где поменять вид сразу всех слайдов?",
+        "kid": "Где поменять вид сразу всех слайдов?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "в образце слайдов"
+          ],
+          [
+            "txt",
+            "в области анимации"
+          ],
+          [
+            "txt",
+            "в заметках"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Какой показ нужен экрану без человека?",
+        "kid": "Какой показ нужен экрану без человека?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "произвольный"
+          ],
+          [
+            "txt",
+            "управляемый докладчиком"
+          ],
+          [
+            "txt",
+            "автоматический"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Сделай меню, жирафа, слона и удобства</h2><p class=\"s-hint\">Картинки в папке 16_kartinki</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Слайд</th><th>Заголовок</th><th>Текст</th></tr><tr><td>1</td><td>Добро пожаловать!</td><td>Жираф · Слон · Удобства</td></tr><tr><td>2</td><td>Жираф</td><td>Самый высокий зверь на Земле. В меню</td></tr><tr><td>3</td><td>Слон</td><td>Самый тяжёлый зверь на суше. В меню</td></tr><tr><td>4</td><td>Удобства</td><td>Кафе, вода, карта. В меню</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Поставь ссылки из меню и обратно</h2><p class=\"s-hint\">Вставка → Ссылка → Место в документе</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 800 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"800\" height=\"340\" href=\"/content/7-klass-2-chetvert/media/0c5b13fa92091efb.webp\"></image><rect class=\"hl\" x=\"146\" y=\"136\" width=\"74\" height=\"56\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"226\" cy=\"133\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"226\" y=\"137.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"253\" y=\"183\" width=\"118\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"377\" cy=\"180\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"377\" y=\"184.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★★</span><h2>Поставь время и автоматический показ</h2><p class=\"s-hint\">После 8 секунд, потом «Настройка слайд-шоу»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1100 680\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1100\" height=\"680\" href=\"/content/7-klass-2-chetvert/media/73155fa492d5d87e.webp\"></image><rect class=\"hl\" x=\"201\" y=\"27\" width=\"62\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.4\"></rect><circle cx=\"270\" cy=\"23\" r=\"14.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"270\" y=\"28.5\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"443\" y=\"257\" width=\"168\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.4\"></rect><circle cx=\"618\" cy=\"253\" r=\"14.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"618\" y=\"258.5\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Добавь слайд с вопросом</h2><p class=\"s-hint\">Ответ появляется по порядку</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p class=\"big\">Кто самый высокий зверь?<br>Слон · Жираф · Лев<br>Ответ: появится сам</p></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Готовы меню и три слайда с картинками.</li><li><span class=\"stars\">★★</span> Работают ссылки из меню и обратно.</li><li><span class=\"stars\">★★★</span> Показ идёт сам, добавлен слайд с вопросом викторины.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🚪</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: электронные таблицы, Excel</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⭐</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-2-chetvert/scenarios/7-g16.json",
+  "media": [
+    "/content/7-klass-2-chetvert/media/0c5b13fa92091efb.webp",
+    "/content/7-klass-2-chetvert/media/73155fa492d5d87e.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "powerpoint"
+  ],
+  "files": [
+    {
+      "name": "bilet.png",
+      "url": "/content/7-klass-2-chetvert/files/bilet.png",
+      "size": 78280,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "cherepaha.png",
+      "url": "/content/7-klass-2-chetvert/files/cherepaha.png",
+      "size": 186863,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "derevo.png",
+      "url": "/content/7-klass-2-chetvert/files/derevo.png",
+      "size": 147952,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "kafe.png",
+      "url": "/content/7-klass-2-chetvert/files/kafe.png",
+      "size": 245646,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "karta.png",
+      "url": "/content/7-klass-2-chetvert/files/karta.png",
+      "size": 267321,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "krokodil.png",
+      "url": "/content/7-klass-2-chetvert/files/krokodil.png",
+      "size": 230134,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "lev.png",
+      "url": "/content/7-klass-2-chetvert/files/lev.png",
+      "size": 228132,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "obezyana.png",
+      "url": "/content/7-klass-2-chetvert/files/obezyana.png",
+      "size": 264814,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "pingvin.png",
+      "url": "/content/7-klass-2-chetvert/files/pingvin.png",
+      "size": 158224,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "popugay.png",
+      "url": "/content/7-klass-2-chetvert/files/popugay.png",
+      "size": 189697,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "slon.png",
+      "url": "/content/7-klass-2-chetvert/files/slon.png",
+      "size": 176765,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "zhiraf.png",
+      "url": "/content/7-klass-2-chetvert/files/zhiraf.png",
+      "size": 214154,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

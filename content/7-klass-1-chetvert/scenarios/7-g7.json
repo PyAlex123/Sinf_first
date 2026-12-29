@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Поворот, поля, рамка и просмотр</b>. Ученик настраивает страницу и проверяет её перед печатью.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 24–29, занятия 8.1–8.4, 9.1"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 7: исправления и комментарии. Для них нужны широкие поля и интервал."
+    }
+  ],
+  "goal": "<p>Ученик настраивает страницу и проверяет её перед печатью.</p>",
+  "words": [
+    "ориентация",
+    "поля",
+    "междустрочный интервал",
+    "граница страницы",
+    "предварительный просмотр"
+  ],
+  "before": [
+    "Статья My_School_News с урока 6.",
+    "Кого не было: 06_School_News_Article.docx.",
+    "Принтер не нужен."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня работаем не с текстом, а со всей страницей: повернём её, сдвинем края и сделаем рамку. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Фотографируете высокую башню. Как держите телефон?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Прямо, вертикально.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А весь класс в один ряд?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Боком, горизонтально.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«У страницы тоже есть два положения: книжная и альбомная ориентация.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: повернуть страницу и уменьшить поля; изменить интервал и добавить рамку; посмотреть документ перед печатью.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Живая страница» — 4 мин</h4><p>Ученики показывают команды листом бумаги.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Книжная!»</i></blockquote><p class=\"kids\"><span>Дети:</span> лист стоит вертикально.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Альбомная!»</i></blockquote><p class=\"kids\"><span>Дети:</span> лист лежит горизонтально.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите пальцем поля.»</i></blockquote><p class=\"kids\"><span>Дети:</span> ведут пальцем по пустым краям.</p><h4>Учебник, с. 24–29 — 6 мин</h4><p>Найдите пять команд: ориентация, поля, интервал, граница, просмотр.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что изменится, если поля сделать узкими?»</i></blockquote><p class=\"kids\"><span>Дети:</span> На странице поместится больше текста.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем учителю большой интервал между строк?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы писать замечания.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем смотреть документ перед печатью?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы не тратить бумагу зря.</p><p class=\"note\">Orientation — «Ориентация», Margins — «Поля», Page Borders — «Границы страниц», Print Preview — это «Файл» → «Печать».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 790 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"560\" href=\"/content/7-klass-1-chetvert/media/6268fc3791530cc5.webp\"></image></svg></div></div><figcaption><b>Рисунок 1.</b> Просмотр: так страница выйдет из принтера</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-ori\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Поворот страницы</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «My_School_News». Три колонки не помещаются красиво. Повернём страницу. Сначала выделите всё, иначе повернётся только часть.»</i></blockquote><ol class=\"do\"><li>Ctrl + A: выделить всё.</li><li>«Макет» → «Ориентация» → «Альбомная».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 860 420\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"860\" height=\"420\" href=\"/content/7-klass-1-chetvert/media/2016ff76defbc828.webp\"></image><rect class=\"hl\" x=\"41\" y=\"0\" width=\"62\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"109\" cy=\"13\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"109\" y=\"17.7\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"49\" y=\"109\" width=\"104\" height=\"31\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"159\" cy=\"105\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"159\" y=\"110.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 2.</b> Занятие 8.1: «Ориентация» (1), «Альбомная» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-mar\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Поля</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«По краям много пустого места. Дадим тексту больше.»</i></blockquote><ol class=\"do\"><li>Ctrl + A, потом «Макет» → «Поля» → «Узкие».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 640 440\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"440\" href=\"/content/7-klass-1-chetvert/media/9ec7d056fa0b4ae9.webp\"></image><rect class=\"hl\" x=\"5\" y=\"0\" width=\"38\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"48\" cy=\"11\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"48\" y=\"14.4\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"15\" y=\"127\" width=\"278\" height=\"47\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"298\" cy=\"124\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"298\" y=\"128.0\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 8.2: «Поля» (1), «Узкие» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-spc\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Интервал</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Последний абзац — приглашение. Пусть его будет легко заметить.»</i></blockquote><ol class=\"do\"><li>Выделить последний абзац.</li><li>«Главная» → «Интервал между абзацами и строками» → 1,5.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-1-chetvert/media/33b39ccc5d9f151a.webp\"></image><rect class=\"hl\" x=\"93\" y=\"31\" width=\"36\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"134\" cy=\"28\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"134\" y=\"32.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"120\" y=\"102\" width=\"31\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"156\" cy=\"99\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"156\" y=\"103.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 8.3: кнопка (1) и 1,5 (2)</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: ведём взглядом по рамке доски, 4 круга.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка: «книжная» — стоим прямо, руки вверх, «альбомная» — руки в стороны, «узкие поля» — сжались, «широкие» — расправили плечи.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-brd\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Рамка</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Последний штрих: тонкая рамка. Простая, чтобы не мешала читать.»</i></blockquote><ol class=\"do\"><li>«Конструктор» → «Границы страниц».</li><li>Слева «рамка», выбрать линию, ОК.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 516 358\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"516\" height=\"358\" href=\"/content/7-klass-1-chetvert/media/41a6e7bb625e5226.webp\"></image><rect class=\"hl\" x=\"13\" y=\"110\" width=\"82\" height=\"40\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 8.4: окно «Границы и заливка»</figcaption></figure></div><div class=\"stepcard\" id=\"step-prv\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Просмотр</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Проверяем, как это будет на бумаге. Печатать не нужно!»</i></blockquote><ol class=\"do\"><li>«Файл» → «Печать». Справа страница целиком.</li><li>Найти, что исправить: пустое место, текст у края, рамка.</li><li>Esc, исправить, сохранить. То же посмотреть в «My_Flowers»: стрелка внизу листает страницы.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 790 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"560\" href=\"/content/7-klass-1-chetvert/media/6268fc3791530cc5.webp\"></image></svg></div></div><figcaption><b>Рисунок 7.</b> Занятие 9.1: предварительный просмотр</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 7, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Сравните свою страницу с первой версией. Что стало лучше?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Для чего лучше альбомная страница: для письма или для большой таблицы?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Какие бывают ориентации?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Книжная и альбомная.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делаем перед печатью?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Смотрим «Файл» → «Печать».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке сделаем настоящий буклет об интернете.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Рамку сделать вместе на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Страница альбомная, поля узкие.</td></tr><tr><td class=\"stars\">★★</td><td>Последний абзац с интервалом 1,5, есть рамка.</td></tr><tr><td class=\"stars\">★★★</td><td>Документ проверен в просмотре, одна ошибка исправлена.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Повернулась только часть, появились лишние страницы.</td><td>Ctrl + Z, потом Ctrl + A и «Альбомная».</td></tr><tr><td>Интервал изменился во всём тексте.</td><td>Ctrl + Z. Сначала выделить только последний абзац.</td></tr><tr><td>Рамка получилась вокруг абзаца, а не страницы.</td><td>Нужна вкладка «Страница» в том же окне.</td></tr><tr><td>Нажал «Печать», чтобы посмотреть.</td><td>Смотреть можно справа, не нажимая большую кнопку. Выйти: Esc.</td></tr></tbody></table>"
+}

@@ -1,0 +1,245 @@
+{
+  "id": "1-g23",
+  "group": "gos",
+  "num": 23,
+  "title": "Безопасное пространство",
+  "sub": "Где играть можно, а где нельзя",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(4 4) scale(6)\"><g fill=\"none\"><path fill=\"#1c1c1c\" d=\"M16 2c3.31 0 6 2.693 6 6.006v15.988A6.01 6.01 0 0 1 16 30c-3.31 0-6-2.693-6-6.006V8.006A6.01 6.01 0 0 1 16 2\"></path><path fill=\"#00d26a\" d=\"M16 27a3 3 0 1 0 0-6a3 3 0 0 0 0 6\"></path><path fill=\"#00f397\" d=\"M17 24a1 1 0 1 0 0-2a1 1 0 0 0 0 2\"></path><path fill=\"#f8312f\" d=\"M16 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6\"></path><path fill=\"#ffb02e\" d=\"M16 19a3 3 0 1 0 0-6a3 3 0 0 0 0 6\"></path><path fill=\"#ff8687\" d=\"M17 8a1 1 0 1 0 0-2a1 1 0 0 0 0 2\"></path><path fill=\"#fcd53f\" d=\"M17 16a1 1 0 1 0 0-2a1 1 0 0 0 0 2\"></path><path fill=\"#636363\" d=\"M12.8 7c-.341 0-.591-.324-.451-.636a4 4 0 0 1 7.302 0c.14.312-.11.636-.452.636a.59.59 0 0 1-.514-.34a3 3 0 0 0-5.37 0a.59.59 0 0 1-.514.34m-.452 7.364c-.14.312.11.636.452.636a.59.59 0 0 0 .514-.34a3 3 0 0 1 5.37 0c.099.198.293.34.514.34c.342 0 .592-.324.452-.636a4.001 4.001 0 0 0-7.302 0m-.001 8c-.14.312.11.636.452.636a.59.59 0 0 0 .514-.34a3 3 0 0 1 5.37 0c.099.198.293.34.514.34c.342 0 .592-.324.452-.636a4 4 0 0 0-7.302 0\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Три сигнала",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Опасно или нет",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "У дороги",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "Разложи: с чем играть можно, а с чем нельзя",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "Что делать пешеходу?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "Найди опасное на кухне",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": false,
+      "title": "Переведи Азизу через дорогу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 5,
+      "extra": false,
+      "title": "Кроссворд: напечатай слова по картинкам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 6,
+      "extra": false,
+      "title": "Кому звонить? Перетащи номер",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 7,
+      "extra": false,
+      "title": "Что сначала, что потом?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 8,
+      "extra": false,
+      "title": "Правильно или нет?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 9,
+      "extra": false,
+      "title": "Найди пары: опасность и помощник",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 10,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 11,
+      "extra": true,
+      "title": "Нарисуй знак «Осторожно!»",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 12,
+      "extra": true,
+      "title": "Лови только зелёный свет!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 18,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-3-chetvert/scenarios/1-g23.json",
+  "media": [],
+  "frame": "/content/1-klass-3-chetvert/frames/lessons.html#23",
+  "apps": [],
+  "files": []
+}

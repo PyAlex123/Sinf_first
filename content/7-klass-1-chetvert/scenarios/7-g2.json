@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>Текст обходит картинку</b>. Ученик ставит картинку рядом с текстом, обрезает её и меняет размер.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 9–13, занятия 2.1–2.3, 3.1–3.2"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 2: стили помогают большому реферату, картинки в нём ставят так же, как сегодня."
+    }
+  ],
+  "goal": "<p>Ученик ставит картинку рядом с текстом, обрезает её и меняет размер.</p>",
+  "words": [
+    "обтекание текстом",
+    "контур",
+    "обрезка",
+    "соотношение сторон"
+  ],
+  "before": [
+    "Файл 02_Flowers.docx и папка kartinki (Nartsiss, Tyulpan, Romashka) на каждый ПК."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня украсим документ о цветах. Картинка встанет рядом с текстом, как в журнале. Мышку берём по команде. Редакторы, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Река встретила большой камень. Что делает вода?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Обходит его.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А что сделает текст, если встретит картинку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Тоже может обойти.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В Word это называется «обтекание текстом».»</i></blockquote><h4>Цель урока</h4><p>Сегодня: вставить картинку и обойти её текстом; попробовать три вида обтекания; обрезать картинку и не испортить её форму.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Река и камень» — 4 мин</h4><p>Пятеро учеников идут цепочкой, это текст. Один стоит, это картинка.</p><blockquote class=\"say\"><span>Учитель:</span> <i>««Вокруг рамки», в Word это «Квадрат»: обходим по квадрату!»</i></blockquote><p class=\"kids\"><span>Дети:</span> обходят широко, с углами.</p><blockquote class=\"say\"><span>Учитель:</span> <i>««По контуру»: обходим близко!»</i></blockquote><p class=\"kids\"><span>Дети:</span> идут вплотную.</p><blockquote class=\"say\"><span>Учитель:</span> <i>««За текстом»: картинка присела, текст идёт поверх.»</i></blockquote><p class=\"kids\"><span>Дети:</span> проходят перед учеником.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 500 380\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"380\" href=\"/content/7-klass-1-chetvert/media/df6d107988edfb48.webp\"></image><rect class=\"hl\" x=\"254\" y=\"27\" width=\"56\" height=\"64\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect></svg></div></div><figcaption><b>Рисунок 1.</b> Меню «Обтекание текстом»</figcaption></figure><h4>Учебник, с. 9–12 — 6 мин</h4><p>Найдите семь вариантов обтекания. Прочитайте про Crop и Resize.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем отличаются «Квадрат» и «По контуру»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Рамка всегда прямоугольная, а контур повторяет форму картинки.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«За какую точку тянем, чтобы не сплющить картинку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> За угловую.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Обрезка уменьшает картинку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, она убирает лишние края.</p><p class=\"note\">Square — «Квадрат» (в учебнике «Вокруг рамки»), Tight — «По контуру», Through — «Сквозное», Crop — «Обрезать».</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 463 545\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"463\" height=\"545\" href=\"/content/7-klass-1-chetvert/media/ed40986ba1677517.webp\"></image></svg></div></div><figcaption><b>Рисунок 2.</b> Все три цветка на местах</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-ins\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Вставляем нарцисс</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «02_Flowers». Курсор перед первым абзацем про нарцисс. Вставляем картинку.»</i></blockquote><ol class=\"do\"><li>«Вставка» → «Рисунки» → «Это устройство».</li><li>Папка kartinki, файл <b>Nartsiss</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 500 190\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"500\" height=\"190\" href=\"/content/7-klass-1-chetvert/media/d8c48b041e517606.webp\"></image><rect class=\"hl\" x=\"111\" y=\"25\" width=\"44\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"159\" cy=\"23\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"159\" y=\"25.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"122\" y=\"116\" width=\"106\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.0\"></rect><circle cx=\"232\" cy=\"114\" r=\"8.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"232\" y=\"116.8\" font-size=\"10\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 2.1: «Рисунки» (1), «Это устройство» (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-sqr\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Квадрат</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Картинка выделена. Сверху появилась вкладка «Формат рисунка». Выберите обтекание.»</i></blockquote><ol class=\"do\"><li>«Обтекание текстом» → «Квадрат» (в учебнике «Вокруг рамки»).</li><li>Уменьшить за угол, перетащить к левому краю.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 240\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"240\" href=\"/content/7-klass-1-chetvert/media/d90d2ed64506281d.webp\"></image></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 2.1: текст обходит картинку по рамке</figcaption></figure></div><div class=\"stepcard\" id=\"step-tgt\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>По контуру</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь тюльпан. Он не прямоугольный, поэтому текст подойдёт ближе.»</i></blockquote><ol class=\"do\"><li>Курсор к тексту о тюльпане, вставить <b>Tyulpan</b>.</li><li>«По контуру», перетащить вправо.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 215\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"215\" href=\"/content/7-klass-1-chetvert/media/2d2dcfda4dd9f76c.webp\"></image></svg></div></div><figcaption><b>Рисунок 5.</b> Занятие 2.2: обтекание «По контуру»</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: обведите взглядом контур окна, часов и двери.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Цветок»: присели, это луковица, медленно растём, раскрываем руки-лепестки, качаемся на ветру.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-thr\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Сквозное</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«У ромашек есть пустое место между стеблями. Поставим «Сквозное».»</i></blockquote><ol class=\"do\"><li>Вставить <b>Romashka</b>, «Сквозное», справа.</li><li>Сохранить как: <b>My_Flowers</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 275\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"275\" href=\"/content/7-klass-1-chetvert/media/dde17ef1b05a08d7.webp\"></image></svg></div></div><figcaption><b>Рисунок 7.</b> Занятие 2.3: обтекание «Сквозное»</figcaption></figure></div><div class=\"stepcard\" id=\"step-pnt\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Меняем контур</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Можно самим решить, где пройдёт граница. Потяните чёрные точки.»</i></blockquote><ol class=\"do\"><li>«Обтекание текстом» → «Изменить контур обтекания».</li><li>Потянуть точку. Щёлкнуть в тексте, чтобы закончить.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 595 225\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"595\" height=\"225\" href=\"/content/7-klass-1-chetvert/media/1e412adb992da79f.webp\"></image></svg></div></div><figcaption><b>Рисунок 8.</b> Занятие 2.3: точки контура</figcaption></figure></div><div class=\"stepcard\" id=\"step-crp\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Обрезка и размер</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Над ромашками много пустого места. Уберём его. Потом растянем картинку на ширину страницы, но только за угол.»</i></blockquote><ol class=\"do\"><li>Новый документ, вставить <b>Romashka</b>.</li><li>«Обрезать», потянуть чёрную полоску вниз, Enter.</li><li>Увеличить за угол и сохранить.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 870 370\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"870\" height=\"370\" href=\"/content/7-klass-1-chetvert/media/71f244c98872e730.webp\"></image><rect class=\"hl\" x=\"730\" y=\"0\" width=\"53\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"789\" cy=\"13\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"789\" y=\"17.9\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"78\" y=\"165\" width=\"28\" height=\"16\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"112\" cy=\"161\" r=\"12.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"112\" y=\"166.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 9.</b> Занятия 3.1 и 3.2: кнопка (1) и чёрная полоска (2)</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 2, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите соседу три картинки. Пусть угадает, где какое обтекание.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой вариант самый удобный для чтения?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется, когда текст обходит картинку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Обтекание текстом.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«За что тянем, чтобы сохранить форму?»</i></blockquote><p class=\"kids\"><span>Дети:</span> За угол.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз поместим информацию в таблицу.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Обрезку показать на проекторе, самим сделать только три обтекания.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Нарцисс слева, обтекание «Квадрат».</td></tr><tr><td class=\"stars\">★★</td><td>Тюльпан справа «По контуру», ромашки «Сквозное».</td></tr><tr><td class=\"stars\">★★★</td><td>Контур изменён, ромашка обрезана и увеличена без искажения.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Картинка прыгает и не двигается, куда нужно.</td><td>Сначала выбрать обтекание. Пока стоит «В тексте», картинка ведёт себя как буква.</td></tr><tr><td>Тянет за боковую точку, цветок стал толстым.</td><td>Ctrl + Z. Тянем только за угол.</td></tr><tr><td>Картинка закрыла слова.</td><td>Выбрано «Перед текстом». Поставьте «Квадрат».</td></tr></tbody></table>"
+}

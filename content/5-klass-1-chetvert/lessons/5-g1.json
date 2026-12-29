@@ -1,0 +1,299 @@
+{
+  "id": "5-g1",
+  "group": "gos",
+  "num": 1,
+  "title": "Работа с текстовым документом",
+  "sub": "Открываем Word и печатаем первые строки",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 1</div><h1 class=\"h5\">Работа с текстовым документом</h1><p>Открываем Word и печатаем первые строки</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>вспомнить правила у компьютера</li><li>открыть Word и новый документ</li><li>напечатать три строки о себе</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 7</div><h2>У компьютера</h2><p class=\"s-big\">Без еды и напитков. Провода не трогаем. Сломалось — зовём учителя</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧃</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 7–8</div><h2>Окно Word</h2><p class=\"s-big\">Наверху лента с кнопками, под ней белый лист</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 398\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"398\" href=\"/content/5-klass-1-chetvert/media/b99a1a43cc10a25c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Полоса с кнопками наверху Word",
+      "pic": "<svg viewBox=\"0 0 640 398\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"398\" href=\"/content/5-klass-1-chetvert/media/b99a1a43cc10a25c.webp\"></image></svg>",
+      "word": "ЛЕНТА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Мигающая палочка на листе",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M45 75h50\" stroke=\"#6b7480\" stroke-width=\"9\" stroke-linecap=\"round\"></path><path d=\"M118 35v80\" stroke=\"#1f2a37\" stroke-width=\"8\"></path></svg>",
+      "word": "КУРСОР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Маленькая картинка, которую щёлкают",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg>",
+      "word": "ЗНАЧОК",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть Word и новый документ.</li><li>Щёлкнуть вкладки «Вставка» и «Главная»: кнопки меняются.</li><li>Напечатать: Привет, Word!</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/43692b9b192c9424.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Enter: новая строка. Напечатать своё имя.</li><li>Ещё строка: в каком классе учишься.</li><li>★★★ Напечатать три правила у компьютера, каждое с новой строки.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/2c8715806958b2ae.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Как называется программа для печати текста?",
+        "kid": "Как называется программа для печати текста?",
+        "show": [
+          "doc"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Scratch"
+          ],
+          [
+            "txt",
+            "Word"
+          ],
+          [
+            "txt",
+            "Paint"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Можно или нельзя у компьютера?",
+        "kid": "Можно или нельзя у компьютера?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Можно",
+            "color": "#2e9d55",
+            "keys": [
+              "c51_0",
+              "c52_1"
+            ]
+          },
+          {
+            "lab": "Нельзя",
+            "color": "#e53935",
+            "keys": [
+              "c53_0",
+              "c54_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Что покажет мигающий курсор?",
+        "kid": "Что покажет мигающий курсор?",
+        "show": [
+          "cursor"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "который час"
+          ],
+          [
+            "txt",
+            "где появится буква"
+          ],
+          [
+            "txt",
+            "где лежит мышь"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как начать работу? Поставь шаги по порядку",
+        "kid": "Как начать работу? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s55",
+          "s56",
+          "s57",
+          "s58"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: буквы и слова на экране",
+        "kid": "Собери слово: буквы и слова на экране",
+        "pic": "doc",
+        "type": "word",
+        "letters": [
+          "К",
+          "С",
+          "Е",
+          "Т",
+          "Т"
+        ],
+        "word": "ТЕКСТ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Word открыт, есть строка «Привет, Word!».</li><li><span class=\"stars\">★★</span> Напечатаны имя и класс, каждая фраза с новой строки.</li><li><span class=\"stars\">★★★</span> Напечатаны три правила у компьютера.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"15\" width=\"90\" height=\"120\" rx=\"6\" fill=\"#fff\" stroke=\"#2b579a\" stroke-width=\"6\"></rect><path d=\"M72 42h56M72 62h56M72 82h56M72 102h34\" stroke=\"#6b7480\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Использование мыши и клавиатуры</h2><p class=\"s-big\">Дружим с мышью и главными клавишами</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">⌨️</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g1.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/b99a1a43cc10a25c.webp",
+    "/content/5-klass-1-chetvert/media/43692b9b192c9424.webp",
+    "/content/5-klass-1-chetvert/media/2c8715806958b2ae.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": []
+}

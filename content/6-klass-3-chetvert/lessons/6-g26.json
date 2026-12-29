@@ -1,0 +1,414 @@
+{
+  "id": "6-g26",
+  "group": "gos",
+  "num": 26,
+  "title": "Контрольная работа. Практическое занятие: «Кондитерская Шахзоды»",
+  "sub": "Контрольная и логотип кондитерской",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 26</div><h1 class=\"h5\">Контрольная работа. Практическое занятие: «Кондитерская Шахзоды»</h1><p>Контрольная и логотип кондитерской</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>разделить логотип на части</li><li>запрограммировать его</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что такое повторение?",
+        "kid": "Что такое повторение?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "действие делают больше одного раза"
+          ],
+          [
+            "txt",
+            "рисунок из стрелок"
+          ],
+          [
+            "txt",
+            "пауза между командами"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какая фигура в блок-схеме задаёт вопрос?",
+        "kid": "Какая фигура в блок-схеме задаёт вопрос?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "прямоугольник"
+          ],
+          [
+            "txt",
+            "овал"
+          ],
+          [
+            "txt",
+            "ромб"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Повторить 5 раз: идти 20 шагов. Сколько шагов всего?",
+        "kid": "Повторить 5 раз: идти 20 шагов. Сколько шагов всего?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "100"
+          ],
+          [
+            "txt",
+            "25"
+          ],
+          [
+            "txt",
+            "20"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Какой блок повторяет, пока не нажмут «Стоп»?",
+        "kid": "Какой блок повторяет, пока не нажмут «Стоп»?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "повторять всегда"
+          ],
+          [
+            "txt",
+            "ждать 1 секунд"
+          ],
+          [
+            "txt",
+            "повторить 10 раз"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Кот идёт, а линии нет. Чего не хватает?",
+        "kid": "Кот идёт, а линии нет. Чего не хватает?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "опустить перо"
+          ],
+          [
+            "txt",
+            "поднять перо"
+          ],
+          [
+            "txt",
+            "стереть всё"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Какой угол поворота нужен для квадрата?",
+        "kid": "Какой угол поворота нужен для квадрата?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "90"
+          ],
+          [
+            "txt",
+            "45"
+          ],
+          [
+            "txt",
+            "120"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "Какой угол поворота нужен для треугольника с равными сторонами?",
+        "kid": "Какой угол поворота нужен для треугольника с равными сторонами?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "120"
+          ],
+          [
+            "txt",
+            "90"
+          ],
+          [
+            "txt",
+            "60"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Повторить 6 раз: идти 50, повернуть на 60. Что получится?",
+        "kid": "Повторить 6 раз: идти 50, повернуть на 60. Что получится?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "шестиугольник"
+          ],
+          [
+            "txt",
+            "треугольник"
+          ],
+          [
+            "txt",
+            "звезда"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Набор команд с именем, который можно вызвать, это …",
+        "kid": "Набор команд с именем, который можно вызвать, это …",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "сцена"
+          ],
+          [
+            "txt",
+            "процедура"
+          ],
+          [
+            "txt",
+            "условие"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Что такое декомпозиция?",
+        "kid": "Что такое декомпозиция?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "деление большой задачи на маленькие"
+          ],
+          [
+            "txt",
+            "удаление программы"
+          ],
+          [
+            "txt",
+            "поворот на 360"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Процедура «Подставка»: 240 и 15</h2><p class=\"s-hint\">Старт: x: −120 y: −120</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 968 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"458\" height=\"303\" viewBox=\"325 100 458 303\"><image x=\"325\" y=\"100\" width=\"458\" height=\"303\" href=\"/content/6-klass-3-chetvert/media/2a865c04e29c125e.webp\"></image><rect x=\"559\" y=\"117\" width=\"154\" height=\"68\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"713\" cy=\"117\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"713\" y=\"122\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"336\" y=\"302\" width=\"74\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"410\" cy=\"302\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"410\" y=\"307\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"458\" height=\"303\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"470\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/6a7e1f55dffd00a7.webp\"></image></svg><rect x=\"470\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Палочка и круг</h2><p class=\"s-hint\">Палочка 10 и 100, круг 36 раз</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 968 535\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"458\" height=\"535\" viewBox=\"325 368 458 535\"><image x=\"325\" y=\"368\" width=\"458\" height=\"535\" href=\"/content/6-klass-3-chetvert/media/8487f2fd44a19fa8.webp\"></image><rect x=\"336\" y=\"444\" width=\"63\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"399\" cy=\"444\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"399\" y=\"449\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"336\" y=\"586\" width=\"46\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"382\" cy=\"586\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"382\" y=\"591\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"458\" height=\"535\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"470\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/a909aa6a92c71f2d.webp\"></image></svg><rect x=\"470\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Те же процедуры, другое место</h2><p class=\"s-hint\">x: 75 и x: 77</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 968 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"458\" height=\"320\" viewBox=\"325 650 458 320\"><image x=\"325\" y=\"650\" width=\"458\" height=\"320\" href=\"/content/6-klass-3-chetvert/media/5f31859a5eeb2dc4.webp\"></image><rect x=\"336\" y=\"728\" width=\"63\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"399\" cy=\"728\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"399\" y=\"733\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"336\" y=\"869\" width=\"46\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"382\" cy=\"869\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"382\" y=\"874\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"458\" height=\"320\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"470\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/d03b1d1314852c98.webp\"></image></svg><rect x=\"470\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Добавь две маленькие конфеты</h2><p class=\"s-hint\">Малая палочка и квадрат</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 498 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/f0c2eb230a93570b.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Подставка и один леденец.</li><li><span class=\"stars\">★★</span> Подставка и оба больших леденца.</li><li><span class=\"stars\">★★★</span> Весь логотип.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍭</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: интернет и поиск информации</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌐</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-3-chetvert/scenarios/6-g26.json",
+  "media": [
+    "/content/6-klass-3-chetvert/media/2a865c04e29c125e.webp",
+    "/content/6-klass-3-chetvert/media/6a7e1f55dffd00a7.webp",
+    "/content/6-klass-3-chetvert/media/8487f2fd44a19fa8.webp",
+    "/content/6-klass-3-chetvert/media/a909aa6a92c71f2d.webp",
+    "/content/6-klass-3-chetvert/media/5f31859a5eeb2dc4.webp",
+    "/content/6-klass-3-chetvert/media/d03b1d1314852c98.webp",
+    "/content/6-klass-3-chetvert/media/f0c2eb230a93570b.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": []
+}

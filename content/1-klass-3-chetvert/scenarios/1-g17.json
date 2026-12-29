@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 42–43. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Где это бывает», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, сцена и движение. Стрелки «вверх» и «вниз» там двигают героя так же."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок правильно говорит «вверху», «внизу», «над», «под» и находит предмет по номеру полки или этажа.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/dd7523d2722fbf31.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Поднимите руки вверх. А теперь опустите вниз. Об этом и будет урок.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/a0fcea89ad880e14.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Где у ёлки звезда? Где у дома труба?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Вверху! Наверху!»</p><p>Спросите: «А что у дома внизу?» Дверь. Скажите: «Сегодня научимся находить предметы вверху и внизу».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Где это бывает</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/510f701738e0a325.webp\" alt=\"Экран: Где это бывает\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Где солнце? Где гриб? Что у Азизы вверху, а что внизу?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Солнце — вверху; гриб — внизу; птица — вверху; кроссовка — внизу.</p><p>Дети показывают рукой: вверх или вниз.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шкаф с игрушками</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/b1ad3fae71f9c0ce.webp\" alt=\"Экран: Шкаф с игрушками\"></figure><p class=\"note\">Учебник, с. 42, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Полки считаем снизу вверх. Что стоит на верхней полке? Кто на нижней?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дельфин, лев, крокодил и енот. Грузовик, парусник и мяч. На третьей. Кот. Пчела.</p><p>Просите отвечать словами «над», «под», «выше», «ниже», а не «вот тут».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дом и этажи</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e033ac5c1dd37136.webp\" alt=\"Экран: Дом и этажи\"></figure><p class=\"note\">Учебник, с. 43, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>У дома шесть подъездов и пять этажей. Сначала называем подъезд, потом этаж. Где живёт кошка?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Подъезд 5, этаж 3. Подъезд 2, этаж 4. Подъезд 4, этаж 2. Подъезд 3, этаж 5. Мальчик и собака.</p><p>Ведите пальцем: сначала вправо до подъезда, потом вверх до этажа.</p><p><b>Это первый адрес ребёнка из двух чисел. Не торопите.</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди на полке</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6825ffed1e48749a.webp\" alt=\"Экран: Найди на полке\"></figure><p class=\"note\">Учебник, с. 42, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте задание и нажимайте на игрушку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дельфин, лев, крокодил, енот; мишка; крокодил; мяч; заяц, пчела.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Расставь во дворе</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6302c7bd36720cb5.webp\" alt=\"Экран: Расставь во дворе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите картинку туда, куда просит сова.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Место подсказывает задание, неверное место картинку не примет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Небо и земля</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/482cfe02b7081cf9.webp\" alt=\"Экран: Небо и земля\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что мы ищем в небе, а что на земле?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вверху: облако, самолёт, луна, вертолёт. Внизу: муравей, гриб, улитка, цветок.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Башня</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/4ddc294e5444b667.webp\" alt=\"Экран: Башня\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто выше? Кто ниже? А кто посередине?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кот, синяя книга, утка, гриб.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/714be2047452a244.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 43, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ЯБЛОКО, 2 — ЛУНА, 3 — КОШКА.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d05ed9f25ddd15a1.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Тянись вверх на носочки. Теперь присядь вниз (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Руки вверх, руки вниз, руки на голову! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Новые жильцы</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/dd3a5ba50b6d5ae0.webp\" alt=\"Экран: Новые жильцы\"></figure><p class=\"note\">Учебник, с. 43, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала ищем подъезд, потом поднимаемся на этаж.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Место подсказывает задание, неверное место картинку не примет.</p><p>В окнах есть лишние места, это не ошибка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто выше</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/db47a12406147730.webp\" alt=\"Экран: Кто выше\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто самый низкий? Он встанет первым.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Муравей → кот → лошадь → жираф; гриб → подсолнух → дом → высокий дом.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вверх и вниз</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/48d717bd4702604a.webp\" alt=\"Экран: Вверх и вниз\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Стрелка вверх поднимает, стрелка вниз опускает.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога в лабиринте одна; ↑→→↑↑.</p><p>Во второй части сначала ставим все стрелки, потом жмём «Пуск».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Верх и низ</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0ef7ffa3474769c3.webp\" alt=\"Экран: Верх и низ\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Шляпа и туфелька, крыша и дверь. Что вверху, а что внизу?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Шляпа и туфелька; крыша и закрытая дверь; солнце и подсолнух; парус и рыба; кепка и кроссовка.</p><p>Парус вверху, рыба под водой. Солнце вверху, подсолнух внизу.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/bfb953cbd27d93f7.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Птица, самолёт, улитка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/56afdb357a3d0d0f.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй, что вверху и что внизу.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ccf0a83ab004103b.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови то, что летает!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9fd9fec7ca6b04cb.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети называют предмет в классе, который висит вверху или лежит внизу.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что у нас в классе вверху? А внизу? Как найти окно в большом доме?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Лампа вверху, пол внизу». «Узнать подъезд и этаж».</p><p><b>Дома, по желанию:</b> узнать свой этаж и назвать, что стоит на верхней и на нижней полке дома.</p><p><b>В следующий раз:</b> урок 18, «Впереди — позади».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Считает полки сверху</td><td>Напомните про лестницу: «Мы поднимаемся снизу, первая полка внизу».</td></tr><tr><td>Путает подъезд и этаж</td><td>«Сначала входим в дверь, потом едем на лифте».</td></tr><tr><td>Путает «над» и «под»</td><td>Возьмите книгу и ручку: положите ручку на книгу, потом под книгу.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

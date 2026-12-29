@@ -1,0 +1,328 @@
+{
+  "id": "6-g23",
+  "group": "gos",
+  "num": 23,
+  "title": "Прогнозирование результата программы с помощью блока повторения",
+  "sub": "Угадай рисунок до запуска",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 23</div><h1 class=\"h5\">Прогнозирование результата программы с помощью блока повторения</h1><p>Угадай рисунок до запуска</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>прочитать блок-схему</li><li>нарисовать прогноз на бумаге</li><li>проверить в Scratch</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 143</div><h2>Прогноз</h2><p class=\"s-big\">Сказать результат до запуска программы</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✅</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Проверь себя</div><h2>Повторы × угол = 360?</h2><p class=\"s-big\">Тогда фигура замкнётся</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard fl_\"><svg viewBox=\"0 0 330 326\" class=\"fl\" role=\"img\" aria-label=\"блок-схема с повторением\"><rect x=\"75\" y=\"6\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"29.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Начало</text><path d=\"M190 42v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"66\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"89.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">200 шагов вперёд</text><path d=\"M190 102v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"126\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"149.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Налево на 90°</text><path d=\"M190 162v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M190 186L320 223.0L190 260L60 223.0Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\"></path><text x=\"190\" y=\"228.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Повторили 4 раза?</text><path d=\"M190 260v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M60 223.0H30V54H186m-6 -5l6 5l-6 5\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><text x=\"36\" y=\"215.0\" class=\"fs\">Нет</text><text x=\"200\" y=\"276\" class=\"fs\">Да</text><rect x=\"75\" y=\"284\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"307.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Конец</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Предсказание результата",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg>",
+      "word": "ПРОГНОЗ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Фигура с пятью лучами",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"114.4\" y1=\"88.7\" x2=\"161.0\" y2=\"88.7\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"161.0\" y1=\"88.7\" x2=\"123.3\" y2=\"61.3\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"123.3\" y1=\"61.3\" x2=\"137.7\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"137.7\" y1=\"17.0\" x2=\"100.0\" y2=\"44.4\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"44.4\" x2=\"62.3\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"62.3\" y1=\"17.0\" x2=\"76.7\" y2=\"61.3\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"76.7\" y1=\"61.3\" x2=\"39.0\" y2=\"88.7\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"39.0\" y1=\"88.7\" x2=\"85.6\" y2=\"88.7\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"85.6\" y1=\"88.7\" x2=\"100.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"133.0\" x2=\"114.4\" y2=\"88.7\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "word": "ЗВЕЗДА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Запустить и сравнить — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">✅</text></svg>",
+      "word": "ПРОВЕРКА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Собери по блок-схеме 8.1</h2><p class=\"s-hint\">Старт: x: −100 y: −100</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 745 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"235\" height=\"389\" viewBox=\"325 100 235 389\"><image x=\"325\" y=\"100\" width=\"235\" height=\"389\" href=\"/content/6-klass-3-chetvert/media/1dda7609017cf21c.webp\"></image><rect x=\"336\" y=\"302\" width=\"214\" height=\"130\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"545\" cy=\"302\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"545\" y=\"307\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg><rect x=\"0\" y=\"0\" width=\"235\" height=\"389\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"247\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/94c03f6a99b03c6e.webp\"></image><rect x=\"873\" y=\"89\" width=\"488\" height=\"368\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"1351\" cy=\"89\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1351\" y=\"94\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"247\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Сначала рисунок в тетради</h2><p class=\"s-hint\">Старт: x: −75 y: −130</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 330 326\" class=\"fl\" role=\"img\" aria-label=\"блок-схема с повторением\"><rect x=\"75\" y=\"6\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"29.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Начало</text><path d=\"M190 42v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"66\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"89.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">150 шагов вперёд</text><path d=\"M190 102v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"126\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"149.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Налево на 60°</text><path d=\"M190 162v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M190 186L320 223.0L190 260L60 223.0Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\"></path><text x=\"190\" y=\"228.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Повторили 6 раз?</text><path d=\"M190 260v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M60 223.0H30V54H186m-6 -5l6 5l-6 5\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><text x=\"36\" y=\"215.0\" class=\"fs\">Нет</text><text x=\"200\" y=\"276\" class=\"fs\">Да</text><rect x=\"75\" y=\"284\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"307.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Конец</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Поставь пока 1 повтор</h2><p class=\"s-hint\">Налево 144, направо 72</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 750 454\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"240\" height=\"454\" viewBox=\"325 100 240 454\"><image x=\"325\" y=\"100\" width=\"240\" height=\"454\" href=\"/content/6-klass-3-chetvert/media/595557bdbd48917d.webp\"></image><rect x=\"347\" y=\"367\" width=\"208\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"550\" cy=\"367\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"550\" y=\"372\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"347\" y=\"432\" width=\"202\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"549\" cy=\"432\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"549\" y=\"437\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"240\" height=\"454\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"252\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/d9d0622402473dc0.webp\"></image></svg><rect x=\"252\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Теперь 5 повторов</h2><p class=\"s-hint\">Угадал фигуру?</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 330 446\" class=\"fl\" role=\"img\" aria-label=\"блок-схема с повторением\"><rect x=\"75\" y=\"6\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"29.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Начало</text><path d=\"M190 42v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"66\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"89.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">50 шагов вперёд</text><path d=\"M190 102v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"126\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"149.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Налево на 144°</text><path d=\"M190 162v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"186\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"209.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">50 шагов вперёд</text><path d=\"M190 222v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"246\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"269.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Направо на 72°</text><path d=\"M190 282v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M190 306L320 343.0L190 380L60 343.0Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\"></path><text x=\"190\" y=\"348.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Повторили 5 раз?</text><path d=\"M190 380v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M60 343.0H30V54H186m-6 -5l6 5l-6 5\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><text x=\"36\" y=\"335.0\" class=\"fs\">Нет</text><text x=\"200\" y=\"396\" class=\"fs\">Да</text><rect x=\"75\" y=\"404\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"427.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Конец</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Посчитай повороты</h2><p class=\"s-hint\">144 − 72 = ?</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 330 446\" class=\"fl\" role=\"img\" aria-label=\"блок-схема с повторением\"><rect x=\"75\" y=\"6\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"29.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Начало</text><path d=\"M190 42v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"66\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"89.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">50 шагов вперёд</text><path d=\"M190 102v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"126\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"149.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Налево на 144°</text><path d=\"M190 162v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"186\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"209.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">50 шагов вперёд</text><path d=\"M190 222v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><rect x=\"75\" y=\"246\" width=\"230\" height=\"36\" rx=\"3\" fill=\"#e3edf8\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"269.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Направо на 72°</text><path d=\"M190 282v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M190 306L320 343.0L190 380L60 343.0Z\" fill=\"#fff6dc\" stroke=\"#4b5a6b\"></path><text x=\"190\" y=\"348.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Повторили 5 раз?</text><path d=\"M190 380v22m-5 -6l5 6l5 -6\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><path d=\"M60 343.0H30V54H186m-6 -5l6 5l-6 5\" stroke=\"#4b5a6b\" fill=\"none\" stroke-width=\"2\"></path><text x=\"36\" y=\"335.0\" class=\"fs\">Нет</text><text x=\"200\" y=\"396\" class=\"fs\">Да</text><rect x=\"75\" y=\"404\" width=\"230\" height=\"36\" rx=\"18\" fill=\"#dff0e5\" stroke=\"#4b5a6b\"></rect><text x=\"190\" y=\"427.0\" text-anchor=\"middle\" class=\"fs\" style=\"font-size:15.0px\">Конец</text></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Что нарисует программа?",
+        "kid": "Что нарисует программа?",
+        "show": [
+          "hexprog"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "hexa"
+          ],
+          [
+            "pic",
+            "square"
+          ],
+          [
+            "pic",
+            "star"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Что нарисует программа?",
+        "kid": "Что нарисует программа?",
+        "show": [
+          "sqprog"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "tri"
+          ],
+          [
+            "pic",
+            "octa"
+          ],
+          [
+            "pic",
+            "square"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Что нарисует программа?",
+        "kid": "Что нарисует программа?",
+        "show": [
+          "starprog"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "star"
+          ],
+          [
+            "pic",
+            "octa"
+          ],
+          [
+            "pic",
+            "hexa"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Повторить 5 раз, угол 60. Замкнётся ли фигура?",
+        "kid": "Повторить 5 раз, угол 60. Замкнётся ли фигура?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "да, всего 360°"
+          ],
+          [
+            "txt",
+            "нет, всего 300°"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово",
+        "kid": "Собери слово",
+        "pic": "e_crystal",
+        "type": "word",
+        "letters": [
+          "Н",
+          "О",
+          "О",
+          "З",
+          "П",
+          "Р",
+          "Г"
+        ],
+        "word": "ПРОГНОЗ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Прогнозы 8.1 и 8.2 проверены в Scratch.</li><li><span class=\"stars\">★★</span> Собрана программа 8.3, фигура названа.</li><li><span class=\"stars\">★★★</span> Объяснено, почему звезда замыкается.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Процедуры</h2><p class=\"s-big\">Своя команда в Scratch</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"100.0\" y1=\"75.0\" x2=\"152.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"152.0\" y1=\"75.0\" x2=\"152.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"152.0\" y1=\"101.0\" x2=\"100.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"101.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"150.2\" y2=\"88.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"150.2\" y1=\"88.5\" x2=\"143.5\" y2=\"113.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"143.5\" y1=\"113.6\" x2=\"93.3\" y2=\"100.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"93.3\" y1=\"100.1\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"145.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"145.0\" y1=\"101.0\" x2=\"132.0\" y2=\"123.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"132.0\" y1=\"123.5\" x2=\"87.0\" y2=\"97.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"87.0\" y1=\"97.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"136.7\" y2=\"111.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"136.7\" y1=\"111.7\" x2=\"118.4\" y2=\"130.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"130.1\" x2=\"81.6\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"93.4\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"126.0\" y2=\"120.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"120.0\" x2=\"103.5\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"103.5\" y1=\"133.0\" x2=\"77.5\" y2=\"88.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"77.5\" y1=\"88.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"113.5\" y2=\"125.2\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.5\" y1=\"125.2\" x2=\"88.4\" y2=\"131.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"88.4\" y1=\"131.9\" x2=\"74.9\" y2=\"81.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"81.7\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"100.0\" y2=\"127.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"127.0\" x2=\"74.0\" y2=\"127.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"127.0\" x2=\"74.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"75.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"86.5\" y2=\"125.2\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"86.5\" y1=\"125.2\" x2=\"61.4\" y2=\"118.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"61.4\" y1=\"118.5\" x2=\"74.9\" y2=\"68.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.9\" y1=\"68.3\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"74.0\" y2=\"120.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"120.0\" x2=\"51.5\" y2=\"107.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"51.5\" y1=\"107.0\" x2=\"77.5\" y2=\"62.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"77.5\" y1=\"62.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"63.3\" y2=\"111.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"63.3\" y1=\"111.7\" x2=\"44.9\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"44.9\" y1=\"93.4\" x2=\"81.6\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"56.6\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"55.0\" y2=\"101.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"55.0\" y1=\"101.0\" x2=\"42.0\" y2=\"78.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"78.5\" x2=\"87.0\" y2=\"52.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"87.0\" y1=\"52.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"49.8\" y2=\"88.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"49.8\" y1=\"88.5\" x2=\"43.1\" y2=\"63.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"43.1\" y1=\"63.4\" x2=\"93.3\" y2=\"49.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"93.3\" y1=\"49.9\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"48.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"48.0\" y1=\"75.0\" x2=\"48.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"48.0\" y1=\"49.0\" x2=\"100.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"49.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"49.8\" y2=\"61.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"49.8\" y1=\"61.5\" x2=\"56.5\" y2=\"36.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"56.5\" y1=\"36.4\" x2=\"106.7\" y2=\"49.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"106.7\" y1=\"49.9\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"55.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"55.0\" y1=\"49.0\" x2=\"68.0\" y2=\"26.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"68.0\" y1=\"26.5\" x2=\"113.0\" y2=\"52.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.0\" y1=\"52.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"63.3\" y2=\"38.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"63.3\" y1=\"38.3\" x2=\"81.6\" y2=\"19.9\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"81.6\" y1=\"19.9\" x2=\"118.4\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"56.6\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"74.0\" y2=\"30.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"74.0\" y1=\"30.0\" x2=\"96.5\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"96.5\" y1=\"17.0\" x2=\"122.5\" y2=\"62.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"122.5\" y1=\"62.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"86.5\" y2=\"24.8\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"86.5\" y1=\"24.8\" x2=\"111.6\" y2=\"18.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"111.6\" y1=\"18.1\" x2=\"125.1\" y2=\"68.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"68.3\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"100.0\" y2=\"23.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"23.0\" x2=\"126.0\" y2=\"23.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"23.0\" x2=\"126.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"75.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"113.5\" y2=\"24.8\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.5\" y1=\"24.8\" x2=\"138.6\" y2=\"31.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"138.6\" y1=\"31.5\" x2=\"125.1\" y2=\"81.7\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"125.1\" y1=\"81.7\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"126.0\" y2=\"30.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"126.0\" y1=\"30.0\" x2=\"148.5\" y2=\"43.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"148.5\" y1=\"43.0\" x2=\"122.5\" y2=\"88.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"122.5\" y1=\"88.0\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"136.7\" y2=\"38.3\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"136.7\" y1=\"38.3\" x2=\"155.1\" y2=\"56.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"155.1\" y1=\"56.6\" x2=\"118.4\" y2=\"93.4\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"118.4\" y1=\"93.4\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"145.0\" y2=\"49.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"145.0\" y1=\"49.0\" x2=\"158.0\" y2=\"71.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"71.5\" x2=\"113.0\" y2=\"97.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"113.0\" y1=\"97.5\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"75.0\" x2=\"150.2\" y2=\"61.5\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"150.2\" y1=\"61.5\" x2=\"156.9\" y2=\"86.6\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"156.9\" y1=\"86.6\" x2=\"106.7\" y2=\"100.1\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line><line x1=\"106.7\" y1=\"100.1\" x2=\"100.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"1.6\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-3-chetvert/scenarios/6-g23.json",
+  "media": [
+    "/content/6-klass-3-chetvert/media/1dda7609017cf21c.webp",
+    "/content/6-klass-3-chetvert/media/94c03f6a99b03c6e.webp",
+    "/content/6-klass-3-chetvert/media/595557bdbd48917d.webp",
+    "/content/6-klass-3-chetvert/media/d9d0622402473dc0.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": []
+}

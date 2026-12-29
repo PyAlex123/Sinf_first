@@ -1,0 +1,315 @@
+{
+  "id": "5-g8",
+  "group": "gos",
+  "num": 8,
+  "title": "Вычитка текста",
+  "sub": "Становимся корректорами",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 8</div><h1 class=\"h5\">Вычитка текста</h1><p>Становимся корректорами</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>узнать три вопроса вычитки</li><li>исправить пять ошибок в тексте</li><li>доработать проект о пчёлах</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 19</div><h2>Три вопроса</h2><p class=\"s-big\">Слова верные? Точки есть? Заглавные на месте?</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/21f834f35fa2828f.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 20</div><h2>Жизнь пчёл</h2><p class=\"s-big\">Помогаем другу закончить проект</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🐝</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/d41bc65bc15cbac3.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Чтение текста, чтобы найти ошибки",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg>",
+      "word": "ВЫЧИТКА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Знак в конце предложения",
+      "pic": "<svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/fe046d38b1bfd7d2.webp\"></image></svg>",
+      "word": "ТОЧКА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Тот, кто проверяет текст в газете",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg>",
+      "word": "КОРРЕКТОР",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть файл Proofread_Me.docx.</li><li>Прочитать текст вслух шёпотом.</li><li>Задание 6.1: найти и исправить пять ошибок.</li></ol><p class=\"dl\"><a download=\"Proofread_Me.docx\">⬇ Скачать Proofread_Me.docx</a></p></div><div class=\"s-fig\"><p class=\"wl\">Найди 5 ошибок</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/21f834f35fa2828f.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Открыть Bees.docx, «Жизнь пчёл». Исправить имя «даврон» и другие ошибки.</li><li>Новый абзац в конце: напечатать два предложения о проекте со с. 20.</li><li>Сохранить с именем лучше, чем «Пчёлы»: Проект_Жизнь_пчёл.</li><li>★★★ Дописать два факта о пчёлах и дать соседу на вычитку.</li></ol><p class=\"dl\"><a download=\"Bees.docx\">⬇ Скачать Bees.docx</a></p></div><div class=\"s-fig\"><p class=\"wl\">Найди 4 ошибки</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/d41bc65bc15cbac3.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Какую ошибку Word не подчеркнёт?",
+        "kid": "Какую ошибку Word не подчеркнёт?",
+        "show": [
+          "magn"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Я написал писмо."
+          ],
+          [
+            "txt",
+            "В саду поют птици."
+          ],
+          [
+            "txt",
+            "Мы живём в красивом томе."
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Как правильно?",
+        "kid": "Как правильно?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "С заглавной",
+            "color": "#2f6fb3",
+            "keys": [
+              "c95_0",
+              "c96_1"
+            ]
+          },
+          {
+            "lab": "С маленькой",
+            "color": "#2e9d55",
+            "keys": [
+              "c97_0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Где всё верно?",
+        "kid": "Где всё верно?",
+        "show": [
+          "bee"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "пчеловода зовут Даврон"
+          ],
+          [
+            "txt",
+            "Пчеловода зовут даврон."
+          ],
+          [
+            "txt",
+            "Пчеловода зовут Даврон."
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как проверить текст? Поставь шаги по порядку",
+        "kid": "Как проверить текст? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s98",
+          "s99",
+          "s100",
+          "s101"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: последнее чтение текста",
+        "kid": "Собери слово: последнее чтение текста",
+        "pic": "magn",
+        "type": "word",
+        "letters": [
+          "А",
+          "Т",
+          "Ч",
+          "В",
+          "К",
+          "И",
+          "Ы"
+        ],
+        "word": "ВЫЧИТКА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Исправлены пять ошибок в первом тексте.</li><li><span class=\"stars\">★★</span> Проект о пчёлах исправлен, дополнен и сохранён.</li><li><span class=\"stars\">★★★</span> Дописаны два факта, сосед их проверил.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔍</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа. Проектная работа: «Мой любимый день»</h2><p class=\"s-big\">Контрольная и статья для стенгазеты</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📰</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g8.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/21f834f35fa2828f.webp",
+    "/content/5-klass-1-chetvert/media/d41bc65bc15cbac3.webp",
+    "/content/5-klass-1-chetvert/media/fe046d38b1bfd7d2.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "Bees.docx",
+      "url": "/content/5-klass-1-chetvert/files/Bees.docx",
+      "size": 36809,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Proofread_Me.docx",
+      "url": "/content/5-klass-1-chetvert/files/Proofread_Me.docx",
+      "size": 36791,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

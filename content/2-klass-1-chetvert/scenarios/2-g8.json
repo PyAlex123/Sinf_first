@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 20–21. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Почему нельзя долго играть?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Нижний ряд, Shift и заглавные буквы."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет шесть правил работы с информационными устройствами, объясняет, чем опасно их нарушение, и показывает гимнастику для глаз.</p>",
+  "words": [
+    "безопасность",
+    "электричество",
+    "повреждённое устройство"
+  ],
+  "before": [
+    "Проверьте, что провода у компьютеров лежат аккуратно.",
+    "Не показывайте опасные действия на настоящей розетке."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/460305e5a64497cf.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Устройства работают от электричества. Сегодня учимся обращаться с ними так, чтобы никто не пострадал.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/fb484a8a4b9ea5dc.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>По проводам бежит, трогать себя не разрешает. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Электричество, ток».</p><p>Скажите: «Оно приносит пользу, но может быть очень опасным. Поэтому есть правила».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Шесть правил</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/99abdd6a1c6a3bc1.webp\" alt=\"Экран: Шесть правил\"></figure><p class=\"note\">Учебник, с. 20</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что нарисовано в красном круге? Почему так нельзя?</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети объясняют своими словами.</p><p>Причины на карточках добавили мы, в учебнике только сами правила.</p><p><b>Вилку вынимаем, держась за вилку. И лучше просим взрослого.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что не так?</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f830ad9ac8431ff1.webp\" alt=\"Экран: Что не так?\"></figure><p class=\"note\">Учебник, с. 21, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие правила нарушают ребята на рисунках?</i></blockquote><p class=\"kids\"><span>Дети:</span> 1 — вода на телефоне. 2, 3 и 4 — слишком близко к экрану.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Долгая игра</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/855c13c897d3c71d.webp\" alt=\"Экран: Долгая игра\"></figure><p class=\"note\">Учебник, с. 21, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Объясните, почему нельзя долго играть в телефонные и компьютерные игры.</i></blockquote><p class=\"kids\"><span>Дети:</span> Устают глаза, болит спина, плохо спим, меньше гуляем.</p><p>Спросите без стыда: «У кого после долгой игры уставали глаза?»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Главное правило</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/820d7504e33576ea.webp\" alt=\"Экран: Главное правило\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Увидели искры или порванный провод. Что делать?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Не трогать и позвать взрослого».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Можно или нельзя?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/7b944df67e218068.webp\" alt=\"Экран: Можно или нельзя?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Разложите поступки.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>можно: держать далеко от глаз, держаться за вилку, делать перерывы, спросить взрослого<br>нельзя: брать мокрыми руками, играть с разбитым, вскрывать, тянуть за шнур</p><p>Держать устройство далеко от глаз — примерно на расстоянии согнутой в локте руки и дальше.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что случится? Соедини</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/2570828b229cb1de.webp\" alt=\"Экран: Что случится? Соедини\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>К чему приведёт нарушение правила?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Экран близко к глазам — устанут глаза; телефон в воде — сломается; разбитый телефон — порежешь палец; мокрые руки — ударит током; тянет за шнур — порвётся провод</p><p>По мотивам задания 1 рабочей тетради, с. 18.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что ты сделаешь?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/fecaa745d86c3a76.webp\" alt=\"Экран: Что ты сделаешь?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) вытру руки, потом возьму; 2) возьмусь за вилку; 3) отдам взрослым; 4) сделаю перерыв и посмотрю вдаль</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/7e9455a103489ae0.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ВИЛКА, ЗРЕНИЕ, ПРАВИЛО</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди 6 отличий</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/07c8142adede0fd6.webp\" alt=\"Экран: Найди 6 отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки похожи, но не совсем. Найдите отличия.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нет: стакан; будильник / радио; синяя книга / альбом; кот / собака; вилка / держится за вилку; мяч / барабан</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/05cc2de26d2d642e.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шифр</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/fe0aac685721a161.webp\" alt=\"Экран: Шифр\"></figure><p class=\"note\">Рабочая тетрадь, с. 19, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Каждое число — это номер буквы в алфавите. Что приносит и пользу, и опасность?</i></blockquote><p class=\"kids\"><span>Ответы:</span> ЭЛЕКТРИЧЕСТВО.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди 5 опасностей в комнате</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/189722c7d1292071.webp\" alt=\"Экран: Найди 5 опасностей в комнате\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на картинке на всё подходящее.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вода рядом с ноутбуком; вилку тянут за шнур; разбитый телефон; вскрытое устройство; экран слишком близко к глазам</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Как правильно зарядить телефон?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/888e35eb4eb56e62.webp\" alt=\"Экран: Как правильно зарядить телефон?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Расставьте действия по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вытри руки → Проверь, цел ли провод → Вставь вилку, держась за вилку → Положи телефон на стол</p><p>Заряжать телефон лучше вместе со взрослым.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Верно или нет?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/389299b15982954e.webp\" alt=\"Экран: Верно или нет?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) верно; 2) неверно; 3) верно; 4) неверно</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8d95cbd48a30c77f.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БЕЗОПАСНОСТЬ, ПЕРЕРЫВ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй свой знак «Нельзя!»</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/5c8a8e57a5902f57.webp\" alt=\"Экран: Нарисуй свой знак «Нельзя!»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только правильные поступки!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/054bf390b72b356f.webp\" alt=\"Экран: Лови только правильные поступки!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: экран далеко, держится за вилку, перерыв</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/698d7b92c35b92e2.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какое правило вы расскажете дома младшим?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Назовите шесть правил. Что делать, если устройство сломалось? Почему нужны перерывы?</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети называют правила по кругу. «Позвать взрослого». «Чтобы отдохнули глаза и спина».</p><p><b>Дома:</b> с. 21, задание 3. Повторить с. 6–22: в следующий раз контрольная работа. Рабочая тетрадь 2026 года — с. 18–19.</p><p><b>В следующий раз:</b> урок 9, «Контрольная работа №1».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает «вынуть вилку» и «тянуть за шнур»</td><td>Покажите на нарисованной карточке, за что держится рука.</td></tr><tr><td>Пугается электричества</td><td>«Если соблюдать правила, оно помогает. Поэтому мы их и учим».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

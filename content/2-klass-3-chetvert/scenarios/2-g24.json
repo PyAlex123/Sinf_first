@@ -1,0 +1,85 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 62–65. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Робот читает схему» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Scratch: движение и повороты."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок превращает рассказ в блок-схему, замечает неточные команды и сам составляет линейную блок-схему из 4–5 действий.</p>",
+  "words": [
+    "точная команда",
+    "блок-схема линейного алгоритма"
+  ],
+  "before": [
+    "Чашка, пакетик чая и ложка для показа. Кипяток не нужен."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/991c72f649869b74.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, архитекторы! Сегодня будем строить. Не дом, а блок-схемы.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2cf97af8f8a645af.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Закипит — свистит, пить чай зовёт. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Чайник!»</p><p>Спросите: «Что делаем сначала, когда готовим чай?»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Странный алгоритм</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d7657bea80a78cab.webp\" alt=\"Экран: Странный алгоритм\"></figure><p class=\"note\">Учебник, с. 62</p><blockquote class=\"say\"><span>Учитель:</span> <i>Можно ли выполнить такие команды? Что взять? Что сделать?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Нет, непонятно!»</p><p><b>Каждая команда должна быть понятной и точной.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чай</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/eb6b75da15bfcf97.webp\" alt=\"Экран: Чай\"></figure><p class=\"note\">Учебник, с. 62–63</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите действия по порядку.</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети называют пять действий.</p><p>Напомните: кипяток наливают только взрослые.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Как строить</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/10e690294dd448d0.webp\" alt=\"Экран: Как строить\"></figure><p class=\"note\">Учебник, с. 63</p><blockquote class=\"say\"><span>Учитель:</span> <i>Где пишем действие? Чем соединяем?</i></blockquote><p class=\"kids\"><span>Дети:</span> «В прямоугольнике», «стрелками».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Схема для робота</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/3c477e1d92af201e.webp\" alt=\"Экран: Схема для робота\"></figure><p class=\"note\">Учебник, с. 64</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сколько здесь команд? А сколько шагов?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Команд четыре, шагов семь».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Построй блок-схему «Чай»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/f44bc70c60818a1a.webp\" alt=\"Экран: Построй блок-схему «Чай»\"></figure><p class=\"note\">Учебник, с. 63</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Строим схему сверху вниз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вскипятить воду → Положить пакетик в чашку → Налить кипяток → Добавить ложку сахара → Размешать</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Точная команда или нет?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/53a3f90437a56543.webp\" alt=\"Экран: Точная команда или нет?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>точная: Добавь одну ложку соли, Сделай 5 шагов вперёд, Открой с. 62<br>неточная: Добавь немного соли, Иди туда, Сделай как надо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Дойди до батарейки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b7326848087e6283.webp\" alt=\"Экран: Дойди до батарейки\"></figure><p class=\"note\">Учебник, с. 64</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала любой путь. Потом такой, где ровно 4 команды.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 4 вниз, 3 вправо; 2) 2 вниз, 2 вправо, 2 вниз, 1 вправо</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8bd257d611e0fbe0.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> САХАР, ЧАЙНИК, МОРКОВЬ. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Преврати рассказ в команду</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/5f9823f9293cf8fa.webp\" alt=\"Экран: Преврати рассказ в команду\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Принести воду; 2) Порезать морковь; 3) Варить 1 час</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/6026b6a742ec0a39.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Построй схему «Шурпа»</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/935eeda4fa1de390.webp\" alt=\"Экран: Построй схему «Шурпа»\"></figure><p class=\"note\">Учебник, с. 65, задание про шурпу</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мама готовит шурпу. Сначала варится мясо, оно готовится дольше овощей. Составьте схему из четырёх действий.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Положить мясо в воду → Сварить мясо до мягкости → Добавить овощи → Доварить и посыпать зеленью</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вставь пропущенное действие</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a5e9f7b1c43c128b.webp\" alt=\"Экран: Вставь пропущенное действие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Налить воду; 2) Смыть мыло; 3) 2 вверх</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Почини блок-схемы</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/7ab66f40196c84fb.webp\" alt=\"Экран: Почини блок-схемы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на два действия, которые стоят не на месте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Салат: Помыть овощи → Порезать овощи → Положить в миску → Посолить → Перемешать<br>Фото на память: Взять фотоаппарат → Навести на друзей → Нажать кнопку → Посмотреть снимок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди лишнее действие</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e408f5545de67d91.webp\" alt=\"Экран: Найди лишнее действие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Почистить зубы; 2) 0 вниз; 3) 2 вверх и 2 вниз</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Сложный маршрут</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2692070a7afcbce8.webp\" alt=\"Экран: Сложный маршрут\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала проведите путь пальцем по экрану. Потом записывайте команды.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 3 вверх, 3 вправо, 2 вниз, 2 вправо, 3 вверх</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди слова в буквах</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/56303eca2f0ff1aa.webp\" alt=\"Экран: Найди слова в буквах\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на первую букву слова и ведите до последней.</i></blockquote><p class=\"kids\"><span>Ответы:</span> СХЕМА, ОВАЛ, РОБОТ, ШАГ, ПУТЬ, ЧАЙ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй блок-схему для робота-повара</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e205d628850c5c95.webp\" alt=\"Экран: Нарисуй блок-схему для робота-повара\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/cb1dad3d0eb52ef8.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какую команду сегодня вы исправили на точную?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Почему «Сделай как надо» — плохая команда? Как из рассказа получить схему?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Непонятно, что делать». «Найти действия, написать их в прямоугольниках, соединить стрелками».</p><p><b>Дома:</b> с. 65: ответить на вопросы. Нарисовать блок-схему «Как я собираюсь в школу», 4–5 действий.</p><p><b>В следующий раз:</b> урок 25, «Разветвляющийся алгоритм».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Пишет в прямоугольнике целый рассказ</td><td>«Что надо сделать? Скажи тремя словами».</td></tr><tr><td>В задаче с роботом делает слишком много команд</td><td>«Одна стрелка с числом — одна команда. Нажми стрелку несколько раз подряд».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

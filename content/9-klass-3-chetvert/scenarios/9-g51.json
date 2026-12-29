@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Отчёт из всего, что умеем</b>. Ученик собирает готовый отчёт: текст, фото, диаграмма, фирменный стиль, проверка, PDF.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 139–203, повторение глав 11–16"
+    },
+    {
+      "label": "Программа",
+      "value": "Microsoft Word, Microsoft Excel"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "так же оформляют отчёт по своему проекту кружка."
+    }
+  ],
+  "goal": "<p>Ученик собирает готовый отчёт: текст, фото, диаграмма, фирменный стиль, проверка, PDF.</p>",
+  "words": [
+    "проект",
+    "отчёт",
+    "фирменный стиль",
+    "проверка",
+    "PDF"
+  ],
+  "before": [
+    "Скопировать на каждый ПК папку 51_Proekt и файл 42_Firmennyi_stil.txt.",
+    "Напечатать список проверки или показать на проекторе."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня редакция сдаёт главный номер: отчёт за год. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Спонсор откроет отчёт. Сколько секунд он решает, читать или нет?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Пять. Десять.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что он увидит за это время?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Обложку, заголовки, фото, график.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если заметит ошибку в сумме?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Не поверит остальному.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Значит, работаем красиво и точно.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: собрать отчёт из текста, фото и диаграммы; оформить его в стиле приюта; проверить каждое число.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Приёмная комиссия» — 4 мин</h4><p>Учитель показывает плохой отчёт на словах, класс кричит «Стоп!» и называет, что исправить.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Все заголовки разного цвета.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Стоп! Один стиль.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Кот сплющен.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Стоп! Сохранить пропорции.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сборы по месяцам показаны кругом.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Стоп! Нужен график.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Номер стоит на обложке.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Стоп! Особый колонтитул.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Готово?</th><th>Что</th></tr><tr><td>☐</td><td>нет ошибок, прочитал сосед</td></tr><tr><td>☐</td><td>заголовки одним стилем</td></tr><tr><td>☐</td><td>фото не искажены</td></tr><tr><td>☐</td><td>график с названием и осью</td></tr><tr><td>☐</td><td>логотип и номера страниц</td></tr><tr><td>☐</td><td>числа совпадают с таблицей</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Список проверки</figcaption></figure><h4>План работы — 6 мин</h4><p>Смотрим список проверки и делим время.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делаем первым: цвет заголовков или ошибки в тексте?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Ошибки и стили.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему фото не первыми?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Текст изменится, и фото уедут.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем доказать фразу «Больше всего в декабре»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Графиком.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В каком формате отправим?»</i></blockquote><p class=\"kids\"><span>Дети:</span> PDF, он везде одинаковый.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">1. Текст и стили<br>2. Фото и логотип<br>3. График<br>4. Проверка<br>5. PDF</p></div></div><figcaption><b>Рисунок 2.</b> Порядок работы</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Приведи текст в порядок</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Отчёт за год будут читать спонсоры. Начнём с текста.»</i></blockquote><ol class=\"do\"><li>Папка 51_Proekt, файл Tekst.docx. F7: преюту, преюте, вмессте. Заголовкам «О проекте», «Сколько собрали», «Наши питомцы», «Что дальше» стиль «Заголовок 1».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проверь</th><th>Готово?</th></tr><tr><td>ошибок нет</td><td>☐</td></tr><tr><td>четыре заголовка одним стилем</td><td>☐</td></tr><tr><td>файл сохранён как Otchet_Фамилия</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 3.</b> С чего начинаем</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Вставь фото и логотип</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Фото в разделе «Наши питомцы», логотип на каждой странице.»</i></blockquote><ol class=\"do\"><li>Foto_kot.jpg и Foto_enot.jpg: ширина 6 см, «Квадрат», на одной высоте. Logotip.png в верхний колонтитул, высота 1,5 см. Внизу номер страницы.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 637 455\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"637\" height=\"455\" href=\"/content/9-klass-3-chetvert/media/43094671a9a793d6.webp\"></image><rect class=\"hl\" x=\"73\" y=\"181\" width=\"182\" height=\"124\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect></svg></div><figcaption><b>Рисунок 4.</b> Пропорции не нарушаем</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Оформи в стиле приюта</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Закроем логотип рукой. Узнают ли приют?»</i></blockquote><ol class=\"do\"><li>Изменить «Заголовок 1»: Arial Black, 16, 255, 138, 31, интервал перед 12 пт. Текст Calibri 12, 31, 56, 100.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 971 667\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"971\" height=\"667\" href=\"/content/9-klass-3-chetvert/media/a4bf2d035c6955a6.webp\"></image><rect class=\"hl\" x=\"560\" y=\"83\" width=\"97\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.9\"></rect></svg></div><figcaption><b>Рисунок 5.</b> Меняем стиль, а не каждый заголовок</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: посмотрите на экран соседа, потом вдаль, потом закройте глаза, 5 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Конвейер»: «текст», печатаем в воздухе; «фото», щёлкаем камерой; «график», волна рукой; «проверка», наклон; «отправить», прыжок.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Построй диаграмму сборов</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Одно предложение в тексте говорит о декабре. Докажите его диаграммой.»</i></blockquote><ol class=\"do\"><li>Открыть Sbory.xlsx, график по A1:B7. Название «Сборы за шесть месяцев», ось «тыс. сум». Скопировать и вставить в раздел «Сколько собрали».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 849 485\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"849\" height=\"485\" href=\"/content/9-klass-3-chetvert/media/f08bb392193b5d3f.webp\"></image><rect class=\"hl\" x=\"15\" y=\"156\" width=\"215\" height=\"115\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"236\" cy=\"153\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"236\" y=\"157.4\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"680\" y=\"99\" width=\"48\" height=\"42\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"734\" cy=\"95\" r=\"11.8\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"734\" y=\"99.8\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div><figcaption><b>Рисунок 7.</b> График, потому что время</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Проверь каждое число</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Спонсор возьмёт калькулятор. Сойдётся ли?»</i></blockquote><ol class=\"do\"><li>Сумма шести месяцев формулой =СУММ(B2:B7): должно быть 9250. Проверить: декабрь больше всех, январь меньше всех.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>В тексте</th><th>В таблице</th><th>Совпало?</th></tr><tr><td>9 250 тысяч</td><td>=СУММ(B2:B7)</td><td>☐</td></tr><tr><td>больше всего в декабре</td><td>2400</td><td>☐</td></tr><tr><td>меньше всего в январе</td><td>900</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 8.</b> Числа в тексте и таблице совпадают</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Обложка и отправка</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Отчёт уйдёт по почте. Проверьте размер и формат.»</i></blockquote><ol class=\"do\"><li>Титульная страница. «Сжать рисунки». Сохранить как PDF. В «Свойствах» посмотреть размер. Обменяться с соседом и найти у него одну ошибку.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что проверить</th><th>Как</th></tr><tr><td>размер</td><td>Свойства файла</td></tr><tr><td>вид на другом ПК</td><td>PDF</td></tr><tr><td>ошибки</td><td>прочитал сосед</td></tr><tr><td>обложка без номера</td><td>особый колонтитул</td></tr></tbody></table></div></div><figcaption><b>Рисунок 9.</b> Последняя проверка</figcaption></figure></div><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) проверить текст и дать стили; 2) графиком; 3) колонтитул; 4) pdf.</p><p><b>Проверь отчёт по графику.</b> 1) нет, в декабре; 2) 3050; 3) 9250; 4) переставили цифры.</p><p><b>Расследование: отчёт вернули.</b> 1) отправили DOCX, на его ПК другая версия Word; 2) PDF; 3) сжать рисунки в документе; 4) показать таблицу и формулу.</p><p><b>Своими словами.</b> Чем твой отчёт лучше простого текста? Назови две вещи, которые помогают читателю. Образец: Заголовки одного стиля помогают быстро найти нужный раздел, а график сразу показывает, что больше всего собрали в декабре.</p><p>Кто закончил раньше: детский файл, урок 51, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Обменялись местами. Найдите у соседа одно сильное место и одну ошибку.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто успел исправить?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Чем доказываем слова в отчёте?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Числами и графиком.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему PDF?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Выглядит одинаково на любом компьютере.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке контрольная: десять вопросов и три задания.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Обложку и PDF сделать дома. На уроке обязательно текст, стиль и график.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Текст без ошибок, заголовки стилем, фото и логотип на месте.</td></tr><tr><td class=\"stars\">★★</td><td>Отчёт в стиле приюта, есть график, числа сверены.</td></tr><tr><td class=\"stars\">★★★</td><td>Обложка, PDF меньше 1 МБ, найдена ошибка у соседа.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Фото прыгают при каждой правке.</td><td>Начали с фото. Сначала текст, потом картинки.</td></tr><tr><td>График вставился без подписи.</td><td>Подписывать в Excel до копирования.</td></tr><tr><td>PDF слишком большой.</td><td>Не сжали рисунки. «Сжать рисунки», 150 пикселей на дюйм.</td></tr></tbody></table>"
+}

@@ -1,0 +1,85 @@
+{
+  "lead": "Программа — <b>Word</b>. Учебник 2024 года: с. 12–13, задания 3.3–3.4.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 12–13"
+    }
+  ],
+  "goal": "<p>Ученик переносит предложение командами «Вырезать» и «Вставить» и повторяет его командами «Копировать» и «Вставить».</p>",
+  "words": [
+    "меню",
+    "Вырезать (Cut)",
+    "Копировать (Copy)",
+    "Вставить (Paste)",
+    "буфер обмена (Clipboard)"
+  ],
+  "before": [
+    "Учебник, с. 12–13.",
+    "Две полоски бумаги с одинаковым предложением, ножницы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте, редакторы! Сегодня учимся переставлять и повторять текст. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, мышку не трогают.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Нужно написать «Спасибо!» двадцать раз. Сколько раз печатать?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Двадцать… или скопировать!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Один раз. Остальное сделает компьютер.»</i></blockquote><h4>Сегодня на уроке</h4><ul><li>перенести предложение в начало</li><li>скопировать предложение</li><li>понять, чем отличаются Вырезать и Копировать</li></ul>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Ножницы и ксерокс» (4 мин)</h4><p>Полоска с предложением на доске. «Вырезать»: снимаете и переносите в другое место. «Копировать»: первая остаётся, рядом вторая такая же. Называйте команду, дети показывают: ножницы пальцами или два одинаковых кулака.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«После какой команды предложение осталось на старом месте?»</i></blockquote><p class=\"kids\"><span>Дети:</span> После «Копировать».</p><h4>Показ (6 мин)</h4><p>Word на проекторе. Учебник, с. 12–13.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Выделяю предложение. Правая кнопка мыши. Что открылось?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Меню.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Выбираю «Вырезать». Предложение пропало. Куда?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Удалилось?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Нет. Оно лежит в буфере обмена, это карман компьютера. Ставлю курсор в начало, правая кнопка, «Вставить». Вернулось, но на новое место.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Если нужно два одинаковых, что выберу вместо «Вырезать»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> «Копировать»!</p><h4>На экран для класса</h4><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><svg viewBox=\"400 250 790 440\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/c2b3bc0c0f630847.webp\"></image><rect x=\"984\" y=\"378\" width=\"182\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1164\" cy=\"376\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1164\" y=\"382.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"984\" y=\"401\" width=\"182\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1164\" cy=\"399\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1164\" y=\"405.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div></div></div><figcaption><b>Рисунок 1.</b> Меню правой кнопки</figcaption></figure><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><table class=\"dt\"><tbody><tr><th>Команда</th><th>Что делает</th><th>Клавиши</th></tr><tr><td>Вырезать</td><td>забирает текст в буфер</td><td>Ctrl + X</td></tr><tr><td>Копировать</td><td>текст остаётся, копия в буфере</td><td>Ctrl + C</td></tr><tr><td>Вставить</td><td>ставит текст туда, где курсор</td><td>Ctrl + V</td></tr></tbody></table></div></div></div><figcaption><b>Рисунок 2.</b> Три команды</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут ★</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-w\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Напечатай слово</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"5\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Открываем файл «5 класс · I четверть», урок 5. Печатаем три новых слова.»</i></blockquote><ol class=\"do\"><li>Детский файл → урок 5 → «Напечатай слово».</li><li>1–2 минуты. Не знаешь слово: кнопка «Подсказка».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/40c16e2797edc0a7.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Детский файл: «Напечатай слово»</figcaption></figure></div><div class=\"stepcard\" id=\"step-x0\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Печатаем текст</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"6\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Печатаем: Это мой документ. Я учусь новому. Enter и предложение из задания 3.3 на странице 13.»</i></blockquote><ol class=\"do\"><li>Два коротких предложения, Enter.</li><li>Предложение 3.3 со с. 13. Можно короче, как на экране.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 680 240\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/c2b3bc0c0f630847.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Предложение стоит в конце</figcaption></figure></div><div class=\"stepcard\" id=\"step-x1\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Вырезаем</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Три щелчка: предложение выделено. Правая кнопка мыши на нём. В меню выбираем «Вырезать».»</i></blockquote><ol class=\"do\"><li>Выделить предложение.</li><li>Правая кнопка прямо на выделенном.</li><li>«Вырезать» или Ctrl + X.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"400 250 790 440\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/c2b3bc0c0f630847.webp\"></image><rect x=\"984\" y=\"378\" width=\"182\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div><figcaption><b>Рисунок 5.</b> Меню правой кнопки: «Вырезать»</figcaption></figure></div><div class=\"stepcard\" id=\"step-x2\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Вставляем в начало</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Предложения нет на листе, оно в буфере. Щёлкаем перед первой буквой документа. Правая кнопка, под словами «Параметры вставки» первая картинка.»</i></blockquote><ol class=\"do\"><li>Курсор перед буквой «Э».</li><li>Правая кнопка → первая картинка вставки или Ctrl + V.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 700 440\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/ba45b295682ccd5c.webp\"></image><rect x=\"455\" y=\"398\" width=\"96\" height=\"24\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div><figcaption><b>Рисунок 6.</b> Параметры вставки</figcaption></figure></div><div class=\"stepcard\" id=\"step-x3\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Проверяем</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Задание 3.3 готово: предложение переехало из конца в начало.»</i></blockquote><ol class=\"do\"><li>Каждое предложение с новой строки.</li><li>Значок «(Ctrl)» рядом не мешает, он исчезнет.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/f98ea853274cca97.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Задание 3.3 готово</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p><b>Глаза.</b> Посмотрите на окно, «скопируйте» его, закройте глаза и вспомните пять предметов.</p><p>Физминутка «Повтори»: «копировать» — все повторяют движение, «вырезать» — сели, «вставить» — встали.</p><h4>Практика 2 за компьютером — 9 минут ★★ ★★★</h4><p>Задания ★★ пробуют все. ★★★ для тех, кто успевает. Время за компьютером не сокращать.</p><div class=\"stepcard\" id=\"step-x4\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Копируем</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Печатаем в конце предложение 3.4. Выделяем. Правая кнопка, «Копировать». Курсор в начало, «Вставить». Сколько теперь одинаковых предложений?»</i></blockquote><ol class=\"do\"><li>Предложение 3.4 со с. 13.</li><li>«Копировать» (Ctrl + C) → начало → «Вставить» (Ctrl + V).</li><li>Предложение есть и в начале, и в конце.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/249bf9f53fe36aeb.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Задание 3.4: два одинаковых предложения</figcaption></figure></div><div class=\"stepcard\" id=\"step-x5\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Речёвка</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Для быстрых: речёвка класса. Вопросы придумайте сами, а ответ скопируйте.»</i></blockquote><ol class=\"do\"><li>Вопрос → ответ «Это мы, пятый класс!».</li><li>Ответ скопировать и вставить ещё два раза.</li><li>Прочитать хором.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/b91e8d5e1704ad4a.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Пример речёвки</figcaption></figure></div><p class=\"note\"><b>Ответы к заданиям учебника.</b> <b>3.3 (с. 13):</b> предложение стоит только в начале (Вырезать, Вставить). <b>3.4:</b> предложение стоит и в начале, и в конце (Копировать, Вставить).</p><p class=\"note\"><b>Названия в учебнике и в русском Word:</b> File — «Файл», Home — «Главная», Insert — «Вставка», Review — «Рецензирование», Spelling &amp; Grammar — «Правописание», Cut — «Вырезать», Copy — «Копировать», Paste — «Вставить», Print — «Печать», Save — «Сохранить», Save as — «Сохранить как», Rename — «Переименовать».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\" id=\"step-p\"><div class=\"sc-head\"><span class=\"sc-n\">8</span><h4>Проверь себя</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Возвращаемся в файл урока. Пять коротких заданий «Проверь себя».»</i></blockquote><ol class=\"do\"><li>2–3 минуты. Кто не успел, доделает дома.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/0693e01538460ebe.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Детский файл: «Проверь себя»</figcaption></figure></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько раз вы нажали «Вставить» в речёвке, а сколько раз печатали строку?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Печатали один раз, вставили два.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитаем речёвку хором.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Чем «Вырезать» отличается от «Копировать»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> После «Вырезать» текст пропадает со старого места.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где лежит текст до вставки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В буфере обмена.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что сделать перед копированием?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Выделить.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз Word сам найдёт наши ошибки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Предложения взять короче, речёвку сочинить устно. Время за компьютером не сокращать.</p>"
+    }
+  ],
+  "grading": "<p>5-балльная система. Отметка по шагам урока: всё на ★ — «3», плюс ★★ — «4», плюс ★★★ — «5». «2» сразу не ставим: даём доделать в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Предложение перенесено из конца в начало.</td></tr><tr><td class=\"stars\">★★</td><td>Второе предложение стоит и в начале, и в конце.</td></tr><tr><td class=\"stars\">★★★</td><td>Готова речёвка, повтор вставлен, а не напечатан.</td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>«Копировать» серая, не нажимается.</td><td>Ничего не выделено. Сначала выделить.</td></tr><tr><td>Текст вставился посреди слова.</td><td>Курсор стоял не там. Ctrl + Z, поставить курсор, вставить снова.</td></tr><tr><td>Меню закрылось.</td><td>Щёлкнули мимо. Выделение ещё есть: снова правая кнопка на нём.</td></tr></tbody></table>"
+}

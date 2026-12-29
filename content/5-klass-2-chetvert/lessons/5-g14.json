@@ -1,0 +1,307 @@
+{
+  "id": "5-g14",
+  "group": "gos",
+  "num": 14,
+  "title": "Инструмент Eraser. Сохранение изображения",
+  "sub": "Строим дом и сохраняем",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 14</div><h1 class=\"h5\">Инструмент Eraser. Сохранение изображения</h1><p>Строим дом и сохраняем</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>стереть лишнее ластиком</li><li>превратить прямоугольник в дом</li><li>сохранить рисунок с понятным именем</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 38</div><h2>Eraser</h2><p class=\"s-big\">Ластик стирает любую часть рисунка</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><g transform=\"rotate(-35 100 75)\"><rect x=\"45\" y=\"50\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#f5a3b5\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><path d=\"M85 50v50\" stroke=\"#1f2a37\" stroke-width=\"6\"></path></g><path d=\"M40 130h120\" stroke=\"#93a0ae\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 39</div><h2>Save as</h2><p class=\"s-big\">Первое сохранение: даём файлу имя</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/98960bb783a1936a.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Eraser по-русски",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><g transform=\"rotate(-35 100 75)\"><rect x=\"45\" y=\"50\" width=\"110\" height=\"50\" rx=\"9\" fill=\"#f5a3b5\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><path d=\"M85 50v50\" stroke=\"#1f2a37\" stroke-width=\"6\"></path></g><path d=\"M40 130h120\" stroke=\"#93a0ae\" stroke-width=\"6\" stroke-linecap=\"round\"></path></svg>",
+      "word": "ЛАСТИК",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Рисунок в памяти компьютера — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+      "word": "ФАЙЛ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Что пишем в окне Save as?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg>",
+      "word": "ИМЯ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть файл House.png. Провести лишнюю линию.</li><li>Eraser: стереть её.</li><li>Задание 7.1: сделать дом. Треугольник — крыша, прямоугольник — дверь, два квадрата — окна.</li></ol><p class=\"dl\"><a download=\"House.png\" href=\"/content/5-klass-2-chetvert/media/97437e3270b40268.webp\">⬇ Скачать House.png</a></p></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/bedec6a3dc36d956.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Задание 7.2: раскрасить дом, добавить голубое небо, зелёную траву и солнце.</li><li>Задание 7.3: File → Save as → PNG picture.</li><li>Имя файла: «Дом Фамилия», кнопка Save.</li><li>★★★ Добавить дерево, забор и облако. Доски забора скопировать. Сохранить снова: Ctrl + S.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/98960bb783a1936a.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какое имя файла лучше?",
+        "kid": "Какое имя файла лучше?",
+        "show": [
+          "p_hs"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "ааа"
+          ],
+          [
+            "txt",
+            "Дом Иванов"
+          ],
+          [
+            "txt",
+            "Без имени 7"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 2,
+        "say": "Чем это убрать?",
+        "kid": "Чем это убрать?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Undo",
+            "color": "#2f6fb3",
+            "keys": [
+              "c47_0"
+            ]
+          },
+          {
+            "lab": "Eraser",
+            "color": "#e53935",
+            "keys": [
+              "c48_0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Как сохранить рисунок? Поставь шаги по порядку",
+        "kid": "Как сохранить рисунок? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s49",
+          "s50",
+          "s51",
+          "s52"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Ластик красит цветом. Что поправить?",
+        "kid": "Ластик красит цветом. Что поправить?",
+        "show": [
+          "eraser"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "размер ластика"
+          ],
+          [
+            "txt",
+            "Color 2 сделать белым"
+          ],
+          [
+            "txt",
+            "имя файла"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: им стирают",
+        "kid": "Собери слово: им стирают",
+        "pic": "eraser",
+        "type": "word",
+        "letters": [
+          "Л",
+          "С",
+          "А",
+          "К",
+          "И",
+          "Т"
+        ],
+        "word": "ЛАСТИК"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Дом собран: крыша, дверь, окна. Лишнего нет.</li><li><span class=\"stars\">★★</span> Есть небо, трава и солнце, файл сохранён как «Дом Фамилия».</li><li><span class=\"stars\">★★★</span> Есть дерево, забор из копий и облако, рисунок сохранён ещё раз.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Практическое занятие. Проектная работа: «Колобок»</h2><p class=\"s-big\">Проект: герой и его копия</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 340 340\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"340\" height=\"340\" href=\"/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g14.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/98960bb783a1936a.webp",
+    "/content/5-klass-2-chetvert/media/97437e3270b40268.webp",
+    "/content/5-klass-2-chetvert/media/bedec6a3dc36d956.webp",
+    "/content/5-klass-2-chetvert/media/b3587fe82b30c02d.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": [
+    {
+      "name": "House.png",
+      "url": "/content/5-klass-2-chetvert/files/House.png",
+      "size": 8978,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

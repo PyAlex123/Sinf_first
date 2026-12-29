@@ -1,0 +1,269 @@
+{
+  "id": "8-g24a",
+  "group": "gos",
+  "num": 24,
+  "title": "Создание анимации. Использование программы Pencil2D · проба, вариант 1",
+  "sub": "Первый мультфильм в Pencil2D",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 24 · Вариант 1 · Pencil2D</div><h1 class=\"h5\">Создание анимации. Использование программы Pencil2D</h1><p>Первый мультфильм в Pencil2D</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-3-chetvert/media/8264f0bdc3a49abf.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>объяснять, что такое кадр, временная шкала и FPS</li><li>делать мультфильм из копий кадра</li><li>двигать рисунок от кадра к кадру</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-3-chetvert/media/8264f0bdc3a49abf.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 117</div><h2>Кадр и временная шкала</h2><p class=\"s-big\">Кадры стоят на ленте по порядку</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl wd\"><svg viewBox=\"0 0 990 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"990\" height=\"300\" fill=\"#fff7ef\"></rect><rect x=\"20\" y=\"40\" width=\"176\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#2b3440\" stroke-width=\"3\"></rect><circle cx=\"50\" cy=\"150\" r=\"17\" fill=\"#e53935\"></circle><text x=\"108\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">кадр 1</text><rect x=\"212\" y=\"40\" width=\"176\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#2b3440\" stroke-width=\"3\"></rect><circle cx=\"271\" cy=\"95\" r=\"17\" fill=\"#e53935\"></circle><text x=\"300\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">кадр 2</text><rect x=\"404\" y=\"40\" width=\"176\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#ff6a00\" stroke-width=\"6\"></rect><circle cx=\"492\" cy=\"75\" r=\"17\" fill=\"#e53935\"></circle><text x=\"492\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">кадр 3</text><rect x=\"596\" y=\"40\" width=\"176\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#2b3440\" stroke-width=\"3\"></rect><circle cx=\"713\" cy=\"95\" r=\"17\" fill=\"#e53935\"></circle><text x=\"684\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">кадр 4</text><rect x=\"788\" y=\"40\" width=\"176\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#2b3440\" stroke-width=\"3\"></rect><circle cx=\"934\" cy=\"150\" r=\"17\" fill=\"#e53935\"></circle><text x=\"876\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">кадр 5</text><rect x=\"20\" y=\"250\" width=\"944\" height=\"14\" rx=\"7\" fill=\"#2b3440\"></rect><path d=\"M492 240l-14-0 14 30 14-30z\" fill=\"#ff6a00\"></path><rect x=\"482\" y=\"240\" width=\"20\" height=\"40\" rx=\"5\" fill=\"#ff6a00\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 121</div><h2>FPS: кадров в секунду</h2><p class=\"s-big\">Чем больше кадров, тем плавнее</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl wd\"><svg viewBox=\"0 0 900 340\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"900\" height=\"340\" fill=\"#fff\"></rect><text x=\"24\" y=\"64\" font-size=\"28\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"start\" font-family=\"Segoe UI,Roboto,Arial\">4 кадра в секунду: рывки</text><circle cx=\"70\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"179\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"287\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"396\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"504\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"613\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"721\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"830\" cy=\"110\" r=\"24\" fill=\"#e53935\" opacity=\".16\"></circle><circle cx=\"70\" cy=\"110\" r=\"24\" fill=\"#e53935\"><animate attributeName=\"cx\" values=\"70;179;287;396;504;613;721;830\" dur=\"2s\" calcMode=\"discrete\" repeatCount=\"indefinite\"></animate></circle><text x=\"24\" y=\"224\" font-size=\"28\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"start\" font-family=\"Segoe UI,Roboto,Arial\">24 кадра в секунду: плавно</text><rect x=\"46\" y=\"246\" width=\"808\" height=\"48\" rx=\"24\" fill=\"#2e9d55\" opacity=\".16\"></rect><circle cx=\"70\" cy=\"270\" r=\"24\" fill=\"#2e9d55\"><animate attributeName=\"cx\" values=\"70;86;102;119;135;151;167;183;199;216;232;248;264;280;296;313;329;345;361;377;393;410;426;442;458;474;490;507;523;539;555;571;587;604;620;636;652;668;684;701;717;733;749;765;781;798;814;830\" dur=\"2s\" calcMode=\"discrete\" repeatCount=\"indefinite\"></animate></circle></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Знаете ли вы?</div><h2>Промежуточные кадры</h2><p class=\"s-big\">Их рисуют между началом и концом движения</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl wd\"><svg viewBox=\"0 0 910 380\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"910\" height=\"380\" fill=\"#fff\"></rect><circle cx=\"70\" cy=\"250\" r=\"36\" fill=\"#1e56c8\" opacity=\"1\"></circle><text x=\"70\" y=\"260.0\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">1</text><circle cx=\"198\" cy=\"167\" r=\"36\" fill=\"#1e56c8\" opacity=\"0.38\"></circle><text x=\"198\" y=\"176.66666666666666\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">2</text><circle cx=\"326\" cy=\"117\" r=\"36\" fill=\"#1e56c8\" opacity=\"0.38\"></circle><text x=\"326\" y=\"126.66666666666669\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">3</text><circle cx=\"454\" cy=\"100\" r=\"36\" fill=\"#1e56c8\" opacity=\"0.38\"></circle><text x=\"454\" y=\"110.0\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">4</text><circle cx=\"582\" cy=\"117\" r=\"36\" fill=\"#1e56c8\" opacity=\"0.38\"></circle><text x=\"582\" y=\"126.66666666666669\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">5</text><circle cx=\"710\" cy=\"167\" r=\"36\" fill=\"#1e56c8\" opacity=\"0.38\"></circle><text x=\"710\" y=\"176.66666666666666\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">6</text><circle cx=\"838\" cy=\"250\" r=\"36\" fill=\"#1e56c8\" opacity=\"1\"></circle><text x=\"838\" y=\"260.0\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">7</text><text x=\"70\" y=\"340\" font-size=\"28\" font-weight=\"700\" fill=\"#1e56c8\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">начало</text><text x=\"838\" y=\"340\" font-size=\"28\" font-weight=\"700\" fill=\"#1e56c8\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">конец</text><text x=\"454\" y=\"340\" font-size=\"28\" font-weight=\"700\" fill=\"#5d6876\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial\">промежуточные кадры</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 118</div><h2>Окно Pencil2D</h2><p class=\"s-big\">Найди всё это на своём экране</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl wd\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/edec3e596220c23b.webp\"></image><g transform=\"scale(1.0) translate(542.5,300)\"><rect width=\"275.0\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">1</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">рабочая область</text></g><g transform=\"scale(1.0) translate(4,195)\"><rect width=\"218.2\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">2</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">инструменты</text></g><g transform=\"scale(1.0) translate(29.30000000000001,380)\"><rect width=\"161.39999999999998\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">3</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">толщина</text></g><g transform=\"scale(1.0) translate(1163.5,280)\"><rect width=\"133.0\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">4</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">цвета</text></g><g transform=\"scale(1.0) translate(50.6,725)\"><rect width=\"118.8\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">5</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">слои</text></g><g transform=\"scale(1.0) translate(502.5,680)\"><rect width=\"275.0\" height=\"42\" rx=\"21\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"3\"></rect><circle cx=\"21\" cy=\"21\" r=\"16\" fill=\"#fff\"></circle><text x=\"21\" y=\"30\" font-size=\"25\" font-weight=\"800\" fill=\"#c24e00\" text-anchor=\"middle\" font-family=\"Segoe UI,Arial\">6</text><text x=\"45\" y=\"29\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\" font-family=\"Segoe UI,Arial\">временная шкала</text></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Первая буква имени</h2><p class=\"s-hint\">Возьми кисть, толщина около 24, выбери цвет. Нарисуй первую букву слева. Это кадр 1.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/edec3e596220c23b.webp\"></image><rect class=\"hl\" x=\"85.0\" y=\"143.0\" width=\"36.0\" height=\"36.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"-1.0\" y=\"271.0\" width=\"194.0\" height=\"38.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"1104.0\" y=\"416.0\" width=\"246.0\" height=\"40.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Вторая буква</h2><p class=\"s-hint\">Нажми второй плюс у слова «Кадры»: это копия. Допиши вторую букву.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/84345a0db5c09b5d.webp\"></image><rect class=\"hl\" x=\"332.0\" y=\"623.0\" width=\"30.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"228.0\" y=\"649.0\" width=\"86.0\" height=\"46.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Запусти мультфильм</h2><p class=\"s-hint\">Сделай копию и допиши имя. Скорость 3 fps, включи повтор, нажми ▶.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/129a6a96c2ef0a71.webp\"></image><rect class=\"hl\" x=\"959.0\" y=\"623.0\" width=\"70.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"929.0\" y=\"623.0\" width=\"33.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"873.0\" y=\"623.0\" width=\"32.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Салют из звёзд</h2><p class=\"s-hint\">Копия кадра и жёлтая звезда, 3 раза. Скорость 6 fps. Что изменилось?</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/ee698d53523d6fc9.webp\"></image><rect class=\"hl\" x=\"332.0\" y=\"623.0\" width=\"30.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"1104.0\" y=\"524.0\" width=\"246.0\" height=\"40.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"228.0\" y=\"649.0\" width=\"246.0\" height=\"46.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★</span><h2>Сохрани мультфильм</h2><p class=\"s-hint\">Файл → Сохранить. Имя файла: твоё имя латинскими буквами.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/bd3d9e7fe7a7dabc.webp\"></image><rect class=\"hl\" x=\"3.0\" y=\"114.0\" width=\"336.0\" height=\"29.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-3-chetvert/media/8264f0bdc3a49abf.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★</span><h2>Нарисуй мяч</h2><p class=\"s-hint\">Файл → Создать. Нарисуй слева круг и замкни контур. Заливка, щелчок внутри.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/f74335e887bafc88.webp\"></image><rect class=\"hl\" x=\"7.0\" y=\"142.0\" width=\"38.0\" height=\"38.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"1104.0\" y=\"488.0\" width=\"246.0\" height=\"40.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 7,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 7</div><span class=\"stars\">★★</span><h2>Мяч летит вправо</h2><p class=\"s-hint\">Копия кадра. Выделение, рамка вокруг мяча. Перемещение, тяни вправо. Повтори: 7 кадров.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/2bcaa1321167958f.webp\"></image><rect class=\"hl\" x=\"121.0\" y=\"66.0\" width=\"36.0\" height=\"36.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"7.0\" y=\"104.0\" width=\"36.0\" height=\"36.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"332.0\" y=\"623.0\" width=\"30.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 8,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 8</div><span class=\"stars\">★★★</span><h2>Цветок из точек</h2><p class=\"s-hint\">Новый файл. Зелёная точка внизу, копия, точка выше. Потом листья и лепестки.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/f12a7d05780160be.webp\"></image><rect class=\"hl\" x=\"332.0\" y=\"623.0\" width=\"30.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"-1.0\" y=\"271.0\" width=\"194.0\" height=\"38.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"228.0\" y=\"649.0\" width=\"286.0\" height=\"46.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 9,
+      "level": "free",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 9</div><span class=\"stars free\">Без отметки</span><h2>Картинка на фон</h2><p class=\"s-hint\">Файл → Импорт → Изображение. Возьми Fon_kosmos.png из папки урока.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/9ed2174c3faf044d.webp\"></image><rect class=\"hl\" x=\"3.0\" y=\"167.0\" width=\"336.0\" height=\"31.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"337.0\" y=\"169.0\" width=\"256.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 10,
+      "level": "free",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Pencil2D</div><div class=\"s-num\">Шаг 10</div><span class=\"stars free\">Без отметки</span><h2>Ракета на новом слое</h2><p class=\"s-hint\">Слои, плюс, новый растровый слой. Импортируй Raketa.png и двигай её, фон стоит.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1366 768\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1366\" height=\"768\" href=\"/content/8-klass-3-chetvert/media/a4117b0a0565b88d.webp\"></image><rect class=\"hl\" x=\"44.0\" y=\"623.0\" width=\"30.0\" height=\"30.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect><rect class=\"hl\" x=\"0.0\" y=\"668.0\" width=\"228.0\" height=\"46.0\" rx=\"7.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.0\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 2,
+      "extra": false,
+      "title": "Найди ошибку",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 19,
+      "n": 3,
+      "extra": true,
+      "title": "Рассчитай мультфильм",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 20,
+      "n": 4,
+      "extra": true,
+      "title": "В каком мультфильме нужно больше кадров: бежит кот или неподвижно стоит дом? Объясни почему.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Имя появляется по буквам, мультфильм запускается.</li><li><span class=\"stars\">★★</span> Добавлены звёзды, мяч летит через весь экран.</li><li><span class=\"stars\">★★★</span> Цветок вырастает из точек и раскрывается.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-3-chetvert/media/8264f0bdc3a49abf.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Анимация в Adobe Spark</h2><p class=\"s-big\">Учебник, с. 124</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-3-chetvert/media/5de59e95f17e3696.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-3-chetvert/scenarios/8-g24a.json",
+  "media": [
+    "/content/8-klass-3-chetvert/media/8264f0bdc3a49abf.webp",
+    "/content/8-klass-3-chetvert/media/edec3e596220c23b.webp",
+    "/content/8-klass-3-chetvert/media/84345a0db5c09b5d.webp",
+    "/content/8-klass-3-chetvert/media/129a6a96c2ef0a71.webp",
+    "/content/8-klass-3-chetvert/media/ee698d53523d6fc9.webp",
+    "/content/8-klass-3-chetvert/media/bd3d9e7fe7a7dabc.webp",
+    "/content/8-klass-3-chetvert/media/f74335e887bafc88.webp",
+    "/content/8-klass-3-chetvert/media/2bcaa1321167958f.webp",
+    "/content/8-klass-3-chetvert/media/f12a7d05780160be.webp",
+    "/content/8-klass-3-chetvert/media/9ed2174c3faf044d.webp",
+    "/content/8-klass-3-chetvert/media/a4117b0a0565b88d.webp",
+    "/content/8-klass-3-chetvert/media/5de59e95f17e3696.webp"
+  ],
+  "frame": "/content/8-klass-3-chetvert/frames/8-g24a.html",
+  "apps": [],
+  "files": [
+    {
+      "name": "Fon_kosmos.png",
+      "url": "/content/8-klass-3-chetvert/files/Fon_kosmos.png",
+      "size": 13288,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Raketa.png",
+      "url": "/content/8-klass-3-chetvert/files/Raketa.png",
+      "size": 32604,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "gotovye_multfilmy_uchitelyu.zip",
+      "url": "/content/8-klass-3-chetvert/files/teacher/gotovye_multfilmy_uchitelyu.zip",
+      "size": 392777,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

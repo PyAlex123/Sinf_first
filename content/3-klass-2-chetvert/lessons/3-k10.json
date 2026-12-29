@@ -1,0 +1,271 @@
+{
+  "id": "3-k10",
+  "group": "krujok",
+  "num": 10,
+  "title": "Вход и рабочая плоскость",
+  "sub": "Код класса, фигуры, камера",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M10 140 L50 70 L190 70 L150 140 Z\" fill=\"#e3f2fd\" stroke=\"#64b5f6\" stroke-width=\"2.5\"></path><path d=\"M33.33333333333333 140 L73.33333333333333 70 M16.666666666666664 128.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M56.666666666666664 140 L96.66666666666666 70 M23.333333333333332 116.66666666666667 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M80.0 140 L120.0 70 M30.0 105.0 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M103.33333333333333 140 L143.33333333333331 70 M36.666666666666664 93.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M126.66666666666667 140 L166.66666666666669 70 M43.333333333333336 81.66666666666666 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"42\" y=\"92\" width=\"26\" height=\"26\" fill=\"#e53935\"></rect><path d=\"M42 92 l9.1 -5.005 h26 l-9.1 5.005 Z\" fill=\"#ee7e7b\"></path><path d=\"M68 92 l9.1 -5.005 v26 l-9.1 5.005 Z\" fill=\"#ab2a27\"></path></g><g opacity=\"1\" stroke=\"#8a4d00\" stroke-width=\"2\"><path d=\"M90 82 v30 a14 5.04 0 0 0 28 0 v-30 Z\" fill=\"#fb8c00\"></path><ellipse cx=\"104\" cy=\"82\" rx=\"14\" ry=\"5.04\" fill=\"#fcb459\"></ellipse></g><path d=\"M132 104 L146 70 L160 104 A14 5.04 0 0 1 132 104 Z\" fill=\"#8e44ad\" stroke=\"#4e255f\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">3 класс · Урок 10</div><h1>Три фигуры</h1><p>Первая 3D-модель: заходим, ставим фигуры, крутим камеру</p></div><div class=\"s-fig\"><svg viewBox=\"150 200 700 427\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, юные конструкторы!</h2><p class=\"s-big\">Мышку берём только по команде «Конструкторы, за работу!»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 190.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"55\" y=\"55\" width=\"70\" height=\"70\" fill=\"#e53935\"></rect><path d=\"M55 55 l24.5 -13.475000000000001 h70 l-24.5 13.475000000000001 Z\" fill=\"#ee7e7b\"></path><path d=\"M125 55 l24.5 -13.475000000000001 v70 l-24.5 13.475000000000001 Z\" fill=\"#ab2a27\"></path></g></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#8a4d00\" stroke-width=\"2\"><path d=\"M62 40 v75 a38 13.68 0 0 0 76 0 v-75 Z\" fill=\"#fb8c00\"></path><ellipse cx=\"100\" cy=\"40\" rx=\"38\" ry=\"13.68\" fill=\"#fcb459\"></ellipse></g></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M58 118 L100 26 L142 118 A42 15.12 0 0 1 58 118 Z\" fill=\"#8e44ad\" stroke=\"#4e255f\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Вспомним</div><h2>Чем рисунок отличается от игрушки?</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eceff1\"></rect><rect x=\"30\" y=\"18\" width=\"140\" height=\"96\" rx=\"8\" fill=\"#37474f\"></rect><rect x=\"38\" y=\"25\" width=\"124\" height=\"80\" fill=\"#fff\"></rect><path d=\"M48 100 A52 52 0 0 1 152 100\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path><path d=\"M53 100 A47 47 0 0 1 147 100\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"5\"></path><path d=\"M58 100 A42 42 0 0 1 142 100\" fill=\"none\" stroke=\"#fdd835\" stroke-width=\"5\"></path><path d=\"M63 100 A37 37 0 0 1 137 100\" fill=\"none\" stroke=\"#43a047\" stroke-width=\"5\"></path><path d=\"M68 100 A32 32 0 0 1 132 100\" fill=\"none\" stroke=\"#4fc3f7\" stroke-width=\"5\"></path><path d=\"M73 100 A27 27 0 0 1 127 100\" fill=\"none\" stroke=\"#1e63d6\" stroke-width=\"5\"></path><path d=\"M78 100 A22 22 0 0 1 122 100\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"5\"></path><rect x=\"88\" y=\"114\" width=\"24\" height=\"14\" fill=\"#546e7a\"></rect><rect x=\"66\" y=\"128\" width=\"68\" height=\"8\" rx=\"4\" fill=\"#546e7a\"></rect></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">рисунок</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff8e1\"></rect><rect x=\"60\" y=\"35\" width=\"80\" height=\"80\" fill=\"#ef9a9a\" stroke=\"#c62828\" stroke-width=\"4\"></rect><text x=\"100\" y=\"140\" font-size=\"18\" font-weight=\"800\" fill=\"#1b1b1b\" text-anchor=\"middle\" font-family=\"Arial\">плоский</text></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">плоский</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"55\" y=\"55\" width=\"70\" height=\"70\" fill=\"#e53935\"></rect><path d=\"M55 55 l24.5 -13.475000000000001 h70 l-24.5 13.475000000000001 Z\" fill=\"#ee7e7b\"></path><path d=\"M125 55 l24.5 -13.475000000000001 v70 l-24.5 13.475000000000001 Z\" fill=\"#ab2a27\"></path></g></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">объёмный?</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>входить по коду класса</li><li>ставить фигуры на плоскость</li><li>крутить камеру правой кнопкой</li><li>возвращать вид домиком</li></ul></div><div class=\"s-fig\"><svg viewBox=\"150 200 700 427\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Игра</div><h2>Найди фигуру</h2><p class=\"s-big\">Коробка, сфера, цилиндр, конус</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 930 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"55\" y=\"55\" width=\"70\" height=\"70\" fill=\"#e53935\"></rect><path d=\"M55 55 l24.5 -13.475000000000001 h70 l-24.5 13.475000000000001 Z\" fill=\"#ee7e7b\"></path><path d=\"M125 55 l24.5 -13.475000000000001 v70 l-24.5 13.475000000000001 Z\" fill=\"#ab2a27\"></path></g></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">коробка</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><circle cx=\"100\" cy=\"76\" r=\"48\" fill=\"#29b6f6\" stroke=\"#166487\" stroke-width=\"2\"></circle><ellipse cx=\"83.2\" cy=\"56.8\" rx=\"12.0\" ry=\"8.16\" fill=\"#fff\" opacity=\".7\"></ellipse></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">сфера</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#8a4d00\" stroke-width=\"2\"><path d=\"M62 40 v75 a38 13.68 0 0 0 76 0 v-75 Z\" fill=\"#fb8c00\"></path><ellipse cx=\"100\" cy=\"40\" rx=\"38\" ry=\"13.68\" fill=\"#fcb459\"></ellipse></g></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">цилиндр</text><svg x=\"710\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M58 118 L100 26 L142 118 A42 15.12 0 0 1 58 118 Z\" fill=\"#8e44ad\" stroke=\"#4e255f\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg><rect x=\"710\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"810.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">конус</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Новое</div><h2>Как войти</h2></div><div class=\"s-fig\"><svg viewBox=\"250 80 690 590\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/2869c11e725ef17d.webp\"></image><rect x=\"413\" y=\"332\" width=\"365\" height=\"50\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Новое</div><h2>Код класса</h2></div><div class=\"s-fig\"><svg viewBox=\"250 80 690 480\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/baa17d34fb639f16.webp\"></image><rect x=\"428\" y=\"297\" width=\"333\" height=\"50\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"759\" cy=\"295\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"759\" y=\"301.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"428\" y=\"368\" width=\"333\" height=\"50\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"759\" cy=\"366\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"759\" y=\"372.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Новое</div><h2>Окно Tinkercad</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/8e23599b92b83a25.webp\"></image><rect x=\"4\" y=\"210\" width=\"60\" height=\"280\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"62\" cy=\"208\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"62\" y=\"214.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"70\" y=\"240\" width=\"800\" height=\"470\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"868\" cy=\"238\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"868\" y=\"244.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"908\" y=\"235\" width=\"256\" height=\"482\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1162\" cy=\"233\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1162\" y=\"239.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Новое</div><h2>Ставим фигуру</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/0a9f92158f25abfa.webp\"></image><rect x=\"924\" y=\"326\" width=\"82\" height=\"92\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1004\" cy=\"324\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1004\" y=\"330.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"280\" y=\"385\" width=\"105\" height=\"135\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"383\" cy=\"383\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"383\" y=\"389.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Новое</div><h2>Крутим камеру</h2></div><div class=\"s-fig\"><svg viewBox=\"0 45 902 600\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/f2062d111b6a5cf7.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Запомни</div><h2>Запомни</h2><ul class=\"s-list\"><li>Левая кнопка — тащим фигуру</li><li>Правая кнопка — крутим камеру</li><li>Колёсико — ближе и дальше</li><li>Домик — обычный вид</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M10 140 L50 70 L190 70 L150 140 Z\" fill=\"#e3f2fd\" stroke=\"#64b5f6\" stroke-width=\"2.5\"></path><path d=\"M33.33333333333333 140 L73.33333333333333 70 M16.666666666666664 128.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M56.666666666666664 140 L96.66666666666666 70 M23.333333333333332 116.66666666666667 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M80.0 140 L120.0 70 M30.0 105.0 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M103.33333333333333 140 L143.33333333333331 70 M36.666666666666664 93.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M126.66666666666667 140 L166.66666666666669 70 M43.333333333333336 81.66666666666666 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"42\" y=\"92\" width=\"26\" height=\"26\" fill=\"#e53935\"></rect><path d=\"M42 92 l9.1 -5.005 h26 l-9.1 5.005 Z\" fill=\"#ee7e7b\"></path><path d=\"M68 92 l9.1 -5.005 v26 l-9.1 5.005 Z\" fill=\"#ab2a27\"></path></g><g opacity=\"1\" stroke=\"#8a4d00\" stroke-width=\"2\"><path d=\"M90 82 v30 a14 5.04 0 0 0 28 0 v-30 Z\" fill=\"#fb8c00\"></path><ellipse cx=\"104\" cy=\"82\" rx=\"14\" ry=\"5.04\" fill=\"#fcb459\"></ellipse></g><path d=\"M132 104 L146 70 L160 104 A14 5.04 0 0 1 132 104 Z\" fill=\"#8e44ad\" stroke=\"#4e255f\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">плоскость</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#f3e5f5\"></rect><rect x=\"66\" y=\"16\" width=\"68\" height=\"104\" rx=\"34\" fill=\"#fff\" stroke=\"#6b7480\" stroke-width=\"3\"></rect><path d=\"M100 16 h0 a34 34 0 0 1 34 34 v8 h-34 Z\" fill=\"#ff6a00\"></path><path d=\"M100 16 v42 M66 58 h68\" stroke=\"#6b7480\" stroke-width=\"3\"></path><rect x=\"94\" y=\"28\" width=\"12\" height=\"22\" rx=\"6\" fill=\"#90a4ae\"></rect><text x=\"100\" y=\"143\" font-size=\"18\" font-weight=\"800\" fill=\"#1b1b1b\" text-anchor=\"middle\" font-family=\"Arial\">правая</text></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">держи правую</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"75\" y=\"66\" width=\"42\" height=\"42\" fill=\"#e53935\"></rect><path d=\"M75 66 l14.7 -8.085 h42 l-14.7 8.085 Z\" fill=\"#ee7e7b\"></path><path d=\"M117 66 l14.7 -8.085 v42 l-14.7 8.085 Z\" fill=\"#ab2a27\"></path></g><path d=\"M30 96 Q28 136 100 138 Q176 138 172 92\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M160 104 L172 90 L184 104\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">камера едет</text></svg></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Как называется эта объёмная фигура?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M58 118 L100 26 L142 118 A42 15.12 0 0 1 58 118 Z\" fill=\"#8e44ad\" stroke=\"#4e255f\" stroke-width=\"2\" stroke-linejoin=\"round\"></path></svg>",
+      "word": "КОНУС",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "А эта фигура, похожая на стакан?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#8a4d00\" stroke-width=\"2\"><path d=\"M62 40 v75 a38 13.68 0 0 0 76 0 v-75 Z\" fill=\"#fb8c00\"></path><ellipse cx=\"100\" cy=\"40\" rx=\"38\" ry=\"13.68\" fill=\"#fcb459\"></ellipse></g></svg>",
+      "word": "ЦИЛИНДР",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Что мы крутим правой кнопкой мыши?",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"75\" y=\"66\" width=\"42\" height=\"42\" fill=\"#e53935\"></rect><path d=\"M75 66 l14.7 -8.085 h42 l-14.7 8.085 Z\" fill=\"#ee7e7b\"></path><path d=\"M117 66 l14.7 -8.085 v42 l-14.7 8.085 Z\" fill=\"#ab2a27\"></path></g><path d=\"M30 96 Q28 136 100 138 Q176 138 172 92\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M160 104 L172 90 L184 104\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+      "word": "КАМЕРА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Открой Tinkercad и введи код класса</h2><p class=\"s-hint\">Код написан на доске</p></div><div class=\"s-fig\"><svg viewBox=\"250 80 690 480\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/baa17d34fb639f16.webp\"></image><rect x=\"428\" y=\"297\" width=\"333\" height=\"50\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"759\" cy=\"295\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"759\" y=\"301.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"428\" y=\"368\" width=\"333\" height=\"50\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"759\" cy=\"366\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"759\" y=\"372.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Введи никнейм с карточки</h2><p class=\"s-hint\">Никнейм — это не фамилия</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 500 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><rect x=\"24\" y=\"28\" width=\"152\" height=\"94\" rx=\"14\" fill=\"#fff\" stroke=\"#1e88e5\" stroke-width=\"4\"></rect><text x=\"100\" y=\"58\" font-size=\"17\" font-weight=\"800\" fill=\"#546e7a\" text-anchor=\"middle\" font-family=\"Arial\">код класса</text><text x=\"100\" y=\"98\" font-size=\"24\" font-weight=\"800\" fill=\"#1565c0\" text-anchor=\"middle\" font-family=\"Arial\">123 456 789</text></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><path d=\"M230 95.0 L264 95.0\" stroke=\"#ff6a00\" stroke-width=\"6\" stroke-linecap=\"round\"></path><path d=\"M258 84.0 L272 95.0 L258 106.0\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">1. код класса</text><svg x=\"280\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#fff3e0\"></rect><rect x=\"24\" y=\"28\" width=\"152\" height=\"94\" rx=\"14\" fill=\"#fff\" stroke=\"#fb8c00\" stroke-width=\"4\"></rect><text x=\"100\" y=\"58\" font-size=\"17\" font-weight=\"800\" fill=\"#546e7a\" text-anchor=\"middle\" font-family=\"Arial\">никнейм</text><text x=\"100\" y=\"98\" font-size=\"28\" font-weight=\"800\" fill=\"#e65100\" text-anchor=\"middle\" font-family=\"Arial\">robot-07</text></svg><rect x=\"280\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"380.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">2. никнейм</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Нажми «Создать» → «3D-проект»</h2><p class=\"s-hint\">Откроется голубая сетка</p></div><div class=\"s-fig\"><svg viewBox=\"560 0 630 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/de3deef464d85119.webp\"></image><rect x=\"992\" y=\"18\" width=\"118\" height=\"45\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1108\" cy=\"16\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1108\" y=\"22.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"914\" y=\"77\" width=\"190\" height=\"42\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1102\" cy=\"75\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1102\" y=\"81.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Перетащи красную коробку на сетку</h2><p class=\"s-hint\">Нажал — ведёшь — отпустил</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/0a9f92158f25abfa.webp\"></image><rect x=\"924\" y=\"326\" width=\"82\" height=\"92\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1004\" cy=\"324\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1004\" y=\"330.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"280\" y=\"385\" width=\"105\" height=\"135\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"383\" cy=\"383\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"383\" y=\"389.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><ul class=\"s-list\"><li>Коробка — руки углами</li><li>Сфера — руки кругом</li><li>Конус — ладони домиком</li><li>Цилиндр — стоим ровно</li></ul></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глазами вокруг, как камера</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Добавь цилиндр и конус</h2><p class=\"s-hint\">Ставь рядом, не внутрь</p></div><div class=\"s-fig\"><svg viewBox=\"150 200 700 427\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Держи ПРАВУЮ кнопку мыши и веди</h2><p class=\"s-hint\">Двигается камера, а не фигуры</p></div><div class=\"s-fig\"><svg viewBox=\"0 45 902 600\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/f2062d111b6a5cf7.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 7,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 7</div><span class=\"stars\" title=\"уровень 1\">★</span><h2>Крути колёсико, потом нажми домик</h2><p class=\"s-hint\">Потерял модель — жми домик!</p></div><div class=\"s-fig\"><svg viewBox=\"0 45 902 600\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/91749cf051bdaa48.webp\"></image><rect x=\"6\" y=\"212\" width=\"56\" height=\"56\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 8,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 8</div><span class=\"stars\" title=\"уровень 2\">★★</span><h2>Нажми на кубике «СВЕРХУ»</h2><p class=\"s-hint\">Кубик — слева вверху</p></div><div class=\"s-fig\"><svg viewBox=\"0 45 902 600\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/539ee051ce54ee50.webp\"></image><rect x=\"26\" y=\"118\" width=\"72\" height=\"72\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 9,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 9</div><span class=\"stars\" title=\"уровень 3\">★★★</span><h2>Построй городок: 6 или больше фигур</h2><p class=\"s-hint\">Попробуй крышу и пирамиду</p></div><div class=\"s-fig\"><svg viewBox=\"100 200 760 450\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/dab56b0aad543b01.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Галерея</div><h2>Руки за спину — смотрим модели</h2><p class=\"s-big\">Попроси соседа облететь модель камерой</p></div><div class=\"s-fig\"><svg viewBox=\"150 200 700 427\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Покажи пальцем, как у тебя получилось</h2></div><div class=\"s-fig\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><circle cx=\"110\" cy=\"105\" r=\"78\" fill=\"#43a047\"></circle><g transform=\"translate(110 105) scale(2.4)\"><path d=\"M0 18 L0 -18 M-14 -4 L0 -18 L14 -4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"110\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">всё получилось</text><circle cx=\"320\" cy=\"105\" r=\"78\" fill=\"#f2a516\"></circle><g transform=\"translate(320 105) scale(2.4)\"><path d=\"M-18 0 L18 0 M4 -14 L18 0 L4 14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"320\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">почти</text><circle cx=\"530\" cy=\"105\" r=\"78\" fill=\"#e53935\"></circle><g transform=\"translate(530 105) scale(2.4)\"><path d=\"M0 -18 L0 18 M-14 4 L0 18 L14 4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><text x=\"530\" y=\"228\" font-size=\"24\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">было трудно</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">Итог</div><h2>Что запомнили?</h2><ul class=\"s-list\"><li>Рабочая плоскость — стол для моделей</li><li>Правая кнопка — крутим камеру</li><li>Никнейм вместо фамилии</li></ul></div><div class=\"s-fig\"><svg viewBox=\"150 200 700 427\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Лепим снеговика</h2><p class=\"s-big\">Двигаем, увеличиваем и поворачиваем фигуры</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 700 230.0\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><svg x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><path d=\"M10 140 L50 76 L190 76 L150 140 Z\" fill=\"#e3f2fd\" stroke=\"#64b5f6\" stroke-width=\"2.5\"></path><path d=\"M33.33333333333333 140 L73.33333333333333 76 M16.666666666666664 129.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M56.666666666666664 140 L96.66666666666666 76 M23.333333333333332 118.66666666666667 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M80.0 140 L120.0 76 M30.0 108.0 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M103.33333333333333 140 L143.33333333333331 76 M36.666666666666664 97.33333333333334 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><path d=\"M126.66666666666667 140 L166.66666666666669 76 M43.333333333333336 86.66666666666666 h140\" stroke=\"#90caf9\" stroke-width=\"1.3\"></path><g opacity=\"0.35\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"90\" width=\"34\" height=\"34\" fill=\"#e53935\"></rect><path d=\"M30 90 l11.899999999999999 -6.545 h34 l-11.899999999999999 6.545 Z\" fill=\"#ee7e7b\"></path><path d=\"M64 90 l11.899999999999999 -6.545 v34 l-11.899999999999999 6.545 Z\" fill=\"#ab2a27\"></path></g><g opacity=\"1\" stroke=\"#7d1f1d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"116\" y=\"84\" width=\"34\" height=\"34\" fill=\"#e53935\"></rect><path d=\"M116 84 l11.899999999999999 -6.545 h34 l-11.899999999999999 6.545 Z\" fill=\"#ee7e7b\"></path><path d=\"M150 84 l11.899999999999999 -6.545 v34 l-11.899999999999999 6.545 Z\" fill=\"#ab2a27\"></path></g><path d=\"M78 92 h28 M96 82 l12 10 l-12 10\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><rect x=\"20\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"120.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">двигать</text><svg x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g opacity=\"1\" stroke=\"#104a7d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"26\" y=\"102\" width=\"24\" height=\"24\" fill=\"#1e88e5\"></rect><path d=\"M26 102 l8.399999999999999 -4.619999999999999 h24 l-8.399999999999999 4.619999999999999 Z\" fill=\"#6cb1ee\"></path><path d=\"M50 102 l8.399999999999999 -4.619999999999999 v24 l-8.399999999999999 4.619999999999999 Z\" fill=\"#1666ab\"></path></g><path d=\"M66 104 h22 M78 94 l12 10 l-12 10\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><g opacity=\"1\" stroke=\"#104a7d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"104\" y=\"56\" width=\"56\" height=\"72\" fill=\"#1e88e5\"></rect><path d=\"M104 56 l24 -13.200000000000001 h56 l-24 13.200000000000001 Z\" fill=\"#6cb1ee\"></path><path d=\"M160 56 l24 -13.200000000000001 v72 l-24 13.200000000000001 Z\" fill=\"#1666ab\"></path></g></svg><rect x=\"250\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"350.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">размер</text><svg x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"#eef6fd\"></rect><g transform=\"rotate(-24 100 84)\"><g opacity=\"1\" stroke=\"#8b761d\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"70\" y=\"64\" width=\"48\" height=\"48\" fill=\"#fdd835\"></rect><path d=\"M70 64 l16.799999999999997 -9.239999999999998 h48 l-16.799999999999997 9.239999999999998 Z\" fill=\"#fde57b\"></path><path d=\"M118 64 l16.799999999999997 -9.239999999999998 v48 l-16.799999999999997 9.239999999999998 Z\" fill=\"#bda227\"></path></g></g><path d=\"M52 52 Q100 0 152 46\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M150 28 L153 48 L134 48\" fill=\"none\" stroke=\"#fb8c00\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><rect x=\"480\" y=\"20\" width=\"200\" height=\"150.0\" rx=\"14\" fill=\"none\" stroke=\"#e7d3c2\" stroke-width=\"3\"></rect><text x=\"580.0\" y=\"212.0\" font-size=\"26\" font-weight=\"800\" fill=\"#222\" text-anchor=\"middle\">поворот</text></svg></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/3-klass-2-chetvert/scenarios/3-k10.json",
+  "media": [
+    "/content/3-klass-2-chetvert/media/b10e6e11e52b49a6.webp",
+    "/content/3-klass-2-chetvert/media/2869c11e725ef17d.webp",
+    "/content/3-klass-2-chetvert/media/baa17d34fb639f16.webp",
+    "/content/3-klass-2-chetvert/media/8e23599b92b83a25.webp",
+    "/content/3-klass-2-chetvert/media/0a9f92158f25abfa.webp",
+    "/content/3-klass-2-chetvert/media/f2062d111b6a5cf7.webp",
+    "/content/3-klass-2-chetvert/media/de3deef464d85119.webp",
+    "/content/3-klass-2-chetvert/media/91749cf051bdaa48.webp",
+    "/content/3-klass-2-chetvert/media/539ee051ce54ee50.webp",
+    "/content/3-klass-2-chetvert/media/dab56b0aad543b01.webp"
+  ],
+  "frame": null,
+  "apps": [],
+  "files": []
+}

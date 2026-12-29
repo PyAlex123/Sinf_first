@@ -1,0 +1,77 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 6–8. Рабочая тетрадь 2026: с. 3–5. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Вместо двух фраз жестами показать одну, слайд «Как представлена информация» разобрать устно. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«ТБ. Архивы: упаковать и распаковать папку»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет пять видов информации и три способа её представления, находит в простой ситуации источник и приёмник информации.</p>",
+  "words": [
+    "информация",
+    "источник",
+    "приёмник",
+    "символьное",
+    "звуковое",
+    "графическое"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/1fcc34cde788737b.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Информация вокруг нас». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вспоминаем</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/ce86c4fc631f1fc9.webp\" alt=\"Экран: Вспоминаем\"></figure><p class=\"note\">Учебник, с. 6</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что вы помните об информации? Какой она бывает? Как передать её другу?</i></blockquote><p class=\"kids\"><span>Дети:</span> Отвечают своими словами: «это то, что мы узнаём», «можно сказать или написать».</p><p>Сначала спросите, потом переверните карточку.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Виды информации</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/71ee537988be3f39.webp\" alt=\"Экран: Виды информации\"></figure><p class=\"note\">Учебник, с. 6</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мы получаем информацию с помощью органов чувств. Каким органом чувств мы узнаём, что кактус колючий?</i></blockquote><p class=\"kids\"><span>Дети:</span> Кожей. Это осязательная информация.</p><p>Открывайте по одной. К каждому виду просите ещё три примера (задание 1, с. 7). Соседи по парте сравнивают, сколько примеров совпало.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Представление информации</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/20a11f86f2348b7e.webp\" alt=\"Экран: Представление информации\"></figure><p class=\"note\">Учебник, с. 7</p><blockquote class=\"say\"><span>Учитель:</span> <i>Одну и ту же новость можно написать, сказать или нарисовать. Как это называется?</i></blockquote><p class=\"kids\"><span>Дети:</span> Символьное, звуковое, графическое представление.</p><p>Слово «символ» объясните просто: это знак, например буква или цифра.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Определяем представление</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/0057a66a9455ad9a.webp\" alt=\"Экран: Определяем представление\"></figure><p class=\"note\">Учебник, с. 7, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как представлена информация на открытке? А в видеосообщении?</i></blockquote><p class=\"kids\"><span>Дети:</span> На открытке буквы и рисунок. В видео изображение и звук.</p><p><b>Часто информация представлена сразу двумя способами.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Знаки и приборы</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/705880e89d46b0bb.webp\" alt=\"Экран: Знаки и приборы\"></figure><p class=\"note\">Учебник, с. 8, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Здесь нет ни одного предложения, но мы всё понимаем. Что сообщает каждый рисунок?</i></blockquote><p class=\"kids\"><span>Дети:</span> Переход, дети, стороны света, можно идти.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Покажи без слов</h4><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/504d5bec1ac8e42c.webp\" alt=\"Экран: Покажи без слов\"></figure><p class=\"note\">Учебник, с. 8, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Один показывает фразу жестами, класс отгадывает. Слова говорить нельзя.</i></blockquote><p>Класс закрывает глаза, ведущий читает фразу и закрывает её рукой или вы переключаете слайд. Хватит двух фраз.</p><p><b>Жесты и мимика тоже передают информацию.</b></p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять видов</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/66652e0b0b024557.webp\" alt=\"Экран: Пять видов\"></figure><p class=\"note\">Рабочая тетрадь, с. 3, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь берём мышки. Разложите карточки по видам информации.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>зрительная:</b> радуга в небе; зелёный сигнал. <b>слуховая:</b> школьный звонок; свист чайника. <b>обонятельная:</b> аромат цветка; запах свежего хлеба. <b>вкусовая:</b> кислый лимон; сладкий шоколад. <b>осязательная:</b> колючий кактус; мягкая пряжа</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три представления</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/b71d1679b72b1911.webp\" alt=\"Экран: Три представления\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подумайте: это знаки, звук или рисунок?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>символьное:</b> письмо бабушке; пример 7 × 8 = 56; номер телефона. <b>звуковое:</b> песня по радио; рассказ друга; сирена машины. <b>графическое:</b> фотография класса; картина в музее; рисунок мелом</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Верно или неверно</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/732274ff0b1b0d80.webp\" alt=\"Экран: Верно или неверно\"></figure><p class=\"note\">Рабочая тетрадь, с. 4, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте каждое предложение до конца, потом отвечайте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) неверно; 2) верно; 3) неверно; 4) верно; 5) верно</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Источник и приёмник</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5aa690af5f5b60d8.webp\" alt=\"Экран: Источник и приёмник\"></figure><p class=\"note\">Рабочая тетрадь, с. 4, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Источник даёт информацию, приёмник получает. Кто сейчас источник, а кто приёмник, если я говорю, а вы слушаете?</i></blockquote><p class=\"kids\"><span>Дети:</span> Вы источник, мы приёмники.</p><p class=\"kids\"><span>Ответы:</span> источника, приёмнику, источник, приёмник, источник, приёмник</p><p>Скажите это классу перед заданием: в учебнике этих слов нет, они из тетради.</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/2a562d7f0da5ae26.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Схема передачи</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/923fe3177093eaa1.webp\" alt=\"Экран: Схема передачи\"></figure><p class=\"note\">Рабочая тетрадь, с. 5, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>В каждой истории найдите, кто или что даёт информацию и кто её получает.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>На плите свистит чайник, Акмаль услышал:</b> источник чайник, как передаётся звуком, приёмник Акмаль; <b>Мадина прочитала письмо от бабушки:</b> источник бабушка, как передаётся текстом, приёмник Мадина; <b>Водитель увидел красный свет светофора:</b> источник светофор, как передаётся цветом, приёмник водитель; <b>Сардор нажал кнопку, лифт поехал:</b> источник Сардор, как передаётся нажатием, приёмник лифт</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/3448184762a5b7bd.webp\" alt=\"Экран: Найди пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Карточки закрыты. Открывайте по две и запоминайте, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> символьное — А, Б, 5, +. К остальным словам подходят рисунки по смыслу</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Живое и неживое</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/23a408635e57a3e2.webp\" alt=\"Экран: Живое и неживое\"></figure><p class=\"note\">Учебник, с. 8, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто сообщает информацию и кто её получает? Последний ответ придумайте сами.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) термометр; 2) от неживого к живому; 3) от живого к неживому; 4) свой пример: часы, светофор, книга</p><p>Последний вопрос открытый. Если слово подходит, а файл его не знает, засчитайте сами: попросите ребёнка вписать похожий пример (часы, светофор, книга).</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Почему светофор пищит</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/641bf9204eb3a6a7.webp\" alt=\"Экран: Почему светофор пищит\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Одна информация, два представления. Кому это нужно? Напишите ответ одним предложением.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Звук помогает людям, которые не видят: они получают ту же информацию ушами.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Свой знак</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/5f28e2d424e5e61a.webp\" alt=\"Экран: Свой знак\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуйте знак, который поймут без слов.</i></blockquote><p>Работа открытая. Покажите два-три знака классу.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/03ffc74ddd5aaaa4.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик. Какая бывает информация? Как её можно представить?</i></blockquote><p class=\"kids\"><span>Дети:</span> Зрительная, слуховая, обонятельная, вкусовая, осязательная. Символами, звуком, рисунком.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Рабочая тетрадь, с. 3–5: примеры одной информации в текстовой и графической форме и схема про Акмаля. Нет тетради: записать по два примера к каждому виду информации.</p><p><b>В следующий раз:</b> урок 2, «Данные и информация».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает обонятельную и осязательную</td><td>Обоняние — нос, осязание — пальцы. Покажите жестом и повторите хором.</td></tr><tr><td>Путает источник и приёмник</td><td>«Кто говорит? Это источник. Кто слушает? Это приёмник».</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

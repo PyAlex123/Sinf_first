@@ -1,0 +1,84 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 89. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите один слайд повторения и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Выставка проектов."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>Ребёнок показывает, что знает виды и части компьютера, устройства ввода и вывода, действия мышью, правила безопасности и порядок включения и выключения.</p>",
+  "words": [
+    "повторяем слова уроков 28–33"
+  ],
+  "before": [
+    "Лист учёта: фамилии и клетки для числа верных заданий."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/1faf33bb5144bccc.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Последняя контрольная в этом году. Вы много знаете, покажите!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Разминка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/372e0b85913cd5e7.webp\" alt=\"Экран: Разминка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто из них покажет нам лес, дома и камыш?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Монитор!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Повторяем</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/e039530be7bd1552.webp\" alt=\"Экран: Повторяем\"></figure><p class=\"note\">Учебник, с. 89</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие бывают компьютеры? Что видим после включения?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Стационарные и переносные». «Рабочий стол».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мышь</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/613f012df4cfd9d5.webp\" alt=\"Экран: Мышь\"></figure><p class=\"note\">Учебник, с. 89</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие действия выполняем мышью?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Щелчок, двойной щелчок, перемещение».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Шесть НЕ</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/d238a058500c00ee.webp\" alt=\"Экран: Шесть НЕ\"></figure><p class=\"note\">Учебник, с. 89</p><blockquote class=\"say\"><span>Учитель:</span> <i>Отвечаем хором.</i></blockquote><p class=\"kids\"><span>Дети:</span> Близко к экрану. Льют воду.</p><p>Скажите: «Дальше каждый работает сам. Ошибся один раз — задание ещё засчитается».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Контрольная, часть 1 · 12–22</h4><p class=\"note\">Каждый работает сам. Задание засчитывается, если ребёнок ошибся не больше одного раза. Учитель ходит и помогает только прочитать вопрос. Верные ответы детям не подсказываем.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>1. Подпиши части компьютера</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c167f75225e6e1ee.webp\" alt=\"Экран: 1. Подпиши части компьютера\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Монитор — монитор; системный блок — системный блок; клавиатура — клавиатура; мышь — мышь</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>2. Найди переносные компьютеры</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2a9dd8add9d241f9.webp\" alt=\"Экран: 2. Найди переносные компьютеры\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ноутбук, планшет, умные часы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>3. Ввод или вывод?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/83d2196da09e04e8.webp\" alt=\"Экран: 3. Ввод или вывод?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>ввод: клавиатура, микрофон, мышь<br>вывод: монитор, принтер, колонки</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>4. Главная часть компьютера</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3025bb8fc0213549.webp\" alt=\"Экран: 4. Главная часть компьютера\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) системный блок; 2) клавиши</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>5. Найди клавиши</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0094c490d8a4bb4b.webp\" alt=\"Экран: 5. Найди клавиши\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите нужную клавишу на рисунке, потом на своей клавиатуре.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Пробел; 2) Enter</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/51bebbbbe03a7cf8.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Контрольная, часть 2 · 26–36</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>6. Выполни действие мышью</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/151ef1c82bb8f761.webp\" alt=\"Экран: 6. Выполни действие мышью\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте задание и выполните действие мышью.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) двойной щелчок; 2) перемещение</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>7. Включи компьютер</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0a9808d2d6442575.webp\" alt=\"Экран: 7. Включи компьютер\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем задание и нажимаем нужное на картинке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) розетка → монитор → системный блок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>8. Рабочий стол</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/aa9764647f8cbd54.webp\" alt=\"Экран: 8. Рабочий стол\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем задание и нажимаем нужное на картинке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Корзина; 2) панель задач</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>9. Выключи компьютер</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/56b2ac18adea13ed.webp\" alt=\"Экран: 9. Выключи компьютер\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем задание и нажимаем нужное на картинке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Пуск → Завершение работы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>10. Собери слово: маленький рисунок на рабочем столе</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/f1657f2bd6ccd407.webp\" alt=\"Экран: 10. Собери слово: маленький рисунок на рабочем столе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ЗНАЧОК</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Для быстрых: вспоминаем весь год</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/11f7c87dc9da87f3.webp\" alt=\"Экран: Для быстрых: вспоминаем весь год\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) сведения о мире вокруг; 2) действия в определённом порядке; 3) ромб; 4) получает информацию</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй, что тебе запомнилось за год</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/0ee235ef0c0794e4.webp\" alt=\"Экран: Нарисуй, что тебе запомнилось за год\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/035f3c9dc2100498.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик. На дипломе видно, сколько заданий вы сделали верно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: какой урок года был самым интересным? Чему вы научились?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Чему мы научились за год? Что пригодится на каникулах?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ответы детей.</p><p><b>Дома:</b> задания нет. Хороших каникул!</p><p><b>В следующий раз:</b> в 3 классе продолжим знакомство с компьютером.</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — верно 4–6 заданий<br>★★ «4» — верно 7–8 заданий<br>★★★ «5» — верно 9–10 заданий</p><p>Верно — значит, не больше одной ошибки в задании. Итог на последнем экране. «2» сразу не ставим: разберите ошибки и дайте пройти ещё раз.</p><table class=\"tbl\"><tbody><tr><th>Фамилия, имя</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>Верно</th><th>Отметка</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Нажимает наугад</td><td>«После второй ошибки задание не засчитается. Сначала прочитай вслух шёпотом».</td></tr><tr><td>Плохо читает и не понимает вопрос</td><td>Прочитайте вопрос ему сами: проверяем информатику, а не чтение.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

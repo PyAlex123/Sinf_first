@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 48–49. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Глобус», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, звуки. Если герой далеко, сделайте его маленьким."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок сравнивает расстояния словами «ближе» и «дальше», называет соседей предмета и знает, что далёкое кажется маленьким.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d377f09a43a4bc84.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Кто сидит к вам ближе всех? А кто дальше всех?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/b9563f28842dc52b.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Далеко живёт, маленькой кажется, ночью мигает. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Звезда!»</p><p>Скажите: «Звезда огромная, но очень далеко, поэтому кажется точкой».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>За партой</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/a426d853870a7f71.webp\" alt=\"Экран: За партой\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>До чего Акмаль дотянется рукой? А до чего нет?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Карандаш — близко; луна — очень далеко; тетрадь — близко; гора — далеко.</p><p>Близко то, до чего можно дотянуться. Далеко то, до чего надо идти или ехать.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Камни в озере</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/58393a72d6fb1203.webp\" alt=\"Экран: Камни в озере\"></figure><p class=\"note\">Учебник, с. 48, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мальчики бросили камни в озеро. По кругам на воде узнайте: чей камень дальше?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Джасура. Сардора. Акмаля.</p><p>Каждый бросал прямо перед собой. Чем выше круг на рисунке, тем он дальше от берега.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соседи</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/600c743c6b1cb7f7.webp\" alt=\"Экран: Соседи\"></figure><p class=\"note\">Учебник, с. 49, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие фигуры стоят рядом с жёлтым кругом? Рядом значит близко, клетка к клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Красный квадрат, синий треугольник, розовый прямоугольник. Оранжевый ромб. Фиолетовая звезда. Коричневый круг.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Глобус</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/728ba1deea8ffa8b.webp\" alt=\"Экран: Глобус\"></figure><p class=\"note\">Учебник, с. 49, вопрос про глобус</p><blockquote class=\"say\"><span>Учитель:</span> <i>К кому ближе глобус? Кто достанет его быстрее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> К мальчику. От девочки. Книги.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что ближе</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3cc62e7fc6c1ca57.webp\" alt=\"Экран: Что ближе\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Измерьте глазами: до чего идти меньше?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Рыба, морковь, улитка, дерево.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Близко и далеко</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/6477abb030f0c075.webp\" alt=\"Экран: Близко и далеко\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Вы сидите за партой. Что близко, а что далеко?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Близко: карандаш, линейка, компьютерная мышь, тетрадь. Далеко: луна, гора, самолёт, корабль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ближний путь</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7fb291d8631a51b8.webp\" alt=\"Экран: Ближний путь\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала посмотрите, что ближе, потом ведите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→→↓↓; ↑↑←←.</p><p>К дальнему предмету герой не идёт. Пусть ребёнок посчитает клетки до одного и до другого.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Улица</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8757e59215bbe1e9.webp\" alt=\"Экран: Улица\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Дорога уходит вдаль. Далёкое кажется маленьким.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Большое дерево; маленький дом; синяя машина; большое дерево, большой дом, красная машина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/2b8195d6f23bbde0.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 49, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — КНИГИ, 2 — ГЛОБУС, 3 — АРБУЗ.</p><p>Слово «арбуз» добавили мы. Буква на пересечении общая для двух слов.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0019ad96aa86bd02.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Посмотри на свой палец, потом в окно (40 с). Посмотри вдаль в окно. Потом на кончик носа (40 с). Моргай быстро-быстро вместе с совой (20 с). Дотянись руками как можно дальше! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ближе и дальше</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d93973740a81c9f5.webp\" alt=\"Экран: Ближе и дальше\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ёлки одинаковые, но стоят далеко друг от друга. Какая ближе всех?</i></blockquote><p class=\"kids\"><span>Ответы:</span> От большой картинки к маленькой.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соседи фигур</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/245898fa89f33411.webp\" alt=\"Экран: Соседи фигур\"></figure><p class=\"note\">Учебник, с. 49, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Соседи стоят сверху, снизу, слева и справа.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Жёлтый круг, зелёный круг, фиолетовая звезда, голубой квадрат; фиолетовая звезда, голубой квадрат; оранжевый ромб.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Как добраться</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d0fb9ab13d9134a9.webp\" alt=\"Экран: Как добраться\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>До Луны на ракете, до школы пешком. А до гор?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Луна — ракета; кит — корабль; школа — кроссовка; гора — автобус; облако — самолёт.</p><p>К киту в море плывёт корабль, к облаку летит самолёт, до гор едем на автобусе.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Смекалка</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0a4566aa626fbd4b.webp\" alt=\"Экран: Смекалка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Представьте и ответьте.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Акмаль; маленьким; мышка; звезда.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/99a31b1b8cf62a09.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Луна, ёлка, глобус.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7126917b10d80ba6.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй: близко большое, далеко маленькое.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8d89a1f455a938e2.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови всё, что далеко в небе!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1b15c8fb2d9a328f.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети называют предмет, который ближе всех к ним, и самый дальний.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что близко к вам? Что далеко? Почему далёкий дом кажется маленьким?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Потому что он далеко».</p><p><b>Дома, по желанию:</b> посмотреть в окно и назвать один близкий и один далёкий предмет.</p><p><b>В следующий раз:</b> урок 21, «Дорога. Направление».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Говорит «маленькая ёлка», а не «далёкая»</td><td>«Подойдём к ней ближе. Какой она станет?»</td></tr><tr><td>Считает соседом фигуру наискосок</td><td>«Сосед стоит через стенку, а не через угол».</td></tr><tr><td>Не может сравнить на глаз</td><td>Дайте полоску бумаги или пусть считает клетки.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

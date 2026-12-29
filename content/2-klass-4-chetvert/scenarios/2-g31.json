@@ -1,0 +1,89 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 82–83. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «К какому компьютеру подключена мышь?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Свой проект: идея и эскиз."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет кнопки мыши, правильно её держит и выполняет щелчок, двойной щелчок и перемещение.</p>",
+  "words": [
+    "мышь",
+    "курсор",
+    "левая кнопка",
+    "правая кнопка",
+    "колесо прокрутки"
+  ],
+  "before": [
+    "На каждом столе мышь. Если уроки идут на ноутбуках, раздайте отдельные мыши.",
+    "Проверьте, что мышь лежит справа и провод не натянут. Левшам переложите влево."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/2646cd373fc2f936.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня в классе мыши. Не бойтесь, сыр им не нужен!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/01f443f32a006bd4.webp\" alt=\"Экран: Загадка\"></figure><p class=\"note\">Учебник, с. 82, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Хвост есть, а не бежит. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Компьютерная мышь!»</p><p>Спросите, почему её так назвали: маленькая, округлая, а провод похож на хвост.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/c5c255f943391a63.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 82</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что делает мышь?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Управляет курсором и выбирает объекты».</p><p>Курсор — стрелка на экране. Подвигайте мышь, пусть дети следят за стрелкой.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кнопки и колесо</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/97a319bd8c59895c.webp\" alt=\"Экран: Кнопки и колесо\"></figure><p class=\"note\">Учебник, с. 82</p><blockquote class=\"say\"><span>Учитель:</span> <i>Положите руку на мышь. Где указательный палец? Где средний?</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети показывают на своей мыши.</p><p>Ладонь лежит на мыши мягко, запястье на столе.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Щёлкаем</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/9b5d578f9cb6ce37.webp\" alt=\"Экран: Щёлкаем\"></figure><p class=\"note\">Учебник, с. 83</p><blockquote class=\"say\"><span>Учитель:</span> <i>Щёлкнем в воздухе: раз! Теперь два раза быстро: раз-два! Прижали и ведём.</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети показывают пальцем.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Распутай провода</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/56803e316787f95e.webp\" alt=\"Экран: Распутай провода\"></figure><p class=\"note\">Учебник, с. 83, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ведите пальцем по проводу. Куда он приходит?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Мышь А — компьютер 3, мышь Б — компьютер 1, мышь В — компьютер 2. Рисунок похож на рисунок учебника, но провода лежат иначе</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Щелчок</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/f5567f7f4370979c.webp\" alt=\"Экран: Щелчок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Указательный палец — на левую кнопку. Щёлкаем один раз.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) один щелчок; 2) один щелчок; 3) один щелчок; 4) один щелчок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Двойной щелчок</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/172bca8eed6b13fe.webp\" alt=\"Экран: Двойной щелчок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Два щелчка подряд, а мышь не двигаем! Раз-два!</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) двойной щелчок; 2) двойной щелчок; 3) двойной щелчок</p><p><b>Не получается? Крепче держите мышь ладонью, двигается только палец.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Перемещение</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/00e94a961a0a682d.webp\" alt=\"Экран: Перемещение\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Прижали левую кнопку, не отпускаем, ведём. Довели — отпустили.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) перемещение; 2) перемещение; 3) перемещение</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что светится оранжевым?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/260b43feac52202e.webp\" alt=\"Экран: Что светится оранжевым?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) левая кнопка; 2) колесо прокрутки; 3) правая кнопка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Действие и результат</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/6c3b311ec03b2c58.webp\" alt=\"Экран: Действие и результат\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Щелчок — выбрать; двойной щелчок — открыть; перемещение — передвинуть; крутить колесо — листать страницу</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/3f9f439785badf3c.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Все действия</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/5068d85ca6e83a3e.webp\" alt=\"Экран: Все действия\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подсказки в углу больше нет. Сначала прочитайте, потом решите: щелчок, двойной или перемещение.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) двойной щелчок; 2) перемещение; 3) один щелчок; 4) щелчок правой кнопкой; 5) перемещение</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Провода одного цвета. Распутай!</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/1f5881dc1bd83fd2.webp\" alt=\"Экран: Провода одного цвета. Распутай!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) к компьютеру 2; 2) мышь Б</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/6868076cc58e1300.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> МЫШЬ, КОЛЕСО, КНОПКА. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что случилось?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/b5a144a61f38d561.webp\" alt=\"Экран: Что случилось?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) нужен двойной щелчок; 2) картинка осталась на полпути; 3) приподнять мышь и переставить; 4) подключена ли мышь</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери алгоритм «Перемещение»</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/460924c59827aa79.webp\" alt=\"Экран: Собери алгоритм «Перемещение»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Поставьте карточки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Навести курсор на предмет → Прижать левую кнопку → Вести мышь, не отпуская → Отпустить кнопку</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/1b68582323820db9.webp\" alt=\"Экран: Найди пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Левая кнопка — левая; правая кнопка — правая; колесо — колесо; папка — открыть; Корзина — выбросить</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй мышь, похожую на настоящую</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/65f8fb3d47afbe10.webp\" alt=\"Экран: Нарисуй мышь, похожую на настоящую\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-4-chetvert/media/dc30cf36faba332b.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какое действие далось труднее всего? Что помогло?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Для чего нужна мышь? Какие действия ею можно выполнить?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Управлять курсором и выбирать». «Щелчок, двойной щелчок, перемещение».</p><p><b>Дома:</b> с. 83, задание 3: ответить на вопросы. Показать дома, как держать мышь.</p><p><b>В следующий раз:</b> урок 32, «Системный блок».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Двойной щелчок не получается</td><td>«Не двигай рукой, работает только палец». Можно сначала постучать пальцем по столу: раз-два.</td></tr><tr><td>Нажимает правую кнопку вместо левой</td><td>Наклейте на левую кнопку маленькую цветную точку.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 69–71. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Все фигуры блок-схемы» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Scratch: мини-мультик."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок знает, что условие пишут в ромбе, читает схему с ветками «да» и «нет» и подбирает к ней условие.</p>",
+  "words": [
+    "ромб",
+    "условие",
+    "ветка «да»",
+    "ветка «нет»"
+  ],
+  "before": [
+    "Бумажный ромб к фигурам урока 22: собрать на доске схему с развилкой."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/72461b538ae31d93.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Овал знаем, прямоугольник знаем. Сегодня приходит новая фигура, и она любит спрашивать.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/951bfeede625c8a0.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Квадрат наклонился и встал на один угол. Что за фигура?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Ромб!»</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/db1195faca1fab05.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 69</p><blockquote class=\"say\"><span>Учитель:</span> <i>В какой фигуре условие? Как на него отвечают?</i></blockquote><p class=\"kids\"><span>Дети:</span> «В ромбе», «да или нет».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре фигуры</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d27603826cef08b1.webp\" alt=\"Экран: Четыре фигуры\"></figure><p class=\"note\">Учебник, с. 69</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какая фигура за что отвечает?</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети называют все четыре.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Переход дороги</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0140095e4bbecbfd.webp\" alt=\"Экран: Переход дороги\"></figure><p class=\"note\">Учебник, с. 70</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ведём пальцем по стрелкам. Куда идёт стрелка «нет»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «К слову „ждать“, а потом снова к вопросу».</p><p><b>Выполняется только одна ветка.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что надеть?</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a8671304fe09e3b4.webp\" alt=\"Экран: Что надеть?\"></figure><p class=\"note\">Учебник, с. 71</p><blockquote class=\"say\"><span>Учитель:</span> <i>Прочитайте ветки. Какой вопрос подойдёт?</i></blockquote><p class=\"kids\"><span>Дети:</span> «На улице сухо?» или «Нет дождя?»</p><p><b>Если спросить «Идёт дождь?», ветки надо поменять местами.</b></p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соедини фигуру и надпись</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8296058ebdd61e16.webp\" alt=\"Экран: Соедини фигуру и надпись\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Где вопрос, там ромб.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Овал — Начало; прямоугольник — Налить чай; ромб — Чай горячий?; стрелка — порядок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ромб или прямоугольник?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/88754296459929e9.webp\" alt=\"Экран: Ромб или прямоугольник?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>в ромб: Идёт снег?, Число больше 5?, Дверь открыта?<br>в прямоугольник: Взять санки, Прибавить 2, Закрыть дверь</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пройди по схеме «Что надеть?»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/720c3ef6fce88264.webp\" alt=\"Экран: Пройди по схеме «Что надеть?»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверьте условие и нажмите на нужную ветку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Надеть туфли; 2) Надеть сапоги; 3) Надеть сапоги</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди условия: вопросы с ответом «да» или «нет»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/7908e1cd348eed90.webp\" alt=\"Экран: Найди условия: вопросы с ответом «да» или «нет»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверка простая: можно ответить «да» или «нет»?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Горит свет?, Сегодня суббота?, Число чётное?, Портфель собран?</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/f7431a789242c6e8.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> РОМБ, ВОПРОС, ВЕТКИ</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/7011d87f9724f620.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подбери условие к схеме</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/55c7c050f586cb2d.webp\" alt=\"Экран: Подбери условие к схеме\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Темно?; 2) Батарейка села?; 3) Делится на 2?</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что написать в пустой ветке?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a6b8ad4402380001.webp\" alt=\"Экран: Что написать в пустой ветке?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Сделать уроки; 2) Помыть руки; 3) Купить билет</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот на развилке</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fabf11eb9edd5e3b.webp\" alt=\"Экран: Робот на развилке\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверьте условие и нажмите на нужную ветку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Повернуть направо; 2) Идти вперёд; 3) Идти вперёд</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Поменяем условие</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e0a1083b5af7b8db.webp\" alt=\"Экран: Поменяем условие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) сапоги; 2) одна; 3) нельзя ответить «да» или «нет»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/abadde6e6017130d.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на вопрос и напечатайте ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) ромб; 2) овал; 3) стрелка; 4) условие; 5) ветка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bd16cadbde92f108.webp\" alt=\"Экран: Найди пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ромб — условие; прямоугольник — действие; овал — начало; светофор — ждать; зелёный свет — идти</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй схему с ромбом: что взять на прогулку?</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b5436467a120081e.webp\" alt=\"Экран: Нарисуй схему с ромбом: что взять на прогулку?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/40ebf8dd54759770.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какой вопрос вы бы написали в ромбе?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что пишут в ромбе? Сколько стрелок из него выходит? Сколько веток выполняется?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Условие, вопрос». «Две: да и нет». «Одна».</p><p><b>Дома:</b> с. 71: ответить на вопросы. Нарисовать схему с ромбом «Что взять в школу, если дождь?».</p><p><b>В следующий раз:</b> четвёртая четверть, урок 27, контрольная работа №4.</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Пишет в ромбе действие</td><td>«Поставь в конце вопросительный знак. Получился вопрос? Нет — значит, это прямоугольник».</td></tr><tr><td>Путает ветки «да» и «нет»</td><td>«Прочитай вопрос вслух, ответь, потом веди пальцем».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

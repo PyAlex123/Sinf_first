@@ -1,0 +1,85 @@
+{
+  "lead": "Программа — <b>Word</b>. Учебник 2024 года: с. 11, выделение текста.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 11"
+    }
+  ],
+  "goal": "<p>Ученик выделяет слово, предложение и абзац, заменяет слово и оформляет заголовок.</p>",
+  "words": [
+    "редактирование",
+    "выделение",
+    "фон",
+    "заголовок",
+    "абзац"
+  ],
+  "before": [
+    "Учебник, с. 11.",
+    "Маркер и листок с напечатанным текстом."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте, редакторы! Сегодня учим Word понимать, с каким словом мы работаем. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, мышку не трогают.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«На листочке я провёл маркером по слову. Зачем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы его было видно. Оно важное.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В Word тоже есть маркер: выделение. Выдели слово, и Word изменит только его.»</i></blockquote><h4>Сегодня на уроке</h4><ul><li>выделить слово, предложение и абзац</li><li>заменить слово</li><li>сделать красивый заголовок</li></ul>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Маркер» (4 мин)</h4><p>Напишите на доске предложение: «Мой кот любит спать на диване». Ученик обводит то, что вы называете: слово «кот», слова «любит спать», всё предложение.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Скажу «сделай красным», а что красным, не скажу. Получится?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, непонятно, какое слово.</p><h4>Показ (6 мин)</h4><p>Word на проекторе. Учебник, с. 11.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Ставлю мышь перед словом, нажимаю кнопку и веду до конца. Фон стал серым. Слово выделено.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Есть быстрый способ. Два щелчка по слову. Что выделилось?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Всё слово!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А три щелчка?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Весь абзац!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Пока выделено, печатаю другое слово. Что случилось со старым?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Пропало, на его месте новое.</p><h4>На экран для класса</h4><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><table class=\"dt\"><tbody><tr><th>Что сделать</th><th>Что выделится</th></tr><tr><td>1 щелчок</td><td>ничего, курсор встал на место</td></tr><tr><td>2 щелчка</td><td>слово</td></tr><tr><td>3 щелчка</td><td>абзац</td></tr><tr><td>вести с нажатой кнопкой</td><td>сколько захочешь</td></tr><tr><td>Ctrl + A</td><td>весь текст</td></tr></tbody></table></div></div></div><figcaption><b>Рисунок 1.</b> Сколько щелчков?</figcaption></figure><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><svg viewBox=\"180 60 480 300\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/2ec0b79803b61c6d.webp\"></image><rect x=\"190\" y=\"99\" width=\"24\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"202.0\" cy=\"142\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"202.0\" y=\"148.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"466\" y=\"99\" width=\"24\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"478.0\" cy=\"142\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"478.0\" y=\"148.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"402\" y=\"99\" width=\"32\" height=\"24\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"418.0\" cy=\"143\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"418.0\" y=\"149.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg><p class=\"nm\">1 — жирный · 2 — по центру · 3 — цвет букв</p></div></div></div><figcaption><b>Рисунок 2.</b> Кнопки оформления</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут ★</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-w\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Напечатай слово</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"5\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Открываем файл «5 класс · I четверть», урок 3. Печатаем три новых слова.»</i></blockquote><ol class=\"do\"><li>Детский файл → урок 3 → «Напечатай слово».</li><li>1–2 минуты. Не знаешь слово: кнопка «Подсказка».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/adad4d65120fe57f.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Детский файл: «Напечатай слово»</figcaption></figure></div><div class=\"stepcard\" id=\"step-x0\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Печатаем текст</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"6\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Открываем новый документ. Печатаем заголовок «Мой класс», Enter и несколько предложений о нашем классе.»</i></blockquote><ol class=\"do\"><li>Ctrl + N — новый документ.</li><li>Заголовок, Enter, 2–3 предложения.</li><li>Медленно печатает: хватит двух предложений.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/efaf3bcc1af7720e.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Пример текста</figcaption></figure></div><div class=\"stepcard\" id=\"step-x1\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Выделяем слово</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Два быстрых щелчка по одному слову. Серый фон: слово выделено.»</i></blockquote><ol class=\"do\"><li>Два щелчка по любому слову.</li><li>Можно по-учебному: вести мышь с нажатой кнопкой.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/2b933e7d33a655a2.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Выделено слово «футбол»</figcaption></figure></div><div class=\"stepcard\" id=\"step-x2\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Выделяем абзац</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь три щелчка. Выделился весь абзац. Щёлкаем в пустом месте: выделение пропало.»</i></blockquote><ol class=\"do\"><li>Три щелчка по абзацу.</li><li>Щелчок в стороне снимает выделение.</li><li>Букв не нажимать: текст заменится.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/b72d64f2aa847598.webp\"></image></svg></div><figcaption><b>Рисунок 6.</b> Выделен весь абзац</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p><b>Глаза.</b> Выделите взглядом доску: слева направо по верху, потом по низу, 4 раза.</p><p>Физминутка «Щелчки»: 1 хлопок — стоим, 2 — присели, 3 — подпрыгнули.</p><h4>Практика 2 за компьютером — 9 минут ★★ ★★★</h4><p>Задания ★★ пробуют все. ★★★ для тех, кто успевает. Время за компьютером не сокращать.</p><div class=\"stepcard\" id=\"step-x3\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Заголовок</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Три щелчка по заголовку. Кнопка «Ж» делает буквы жирными. Кнопка «По центру» ставит заголовок в середину.»</i></blockquote><ol class=\"do\"><li>Выделить заголовок.</li><li>«Ж» (Ctrl + B) и «По центру» (Ctrl + E).</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 840 523\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/2ec0b79803b61c6d.webp\"></image><rect x=\"190\" y=\"99\" width=\"24\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"202.0\" cy=\"142\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"202.0\" y=\"148.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"466\" y=\"99\" width=\"24\" height=\"23\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"478.0\" cy=\"142\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"478.0\" y=\"148.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div><figcaption><b>Рисунок 7.</b> 1 — жирный, 2 — по центру</figcaption></figure></div><div class=\"stepcard\" id=\"step-x4\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Меняем слово</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Два щелчка по слову с числом учеников. Не стираем, сразу печатаем, сколько нас на самом деле.»</i></blockquote><ol class=\"do\"><li>Два щелчка по слову «двадцать».</li><li>Напечатать своё число.</li><li>Проверить пробелы вокруг.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 400\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/34c6ab96f9f41dd5.webp\"></image><rect x=\"634\" y=\"320\" width=\"46\" height=\"38\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div><figcaption><b>Рисунок 8.</b> Слово «двадцать» заменили числом</figcaption></figure></div><div class=\"stepcard\" id=\"step-x5\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Цвет</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Для быстрых: выделите самое важное слово и нажмите букву «А» с красной полоской.»</i></blockquote><ol class=\"do\"><li>Выделить слово → «Цвет текста».</li><li>Другой цвет: стрелка рядом с кнопкой.</li><li>Одного-двух цветных слов достаточно.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 740\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/34c6ab96f9f41dd5.webp\"></image><rect x=\"402\" y=\"99\" width=\"32\" height=\"24\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"418.0\" cy=\"143\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"418.0\" y=\"149.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"768\" y=\"414\" width=\"98\" height=\"38\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"864\" cy=\"412\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"864\" y=\"418.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div><figcaption><b>Рисунок 9.</b> 1 — кнопка цвета, 2 — слово стало красным</figcaption></figure></div><p class=\"note\"><b>Ответы к заданиям учебника.</b> <b>Вопрос на с. 11:</b> выделено последнее предложение текста, под ним серый фон.</p><p class=\"note\"><b>Названия в учебнике и в русском Word:</b> File — «Файл», Home — «Главная», Insert — «Вставка», Review — «Рецензирование», Spelling &amp; Grammar — «Правописание», Cut — «Вырезать», Copy — «Копировать», Paste — «Вставить», Print — «Печать», Save — «Сохранить», Save as — «Сохранить как», Rename — «Переименовать».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\" id=\"step-p\"><div class=\"sc-head\"><span class=\"sc-n\">8</span><h4>Проверь себя</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Возвращаемся в файл урока. Пять коротких заданий «Проверь себя».»</i></blockquote><ol class=\"do\"><li>2–3 минуты. Кто не успел, доделает дома.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/ba1c4c48a77ebe6f.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Детский файл: «Проверь себя»</figcaption></figure></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите соседу: два щелчка и три щелчка. Пусть назовёт, что выделилось.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Заголовок видно с последней парты? Значит, получилось.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что значит «выделить»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Показать Word, с чем работаем.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как быстро выделить одно слово?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Два щелчка.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что будет, если печатать поверх выделенного?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Старое слово заменится.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз будем удалять лишнее.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Напечатать только заголовок и два предложения. Время за компьютером не сокращать.</p>"
+    }
+  ],
+  "grading": "<p>5-балльная система. Отметка по шагам урока: всё на ★ — «3», плюс ★★ — «4», плюс ★★★ — «5». «2» сразу не ставим: даём доделать в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Есть текст, ученик показывает выделение слова и абзаца.</td></tr><tr><td class=\"stars\">★★</td><td>Заголовок жирный и по центру, число исправлено.</td></tr><tr><td class=\"stars\">★★★</td><td>Важное слово выделено цветом.</td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Нажали букву, и весь абзац пропал.</td><td>Он был выделен. Отмена: Ctrl + Z.</td></tr><tr><td>Стал жирным весь текст.</td><td>Было выделено всё. Ctrl + Z, выделить только заголовок.</td></tr><tr><td>Два щелчка не выделяют слово.</td><td>Щёлкать быстрее и не двигать мышь.</td></tr></tbody></table>"
+}

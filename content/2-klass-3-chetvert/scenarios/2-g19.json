@@ -1,0 +1,89 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 48–50. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Как компьютер сохраняет рисунок?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "code.org, Курс C: события."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок читает команды-стрелки с числом шагов, находит, куда придёт робот, и сам составляет алгоритм движения.</p>",
+  "words": [
+    "команда-стрелка",
+    "влево",
+    "вправо",
+    "вверх",
+    "вниз",
+    "шаг"
+  ],
+  "before": [
+    "На полу место 3 на 3 плитки: дети по очереди будут роботом."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/06ed60fd984dd095.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, командиры! Сегодня Шустрик слушает только стрелки. Научимся им управлять.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fab6812cfed882f4.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нет ног, а путь показывает. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Стрелка!»</p><p>Покажите рукой вправо, влево, вверх, вниз. Дети повторяют.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Команды-стрелки</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d2ffa38e831cc794.webp\" alt=\"Экран: Команды-стрелки\"></figure><p class=\"note\">Учебник, с. 48</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какая это команда? Куда шагнёт робот?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Вправо на одну клетку», «вверх».</p><p>Вызовите ребёнка побыть роботом: класс говорит команды, он шагает по плиткам.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Короткая запись</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/a042851351f628a9.webp\" alt=\"Экран: Короткая запись\"></figure><p class=\"note\">Учебник, с. 49</p><blockquote class=\"say\"><span>Учитель:</span> <i>Зачем рядом со стрелкой число?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Чтобы алгоритм был короче».</p><p><b>Вместо «→ → →» пишем «3 →».</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Задание учебника</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2ef909ec64cdc61b.webp\" alt=\"Экран: Задание учебника\"></figure><p class=\"note\">Учебник, с. 48, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Ведите пальцем: вправо, вниз, вправо, вправо, вверх. Какой там предмет?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Ручка!»</p><p class=\"kids\"><span>Ответы:</span> Клетка с ручкой: четвёртая в верхнем ряду</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Это интересно</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d6c063265fb52ea8.webp\" alt=\"Экран: Это интересно\"></figure><p class=\"note\">Учебник, с. 50</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какой способ занимает меньше места?</i></blockquote><p class=\"kids\"><span>Дети:</span> «По алгоритму».</p><p>Сейчас мы сами нарисуем фигуру по командам.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Куда придёт робот? Нажми на клетку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2c7170e1ed91b799.webp\" alt=\"Экран: Куда придёт робот? Нажми на клетку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Ведите пальцем по экрану и нажмите на клетку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) глобус; 2) карандаш; 3) ножницы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соедини команду и её смысл</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fe87207a89434036.webp\" alt=\"Экран: Соедини команду и её смысл\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 3 → — 3 шага вправо; 2 ↓ — 2 шага вниз; 4 ← — 4 шага влево; 1 ↑ — 1 шаг вверх</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Доведи робота до батарейки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bb630184839abc9a.webp\" alt=\"Экран: Доведи робота до батарейки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте стрелки. Одна и та же стрелка складывается: было 1, стало 2. Потом «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 3 вправо<br>2) например: 2 вправо, 2 вверх<br>3) например: 3 влево, 3 вниз</p><p>Есть и другие верные пути.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Запиши короче</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/fa66e1f4d567c4c7.webp\" alt=\"Экран: Запиши короче\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 4 →; 2) 3 ↓  1 →; 3) 2 ←  2 ↑</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок по алгоритму</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d6e2024a6c25bec6.webp\" alt=\"Экран: Рисунок по алгоритму\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Начинаем с оранжевой точки. Смотрим на команду, считаем клетки, нажимаем.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Голова робота с ушами</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e29f83a8c0316919.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Другой путь от зелёной до синей точки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d44101e6371de9ca.webp\" alt=\"Экран: Другой путь от зелёной до синей точки\"></figure><p class=\"note\">Учебник, с. 49, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала проверьте алгоритм из учебника. Потом придумайте свой.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Алгоритм верный. Другой путь, самый короткий: 7 вправо, 7 вверх</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Обойди стены</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b8473becf720e0b3.webp\" alt=\"Экран: Обойди стены\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 2 вниз, 4 вправо, 2 вверх<br>2) например: 2 вверх, 2 вправо, 1 вниз, 3 вправо, 3 вверх</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что нарисует робот?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/caa3ba76cda56b3b.webp\" alt=\"Экран: Что нарисует робот?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Теперь команд больше. Не спешите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Рыбка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>У какой фигуры алгоритм короче?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/654f303a69271bd2.webp\" alt=\"Экран: У какой фигуры алгоритм короче?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Посчитайте повороты. Каждый поворот — новая команда.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) квадрат; 2) длиннее; 3) 4</p><p>По заданию 3 со с. 50. В учебнике самый короткий алгоритм у фигуры B: в ней меньше всего поворотов.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пройди ровно за три команды</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d410ba27dd98c410.webp\" alt=\"Экран: Пройди ровно за три команды\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Команд должно быть ровно три. Подумайте, где повернуть.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 2 вправо, 4 вниз, 2 вправо<br>2) например: 3 влево, 3 вверх, 2 влево</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лабиринт для чемпиона</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/c0494f928a79b856.webp\" alt=\"Экран: Лабиринт для чемпиона\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Составьте алгоритм для Шустрика и нажмите «Пуск».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) например: 3 вниз, 2 вправо, 2 вверх, 2 вправо, 2 вниз, 2 вправо, 1 вниз</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй картинку из прямых линий для соседа</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/c06f14438e3d55c2.webp\" alt=\"Экран: Нарисуй картинку из прямых линий для соседа\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/ed2b5d2fe588fc90.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите: какая команда была самой трудной? Почему число рядом со стрелкой удобно?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие команды понимает робот на поле? Зачем рядом со стрелкой число?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Влево, вправо, вверх, вниз». «Чтобы записать короче».</p><p><b>Дома:</b> с. 50, задание 4: нарисовать картинку по клеткам и записать её алгоритм.</p><p><b>В следующий раз:</b> урок 20, «Исполнители алгоритмов».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Считает клетку, на которой стоит робот</td><td>«Робот уже здесь. Шаг — это переход на следующую клетку».</td></tr><tr><td>Путает право и лево</td><td>Повесьте стрелку «вправо» на правый край доски. На кнопках стрелки такие же.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,254 @@
+{
+  "id": "2-g5",
+  "group": "gos",
+  "num": 5,
+  "title": "Представление информации",
+  "sub": "Одно и то же разными способами",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(-10 18) scale(1.1)\"><line x1=\"70\" y1=\"96\" x2=\"64\" y2=\"110\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"95\" y1=\"108\" x2=\"89\" y2=\"122\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"120\" y1=\"96\" x2=\"114\" y2=\"110\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"145\" y1=\"110\" x2=\"139\" y2=\"124\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"82\" y1=\"124\" x2=\"76\" y2=\"138\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"132\" y1=\"126\" x2=\"126\" y2=\"140\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><line x1=\"58\" y1=\"118\" x2=\"52\" y2=\"132\" stroke=\"#1e88e5\" stroke-width=\"4\" stroke-linecap=\"round\"></line><g transform=\"translate(100 64) scale(1.6)\"><path d=\"M-40 10 Q-44 -8 -26 -10 Q-22 -30 0 -26 Q16 -40 30 -22 Q48 -22 44 -4 Q52 10 36 14 L-30 14 Q-46 16 -40 10 Z\" fill=\"#90a4ae\" stroke=\"#607d8b\" stroke-width=\"3\" stroke-linejoin=\"round\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Три способа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Правило",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Лучший друг",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Отличная отметка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Разложи по способам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Найди то же самое, только словами",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Одна информация — разные способы",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Посмотри на рисунок и напечатай слово",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Что говорят смайлики? Соедини",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Рисунок записан числами. Раскрась!",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Кто в каком доме живёт?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Найди пары: рисунок и слово",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Какой способ лучше?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Собери слово из букв",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Расскажи рисунком о погоде сегодня",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Найди слова в буквах",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-1-chetvert/scenarios/2-g5.json",
+  "media": [],
+  "frame": "/content/2-klass-1-chetvert/frames/lessons.html#5",
+  "apps": [],
+  "files": []
+}

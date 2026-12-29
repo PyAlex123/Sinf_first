@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 74–75. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Музыкальная школа», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, вездеход. Выбираем: большие колёса или маленькие? Что лучше для бездорожья?"
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок выбирает самое подходящее для дела: вещи к уроку, одежду по погоде и случаю, короткую дорогу, и объясняет свой выбор.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/41d9c4936f7c3c6c.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! На улице дождь. Что возьмёте: зонт, мяч или санки? Почему?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/f2e8d24bbe01509a.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Живёт за спиной, в школу едет со мной. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Рюкзак! Портфель!»</p><p>Спросите: «Что в нём лежит? А что лежит зря?» Оптимальный — значит самый подходящий.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Урок математики</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/dc6370bede684f2c.webp\" alt=\"Экран: Урок математики\"></figure><p class=\"note\">Учебник, с. 74, задание к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что нужно на математике? А что можно оставить дома?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Учебник математики, тетрадь, линейка, ручка, транспортир.</p><p>Шарф и мишка — хорошие вещи, но сейчас не подходят. Подходящее зависит от дела.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Одежда для случая</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9f871304f34b2868.webp\" alt=\"Экран: Одежда для случая\"></figure><p class=\"note\">Учебник, с. 75, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Объясните, что носят в школу, а что в гости.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Школьную форму. Нарядное платье. Тёплый свитер. Лёгкое платье.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Музыкальная школа</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3303a009ca1973e9.webp\" alt=\"Экран: Музыкальная школа\"></figure><p class=\"note\">Учебник, с. 75, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что из этого для музыки? А что можно унести?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Гитару. Пианино тоже для музыки, но его не унести.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Зима и лето</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/cb90643f125544d2.webp\" alt=\"Экран: Зима и лето\"></figure><p class=\"note\">Учебник, с. 75, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что подходит для зимы, а что для лета?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зима: тёплый свитер, зимний сапог, тёплая шапка, варежки. Лето: босоножка, футболка, шорты, шляпа.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лучший помощник</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/cc46559fc66a1b99.webp\" alt=\"Экран: Лучший помощник\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Для дождя зонт. А для супа?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дождь — зонт; суп — ложка; ночь за окном — лампа; мусорный мешок — веник; футбольный мяч — кроссовка.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что подходит</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/5a6c39d9292f735f.webp\" alt=\"Экран: Что подходит\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подойти может разное. Что подходит лучше всего?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ножницы, самолёт, вода, лампа.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Короткая дорога</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/256ec606c1090375.webp\" alt=\"Экран: Короткая дорога\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Дорог несколько. Самая короткая здесь самая подходящая.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →→→→→→↓↓↓↓→; →→↓→↓↓→.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/6e3c0e1478230f1f.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ШАПКА, 2 — ШАРФ, 3 — КНИГА.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/05d6d233cb7d6eb8.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Одеваемся на зиму: шапка, шарф, варежки, сапоги! (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Играем на пианино: пальчики бегут! (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери рюкзак</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0b2da3676eef8534.webp\" alt=\"Экран: Собери рюкзак\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Куда идём? Что пригодится, а что лишнее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Футбольный мяч, кроссовка, футболка; палитра, карандаш, мелок; вода, бинокль, план.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Вещи для работы</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/da882730c836aad0.webp\" alt=\"Экран: Вещи для работы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кому что нужно для работы?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Повар: ложка, нож, тарелка. Врач: шприц, пластырь, градусник. Строитель: молоток, лестница, болт.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Удобный порядок</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7436f3b8d9d96cbc.webp\" alt=\"Экран: Удобный порядок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Можно ли надеть сапог раньше носка? Какой порядок лучше?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Будильник → мыло → хлеб → школа; носки → зимний сапог → тёплая шапка → снеговик.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подумай и выбери</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9ad63b5aca6f5734.webp\" alt=\"Экран: Подумай и выбери\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Почему этот вариант самый подходящий?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Зелёная; пальто и зонт; три яблока; где 2 монеты.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/0a1772fa9485cfbb.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Линейка, зимний сапог, платье.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/3957cce664d18e1d.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй, что возьмёшь в поход.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7362054a3ea51d14.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только зимнюю одежду!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b0141090f1e7077d.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети говорят, что сегодня выбрали лучше всего и почему.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что значит «оптимальный»? Как выбрать самое подходящее?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Самый подходящий». «Подумать, для чего это нужно».</p><p><b>Дома, по желанию:</b> вечером собрать рюкзак по расписанию и вынуть всё лишнее.</p><p><b>В следующий раз:</b> урок 33, «Хороший результат».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Выбирает то, что нравится, а не то, что нужно</td><td>«Красиво! А для чего нам это сейчас?»</td></tr><tr><td>Говорит только «потому что»</td><td>«Закончи: потому что на улице…»</td></tr><tr><td>Не выговаривает «оптимальный»</td><td>Не требуйте. Достаточно слов «самый подходящий».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

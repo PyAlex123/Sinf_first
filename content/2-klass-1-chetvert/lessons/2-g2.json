@@ -1,0 +1,254 @@
+{
+  "id": "2-g2",
+  "group": "gos",
+  "num": 2,
+  "title": "Виды информации",
+  "sub": "Звуковая, зрительная, вкусовая…",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"50\" y=\"16\" width=\"100\" height=\"168\" rx=\"8\" fill=\"#7a4526\"></rect><rect x=\"58\" y=\"24\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"63\" y=\"28\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><rect x=\"102\" y=\"24\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"107\" y=\"28\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><rect x=\"58\" y=\"58\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"63\" y=\"62\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><rect x=\"102\" y=\"58\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"107\" y=\"62\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><rect x=\"58\" y=\"92\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"63\" y=\"96\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><rect x=\"102\" y=\"92\" width=\"40\" height=\"29\" rx=\"4\" fill=\"#96592f\"></rect><rect x=\"107\" y=\"96\" width=\"30\" height=\"8\" rx=\"3\" fill=\"#b0703f\"></rect><path d=\"M42 118l16 10 14-12 14 12 14-12 14 12 14-12 14 12 16-10v62c0 6-4 10-10 10H52c-6 0-10-4-10-10Z\" fill=\"#e5484d\"></path><rect x=\"58\" y=\"146\" width=\"84\" height=\"22\" rx=\"6\" fill=\"#ffd23c\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Пять видов",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Правило",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Признаки вкусовой информации",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Задания учебника",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 1,
+      "extra": false,
+      "title": "Подпиши вид информации",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 2,
+      "extra": false,
+      "title": "Разложи слова-признаки",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 3,
+      "extra": false,
+      "title": "Найди слова зрительной информации",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 4,
+      "extra": false,
+      "title": "Найди буквы и напечатай слово",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 5,
+      "extra": false,
+      "title": "Когда человек получает эту информацию?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Отдыхаем!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 6,
+      "extra": false,
+      "title": "Найди в комнате всё, что может звучать",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 7,
+      "extra": false,
+      "title": "Какое слово лишнее?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 8,
+      "extra": false,
+      "title": "Собери признаки и назови предмет",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 9,
+      "extra": false,
+      "title": "Собери слово-признак",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 10,
+      "extra": false,
+      "title": "Разгадай кроссворд",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 11,
+      "extra": true,
+      "title": "Найди слова в буквах",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 12,
+      "extra": true,
+      "title": "Нарисуй то, что можно увидеть, услышать и потрогать",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 19,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок?",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/2-klass-1-chetvert/scenarios/2-g2.json",
+  "media": [],
+  "frame": "/content/2-klass-1-chetvert/frames/lessons.html#2",
+  "apps": [],
+  "files": []
+}

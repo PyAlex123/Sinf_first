@@ -1,0 +1,218 @@
+{
+  "id": "8-g15",
+  "group": "gos",
+  "num": 15,
+  "title": "Итоговый проект «Мой любимый супергерой»",
+  "sub": "Мой любимый супергерой",
+  "icon": "<svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 15</div><h1 class=\"h5\">Итоговый проект «Мой любимый супергерой»</h1><p>Мой любимый супергерой</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>составить план сайта</li><li>сделать страницы героев</li><li>связать их меню и одним стилем</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 86</div><h2>Сайт магазина комиксов</h2><p class=\"s-big\">Главная и страницы героев с одним меню</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/60f8025ae5060819.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">План</div><h2>Аудитория и цель</h2><p class=\"s-big\">Для кого сайт и что человек должен сделать</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 702\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"702\" href=\"/content/8-klass-2-chetvert/media/750ee8b063a4a4f2.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Создай страницу своего героя",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "Добавь список суперсил",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": true,
+      "title": "Соедини главную и страницу героя",
+      "stars": 2
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Собери сайт в папке</h2><p class=\"s-hint\">Распакуй скачанный Veb-sait.zip в свою папку: правая кнопка → Извлечь все. Открой index.html в Chrome, hero1.html в Блокноте. Измени одну строку и проверь.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1692 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1692\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/8c6260663df9ba44.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Добавь ещё двух героев</h2><p class=\"s-hint\">Сохрани hero1.html под именами hero2.html и hero3.html. Поменяй имя, картинку, текст. В меню каждой страницы добавь ссылки на новых героев.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"942\" href=\"/content/8-klass-2-chetvert/media/afdefeabbd208e8a.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай один стиль на всех страницах</h2><p class=\"s-hint\">Все страницы: одинаковый фон, шрифт заголовка и размер картинки. Главная тоже. Обойди сайт по ссылкам и запиши, что исправил.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/ac4f358900ff205d.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": null,
+      "extra": false,
+      "title": "Научи кнопку показывать суперсилу",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 4,
+      "extra": true,
+      "title": "Проверь план сайта",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 5,
+      "extra": true,
+      "title": "Назови три характеристики твоего сайта, которые подходят его аудитории (упражнение 3, с. 86).",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 6,
+      "extra": true,
+      "title": "Назови три вещи на сайте, которые помогают его цели (упражнение 4, с. 86).",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Страница героя с картинкой и списком лежит в папке.</li><li><span class=\"stars\">★★</span> Меню соединяет главную и не меньше двух героев.</li><li><span class=\"stars\">★★★</span> Три героя, единый стиль, все ссылки проверены.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа</h2><p class=\"s-big\">Десять вопросов и три задачи</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-2-chetvert/scenarios/8-g15.json",
+  "media": [
+    "/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp",
+    "/content/8-klass-2-chetvert/media/60f8025ae5060819.webp",
+    "/content/8-klass-2-chetvert/media/750ee8b063a4a4f2.webp",
+    "/content/8-klass-2-chetvert/media/8c6260663df9ba44.webp",
+    "/content/8-klass-2-chetvert/media/afdefeabbd208e8a.webp",
+    "/content/8-klass-2-chetvert/media/ac4f358900ff205d.webp",
+    "/content/8-klass-2-chetvert/media/2f59f3147f93b801.webp"
+  ],
+  "frame": "/content/8-klass-2-chetvert/frames/8-g15.html",
+  "apps": [
+    "notepad"
+  ],
+  "files": [
+    {
+      "name": "15_Moi_supergeroi.zip",
+      "url": "/content/8-klass-2-chetvert/files/teacher/15_Moi_supergeroi.zip",
+      "size": 141996,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 18–19. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «С какой информацией работают?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Верхний ряд клавиатуры."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок отличает информационное устройство от обычного прибора и говорит, с какой информацией работают фотоаппарат, телефон и планшет.</p>",
+  "words": [
+    "информационное устройство",
+    "фотоаппарат",
+    "планшет"
+  ],
+  "before": [
+    "Свой телефон, чтобы сделать фото класса и включить звук."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/2515f76ff41f99d5.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня в гостях у Шустрика его родственники — устройства.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/65f82dd8cba2a7e4.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Щёлк — и улыбка осталась на память. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Фотоаппарат!»</p><p>Сфотографируйте класс, если это можно. Спросите: «Какую информацию я сохранил?» — «Графическую».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Три устройства</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/af8ea4d9f5fab467.webp\" alt=\"Экран: Три устройства\"></figure><p class=\"note\">Учебник, с. 18–19</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что можно делать фотоаппаратом? Телефоном? Планшетом?</i></blockquote><p class=\"kids\"><span>Дети:</span> Фотографировать. Разговаривать. Слушать музыку, рисовать, читать, смотреть мультфильмы.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/0af393937857abed.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 19</p><blockquote class=\"say\"><span>Учитель:</span> <i>С чем работают эти устройства?</i></blockquote><p class=\"kids\"><span>Дети:</span> «С информацией».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Да или нет</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/bdb1613938419d02.webp\" alt=\"Экран: Да или нет\"></figure><p class=\"note\">Рабочая тетрадь, с. 16, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>С чем работает это устройство: с информацией или нет?</i></blockquote><p class=\"kids\"><span>Дети:</span> Телевизор и радио — да. Пылесос и холодильник — нет.</p><p><b>Вопрос-помощник: «С чем оно работает?»</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Устройства дома</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e76a549ece17055b.webp\" alt=\"Экран: Устройства дома\"></figure><p class=\"note\">Учебник, с. 19, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какие устройства есть у вас дома? С какой информацией они работают?</i></blockquote><p class=\"kids\"><span>Дети:</span> Ответы детей.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разложи устройства</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/550a0041b06bb780.webp\" alt=\"Экран: Разложи устройства\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Спросите себя: с чем оно работает?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>информационные: планшет, телевизор, телефон, фотоаппарат<br>другие: пылесос, холодильник, лампа, зонт</p><p>По заданию 2 рабочей тетради, с. 16. Там среди картинок есть флешка: по смыслу это прежде всего носитель. Если спросят, скажите так.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какое устройство поможет?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/363e053a540285f9.webp\" alt=\"Экран: Какое устройство поможет?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) фотоаппарат; 2) наушники; 3) микрофон; 4) принтер; 5) умные часы</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди в комнате информационные устройства</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/3c2f77410a280d03.webp\" alt=\"Экран: Найди в комнате информационные устройства\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на картинке на всё подходящее.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Радио; фотоаппарат; ноутбук; умные часы; наушники; планшет</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Посмотри на рисунок и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e6093aa67415015c.webp\" alt=\"Экран: Посмотри на рисунок и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> РАДИО, КАМЕРА, ТЕЛЕФОН. Буквы не видны, помогает рисунок</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какое устройство видно?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/81cfba6dda7024e2.webp\" alt=\"Экран: Какое устройство видно?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Виден только кусочек. Догадайтесь, что это.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Наушники, фотоаппарат, колонки, умные часы</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/14a08e3fe08e2e7c.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Разгадай кроссворд</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/2cacd8be8b48e343.webp\" alt=\"Экран: Разгадай кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите на рисунок и печатайте название.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) телефон; 2) телевизор; 3) наушники; 4) планшет; 5) камера; 6) радио</p><p>Такой же вид задания есть в рабочей тетради, с. 17.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что умеет планшет? Найди всё</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8378c51ef902eef5.webp\" alt=\"Экран: Что умеет планшет? Найди всё\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на все подходящие. Сколько их, написано внизу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Играть музыку, показывать мультфильм, хранить рисунки, открывать книги, звонить по видео</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто лишний?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/bd9c20a553196061.webp\" alt=\"Экран: Кто лишний?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) стул; 2) фотоаппарат; 3) радио</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чем можно заменить?</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/715a369dc80b79c2.webp\" alt=\"Экран: Чем можно заменить?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) он работает с любой информацией; 2) со звуковой; 3) звуковую</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/372e7ebd84463ae1.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ФОТОАППАРАТ, МИКРОФОН</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только информационные устройства!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/b67347d0088f7f9d.webp\" alt=\"Экран: Лови только информационные устройства!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: планшет, наушники, фотоаппарат</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Придумай и нарисуй устройство будущего</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8dcb23f76058606d.webp\" alt=\"Экран: Придумай и нарисуй устройство будущего\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/216406fd31c6099b.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: какое устройство вам помогает чаще всего? С какой информацией оно работает?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие устройства называются информационными? Приведите три примера. Почему холодильник не подходит?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Те, что работают с информацией». «Телефон, планшет, телевизор». «Он хранит еду».</p><p><b>Дома:</b> с. 19, задание 2. Рабочая тетрадь 2026 года — с. 16–17.</p><p><b>В следующий раз:</b> урок 8, «Здоровье и безопасность».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Считает информационным всё, что включается в розетку</td><td>«Пылесос тоже включаем. С чем он работает?»</td></tr><tr><td>Говорит, что умный холодильник с экраном — информационный</td><td>Похвалите: в нём внутри маленький компьютер. На уроке говорим об обычном.</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

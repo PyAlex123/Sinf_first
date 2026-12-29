@@ -1,0 +1,88 @@
+{
+  "lead": "Программа — <b>Word</b>. Учебник 2024 года: с. 6–7, задание 1.1 (с. 8).",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Программа",
+      "value": "Word"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 6–7"
+    }
+  ],
+  "goal": "<p>Ученик соблюдает правила у компьютера, открывает Word, находит ленту, лист и курсор и печатает первые строки.</p>",
+  "words": [
+    "документ",
+    "текст",
+    "лента",
+    "лист",
+    "курсор",
+    "значок",
+    "программное обеспечение"
+  ],
+  "before": [
+    "Учебник, с. 6–8.",
+    "На каждом ПК есть Word.",
+    "Пустой стакан для показа."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте, пятый класс! Начинаем учебный год. В этой четверти мы редакция: учимся печатать и в конце выпустим статью для стенгазеты. Мышку берём по команде. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, мышку не трогают.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Нужно отправить другу письмо за одну минуту. Ручка и бумага или компьютер?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Компьютер!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Программа для писем, рассказов и газет называется Word. Сегодня открываем её.»</i></blockquote><h4>Сегодня на уроке</h4><ul><li>вспомнить правила у компьютера</li><li>открыть Word и новый документ</li><li>напечатать три строки о себе</li></ul>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Можно или нельзя» (4 мин)</h4><p>Называйте действие. Можно: дети поднимают руку. Нельзя: скрещивают руки. Действия: пить сок у клавиатуры, позвать учителя, потянуть за провод, сидеть ровно, есть печенье, чистыми руками печатать.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поставил пустой стакан рядом с клавиатурой. Что будет, если в нём сок и он упадёт?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Компьютер сломается! Может ударить током.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Поэтому еда и напитки остаются в рюкзаке. Провода трогает только учитель.»</i></blockquote><h4>Показ (6 мин)</h4><p>Откройте Word на проекторе. Учебник, с. 7–8.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Два раза щёлкаю значок Word. Белая страница — это лист. Верхняя полоса с кнопками — лента. Мигающая палочка — курсор. Что покажет курсор?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Место, где появится буква.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Наверху слова: «Главная», «Вставка», «Рецензирование». Это вкладки. Щёлкаю «Вставка». Что изменилось?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Кнопки стали другими!</p><h4>На экран для класса</h4><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><svg viewBox=\"0 0 1190 740\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/d82f2ac2ac01e75c.webp\"></image><rect x=\"6\" y=\"40\" width=\"684\" height=\"26\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"688\" cy=\"38\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"688\" y=\"44.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"6\" y=\"66\" width=\"1178\" height=\"80\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1171\" cy=\"64\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1171\" y=\"70.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"300\" y=\"188\" width=\"861\" height=\"548\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"1159\" cy=\"186\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"1159\" y=\"192.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg><p class=\"nm\">1 — вкладки · 2 — лента · 3 — лист</p></div></div></div><figcaption><b>Рисунок 1.</b> Окно Word</figcaption></figure><figure class=\"fig\"><div class=\"fig-box\"><div class=\"htm\"><div class=\"in\"><table class=\"dt\"><tbody><tr><th>Правило</th><th>Почему</th></tr><tr><td>Без еды и напитков</td><td>крошки ломают клавиши, вода опасна</td></tr><tr><td>Провода не трогаем</td><td>можно получить удар током</td></tr><tr><td>Сломалось — зовём учителя</td><td>сам не чиню</td></tr></tbody></table></div></div></div><figcaption><b>Рисунок 2.</b> Три правила у компьютера</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут ★</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-w\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Напечатай слово</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"5\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Открываем файл «5 класс · I четверть», урок 1. Печатаем три новых слова.»</i></blockquote><ol class=\"do\"><li>Детский файл → урок 1 → «Напечатай слово».</li><li>1–2 минуты. Не знаешь слово: кнопка «Подсказка».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/91f7b79138bbda32.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Детский файл: «Напечатай слово»</figcaption></figure></div><div class=\"stepcard\" id=\"step-x0\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Открываем Word</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"6\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Два раза щёлкаем значок Word. Выбираем новый документ. Перед нами пустой лист.»</i></blockquote><ol class=\"do\"><li>Значок Word, два быстрых щелчка левой кнопкой.</li><li>«Новый документ» или Ctrl + N.</li><li>Масштаб справа внизу: 120–130%, чтобы всем было видно.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 740\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/275d475627795730.webp\"></image><rect x=\"300\" y=\"188\" width=\"861\" height=\"548\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect></svg></div><figcaption><b>Рисунок 4.</b> Новый документ: чистый лист</figcaption></figure></div><div class=\"stepcard\" id=\"step-x1\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Вкладки и лента</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Щёлкаем вкладку «Вставка». Кнопки стали другими. Возвращаемся на «Главная».»</i></blockquote><ol class=\"do\"><li>Щёлкнуть «Вставка», посмотреть на ленту.</li><li>Вернуться: «Главная».</li><li>Ничего лишнего не нажимать.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 740\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/4897f7a7cccef54f.webp\"></image><rect x=\"112\" y=\"40\" width=\"52\" height=\"26\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"138.0\" cy=\"86\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"138.0\" y=\"92.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"52\" y=\"40\" width=\"54\" height=\"26\" rx=\"9\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"5.5\" class=\"hl\"></rect><circle cx=\"79.0\" cy=\"86\" r=\"16\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2.5\"></circle><text x=\"79.0\" y=\"92.5\" font-size=\"19\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg></div><figcaption><b>Рисунок 5.</b> Вкладка «Вставка»: другие кнопки</figcaption></figure></div><div class=\"stepcard\" id=\"step-x2\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Первые слова</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Щёлкаем на листе и печатаем: Привет, запятая, Word, восклицательный знак.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть на листе: мигает курсор.</li><li>«Word» печатают английскими буквами: Alt + Shift или Windows + пробел.</li><li>Трудно менять язык: напечатать «Привет, Ворд!».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 100 891 500\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/d82f2ac2ac01e75c.webp\"></image></svg></div><figcaption><b>Рисунок 6.</b> Первая строка готова</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p><b>Глаза.</b> Посмотрите на верх экрана, на середину, на низ: лента, лист, край. 5 раз.</p><p>Физминутка «Окно Word»: лента — руки вверх, лист — руки в стороны, курсор — попрыгали на месте.</p><h4>Практика 2 за компьютером — 9 минут ★★ ★★★</h4><p>Задания ★★ пробуют все. ★★★ для тех, кто успевает. Время за компьютером не сокращать.</p><div class=\"stepcard\" id=\"step-x3\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Строки о себе</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Нажимаем Enter: курсор на новой строке. Печатаем своё имя. Ещё Enter и свой класс.»</i></blockquote><ol class=\"do\"><li>Enter → «Меня зовут …».</li><li>Enter → «Я учусь в 5 классе.»</li><li>В конце каждой строки точка.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 100 891 500\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/eb4080a35555c3a8.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Три строки, каждая с новой</figcaption></figure></div><div class=\"stepcard\" id=\"step-x4\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Правила у компьютера</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Для быстрых: напечатайте три правила, которые мы сегодня назвали. Можно своими словами.»</i></blockquote><ol class=\"do\"><li>Заголовок «Правила у компьютера».</li><li>Три коротких правила, Enter после каждого.</li><li>Сохранять сегодня не нужно: это урок 7.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"299 186 863 554\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"740\" href=\"/content/5-klass-1-chetvert/media/f70772d03554c5f5.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Пример: три правила</figcaption></figure></div><p class=\"note\"><b>Ответы к заданиям учебника.</b> <b>1.1 (с. 8):</b> на листе курсор мыши похож на палочку, за листом — стрелка. Подробно разберём на уроке 2.</p><p class=\"note\"><b>Названия в учебнике и в русском Word:</b> File — «Файл», Home — «Главная», Insert — «Вставка», Review — «Рецензирование», Spelling &amp; Grammar — «Правописание», Cut — «Вырезать», Copy — «Копировать», Paste — «Вставить», Print — «Печать», Save — «Сохранить», Save as — «Сохранить как», Rename — «Переименовать».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<div class=\"stepcard\" id=\"step-p\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Проверь себя</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Возвращаемся в файл урока. Пять коротких заданий «Проверь себя».»</i></blockquote><ol class=\"do\"><li>2–3 минуты. Кто не успел, доделает дома.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1190 725\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image x=\"0\" y=\"0\" width=\"1190\" height=\"725\" href=\"/content/5-klass-1-chetvert/media/aed896e85d6c70f8.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Детский файл: «Проверь себя»</figcaption></figure></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Прочитайте соседу свой текст. Всё понятно?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите на экране ленту, лист и курсор.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Вот, вот и вот!</p>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется программа для текста?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Word.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется полоса с кнопками наверху?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Лента.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему нельзя пить сок у компьютера?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Он сломается, и это опасно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке станем быстрее: разберём мышь и главные клавиши.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Игру сократить до 2 минут, правила напечатать дома. Время за компьютером не сокращать.</p>"
+    }
+  ],
+  "grading": "<p>5-балльная система. Отметка по шагам урока: всё на ★ — «3», плюс ★★ — «4», плюс ★★★ — «5». «2» сразу не ставим: даём доделать в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Word открыт, есть строка «Привет, Word!».</td></tr><tr><td class=\"stars\">★★</td><td>Напечатаны имя и класс, каждая фраза с новой строки.</td></tr><tr><td class=\"stars\">★★★</td><td>Напечатаны три правила у компьютера.</td></tr></tbody></table>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ребёнок печатает, а буквы не появляются.</td><td>Щёлкнуть мышкой на белом листе: курсор должен мигать.</td></tr><tr><td>Печатаются английские буквы.</td><td>Сменить язык: Alt + Shift или Windows + пробел.</td></tr><tr><td>Лента пропала, видны только слова.</td><td>Два щелчка по слову «Главная»: лента вернётся.</td></tr></tbody></table>"
+}

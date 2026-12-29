@@ -1,0 +1,75 @@
+{
+  "lead": "Учебник «Информатика», 3 класс, 2025, с. 24–27. Рабочая тетрадь 2026: с. 22–25. За компьютером 18 минут: два раза по 9. Заданий: 8 и одно для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "18 минут: 9 + 9"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Слайд «Какая диаграмма удобнее» — только два примера из четырёх. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Кружок, тот же номер",
+      "value": "«Слова и предложения вслепую»."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок читает столбчатую и круговую диаграммы, строит столбчатую по таблице и объясняет, какая диаграмма подойдёт.</p>",
+  "words": [
+    "диаграмма",
+    "столбчатая",
+    "круговая",
+    "шкала"
+  ],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Начало урока</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/6803a63c83d27d30.webp\" alt=\"Экран: Начало урока\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Проверяем: спина ровно, руки на столе, мышку берём по команде. Знатоки данных, за работу!</i></blockquote><p>На экране учителя открыт первый слайд урока. Мышки пока не трогаем.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Теоретическая часть",
+      "minutes": 12,
+      "range": "2–14",
+      "place": "projector",
+      "html": "<p class=\"note\">Цель скажите вслух: сегодня тема «Представление информации в графическом виде». Дети смотрят на ваш экран, мышки пока не трогают.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Таблица или рисунок</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/7d3129d2f239cf97.webp\" alt=\"Экран: Таблица или рисунок\"></figure><p class=\"note\">Учебник, с. 25, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Азиза показала результаты таблицей и рисунком. Где победителя видно быстрее?</i></blockquote><p class=\"kids\"><span>Дети:</span> На рисунке: самый высокий столбик.</p><p class=\"kids\"><span>Ответы:</span> 1) Акмаль; 2) у Сардора и Мадины</p><p><b>Рисунок, который показывает данные, называется диаграмма.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Виды диаграмм</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/e72c32ce21f81121.webp\" alt=\"Экран: Виды диаграмм\"></figure><p class=\"note\">Учебник, с. 24–25</p><blockquote class=\"say\"><span>Учитель:</span> <i>На что похожа круговая диаграмма? На пиццу! Кусок пиццы — часть целого.</i></blockquote><p>Повторите хором: «Столбики сравнивают, круг показывает части».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Книги за лето</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/946bf0015d866b5b.webp\" alt=\"Экран: Книги за лето\"></figure><p class=\"note\">Учебник, с. 26, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как узнать число по столбику? Ведём пальцем от верхушки к шкале слева.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Бобур; 2) Ахрор; 3) Ася; 4) 20</p><p>Мальчики прочли 4 + 10 + 7 + 3 + 8 = 32 книги, девочки 20. Меньше прочитали девочки, но их трое, а мальчиков пятеро.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Погода</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/161973ce6a9426f3.webp\" alt=\"Экран: Погода\"></figure><p class=\"note\">Учебник, с. 26, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Каких дней больше? Как вы это поняли?</i></blockquote><p class=\"kids\"><span>Дети:</span> Солнечных: их доля самая большая.</p><p class=\"kids\"><span>Ответы:</span> 1) солнечных; 2) нет</p><p><b>Круг показывает части, но без чисел точно не посчитать.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что выбрать</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/52a58600e1f1b2e8.webp\" alt=\"Экран: Что выбрать\"></figure><p class=\"note\">Учебник, с. 27, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Один день делим на части — какая диаграмма? Сравниваем вес разных ребят — какая?</i></blockquote><p class=\"kids\"><span>Ответы:</span> <b>столбчатая: сравнить:</b> победитель в конкурсе чтецов; вес учеников в классе. <b>круговая: части целого:</b> на что ученик тратит время за день; сколько белков, жиров и углеводов в продукте</p><p>Голосование за лучшую школу (задание 6): удобнее столбчатая, сразу видно победителя.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "14–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 14–23</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Если ребёнку нужно пропустить задание, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Первая диаграмма</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/fd33462fd539207d.webp\" alt=\"Экран: Первая диаграмма\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышки. Нажмите на столбик на нужной высоте. Поправить можно кнопками − и +.</i></blockquote><p class=\"kids\"><span>Ответы:</span> кошки — 6, собаки — 4, попугаи — 2, рыбки — 5</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рост и вес</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/ee24c3a1c0b43f36.webp\" alt=\"Экран: Рост и вес\"></figure><p class=\"note\">Рабочая тетрадь, с. 22, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Две диаграммы про одних и тех же ребят. Прочитайте подпись над шкалой.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Акмаль; 2) Азиза; 3) Мадина; 4) нет</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Школьные принадлежности</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/2c6602af7b42fd09.webp\" alt=\"Экран: Школьные принадлежности\"></figure><p class=\"note\">Учебник, с. 27, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Одни и те же данные столбиками и кругом. Самый высокий столбик — самая большая доля.</i></blockquote><p class=\"kids\"><span>Ответы:</span> карандаш, ручка, ластик, кисточка (от большой доли к маленькой)</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Животные</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/c7fc2ae7b7fdc457.webp\" alt=\"Экран: Животные\"></figure><p class=\"note\">Рабочая тетрадь, с. 25, задание 5</p><blockquote class=\"say\"><span>Учитель:</span> <i>Шкала теперь через десять. Читайте числа над столбиками.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) крокодил; 2) верно; 3) 15; 4) лошадь</p></div><h4>Отдых · 23–27</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/d08aa92085de0639.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p>Пять движений, на каждое 20–60 секунд. Полоска показывает время, переключаете вы.</p></div><h4>Практика 2 · 27–36</h4><p class=\"note\">Кто не закончил первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бег друзей</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/65fa797fc983cfb7.webp\" alt=\"Экран: Бег друзей\"></figure><p class=\"note\">Рабочая тетрадь, с. 23, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Про Азиза число не сказано. Какое деление между 150 и 250?</i></blockquote><p class=\"kids\"><span>Дети:</span> 200.</p><p class=\"kids\"><span>Ответы:</span> Тимур — 250, Азиз — 200, Рустам — 150</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Четыре брата</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/7682a15a5fc35a77.webp\" alt=\"Экран: Четыре брата\"></figure><p class=\"note\">Рабочая тетрадь, с. 23, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Хасан выше Хусана, но ниже Джасура. Акмаль ниже Хусана. Поставьте братьев по росту.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Джасур → Хасан → Хусан → Акмаль</p><p>Условие написано на экране внизу. Самый высокий Джасур, самый низкий Акмаль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Спорт</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/4d5fd0011c948a40.webp\" alt=\"Экран: Спорт\"></figure><p class=\"note\">Рабочая тетрадь, с. 24, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Числа есть только на столбиках. Найдите такую же долю.</i></blockquote><p class=\"kids\"><span>Ответы:</span> футбол, теннис, баскетбол, плавание (от большой доли к маленькой)</p><p>Спросите тех, кто закончил: на сколько больше ребят занимаются футболом, чем плаванием? На 16.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди ошибку</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/a6b32deb097007fa.webp\" alt=\"Экран: Найди ошибку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Диаграмму рисовали в спешке. Сравните её с таблицей.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) шахматы; 2) 5; 3) 2</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Диаграмма по подсказкам</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/285e6a7abf0fb18a.webp\" alt=\"Экран: Диаграмма по подсказкам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Чисел почти нет, их нужно вычислить.</i></blockquote><p class=\"kids\"><span>Ответы:</span> сказки — 6, рассказы — 5, комиксы — 8, повести — 4</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Итог</h4><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/3-klass-1-chetvert/media/bdfc621e2329097e.webp\" alt=\"Экран: Итог\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>В каком виде можно представить информацию? Чем круговая диаграмма отличается от столбчатой?</i></blockquote><p class=\"kids\"><span>Дети:</span> Текстом, таблицей, диаграммой. Столбики сравнивают, круг показывает части целого.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Спасибо за работу! Закрываем вкладку, кладём мышки, задвигаем стулья.</i></blockquote><p><b>Дома:</b> Построить в тетради столбчатую диаграмму по своему опросу с урока 4 (времена года). Повторить с. 5–27 и рубрику «Мы узнали» на с. 30: на следующем уроке контрольная.</p><p><b>В следующий раз:</b> урок 8, «Контрольная работа №1».</p>"
+    }
+  ],
+  "grading": "<p>★ «3»: выполнено 4 задания и больше<br>★★ «4»: выполнено 6 и больше<br>★★★ «5»: выполнены все 8</p><p>«2» сразу не ставим: помогаем закончить задания. Счёт виден справа вверху и в дипломе.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Ошибается на одно деление</td><td>Приложить линейку к верхушке столбика и провести до шкалы.</td></tr><tr><td>Считает, что круг показывает числа</td><td>«Есть здесь хоть одно число? Мы видим только, где больше».</td></tr><tr><td>Подписывает доли наугад</td><td>Сначала назвать столбики от высокого к низкому.</td></tr><tr><td>Не может перетащить карточку</td><td>Нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

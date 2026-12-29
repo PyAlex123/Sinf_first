@@ -1,0 +1,220 @@
+{
+  "id": "8-g4",
+  "group": "gos",
+  "num": 4,
+  "title": "Практическое занятие. Игра, в которой растут очки",
+  "sub": "Поймай бабочку",
+  "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 4</div><h1 class=\"h5\">Практическое занятие. Игра, в которой растут очки</h1><p>Поймай бабочку</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>начислять очки за щелчок</li><li>выбирать случайное место</li><li>сделать героев разной ценности</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 50</div><h2>Случайное число</h2><p class=\"s-big\">Компьютер выбирает сам, как кубик</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 379.7750244140625 97.33749389648438\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"379.7750244140625\" height=\"97.33749389648438\" href=\"/content/8-klass-1-chetvert/media/949424dd291b7fc0.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Игра</div><h2>Три героя, три цены</h2><p class=\"s-big\">+1, +5 и −3</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на четыре вопроса",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Фон «Forest», бабочка, переменная «Очки» = 0</h2><p class=\"s-hint\">Герой «Butterfly 1», размер 60</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 748 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"242\" height=\"346\" viewBox=\"318 94 242 346\"><image x=\"318\" y=\"94\" width=\"242\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/1ff7acf3397b6bae.webp\"></image><rect x=\"329\" y=\"154\" width=\"199\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"528\" cy=\"154\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"528\" y=\"159\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg><rect x=\"0\" y=\"0\" width=\"242\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"254\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/87e2b6844cdca3da.webp\"></image><rect x=\"879\" y=\"95\" width=\"105\" height=\"29\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"984\" cy=\"95\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"984\" y=\"100\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"254\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Когда спрайт нажат: изменить Очки на 1</h2><p class=\"s-hint\">Проверь: флажок и 5 щелчков</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 748 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"242\" height=\"346\" viewBox=\"318 94 242 346\"><image x=\"318\" y=\"94\" width=\"242\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/342f839ada137a30.webp\"></image><rect x=\"329\" y=\"251\" width=\"176\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"505\" cy=\"251\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"505\" y=\"256\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg><rect x=\"0\" y=\"0\" width=\"242\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"254\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/72f6842c609113ea.webp\"></image><rect x=\"879\" y=\"95\" width=\"105\" height=\"29\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"984\" cy=\"95\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"984\" y=\"100\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"254\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>После щелчка бабочка прыгает в случайное место</h2><p class=\"s-hint\">«Операторы» → «выдать случайное от … до …»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 907.1500244140625 896\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"907.1500244140625\" height=\"472\" viewBox=\"0 48 907.1500244140625 472\"><image x=\"0\" y=\"48\" width=\"907.1500244140625\" height=\"472\" href=\"/content/8-klass-1-chetvert/media/db7db78a81af8592.webp\"></image><rect x=\"3\" y=\"385\" width=\"61\" height=\"53\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"64\" cy=\"385\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"64\" y=\"390\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"406\" y=\"287\" width=\"236\" height=\"33\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"642\" cy=\"287\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"642\" y=\"292\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text><rect x=\"657\" y=\"287\" width=\"232\" height=\"33\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"889\" cy=\"287\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"889\" y=\"292\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg><rect x=\"0\" y=\"0\" width=\"907.1500244140625\" height=\"472\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"206.57501220703125\" y=\"484\" width=\"494\" height=\"412\" viewBox=\"986 48 494 412\"><image x=\"986\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/072f0b1b716ee9c9.webp\"></image></svg><rect x=\"206.57501220703125\" y=\"484\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Повторять всегда: плыть 1 секунд в случайную точку</h2><p class=\"s-hint\">«плыть» двигает плавно</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1204.5 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"698.5\" height=\"346\" viewBox=\"318 94 698.5 346\"><image x=\"318\" y=\"94\" width=\"698.5\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/2841004b6296e5f0.webp\"></image><rect x=\"329\" y=\"187\" width=\"674\" height=\"92\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"1002\" cy=\"187\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1002\" y=\"192\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"340\" y=\"219\" width=\"663\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"1002\" cy=\"219\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1002\" y=\"224\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"698.5\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"710.5\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1026 48 494 412\"><image x=\"1026\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/7ed65690f1e7d5c3.webp\"></image></svg><rect x=\"710.5\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Вторая бабочка летает за 0,5 секунды и даёт 5 очков</h2><p class=\"s-hint\">Дробь пишем с точкой: 0.5</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1209.2250366210938 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"703.2250366210938\" height=\"346\" viewBox=\"318 94 703.2250366210938 346\"><image x=\"318\" y=\"94\" width=\"703.2250366210938\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/1689b9412ce9d0a2.webp\"></image><rect x=\"340\" y=\"186\" width=\"668\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"1007\" cy=\"186\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1007\" y=\"191\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"312\" width=\"176\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"505\" cy=\"312\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"505\" y=\"317\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"703.2250366210938\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"715.2250366210938\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1026 48 494 412\"><image x=\"1026\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/2474b43c362092f0.webp\"></image></svg><rect x=\"715.2250366210938\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Щелчок по мыши отнимает 3 очка</h2><p class=\"s-hint\">Спрайт «Bat», мышь говорит «Ой!»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1204.5 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"698.5\" height=\"346\" viewBox=\"318 94 698.5 346\"><image x=\"318\" y=\"94\" width=\"698.5\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/4b2744aa65569053.webp\"></image><rect x=\"329\" y=\"312\" width=\"176\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"505\" cy=\"312\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"505\" y=\"317\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"345\" width=\"180\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"509\" cy=\"345\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"509\" y=\"350\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"698.5\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"710.5\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1026 48 494 412\"><image x=\"1026\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/eca4b6f928521cff.webp\"></image></svg><rect x=\"710.5\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Где окажется бабочка?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Настрой игру",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Как сделать твою игру труднее, но честной? Напиши два изменения.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Бабочка даёт очко и прыгает в случайное место.</li><li><span class=\"stars\">★★</span> Бабочка летает сама, быстрая даёт 5 очков.</li><li><span class=\"stars\">★★★</span> Летучая мышь отнимает 3 очка.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Сценарий, основанный на столкновениях</h2><p class=\"s-big\">Динозавр на охоте</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/8bd4f6ca29359350.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-1-chetvert/scenarios/8-g4.json",
+  "media": [
+    "/content/8-klass-1-chetvert/media/448ba6ce54067e1e.webp",
+    "/content/8-klass-1-chetvert/media/949424dd291b7fc0.webp",
+    "/content/8-klass-1-chetvert/media/1ff7acf3397b6bae.webp",
+    "/content/8-klass-1-chetvert/media/87e2b6844cdca3da.webp",
+    "/content/8-klass-1-chetvert/media/342f839ada137a30.webp",
+    "/content/8-klass-1-chetvert/media/72f6842c609113ea.webp",
+    "/content/8-klass-1-chetvert/media/db7db78a81af8592.webp",
+    "/content/8-klass-1-chetvert/media/072f0b1b716ee9c9.webp",
+    "/content/8-klass-1-chetvert/media/2841004b6296e5f0.webp",
+    "/content/8-klass-1-chetvert/media/7ed65690f1e7d5c3.webp",
+    "/content/8-klass-1-chetvert/media/1689b9412ce9d0a2.webp",
+    "/content/8-klass-1-chetvert/media/2474b43c362092f0.webp",
+    "/content/8-klass-1-chetvert/media/4b2744aa65569053.webp",
+    "/content/8-klass-1-chetvert/media/eca4b6f928521cff.webp",
+    "/content/8-klass-1-chetvert/media/8bd4f6ca29359350.webp"
+  ],
+  "frame": "/content/8-klass-1-chetvert/frames/8-g4.html",
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "4_Babochki.sb3",
+      "url": "/content/8-klass-1-chetvert/files/teacher/4_Babochki.sb3",
+      "size": 399523,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

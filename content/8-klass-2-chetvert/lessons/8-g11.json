@@ -1,0 +1,240 @@
+{
+  "id": "8-g11",
+  "group": "gos",
+  "num": 11,
+  "title": "Ввод текста на веб-странице и управление им. Создание ссылки",
+  "sub": "Заголовки, абзацы и меню",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e6e9f5\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 11</div><h1 class=\"h5\">Ввод текста на веб-странице и управление им. Создание ссылки</h1><p>Заголовки, абзацы и меню</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e6e9f5\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/daa841cc74921653.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>добавлять заголовок и абзацы</li><li>делать ссылку на свою страницу</li><li>делать ссылку на другой сайт</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e6e9f5\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/daa841cc74921653.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 60</div><h2>Заголовок и абзац</h2><p class=\"s-big\">h1 главный, h2 помельче, p основной текст</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 702\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"702\" href=\"/content/8-klass-2-chetvert/media/462e549034da394e.webp\"></image></svg></div><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/cfbd7a317600f2df.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 62</div><h2>Гиперссылка</h2><p class=\"s-big\">Адрес в href, слово между тегами</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 755 143\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"755\" height=\"143\" href=\"/content/8-klass-2-chetvert/media/5795ddcb0d54b074.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "Добавь заголовок и подзаголовок",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": false,
+      "title": "Напиши два абзаца",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 4,
+      "extra": true,
+      "title": "Соедини три страницы ссылками",
+      "stars": 2
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e6e9f5\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/daa841cc74921653.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Добавь меню на сайт о пчёлах</h2><p class=\"s-hint\">Скопируй папку Bees на рабочий стол. Bees_Homepage.html: правая кнопка → Открыть с помощью → Блокнот. Добавь три ссылки сразу под &lt;body&gt;. Ctrl + S.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/0d1d8cb1cad88130.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Скопируй меню на две другие страницы</h2><p class=\"s-hint\">Выдели три строки меню, Ctrl + C. Открой в Блокноте Bees_Info.html и Bees_Contact.html, вставь под &lt;body&gt;, сохрани. Пройди по кругу: главная, информация, контакты, главная.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/a9dc24c9f0895127.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай ссылку на другой сайт</h2><p class=\"s-hint\">На главной найди предложение «Нажмите здесь для получения дополнительной информации о пчёлах». Преврати слова «Нажмите здесь» в ссылку на сайт о пчёлах. Адрес начинается с https://</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d932a444ee53cd7a.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 5,
+      "extra": false,
+      "title": "Разбери ссылку",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": true,
+      "title": "Расследование: ссылка ведёт в никуда",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": true,
+      "title": "Чем опасен сайт, на котором ссылки не работают? Приведи пример.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть заголовок, подзаголовок, два абзаца и меню на главной.</li><li><span class=\"stars\">★★</span> Меню работает на всех трёх страницах.</li><li><span class=\"stars\">★★★</span> Слова «Нажмите здесь» ведут на другой сайт.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e6e9f5\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/daa841cc74921653.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Ввод изображения на веб-страницу и управление ими</h2><p class=\"s-big\">Картинка, размер и место</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-2-chetvert/scenarios/8-g11.json",
+  "media": [
+    "/content/8-klass-2-chetvert/media/daa841cc74921653.webp",
+    "/content/8-klass-2-chetvert/media/462e549034da394e.webp",
+    "/content/8-klass-2-chetvert/media/cfbd7a317600f2df.webp",
+    "/content/8-klass-2-chetvert/media/5795ddcb0d54b074.webp",
+    "/content/8-klass-2-chetvert/media/0d1d8cb1cad88130.webp",
+    "/content/8-klass-2-chetvert/media/a9dc24c9f0895127.webp",
+    "/content/8-klass-2-chetvert/media/d932a444ee53cd7a.webp",
+    "/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp"
+  ],
+  "frame": "/content/8-klass-2-chetvert/frames/8-g11.html",
+  "apps": [
+    "notepad"
+  ],
+  "files": [
+    {
+      "name": "Bees_Contact.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Contact.html",
+      "size": 311,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Homepage.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Homepage.html",
+      "size": 405,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Info.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Info.html",
+      "size": 633,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "11_Bees.zip",
+      "url": "/content/8-klass-2-chetvert/files/teacher/11_Bees.zip",
+      "size": 1564,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Мой любимый супергерой</b>. Ученик делает сайт из нескольких страниц с общим меню и единым стилем.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 86, упражнения 1–4"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 15: готовый сайт можно продолжить на кружке: добавить CSS и JavaScript."
+    }
+  ],
+  "goal": "<p>Ученик делает сайт из нескольких страниц с общим меню и единым стилем.</p>",
+  "words": [
+    "проект",
+    "аудитория",
+    "цель сайта",
+    "единый стиль",
+    "навигация"
+  ],
+  "before": [
+    "Учебник, с. 86.",
+    "На ПК есть место для папки проекта."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня проект: сайт о супергероях для магазина комиксов. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Для кого наш сайт?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Для покупателей магазина, для детей.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что они хотят узнать?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Кто герой, что умеет, как выглядит.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Это аудитория и цель. С них начинается любой проект.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: составить план сайта; сделать страницы героев; связать их меню и одним стилем.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>План на бумаге — 5 мин</h4><p>Каждый рисует в тетради четыре прямоугольника: главная и три героя. Стрелками показывает ссылки.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько ссылок в меню каждой страницы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Четыре: главная и три героя.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем одинаковое меню?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы не потеряться.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Файл</th><th>Что на странице</th></tr><tr><td>index.html</td><td>магазин, меню, картинка</td></tr><tr><td>hero1.html</td><td>первый герой</td></tr><tr><td>hero2.html</td><td>второй герой</td></tr><tr><td>hero3.html</td><td>третий герой</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> План сайта</figcaption></figure><h4>Учебник, с. 86 — 5 мин</h4><p>Упражнения 3 и 4: аудитория и цель.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сайт для детей 10 лет. Какой текст и картинки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Короткий текст, крупные буквы, яркие картинки.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Цель магазина: чтобы люди пришли за комиксами. Что должно быть на главной?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Название, картинка, ссылки на героев.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Можно ли взять картинку известного супергероя из интернета?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Для публикации нужно разрешение. Своего героя можно без разрешения.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">1. Меню<br>2. Имя в заголовке<br>3. Картинка<br>4. Абзац<br>5. Список суперсил</p></div></div><figcaption><b>Рисунок 2.</b> Страница героя</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p1\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Страница героя</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Проект начинаем с одной страницы. Героя можно придумать своего: тогда не нужно спрашивать разрешение у автора.»</i></blockquote><ol class=\"do\"><li>Собирают страницу из знакомых тегов.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 945\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"945\" href=\"/content/8-klass-2-chetvert/media/1e6cecdf8598fc33.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Страница первого героя</figcaption></figure></div><div class=\"stepcard\" id=\"step-p2\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Список суперсил</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Список читают быстрее, чем длинный текст. Поэтому на сайтах их так много.»</i></blockquote><ol class=\"do\"><li>Добавляют h2 и список.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/e7344b445f720d6d.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Список суперсил на странице героя</figcaption></figure></div><div class=\"stepcard\" id=\"step-p3\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Меню на двух страницах</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Одинаковое меню в одном и том же месте. Человек не должен искать дорогу назад.»</i></blockquote><ol class=\"do\"><li>Копируют меню на обе страницы, проверяют, скачивают архив.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 983\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"983\" href=\"/content/8-klass-2-chetvert/media/8e67ff473e27fea1.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Меню работает в обе стороны</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: нарисуйте взглядом плащ супергероя: вниз, вправо, вверх, влево, 4 раза.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Суперсила»: каждый показывает движение своего героя, соседи повторяют.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-b1\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Проект, упражнение 1. Первая страница в папке</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь сайт настоящий: лежит на диске и открывается без нашего редактора.»</i></blockquote><ol class=\"do\"><li>Распаковывают архив, правят в Блокноте, обновляют в Chrome.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1692 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1692\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/8c6260663df9ba44.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Сайт в папке</figcaption></figure></div><div class=\"stepcard\" id=\"step-b2\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Проект, упражнения 1, 2. Ещё две страницы</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Как быстрее: набрать страницу заново или сохранить копию?»</i></blockquote><ol class=\"do\"><li>Копию: меню и оформление уже готовы, меняем только содержание.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"942\" href=\"/content/8-klass-2-chetvert/media/afdefeabbd208e8a.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Вторая страница героя с полным меню</figcaption></figure></div><div class=\"stepcard\" id=\"step-b3\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Проект: единый стиль</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Стиль можно взять у магазина комиксов или придумать свой, но тогда поменять и главную.»</i></blockquote><ol class=\"do\"><li>Приводят страницы к одному стилю, проверяют все ссылки.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/3f5a77139e6299a1.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Главная в том же стиле</figcaption></figure></div><div class=\"stepcard\" id=\"step-js\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Дополнительно: кнопка на JavaScript</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«HTML это содержание, CSS вид, JavaScript действия. Узнаёте список из Scratch и переменную n?»</i></blockquote><ol class=\"do\"><li>Добавляют строку в список. Отметку не ставим.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1074\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1074\" href=\"/content/8-klass-2-chetvert/media/e03308ef81d04114.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Кнопка меняет текст</figcaption></figure></div><p class=\"note\">Герои Леди Пиксель, Кот Кэш, Капитан Байт придуманы для урока, их можно использовать свободно. Кто хочет известного супергероя, делает сайт только для класса.</p><h4>Ответы к заданиям детского файла</h4><p><b>Проверь план сайта.</b> 1) 4; 2) нет; 3) 2; 4) поставить одно и то же меню на все страницы.</p><p><b>Своими словами.</b> Назови три характеристики твоего сайта, которые подходят его аудитории (упражнение 3, с. 86). Образец: Сайт для детей 10–14 лет. Текст короткий и понятный, картинки яркие и крупные, меню простое, с любой страницы можно вернуться на главную.</p><p><b>Своими словами.</b> Назови три вещи на сайте, которые помогают его цели (упражнение 4, с. 86). Образец: Цель: чтобы люди узнали о героях и пришли в магазин. Помогают страницы героев, яркая главная с названием магазина и ссылки на все страницы.</p><p>Кто закончил раньше: детский файл, урок 15, раздел «Проверь себя» и «Ответь своими словами», потом «Мой редактор» на главном экране.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Обойдите сайт соседа по ссылкам. Нашли тупик?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Назовите одну удачную вещь и одну, которую стоит улучшить.»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«С чего начинается проект сайта?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С аудитории и цели.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делает сайт единым?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Одно меню и один стиль.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке контрольная: повторите теги и свойства style.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> План нарисовать всем классом на доске. Обязательны две страницы героев, третья дома.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Страница героя с картинкой и списком лежит в папке.</td></tr><tr><td class=\"stars\">★★</td><td>Меню соединяет главную и не меньше двух героев.</td></tr><tr><td class=\"stars\">★★★</td><td>Три героя, единый стиль, все ссылки проверены.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>После копирования hero2 ничего не изменилось.</td><td>Открыт старый файл. Посмотрите имя в заголовке окна Блокнота.</td></tr><tr><td>Архив открыт, а картинок нет.</td><td>Сначала «Извлечь все», потом открывать index.html из папки.</td></tr><tr><td>Меню на страницах разное.</td><td>Скопируйте меню с одной страницы на все остальные.</td></tr></tbody></table>"
+}

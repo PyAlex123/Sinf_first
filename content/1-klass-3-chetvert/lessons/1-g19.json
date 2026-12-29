@@ -1,0 +1,245 @@
+{
+  "id": "1-g19",
+  "group": "gos",
+  "num": 19,
+  "title": "Слева — справа",
+  "sub": "Левая и правая рука",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><g transform=\"translate(4 4) scale(6)\"><g fill=\"none\"><path fill=\"#6b438b\" d=\"M26.148 9.054c-.79-.41-1.75-.1-2.16.69l-1.83 3.62l-.67-2.68c-.01-.08-.02-.16-.04-.24l-1.76-6.56c-.22-.83-1.06-1.39-1.9-1.19c-.87.21-1.39 1.09-1.16 1.94l1.57 5.85l-.4.14l-2.23-7.44c-.25-.83-1.1-1.36-1.94-1.13c-.86.23-1.36 1.13-1.1 1.98l2.29 7.63l-.3.1l-2.54-6.66c-.31-.81-1.19-1.28-2.01-1c-.84.29-1.28 1.22-.96 2.05l2.51 6.62l-.44.15l-1.92-4.51a1.58 1.58 0 0 0-2.07-.83a1.58 1.58 0 0 0-.83 2.07l1.84 4.32l2.57 7.29l.02-.01l2.14 6.07a2.467 2.467 0 0 0 3.15 1.51l8.89-3.13a2.467 2.467 0 0 0 1.51-3.15l-1.64-4.64c.03-.25.05-.5.07-.75c.1-1.4.83-3.24 2.04-5.94c.35-.82.09-1.76-.7-2.17\"></path><path fill=\"#b859d3\" d=\"M23.988 9.374c-.81-.36-1.76.01-2.11.82l-1.6 3.73l-.84-2.64q-.015-.12-.06-.24l-2.17-6.43c-.28-.82-1.15-1.32-1.97-1.07c-.86.26-1.32 1.17-1.04 2.01l1.94 5.74l-.4.17l-2.7-7.29c-.3-.81-1.19-1.28-2-1.01c-.86.28-1.29 1.21-.99 2.04l2.77 7.47l-.3.12l-2.92-6.47c-.36-.79-1.27-1.2-2.07-.87c-.83.35-1.2 1.3-.83 2.11l2.92 6.45l-.43.18l-2.2-4.39a1.583 1.583 0 0 0-2.12-.69c-.78.39-1.09 1.34-.7 2.12l2.1 4.19l3.03 7.12l.02-.01l2.52 5.92a2.477 2.477 0 0 0 3.24 1.31l8.68-3.69a2.477 2.477 0 0 0 1.31-3.24l-1.93-4.53c.01-.25.02-.5.02-.76c.01-1.41.62-3.28 1.66-6.06c.3-.83-.02-1.75-.83-2.11\"></path><path fill=\"#8c42b3\" d=\"m22.844 21.754l1.48-.629l-.332-.782l-13.22 5.62l.332.782l1.477-.628l1.686 3.983l.783-.332l-1.687-3.983l1.111-.473l1.693 3.978l.782-.333l-1.693-3.977l1.116-.474l1.695 3.975l.782-.334l-1.695-3.974l1.118-.475l1.695 3.982l.782-.332l-1.695-3.982l1.118-.476l1.685 3.98l.783-.332l-1.686-3.98l1.108-.471l1.695 3.974l.782-.334z\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Стрелки",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Семья за столом",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Четыре угла",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 1,
+      "extra": false,
+      "title": "Машины на дороге",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 2,
+      "extra": false,
+      "title": "Положи фигуру на место",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "Найди стрелки",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": false,
+      "title": "Куда придёт герой?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 5,
+      "extra": false,
+      "title": "Кроссворд: напечатай слова по картинкам",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 6,
+      "extra": false,
+      "title": "Найди за столом",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 7,
+      "extra": false,
+      "title": "Найди 5 отличий",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 8,
+      "extra": false,
+      "title": "Разложи: знаки налево и знаки направо",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 9,
+      "extra": false,
+      "title": "Где нарисовано правильно?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 10,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 11,
+      "extra": true,
+      "title": "Нарисуй свою левую руку и пальцы",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 12,
+      "extra": true,
+      "title": "Лови стрелки, которые смотрят влево!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 18,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-3-chetvert/scenarios/1-g19.json",
+  "media": [],
+  "frame": "/content/1-klass-3-chetvert/frames/lessons.html#19",
+  "apps": [],
+  "files": []
+}

@@ -1,0 +1,247 @@
+{
+  "id": "8-g12",
+  "group": "gos",
+  "num": 12,
+  "title": "Ввод изображения на веб-страницу и управление ими",
+  "sub": "Картинка, размер и место",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 12</div><h1 class=\"h5\">Ввод изображения на веб-страницу и управление ими</h1><p>Картинка, размер и место</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>вставлять картинку по адресу</li><li>менять размер и не портить пропорции</li><li>ставить картинку рядом с текстом</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 65</div><h2>Тег img</h2><p class=\"s-big\">src это адрес картинки. Закрывающий тег не нужен</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 702\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"702\" href=\"/content/8-klass-2-chetvert/media/a1d85ab7f88b5359.webp\"></image></svg></div><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/ffe84c0ee24d722e.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 68</div><h2>Картинка и текст</h2><p class=\"s-big\">Код картинки стоит перед кодом текста</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/fe90e7a874ffc293.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Рассортируй теги",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "Вставь робота на страницу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": false,
+      "title": "Сделай робота 300 на 225",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 4,
+      "extra": true,
+      "title": "Поставь робота справа от текста",
+      "stars": 2
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Добавь картинку под текстом</h2><p class=\"s-hint\">Скопируй Website_Image.jpg в папку Images сайта и назови My_Website_Image.jpg. В Блокноте добавь картинку под последним абзацем.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/85692ca9da8c8c47.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Сделай картинку 700 на 500 справа от текста</h2><p class=\"s-hint\">Перенеси строку с картинкой выше абзацев. Добавь ширину 700, высоту 500 и float:right. Ctrl + S, потом F5.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 807\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"807\" href=\"/content/8-klass-2-chetvert/media/e74f0c9e58c54b8a.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Уменьши картинку в два раза без искажений</h2><p class=\"s-hint\">Оставь только ширину 350, высоту удали: браузер посчитает её сам. Добавь <code>alt=…</code> с описанием картинки. Для проверки испорти имя файла, посмотри, что покажет браузер, и верни.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/82cac3bfeeb20082.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 5,
+      "extra": false,
+      "title": "Прочитай код картинки",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": true,
+      "title": "Расследование: пустая рамка",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": true,
+      "title": "Почему картинку для сайта выбирают не самую маленькую и не самую огромную? Объясни оба случая.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Картинка видна, размер 300 на 225.</li><li><span class=\"stars\">★★</span> Картинка 700 на 500 стоит справа от текста.</li><li><span class=\"stars\">★★★</span> Половина размера без искажений и подпись alt.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff0d0\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Выбор дизайна веб-страницы и управление им. Цвета</h2><p class=\"s-big\">Шрифт, цвет, фон</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-2-chetvert/scenarios/8-g12.json",
+  "media": [
+    "/content/8-klass-2-chetvert/media/bd89ab174f1b7cfe.webp",
+    "/content/8-klass-2-chetvert/media/a1d85ab7f88b5359.webp",
+    "/content/8-klass-2-chetvert/media/ffe84c0ee24d722e.webp",
+    "/content/8-klass-2-chetvert/media/fe90e7a874ffc293.webp",
+    "/content/8-klass-2-chetvert/media/85692ca9da8c8c47.webp",
+    "/content/8-klass-2-chetvert/media/e74f0c9e58c54b8a.webp",
+    "/content/8-klass-2-chetvert/media/82cac3bfeeb20082.webp",
+    "/content/8-klass-2-chetvert/media/aaa7a10f78b8be4b.webp"
+  ],
+  "frame": "/content/8-klass-2-chetvert/frames/8-g12.html",
+  "apps": [
+    "notepad"
+  ],
+  "files": [
+    {
+      "name": "Bees_Contact.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Contact.html",
+      "size": 311,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Homepage.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Homepage.html",
+      "size": 405,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Bees_Info.html",
+      "url": "/content/8-klass-2-chetvert/files/Bees_Info.html",
+      "size": 633,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Website_Image.jpg",
+      "url": "/content/8-klass-2-chetvert/files/Website_Image.jpg",
+      "size": 57593,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "12_Bees.zip",
+      "url": "/content/8-klass-2-chetvert/files/teacher/12_Bees.zip",
+      "size": 59376,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "8-g8",
+  "group": "gos",
+  "num": 8,
+  "title": "Тестирование и отладка программы",
+  "sub": "Четыре ошибки в игре",
+  "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 8</div><h1 class=\"h5\">Тестирование и отладка программы</h1><p>Четыре ошибки в игре</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/b9b1d5fce42709b9.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>составлять таблицу тестирования</li><li>находить место ошибки</li><li>исправлять и проверять снова</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/b9b1d5fce42709b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 40</div><h2>Три вида данных</h2><p class=\"s-big\">Нормальные, критические, ошибочные</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/cee9e40c91900b38.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 42</div><h2>Отладка</h2><p class=\"s-big\">Нашли, исправили одно место, проверили снова</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 255.57501220703125 98.01251220703125\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"255.57501220703125\" height=\"98.01251220703125\" href=\"/content/8-klass-1-chetvert/media/c5211aa8bfcd1e75.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на четыре вопроса",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Начерти таблицу в тетради</h2><p class=\"s-hint\">Файл «8_Drakon_oshibki»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что проверяем</th><th>Что делаем</th><th>Что должно быть</th><th>Сработало?</th></tr><tr><td>Стрелки</td><td>Нажать ↑ ↓ → ←</td><td>Дракон летит туда же</td><td></td></tr><tr><td>Зелёная кнопка</td><td>Щёлкнуть</td><td>Дракон стал больше</td><td></td></tr><tr><td>Оранжевая кнопка</td><td>Щёлкнуть</td><td>Дракон стал меньше</td><td></td></tr><tr><td>Рыбка</td><td>Долететь до рыбки</td><td>Еда + 1, рыбка исчезла</td><td></td></tr><tr><td>Флажок</td><td>Запустить заново</td><td>Еда снова 0</td><td></td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Проверь все строки таблицы</h2><p class=\"s-hint\">Запиши «да» или «нет»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 494 720\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"494\" height=\"720\" viewBox=\"872 48 494 720\"><image x=\"872\" y=\"48\" width=\"494\" height=\"720\" href=\"/content/8-klass-1-chetvert/media/2eaf0d9ea4196886.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"494\" height=\"720\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Почему по ↓ дракон летит вверх?</h2><p class=\"s-hint\">Прочитай скрипт стрелки ↓</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 494 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/b3eafd94368970ce.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/b9b1d5fce42709b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Почему дракон почти исчез?</h2><p class=\"s-hint\">100 % обычный размер</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 494 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/4f7f04cd8a5d9e3e.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Что забыли сделать при запуске?</h2><p class=\"s-hint\">Вспомни урок 3</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 494 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/fadbf550abcf64cb.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Верни рыбку через 2 секунды в новом месте</h2><p class=\"s-hint\">«ждать», «перейти», «показаться»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 494 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1066 48 494 412\"><image x=\"1066\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/54f4f7bd0bb0534b.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Найди ошибку в коде",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Кто виноват: кнопка или дракон?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Опиши одну ошибку, которую ты нашёл в игре с драконом: что ожидали, что вышло и как исправили.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Таблица заполнена, стрелка ↓ исправлена.</li><li><span class=\"stars\">★★</span> Исправлены зелёная кнопка и обнуление Еды.</li><li><span class=\"stars\">★★★</span> Рыбка возвращается через 2 секунды.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/b9b1d5fce42709b9.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Проект «Виртуальный питомец»</h2><p class=\"s-big\">Контрольная и виртуальный питомец</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-1-chetvert/scenarios/8-g8.json",
+  "media": [
+    "/content/8-klass-1-chetvert/media/b9b1d5fce42709b9.webp",
+    "/content/8-klass-1-chetvert/media/cee9e40c91900b38.webp",
+    "/content/8-klass-1-chetvert/media/c5211aa8bfcd1e75.webp",
+    "/content/8-klass-1-chetvert/media/2eaf0d9ea4196886.webp",
+    "/content/8-klass-1-chetvert/media/b3eafd94368970ce.webp",
+    "/content/8-klass-1-chetvert/media/4f7f04cd8a5d9e3e.webp",
+    "/content/8-klass-1-chetvert/media/fadbf550abcf64cb.webp",
+    "/content/8-klass-1-chetvert/media/54f4f7bd0bb0534b.webp",
+    "/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp"
+  ],
+  "frame": "/content/8-klass-1-chetvert/frames/8-g8.html",
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "8_Drakon_oshibki.sb3",
+      "url": "/content/8-klass-1-chetvert/files/8_Drakon_oshibki.sb3",
+      "size": 438336,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "8_Drakon_ispravleno.sb3",
+      "url": "/content/8-klass-1-chetvert/files/teacher/8_Drakon_ispravleno.sb3",
+      "size": 438489,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

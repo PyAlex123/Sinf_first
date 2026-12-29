@@ -1,0 +1,194 @@
+{
+  "id": "8-g9",
+  "group": "gos",
+  "num": 9,
+  "title": "Контрольная работа. Проект «Виртуальный питомец»",
+  "sub": "Контрольная и виртуальный питомец",
+  "icon": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 9</div><h1 class=\"h5\">Контрольная работа. Проект «Виртуальный питомец»</h1><p>Контрольная и виртуальный питомец</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>решить контрольную</li><li>разделить игру на части</li><li>сделать первую часть проекта</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 51</div><h2>Виртуальный питомец</h2><p class=\"s-big\">Голод растёт каждую секунду, миска его обнуляет</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 1,
+      "extra": false,
+      "title": "Вопросы 1–5",
+      "stars": 5
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 2,
+      "extra": false,
+      "title": "Вопросы 6–10",
+      "stars": 5
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Переменная «Голод» растёт каждую секунду</h2><p class=\"s-hint\">Фон «Bedroom 3», герой «Dog2»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 748 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"242\" height=\"346\" viewBox=\"318 94 242 346\"><image x=\"318\" y=\"94\" width=\"242\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/71f80d8beabecfff.webp\"></image><rect x=\"329\" y=\"154\" width=\"203\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"532\" cy=\"154\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"532\" y=\"159\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"187\" width=\"191\" height=\"125\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"520\" cy=\"187\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"520\" y=\"192\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"242\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"254\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/e29482ba16995538.webp\"></image><rect x=\"879\" y=\"95\" width=\"110\" height=\"29\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"989\" cy=\"95\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"989\" y=\"100\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">3</text></svg><rect x=\"254\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Щелчок по миске: Голод = 0</h2><p class=\"s-hint\">Спрайт «Bowl»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 748 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"242\" height=\"346\" viewBox=\"318 94 242 346\"><image x=\"318\" y=\"94\" width=\"242\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/e400a2dd3b2a165b.webp\"></image><rect x=\"329\" y=\"154\" width=\"203\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"532\" cy=\"154\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"532\" y=\"159\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg><rect x=\"0\" y=\"0\" width=\"242\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"254\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/4c694c542004bb2a.webp\"></image><rect x=\"879\" y=\"95\" width=\"110\" height=\"29\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"989\" cy=\"95\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"989\" y=\"100\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"254\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Если Голод &gt; 10: реплика, спрятаться, стоп все</h2><p class=\"s-hint\">Не забудь «показаться» в начале</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 817.0499877929688 423.01251220703125\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"311.04998779296875\" height=\"423.01251220703125\" viewBox=\"318 94 311.04998779296875 423.01251220703125\"><image x=\"318\" y=\"94\" width=\"311.04998779296875\" height=\"423.01251220703125\" href=\"/content/8-klass-1-chetvert/media/68b5f35991dd65c5.webp\"></image><rect x=\"340\" y=\"317\" width=\"276\" height=\"169\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"615\" cy=\"317\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"615\" y=\"322\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"154\" width=\"78\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"407\" cy=\"154\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"407\" y=\"159\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"311.04998779296875\" height=\"423.01251220703125\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"323.04998779296875\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"872 48 494 412\"><image x=\"872\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/5b0a6a5950b7b1e5.webp\"></image></svg><rect x=\"323.04998779296875\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★★</span><h2>Вторая переменная «Скука», мяч её обнуляет</h2><p class=\"s-hint\">Спрайт «Beachball»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1064.1000366210938 423.01251220703125\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"558.1000366210938\" height=\"423.01251220703125\" viewBox=\"318 94 558.1000366210938 423.01251220703125\"><image x=\"318\" y=\"94\" width=\"558.1000366210938\" height=\"423.01251220703125\" href=\"/content/8-klass-1-chetvert/media/569628e21a8f76fa.webp\"></image><rect x=\"613\" y=\"110\" width=\"107\" height=\"55\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"720\" cy=\"110\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"720\" y=\"115\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text></svg><rect x=\"0\" y=\"0\" width=\"558.1000366210938\" height=\"423.01251220703125\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"570.1000366210938\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1026 48 494 412\"><image x=\"1026\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/28f66070e5a73ce4.webp\"></image><rect x=\"1033\" y=\"122\" width=\"111\" height=\"29\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"1144\" cy=\"122\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1144\" y=\"127\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"570.1000366210938\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">свободное</span><h2>Случайный корм: Голод меньше на 1–10</h2><p class=\"s-hint\">Голод не бывает меньше 0</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 939.9000244140625 412\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"433.9000244140625\" height=\"346\" viewBox=\"318 94 433.9000244140625 346\"><image x=\"318\" y=\"94\" width=\"433.9000244140625\" height=\"346\" href=\"/content/8-klass-1-chetvert/media/aee02bf11b8998a9.webp\"></image><rect x=\"517\" y=\"159\" width=\"214\" height=\"33\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"731\" cy=\"159\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"731\" y=\"164\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"329\" y=\"192\" width=\"214\" height=\"104\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"543\" cy=\"192\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"543\" y=\"197\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"433.9000244140625\" height=\"346\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"445.9000244140625\" y=\"0\" width=\"494\" height=\"412\" viewBox=\"1066 48 494 412\"><image x=\"1066\" y=\"48\" width=\"494\" height=\"412\" href=\"/content/8-klass-1-chetvert/media/b44d06cf381164d8.webp\"></image></svg><rect x=\"445.9000244140625\" y=\"0\" width=\"494\" height=\"412\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 3,
+      "extra": true,
+      "title": "Какую новую функцию ты добавишь питомцу? Напиши переменную, что её меняет и какое условие нужно.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Голод растёт, миска его обнуляет.</li><li><span class=\"stars\">★★</span> Питомец уходит, если голод больше 10.</li><li><span class=\"stars\">★★★</span> Добавлены скука и мяч.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"480\" height=\"360\" href=\"/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: создаём свой сайт</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌐</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-1-chetvert/scenarios/8-g9.json",
+  "media": [
+    "/content/8-klass-1-chetvert/media/6bc6b004af811d94.webp",
+    "/content/8-klass-1-chetvert/media/71f80d8beabecfff.webp",
+    "/content/8-klass-1-chetvert/media/e29482ba16995538.webp",
+    "/content/8-klass-1-chetvert/media/e400a2dd3b2a165b.webp",
+    "/content/8-klass-1-chetvert/media/4c694c542004bb2a.webp",
+    "/content/8-klass-1-chetvert/media/68b5f35991dd65c5.webp",
+    "/content/8-klass-1-chetvert/media/5b0a6a5950b7b1e5.webp",
+    "/content/8-klass-1-chetvert/media/569628e21a8f76fa.webp",
+    "/content/8-klass-1-chetvert/media/28f66070e5a73ce4.webp",
+    "/content/8-klass-1-chetvert/media/aee02bf11b8998a9.webp",
+    "/content/8-klass-1-chetvert/media/b44d06cf381164d8.webp"
+  ],
+  "frame": "/content/8-klass-1-chetvert/frames/8-g9.html",
+  "apps": [
+    "scratch"
+  ],
+  "files": [
+    {
+      "name": "9_Pitomets.sb3",
+      "url": "/content/8-klass-1-chetvert/files/teacher/9_Pitomets.sb3",
+      "size": 68227,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

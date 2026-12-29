@@ -1,0 +1,108 @@
+{
+  "id": "4-klass-1-chetvert",
+  "title": "4 класс · I четверть",
+  "lessons": [
+    {
+      "id": "4-g1",
+      "group": "gos",
+      "num": 1,
+      "title": "Алгоритмы",
+      "sub": "Точные шаги к результату",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3f2fd\"></rect><rect x=\"25.0\" y=\"4.0\" width=\"150\" height=\"19.88\" rx=\"9.94\" fill=\"#ffb74d\" stroke=\"#ef6c00\" stroke-width=\"2.5\"></rect><text x=\"100\" y=\"18.14\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">Начало</text><path d=\"M100 23.88 L100 31.4\" stroke=\"#1f2a37\" stroke-width=\"2\"></path><path d=\"M96 27.4 L100 32.4 L104 27.4 Z\" fill=\"#1f2a37\"></path><rect x=\"25.0\" y=\"32.4\" width=\"150\" height=\"19.88\" rx=\"4\" fill=\"#fff\" stroke=\"#1e63d6\" stroke-width=\"2.5\"></rect><text x=\"100\" y=\"46.53999999999999\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">взять телефон</text><path d=\"M100 52.28 L100 59.8\" stroke=\"#1f2a37\" stroke-width=\"2\"></path><path d=\"M96 55.8 L100 60.8 L104 55.8 Z\" fill=\"#1f2a37\"></path><rect x=\"25.0\" y=\"60.8\" width=\"150\" height=\"19.88\" rx=\"4\" fill=\"#fff\" stroke=\"#1e63d6\" stroke-width=\"2.5\"></rect><text x=\"100\" y=\"74.94\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">включить фонарик</text><path d=\"M100 80.67999999999999 L100 88.19999999999999\" stroke=\"#1f2a37\" stroke-width=\"2\"></path><path d=\"M96 84.19999999999999 L100 89.19999999999999 L104 84.19999999999999 Z\" fill=\"#1f2a37\"></path><rect x=\"25.0\" y=\"89.19999999999999\" width=\"150\" height=\"19.88\" rx=\"4\" fill=\"#fff\" stroke=\"#1e63d6\" stroke-width=\"2.5\"></rect><text x=\"100\" y=\"103.33999999999999\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">посветить</text><path d=\"M100 109.07999999999998 L100 116.6\" stroke=\"#1f2a37\" stroke-width=\"2\"></path><path d=\"M96 112.6 L100 117.6 L104 112.6 Z\" fill=\"#1f2a37\"></path><rect x=\"25.0\" y=\"117.6\" width=\"150\" height=\"19.88\" rx=\"9.94\" fill=\"#ffb74d\" stroke=\"#ef6c00\" stroke-width=\"2.5\"></rect><text x=\"100\" y=\"131.73999999999998\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">Конец</text></svg>",
+      "screens": 27
+    },
+    {
+      "id": "4-g2",
+      "group": "gos",
+      "num": 2,
+      "title": "Разделение задачи на шаги",
+      "sub": "Декомпозиция",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ede7f6\"></rect><rect x=\"50\" y=\"112\" width=\"100\" height=\"22\" rx=\"2\" fill=\"#43a047\" stroke=\"#fff\" stroke-width=\"2\"></rect><rect x=\"56\" y=\"90\" width=\"88\" height=\"22\" rx=\"2\" fill=\"#1e63d6\" stroke=\"#fff\" stroke-width=\"2\"></rect><rect x=\"56\" y=\"68\" width=\"88\" height=\"22\" rx=\"2\" fill=\"#1e63d6\" stroke=\"#fff\" stroke-width=\"2\"></rect><rect x=\"64\" y=\"46\" width=\"72\" height=\"22\" rx=\"2\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2\"></rect><rect x=\"80\" y=\"24\" width=\"40\" height=\"22\" rx=\"2\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2\"></rect></svg>",
+      "screens": 27
+    },
+    {
+      "id": "4-g3",
+      "group": "gos",
+      "num": 3,
+      "title": "Исполнение алгоритма",
+      "sub": "Исполнитель и его команды",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><line x1=\"100\" y1=\"12\" x2=\"100\" y2=\"24\" stroke=\"#1b1b1b\" stroke-width=\"3\"></line><circle cx=\"100\" cy=\"10\" r=\"6\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"72\" y=\"24\" width=\"56\" height=\"38\" rx=\"8\" fill=\"#bdbdbd\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><circle cx=\"88\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><circle cx=\"112\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></circle><rect x=\"88\" y=\"51\" width=\"24\" height=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></rect><rect x=\"62\" y=\"66\" width=\"76\" height=\"52\" fill=\"#039be5\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"80\" y=\"74\" width=\"40\" height=\"18\" fill=\"#b3e5fc\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"></rect><circle cx=\"86\" cy=\"104\" r=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"100\" cy=\"104\" r=\"5\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><circle cx=\"114\" cy=\"104\" r=\"5\" fill=\"#43a047\" stroke=\"#1b1b1b\" stroke-width=\"2\"></circle><rect x=\"44\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"140\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"76\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect><rect x=\"108\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"></rect></svg>",
+      "screens": 26
+    },
+    {
+      "id": "4-g4",
+      "group": "gos",
+      "num": 4,
+      "title": "Циклические алгоритмы",
+      "sub": "Повторяем короче",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3e0\"></rect><path d=\"M150 75 A50 50 0 1 1 128 34\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"13\" stroke-linecap=\"round\"></path><path d=\"M112 14 L146 32 L118 56 Z\" fill=\"#ff6a00\"></path><text x=\"100\" y=\"88\" font-size=\"36\" font-weight=\"900\" fill=\"#b84a00\" text-anchor=\"middle\" font-family=\"Arial\">× 4</text></svg>",
+      "screens": 26
+    },
+    {
+      "id": "4-g5",
+      "group": "gos",
+      "num": 5,
+      "title": "Отладка алгоритма",
+      "sub": "Ищем и исправляем ошибки",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e8f5e9\"></rect><g stroke=\"#3e2723\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M70 62 L42 46 M66 82 L34 82 M70 100 L44 120 M130 62 L158 46 M134 82 L166 82 M130 100 L156 120 M90 36 L78 18 M110 36 L122 18\"></path></g><ellipse cx=\"100\" cy=\"82\" rx=\"38\" ry=\"44\" fill=\"#e53935\" stroke=\"#3e2723\" stroke-width=\"4\"></ellipse><path d=\"M100 40 L100 126\" stroke=\"#3e2723\" stroke-width=\"4\"></path><circle cx=\"100\" cy=\"42\" r=\"17\" fill=\"#3e2723\"></circle><circle cx=\"82\" cy=\"76\" r=\"7\" fill=\"#3e2723\"></circle><circle cx=\"118\" cy=\"76\" r=\"7\" fill=\"#3e2723\"></circle><circle cx=\"84\" cy=\"102\" r=\"6\" fill=\"#3e2723\"></circle><circle cx=\"116\" cy=\"102\" r=\"6\" fill=\"#3e2723\"></circle><circle cx=\"112\" cy=\"72\" r=\"46\" fill=\"#90caf9\" fill-opacity=\".35\" stroke=\"#37474f\" stroke-width=\"8\"></circle><path d=\"M146 106 L180 140\" stroke=\"#37474f\" stroke-width=\"14\" stroke-linecap=\"round\"></path></svg>",
+      "screens": 26
+    },
+    {
+      "id": "4-g6",
+      "group": "gos",
+      "num": 6,
+      "title": "Среда программирования Scratch",
+      "sub": "Первая программа для кота",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"6\" y=\"14\" width=\"188\" height=\"124\" rx=\"6\" fill=\"#e5f0ff\" stroke=\"#855cd6\" stroke-width=\"4\"></rect><rect x=\"6\" y=\"14\" width=\"188\" height=\"16\" fill=\"#855cd6\"></rect><rect x=\"14\" y=\"40\" width=\"46\" height=\"12\" rx=\"3\" fill=\"#4c97ff\"></rect><rect x=\"14\" y=\"58\" width=\"46\" height=\"12\" rx=\"3\" fill=\"#4c97ff\"></rect><rect x=\"14\" y=\"76\" width=\"46\" height=\"12\" rx=\"3\" fill=\"#9966ff\"></rect><rect x=\"14\" y=\"94\" width=\"46\" height=\"12\" rx=\"3\" fill=\"#cf63cf\"></rect><rect x=\"14\" y=\"112\" width=\"46\" height=\"12\" rx=\"3\" fill=\"#ffbf00\"></rect><rect x=\"68\" y=\"36\" width=\"60\" height=\"96\" fill=\"#fff\"></rect><rect x=\"76\" y=\"48\" width=\"40\" height=\"11\" rx=\"3\" fill=\"#ffbf00\"></rect><rect x=\"76\" y=\"60\" width=\"40\" height=\"11\" rx=\"3\" fill=\"#4c97ff\"></rect><rect x=\"134\" y=\"36\" width=\"54\" height=\"44\" fill=\"#fff\"></rect><circle cx=\"161\" cy=\"58\" r=\"9\" fill=\"#ffab19\"></circle><rect x=\"134\" y=\"86\" width=\"54\" height=\"46\" fill=\"#fff\"></rect><rect x=\"140\" y=\"104\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#d0bcf5\"></rect></svg>",
+      "screens": 28
+    },
+    {
+      "id": "4-g7",
+      "group": "gos",
+      "num": 7,
+      "title": "Спрайты и управление объектами",
+      "sub": "Новые герои и фоны",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#5d4037\"></rect><rect x=\"16\" y=\"14\" width=\"168\" height=\"110\" fill=\"#81d4fa\"></rect><rect x=\"16\" y=\"94\" width=\"168\" height=\"30\" fill=\"#9ccc65\"></rect><path d=\"M8 8 L46 8 Q42 70 20 126 L8 126 Z M192 8 L154 8 Q158 70 180 126 L192 126 Z\" fill=\"#c62828\"></path><rect y=\"124\" width=\"200\" height=\"26\" fill=\"#8d6e63\"></rect><circle cx=\"82\" cy=\"92\" r=\"12\" fill=\"#ff9800\"></circle><rect x=\"74\" y=\"102\" width=\"16\" height=\"20\" fill=\"#ff9800\"></rect><circle cx=\"122\" cy=\"94\" r=\"11\" fill=\"#8d6e63\"></circle><rect x=\"114\" y=\"104\" width=\"16\" height=\"18\" fill=\"#8d6e63\"></rect></svg>",
+      "screens": 27
+    },
+    {
+      "id": "4-g8",
+      "group": "gos",
+      "num": 8,
+      "title": "Контрольная работа № 1",
+      "sub": "Алгоритмы и Scratch",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff8e1\"></rect><path d=\"M62 20 L138 20 L134 62 Q128 90 100 92 Q72 90 66 62 Z\" fill=\"#fdd835\" stroke=\"#f2a516\" stroke-width=\"5\" stroke-linejoin=\"round\"></path><path d=\"M64 30 Q36 30 40 52 Q44 70 68 72 M136 30 Q164 30 160 52 Q156 70 132 72\" fill=\"none\" stroke=\"#f2a516\" stroke-width=\"6\"></path><rect x=\"92\" y=\"92\" width=\"16\" height=\"22\" fill=\"#f2a516\"></rect><rect x=\"68\" y=\"112\" width=\"64\" height=\"18\" rx=\"4\" fill=\"#8d6e63\"></rect><path d=\"M100 34 L106 48 L121 48 L109 57 L113 72 L100 63 L87 72 L91 57 L79 48 L94 48 Z\" fill=\"#fff\"></path></svg>",
+      "screens": 27
+    },
+    {
+      "id": "4-g9",
+      "group": "gos",
+      "num": 9,
+      "title": "Проект «Создание мультфильма в Scratch»",
+      "sub": "Мультфильм из трёх сцен",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffde7\"></rect><rect x=\"10\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#bbdefb\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"38\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">1</text><rect x=\"72\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#c8e6c9\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"100\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">2</text><rect x=\"134\" y=\"34\" width=\"56\" height=\"80\" rx=\"4\" fill=\"#ffe0b2\" stroke=\"#1f2a37\" stroke-width=\"3\"></rect><text x=\"162\" y=\"28\" font-size=\"18\" font-weight=\"800\" fill=\"#1f2a37\" text-anchor=\"middle\" font-family=\"Arial\">3</text><circle cx=\"26\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"88\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"112\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><circle cx=\"150\" cy=\"92\" r=\"8\" fill=\"#ff9800\"></circle><circle cx=\"170\" cy=\"92\" r=\"8\" fill=\"#8d6e63\"></circle><rect x=\"78\" y=\"48\" width=\"34\" height=\"18\" rx=\"6\" fill=\"#fff\" stroke=\"#546e7a\" stroke-width=\"2\"></rect></svg>",
+      "screens": 27
+    }
+  ],
+  "abc": [
+    "А",
+    "Б",
+    "В",
+    "Г",
+    "Д",
+    "Е",
+    "Ё"
+  ],
+  "abcColors": [
+    "#e53935",
+    "#1e63d6",
+    "#43a047",
+    "#1e63d6",
+    "#43a047",
+    "#e53935",
+    "#e53935"
+  ],
+  "svgDefs": "<pattern id=\"checker\" width=\"12\" height=\"12\" patternunits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fff\"></rect><rect width=\"6\" height=\"6\" fill=\"#d5d9df\"></rect><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\" fill=\"#d5d9df\"></rect></pattern><clippath id=\"cvclip\"><rect x=\"0\" y=\"0\" width=\"560\" height=\"288\"></rect></clippath><clippath id=\"duoclip\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"180\"></rect></clippath><lineargradient id=\"dsk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2f6fd0\"></stop><stop offset=\"1\" stop-color=\"#77b6f7\"></stop></lineargradient>",
+  "styles": "/content/4-klass-1-chetvert/lesson.css",
+  "pics": "/content/4-klass-1-chetvert/pics.json"
+}

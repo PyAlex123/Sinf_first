@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 66–68. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Помоги Азизе найти ошибку» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Scratch: костюмы и фон."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что в разветвляющемся алгоритме действие зависит от условия, и выполняет такой алгоритм.</p>",
+  "words": [
+    "условие",
+    "ветка",
+    "разветвляющийся алгоритм",
+    "если — то — иначе"
+  ],
+  "before": [
+    "Две карточки: зелёная и красная, для игры в светофор."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/4f28a67f9d046907.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Что вы надели сегодня? А если бы пошёл снег? Вы сделали выбор. Алгоритмы тоже так умеют.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d4cbbddee8fce1ba.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Красный — стой, зелёный — проходи. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Светофор!»</p><p>Поднимайте карточки: зелёная — шагаем на месте, красная — замираем.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/b99a7833ae0306e5.webp\" alt=\"Экран: Правило\"></figure><p class=\"note\">Учебник, с. 66</p><blockquote class=\"say\"><span>Учитель:</span> <i>От чего зависит действие?</i></blockquote><p class=\"kids\"><span>Дети:</span> «От условия».</p><p>Ветка дерева расходится на две. Так и алгоритм: идём по одной ветке.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Светофор</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/f54a2f1988f4a247.webp\" alt=\"Экран: Светофор\"></figure><p class=\"note\">Учебник, с. 66</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какое здесь условие? Что делаем, если оно верно? А если нет?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Горит зелёный?» Да — идём. Нет — ждём.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что надеть?</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/ea8028a683fe2384.webp\" alt=\"Экран: Что надеть?\"></figure><p class=\"note\">Учебник, с. 68</p><blockquote class=\"say\"><span>Учитель:</span> <i>Посмотрим в окно. Есть дождь? Идём по стрелке «да». Нет дождя? По стрелке «нет».</i></blockquote><p class=\"kids\"><span>Дети:</span> Дождь — сапоги. Солнце — туфли.</p><p class=\"kids\"><span>Ответы:</span> 1) сапоги; 2) туфли</p><p><b>Выполняется только одна ветка.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ошибка Азизы</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e3f4083472cb2d3a.webp\" alt=\"Экран: Ошибка Азизы\"></figure><p class=\"note\">Учебник, с. 67</p><blockquote class=\"say\"><span>Учитель:</span> <i>На что делятся чётные числа: 2, 4, 6, 8?</i></blockquote><p class=\"kids\"><span>Дети:</span> «На 2!» Ошибка во второй строке.</p><p>Кто не помнит чётные числа: их можно разложить по парам.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Выбери ветку: светофор</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/225f5202016a7fc1.webp\" alt=\"Экран: Выбери ветку: светофор\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Проверьте условие и нажмите на нужную ветку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Ждать; 2) Перейти</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чётное или нечётное?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/2ffe123c31f8bdd6.webp\" alt=\"Экран: Чётное или нечётное?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Мы исправили алгоритм Азизы. Проверим его на числах.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Чётное; 2) Нечётное; 3) Чётное; 4) Нечётное</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Соедини «если» и «то»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e791397ace358929.webp\" alt=\"Экран: Соедини «если» и «то»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите нижние карточки на свои места.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Если темно, — включи свет; Если холодно, — надень шапку; Если хочешь пить, — налей воды; Если устали глаза, — сделай перерыв</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой это алгоритм?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/4b8308923f45cc0f.webp\" alt=\"Экран: Какой это алгоритм?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>линейный: Взять, сложить, склеить, Встать, умыться, поесть, Открыть, прочитать, закрыть<br>разветвляющийся: Если дождь — зонт, иначе кепка, Если число чётное — хлопни, Если зелёный — иди, иначе стой</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/24f0a54a03c8b41c.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> УСЛОВИЕ, ВЕТКА, ВЫБОР</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/8ad32312b8566768.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди условие</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/d9f937f91e8afad8.webp\" alt=\"Экран: Найди условие\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Условие — это то, что проверяем. На него отвечают «да» или «нет».</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) пошёл снег; 2) батарейка разрядилась; 3) звонят</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что будет, если «нет»?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/26ecd74e5594b286.webp\" alt=\"Экран: Что будет, если «нет»?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) пойдёт домой; 2) играю; 3) иду в школу</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Числовая машина</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/9663fcc65c518bd0.webp\" alt=\"Экран: Числовая машина\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Проверяем: больше 8? Само число 8 не больше 8!</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) Отнять 5; 2) Прибавить 3; 3) Прибавить 3</p><p>Спросите, что получится на выходе: 12 − 5 = 7, 5 + 3 = 8, 8 + 3 = 11.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Проверь алгоритм на числах</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/bfb90c4ce5c8336f.webp\" alt=\"Экран: Проверь алгоритм на числах\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала проверьте условие, потом считайте. Последний вопрос — для самых внимательных.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) 4; 2) 11; 3) 15 или 4</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/0988f5687eb666f9.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> УСЛОВИЕ, РАЗВИЛКА</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Идёт дождь! Лови то, что пригодится</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/31180b71f7ac430b.webp\" alt=\"Экран: Идёт дождь! Лови то, что пригодится\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: зонт, сапоги</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй развилку: две дороги и что на них</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/dfd0c67cb43f9d85.webp\" alt=\"Экран: Нарисуй развилку: две дороги и что на них\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-3-chetvert/media/e5bb0b91c83b5fc4.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: придумайте предложение со словом «если».</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какой алгоритм называется разветвляющимся? Сколько веток выполняется? Приведите пример с «если».</i></blockquote><p class=\"kids\"><span>Дети:</span> «Действие зависит от условия». «Одна». «Если холодно, надену шапку».</p><p><b>Дома:</b> с. 68: ответить на вопросы. Придумать три предложения «Если…, то…, иначе…».</p><p><b>В следующий раз:</b> урок 26, «Блок-схема разветвляющегося алгоритма».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Хочет выполнить обе ветки</td><td>«Можно ли сразу надеть и сапоги, и туфли? Идём только по одной стрелке».</td></tr><tr><td>Путает условие и действие</td><td>«На условие отвечают „да“ или „нет“. А действие надо сделать».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

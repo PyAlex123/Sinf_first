@@ -1,0 +1,83 @@
+{
+  "lead": "Тема — <b>Ищем ошибку в таблице</b>. Ученик проверяет таблицу на разных данных, находит и исправляет ошибку.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 71–74, занятия 3.1–3.2"
+    },
+    {
+      "label": "Программа",
+      "value": "Excel"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 19: условие проверяют на разных числах, таблицу тоже."
+    }
+  ],
+  "goal": "<p>Ученик проверяет таблицу на разных данных, находит и исправляет ошибку.</p>",
+  "words": [
+    "тестирование",
+    "тестовые данные",
+    "ожидаемый результат"
+  ],
+  "before": [
+    "Файлы 19_Pristavka_oshibka.xlsx и 19_Vysshaya_liga.xlsx на каждый ПК.",
+    "Калькулятор на компьютере."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня вы испытатели. В одном файле спрятана ошибка, её нужно найти. Мышку берём по команде. Аналитики, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Новую игру сразу отдают игрокам?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, сначала её проверяют.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как проверить, что таблица считает верно?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Посчитать самим и сравнить.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Правильно. Меняем данные, считаем на калькуляторе и сравниваем.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: составить тестовую таблицу; найти ошибку в чужом файле; проверить свою таблицу.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Сломанный калькулятор» — 4 мин</h4><p>Учитель загадывает правило «умножить на 2», но для чисел больше 10 отвечает всегда 20.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Говорите числа, я отвечаю.»</i></blockquote><p class=\"kids\"><span>Дети:</span> 3! — 6. 5! — 10. 15! — 20.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где ошибка?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Для больших чисел ответ всегда один и тот же.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Одной проверки хватило бы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, на числе 3 всё было верно.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что меняем</th><th>Ждём</th><th>Получили</th><th>Верно?</th></tr><tr><td>Деньги 10&nbsp;000, расходы 3&nbsp;500</td><td>6&nbsp;500</td><td>6&nbsp;500</td><td>✔</td></tr><tr><td>Деньги 15&nbsp;000, расходы 3&nbsp;500</td><td>11&nbsp;500</td><td>?</td><td>?</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Таблица тестов</figcaption></figure><h4>Учебник, с. 71–72 — 6 мин</h4><p>Рассмотрите таблицу тестов: данные, что ждём, что получили.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Откуда берём «что ждём»?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Считаем сами, на калькуляторе.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делаем, если числа не совпали?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Ищем ошибку в формуле, исправляем и проверяем снова.</p><p class=\"note\">Для учителя: на с. 72 в образце напечатано 3&nbsp;500 накоплений и 229 недель. Верно 6&nbsp;500 и 123. На с. 74 расходы должны быть 3&nbsp;500, а не 6&nbsp;500.</p>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Аналитики, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-tst\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Что ждём?</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"7\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Новые данные: карманные деньги 15&nbsp;000, приставка 500&nbsp;000. Сначала считаем сами, без Excel.»</i></blockquote><ol class=\"do\"><li>Накопления: 15&nbsp;000 − 3&nbsp;500 = 11&nbsp;500.</li><li>Недель: 500&nbsp;000 ÷ 11&nbsp;500 ≈ 43.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th></th><th>Ждём</th></tr><tr><td>Накопления</td><td>11&nbsp;500</td></tr><tr><td>Недель до покупки</td><td>43</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Занятие 3.1: ответы для учителя</figcaption></figure></div><div class=\"stepcard\" id=\"step-fnd\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Ищем ошибку</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте файл «19_Pristavka_oshibka». Введите новые данные. Что изменилось, а что нет?»</i></blockquote><ol class=\"do\"><li>B5 изменилась: 11&nbsp;500, верно.</li><li>B6 осталась 123, а ждали 43. Здесь ошибка.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 880 226\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"880\" height=\"226\" href=\"/content/7-klass-3-chetvert/media/0ca5520125dea173.webp\"></image><rect class=\"hl\" x=\"263\" y=\"185\" width=\"131\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect></svg></div></div><figcaption><b>Рисунок 3.</b> Занятие 3.1: ошибка в ячейке B6</figcaption></figure></div><div class=\"stepcard\" id=\"step-fix\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Исправляем</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Щёлкните B6. В строке формул стоит 123, а не формула. Кто-то вписал ответ руками.»</i></blockquote><ol class=\"do\"><li>B6: =F3/B5, Enter.</li><li>Теперь 43, как мы и ждали.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 880 241\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"880\" height=\"241\" href=\"/content/7-klass-3-chetvert/media/1da81d254457cf23.webp\"></image><rect class=\"hl\" x=\"169\" y=\"10\" width=\"306\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"481\" cy=\"13\" r=\"12.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"481\" y=\"18.1\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"263\" y=\"200\" width=\"131\" height=\"33\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.5\"></rect><circle cx=\"400\" cy=\"196\" r=\"12.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"400\" y=\"201.4\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 3.1: формула (1) и верный ответ (2)</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: ищем «ошибку»: взгляд на дверь, окно, доску, потолок, 4 круга.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 5.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Верно — неверно»: 2 × 2 = 4 — прыжок, 5 × 5 = 30 — присели, ещё четыре примера.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-frm\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Все формулы сразу</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Есть быстрый способ найти вписанные числа: показать все формулы на листе.»</i></blockquote><ol class=\"do\"><li>«Формулы» → «Показать формулы».</li><li>Там, где должна быть формула, а стоит число, — ошибка.</li><li>Нажать ещё раз, чтобы вернуть обычный вид.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1100 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1100\" height=\"340\" href=\"/content/7-klass-3-chetvert/media/972b29c76eafabde.webp\"></image><rect class=\"hl\" x=\"931\" y=\"25\" width=\"120\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.4\"></rect><circle cx=\"1058\" cy=\"21\" r=\"14.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1058\" y=\"26.5\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"499\" y=\"273\" width=\"256\" height=\"62\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.4\"></rect><circle cx=\"762\" cy=\"269\" r=\"14.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"762\" y=\"274.5\" font-size=\"19\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 6.</b> Занятие 3.1: кнопка (1) и формулы (2)</figcaption></figure></div><div class=\"stepcard\" id=\"step-lig\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Тест для лиги</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте свою таблицу «Лига» или файл «19_Vysshaya_liga». Новые данные: 300 участников, взнос 12&nbsp;000, призы 900&nbsp;000, 400&nbsp;000 и 200&nbsp;000.»</i></blockquote><ol class=\"do\"><li>Сначала посчитать на калькуляторе, потом ввести в Excel.</li><li>После проверки вернуть старые числа: Ctrl + Z.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th></th><th>Ждём</th></tr><tr><td>Сумма призов</td><td>1&nbsp;500&nbsp;000</td></tr><tr><td>Доход</td><td>3&nbsp;600&nbsp;000</td></tr><tr><td>Прибыль</td><td>2&nbsp;100&nbsp;000</td></tr></tbody></table></div></div><figcaption><b>Рисунок 7.</b> Занятие 3.2: ответы для учителя</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 19, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как вы нашли ошибку? Что её выдало?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто проверял таблицу соседа? Нашли что-нибудь?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Хватит ли одной проверки?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, нужны разные данные.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как увидеть все формулы сразу?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Формулы → Показать формулы.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз таблица ответит на вопрос «Что будет, если…?»»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Проверку таблицы «Лига» дать на дом.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Проверено, что ответ не меняется, ошибка найдена.</td></tr><tr><td class=\"stars\">★★</td><td>Формула исправлена, показывает 43.</td></tr><tr><td class=\"stars\">★★★</td><td>Таблица «Лига» прошла второй тест: 1&nbsp;500&nbsp;000, 3&nbsp;600&nbsp;000 и 2&nbsp;100&nbsp;000.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Смотрит только на число и говорит «всё верно».</td><td>Измените данные. Если ответ не изменился, там не формула.</td></tr><tr><td>Стирает 123 и печатает 43.</td><td>Опять готовое число! Нужна формула =F3/B5.</td></tr><tr><td>Не может вернуть обычный вид после «Показать формулы».</td><td>Нажмите ту же кнопку ещё раз.</td></tr></tbody></table>"
+}

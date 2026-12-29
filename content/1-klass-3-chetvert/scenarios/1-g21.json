@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 50–51. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Команды водителя», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, мини-мультик. Герой идёт по сцене по таким же стрелкам."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок описывает путь словами «прямо», «налево», «направо», «вверх», «вниз» и ведёт героя по стрелкам.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1ac74e3bc5f112dd.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, водители! Возьмите в руки невидимый руль. Повернули направо! Налево!</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ea0ed531a79c2960.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сама не ходит, а дорогу показывает. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Стрелка! Знак!»</p><p>Спросите, где дети видели стрелки: на дороге, в магазине, на клавиатуре.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Команды водителя</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/73d6bf7c14206fbb.webp\" alt=\"Экран: Команды водителя\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что делает водитель, когда видит такую стрелку?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Прямо — прямо; налево — налево; направо — направо; знак «Стоп» — стоять!.</p><p>Поиграйте: вы показываете стрелку, дети поворачивают «руль».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Карта города</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ac2939e023fa3668.webp\" alt=\"Экран: Карта города\"></figure><p class=\"note\">Учебник, с. 50, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Машина заправилась и поехала. Расскажите её путь: прямо, налево, направо.</i></blockquote><p class=\"kids\"><span>Ответы:</span> От заправки. Налево. Больница. Направо. К школе.</p><p>Дайте игрушечную машинку или ластик: пусть ребёнок ведёт её и поворачивает вместе с ней.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Черепаха и яблоко</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/5613ef6f49ba00f4.webp\" alt=\"Экран: Черепаха и яблоко\"></figure><p class=\"note\">Учебник, с. 51, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Черепаха прошла две клетки вправо и три вверх. Дошла до яблока? Куда ещё повернуть?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Ещё направо, одну клетку».</p><p class=\"kids\"><span>Ответы:</span> Например: →→↑↑↑→. Верна любая дорога, которая приводит к яблоку.</p><p>Нажимайте стрелки под диктовку детей, потом «Пуск». Посмотрите, что получилось.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рыбка в аквариуме</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9f2855e23b1f3c93.webp\" alt=\"Экран: Рыбка в аквариуме\"></figure><p class=\"note\">Учебник, с. 51, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Рыбка плывёт по стрелкам. В какой клетке она остановится?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Столбец 1, ряд 2 сверху; столбец 3, ряд 2 сверху; столбец 3, ряд 4 сверху.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>За рулём</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/3d2e42d653477db5.webp\" alt=\"Экран: За рулём\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Средняя кнопка: вперёд. Крайние: повернуть. Поворот не двигает машину, только меняет, куда она смотрит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Прямо, прямо, прямо, направо, прямо, прямо, прямо, прямо; дорога в лабиринте одна.</p><p>Самое новое на уроке. Если путается, пусть повернёт голову так, как стоит машина.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Знаки</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e20867aaccb5650e.webp\" alt=\"Экран: Знаки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какой знак поставим на этой дороге?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Поворот направо; прямо; перечёркнутый поворот налево.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Диктант стрелок</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/8d30d2ad4736b13d.webp\" alt=\"Экран: Диктант стрелок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте и ставьте стрелки по порядку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вправо → вправо → вверх → влево; вниз → вправо → вниз → вправо.</p><p>Синяя кнопка повторит задание вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/fa5240fe511a13b5.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 51, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — МАШИНА, 2 — АРБУЗ, 3 — НОЖ.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/a280e59624240595.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Держим руль: направо, налево, прямо, стоп! (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Два шага вперёд, поворот направо, ещё шаг (40 с). Моргай быстро-быстро вместе с совой (20 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Программа для машины</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e335221d0096ba06.webp\" alt=\"Экран: Программа для машины\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала вся дорога, потом «Пуск». Ошиблись? Сотрите последнюю стрелку.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ↑↑→→; ↑↑↑→→↓→→↓.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три дороги</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f24fd761ee1b149a.webp\" alt=\"Экран: Три дороги\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>У корабля своя дорога, у самолёта своя.</i></blockquote><p class=\"kids\"><span>Ответы:</span> По дороге: автобус, такси, грузовик, велосипед. По воде: корабль, парусник. По небу: самолёт, вертолёт, ракета.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Как вернуться</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/9998df3bda6f50ce.webp\" alt=\"Экран: Как вернуться\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кот ушёл. Какая стрелка вернёт его назад?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Влево; вниз; вниз и влево.</p><p>Обратно идём с конца: последний шаг отменяем первым.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кто куда едет</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/636a36bc4cba955d.webp\" alt=\"Экран: Кто куда едет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Скорая едет в больницу, автобус к остановке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Скорая помощь и больница; пожарная машина и огонь; трактор и кукуруза; автобус и остановка; машина и гараж.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/d7da53352a037d43.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Вниз, такси, парк.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/376de8c44b0b1180.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй дорогу и расставь знаки.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e2f891b2f41aaf25.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только скорую помощь!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/00cb4d95b0a2fa89.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом один ребёнок идёт по классу по командам другого: «прямо, налево, стоп».</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Какие направления вы знаете? Как объяснить другу дорогу?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Прямо, налево, направо, вверх, вниз».</p><p><b>Дома, по желанию:</b> рассказать взрослому дорогу от дома до магазина словами «прямо», «налево», «направо».</p><p><b>В следующий раз:</b> урок 22, «Длинный — короткий».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает поворот и шаг</td><td>«Сначала повернись, потом шагни». Встаньте рядом и покажите ногами.</td></tr><tr><td>Строит программу без счёта</td><td>«Поставь палец на героя, сделай шаг, поставь стрелку».</td></tr><tr><td>Дорога не доходит</td><td>Кнопка «Стереть» убирает только последнюю стрелку, начинать заново не нужно.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

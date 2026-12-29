@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Алгоритмы</title>
+<style>:root{--ink:#1f2a37;--muted:#5d6876;--acc:#ff6a00;--ok:#2e9d55;--line:#ffd7b5;--bg:#fff7ef}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;user-select:none}
+button{font:inherit;cursor:pointer}
+.bar{height:64px;flex:none;display:flex;align-items:center;gap:16px;padding:0 18px;background:#fff;border-bottom:3px solid var(--line)}
+.logo{border:none;background:none;display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--acc);padding:6px 8px;border-radius:12px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo:hover{background:#fff1e6}.logo i{display:inline-flex;gap:3px;flex:none}.logo b{width:12px;height:12px;border-radius:3px;display:inline-block}
+.prog{flex:1;height:12px;background:#f3e3d4;border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.count{font-weight:800;font-size:18px;color:var(--muted);min-width:70px;text-align:right}
+.score{font-size:22px;font-weight:800;color:#f2a516;min-width:60px;text-align:right}
+#stage{flex:1;position:relative;overflow:hidden}
+.nav{height:76px;flex:none;display:flex;align-items:center;padding:0 22px;gap:12px;background:#fff;border-top:3px solid var(--line)}
+.sp{flex:1}
+.nb{border:none;border-radius:16px;padding:12px 26px;font-size:22px;font-weight:800;background:#fff1e6;color:#b84a00}
+.nb.go2{background:var(--acc);color:#fff;box-shadow:0 5px 0 #b84a00}.nb:disabled{opacity:.35;cursor:default}
+body.home .nav,body.home .prog,body.home .count{visibility:hidden}
+/* ---------- меню */
+.menu{position:absolute;inset:0;overflow:auto;padding:26px 30px 40px}
+.menu h1{margin:0 0 6px;font-size:40px;color:var(--acc);text-align:center}.menu .subt{text-align:center;font-size:20px;margin:0 0 22px;color:var(--muted)}
+.grp{max-width:1150px;margin:0 auto 26px}.grp h2{font-size:24px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.grp h2 span{font-size:14px;font-weight:700;background:#fff1e6;color:#b84a00;border-radius:99px;padding:4px 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.lcard{position:relative;background:#fff;border-radius:24px;box-shadow:0 6px 0 #f0d2b8,0 10px 24px #0001;display:flex;gap:16px;align-items:center;padding:16px;border:3px solid transparent;text-align:left}
+.lcard:hover{border-color:var(--acc)}.lcard svg{width:120px;height:90px;border-radius:14px;flex:none}
+.lcard .num{font-size:15px;font-weight:800;color:var(--acc);text-transform:uppercase}.lcard b{display:block;font-size:21px;line-height:1.15;margin:2px 0 4px;overflow-wrap:anywhere}
+.lcard .ls{font-size:17px;color:var(--muted)}.lcard .st{font-size:18px;color:#f2a516;font-weight:800;margin-top:6px}
+.tlink{position:absolute;right:14px;top:10px;font-size:13px;color:#8a6a52;text-decoration:none;background:#fff7ef;border-radius:99px;padding:3px 10px}
+.tlink:hover{color:var(--acc)}
+/* ---------- слайды (как в презентации) */
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4vw;padding:3vh 4vw}
+.s-text{flex:0 0 30%;max-width:540px}
+.s-fig{flex:1;max-width:min(66vw,110vh);display:flex;justify-content:center}
+.s-fig .fig-svg{max-height:66vh;width:100%;background:#fff;border-radius:18px;padding:10px;box-shadow:0 6px 30px rgba(0,0,0,.08)}
+.s-fig .fig-svg.shot{padding:0;border:1px solid #d6dbe2}
+.fig-svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.s-stage{display:inline-block;background:#fff1e6;border:1.5px solid #ffc89e;color:#c24e00;border-radius:999px;padding:.15em .8em;font-weight:700;font-size:clamp(14px,1.35vw,22px);margin-bottom:.6em}
+.s-num,.s-kicker{font-weight:800;color:var(--acc);font-size:clamp(18px,2.2vw,32px);text-transform:uppercase;letter-spacing:.05em}
+.stars{color:var(--acc);letter-spacing:2px;font-weight:700;white-space:nowrap}.stars.free{color:#8e6bd6;letter-spacing:0;font-size:.85rem}
+.slide .stars{font-size:clamp(22px,3vw,44px)}
+.slide h2{font-size:clamp(28px,3.4vw,54px);line-height:1.15;margin:.3em 0 .4em}
+.s-hint{font-size:clamp(18px,2vw,30px);color:var(--muted);margin:0}
+.s-big{font-size:clamp(24px,3vw,48px);font-weight:700;line-height:1.25;margin:.2em 0}
+.s-list{font-size:clamp(20px,2.4vw,38px);font-weight:600;padding-left:1.2em;margin:.3em 0}.s-list li{margin:.25em 0}
+.slide.text.wide{flex-direction:column;gap:2vh}.slide.text.wide .s-text{max-width:none;flex:none;text-align:center}.slide.text.wide .s-fig{flex:none;width:min(80vw,105vh)}
+.slide.text.wide .s-fig .fig-svg{max-height:50vh}
+.slide.title{flex-direction:column;gap:1vh}.s-title{text-align:center}
+.s-title h1{font-size:clamp(34px,5vw,76px);margin:.1em 0}.s-title p{font-size:clamp(20px,2.4vw,34px);color:var(--muted);margin:0}
+.slide.title .s-fig{flex:none;width:min(66vw,84vh)}.slide.title .s-fig .fig-svg{max-height:50vh}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}.hl{animation:pulse 1.4s ease-in-out infinite}
+/* ---------- задания (тренажёр и печать) */
+.fit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.task{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:700;max-width:1100px;text-align:center}
+.task .lv{font-size:16px;background:#fff1e6;color:#b84a00;border-radius:20px;padding:4px 12px;white-space:nowrap}
+.spk{width:52px;height:52px;border-radius:50%;border:none;background:var(--acc);color:#fff;font-size:24px;flex:none}
+.row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.slot{width:200px;height:170px;border:4px dashed #f0b98a;border-radius:18px;background:#fffdfa;position:relative;display:flex;align-items:center;justify-content:center}
+.slot .n{position:absolute;top:-16px;left:-12px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.slot.filled{border-style:solid;border-color:var(--ok);background:#fff}.slot.hot,.gap.hot{background:#fff1e6;border-color:var(--acc)}
+.card{width:180px;height:140px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #f0d2b8,0 6px 16px #0001;overflow:hidden;cursor:grab;touch-action:none;border:3px solid #fff}
+.card svg{width:100%;height:100%;display:block}.card.sel,.tile.sel{border-color:var(--acc)}
+.tray{min-height:160px;padding:12px;border-radius:20px;background:#ffe9d6}.tray:empty{visibility:hidden}
+.tile{min-width:86px;height:86px;padding:0 14px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #f0d2b8;font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;border:3px solid #fff}
+.gap{min-width:96px;height:96px;border-radius:18px;border:4px dashed #f0b98a;background:#fffdfa;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800}
+.gap.filled{border-style:solid;border-color:var(--ok)}
+.cell{min-width:96px;height:96px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;box-shadow:inset 0 0 0 3px #e7d3c2}
+.train{display:flex;align-items:flex-end;gap:10px;padding:10px 10px 26px}
+.train .wag{position:relative}.train .wag:after{content:"";position:absolute;bottom:-20px;left:14px;width:20px;height:20px;border-radius:50%;background:#455a64;box-shadow:52px 0 0 #455a64}
+.loco{width:120px;height:110px}
+.nbr{display:flex;gap:18px;align-items:flex-end}.nbr .lab{font-size:20px;font-weight:700;color:#b84a00;text-align:center;margin-bottom:6px}
+.nbr .mid{background:#ffeb3b;box-shadow:inset 0 0 0 4px #f2a516}
+.opt{border:none;background:#fff;border-radius:18px;box-shadow:0 4px 0 #f0d2b8,0 6px 16px #0001;padding:8px}
+.opt svg{width:220px;height:165px;display:block}.opt.abc{width:110px;height:120px;font-size:72px;font-weight:900;padding:0}
+.show{display:flex;align-items:center;gap:14px}.show .card{cursor:default}.q{font-size:64px;font-weight:900;color:#f0b98a}
+.shake{animation:sh .45s}@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.drag{position:fixed;z-index:50;pointer-events:none;transform:scale(1.06) rotate(-2deg);opacity:.95}
+/* печать слова */
+.tpic{width:300px;height:225px;border-radius:20px;background:#fff;box-shadow:0 6px 18px #0001;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tpic svg{width:100%;height:100%}
+.tboxes{display:flex;gap:12px}
+.tbox{width:84px;height:100px;border-radius:16px;background:#fff;border:4px solid #f0b98a;font-size:62px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.tbox.cur{border-color:var(--acc);box-shadow:0 0 0 5px #ffd7b5}.tbox.ok{border-color:var(--ok);background:#ecf8f0}.tbox.bad{border-color:#e53935;background:#fdecea;color:#c62828}
+.tbox .ph{color:#d9c3b0}
+.keys{display:flex;gap:18px;align-items:center;font-size:19px;color:var(--muted);flex-wrap:wrap;justify-content:center}
+kbd{display:inline-block;border:2px solid #cdb7a3;border-bottom-width:5px;border-radius:9px;padding:3px 10px;background:#fff;font:700 18px "Segoe UI",Arial;color:var(--ink)}
+.hintb{border:none;background:#fff1e6;color:#b84a00;border-radius:14px;padding:8px 16px;font-weight:800;font-size:18px}
+.lay{font-size:17px;color:#b84a00;background:#fff1e6;border-radius:12px;padding:6px 12px;visibility:hidden}.lay.on{visibility:visible}
+/* окно «Молодец» */
+.win{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:60}
+.win .box{background:#fff;border-radius:28px;padding:28px 40px;text-align:center;min-width:420px;box-shadow:0 20px 60px #0004}
+.win .big{font-size:46px;font-weight:900;color:var(--ok)}.win .st{font-size:56px;color:#f2a516;letter-spacing:6px}
+.win .msg{font-size:22px;font-weight:700;margin:6px 0 10px;color:#b84a00}.win svg{width:200px;height:150px;display:block;margin:8px auto}
+.go{border:none;background:var(--acc);color:#fff;border-radius:16px;padding:14px 34px;font-size:26px;font-weight:800;margin-top:10px;box-shadow:0 5px 0 #b84a00}
+@media (max-aspect-ratio:1/1){.slide{flex-direction:column}.s-text{flex:none;max-width:none}.s-fig{max-width:92vw}}
+.opt.txt{min-width:200px;padding:22px 30px;font-size:34px;font-weight:800;color:var(--ink)}
+.bin{width:380px;min-height:220px;border-radius:22px;border:5px dashed var(--bc);background:#fff;display:flex;flex-direction:column;align-items:center;padding:10px}
+.bin.hot{background:#fff1e6}.bin .bl{font-size:30px;font-weight:900;color:var(--bc);margin-bottom:6px}
+.bin .bc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.mini{width:100px;height:75px;border-radius:10px;overflow:hidden;box-shadow:0 2px 6px #0002}.mini svg{width:100%;height:100%;display:block}
+.card.sm{width:150px;height:113px}
+
+/* ---------- меню четверти: строки КТП */
+.ktp{max-width:1180px;margin:0 auto}
+.khead,.krow{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.khead{position:sticky;top:-26px;z-index:3;background:var(--bg);padding:6px 0 12px}
+.kh{display:flex;align-items:baseline;gap:10px;font-size:23px;padding-left:6px}.kh b{color:var(--acc)}.kh.kr b{color:#7b3fc4}
+.kh i{font-style:normal;font-size:14px;font-weight:700;background:#fff1e6;color:#b84a00;border-radius:99px;padding:4px 12px}.kh.kr i{background:#f2eafc;color:#6a32b0}
+.krow{margin-bottom:18px}
+.knum{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:20px;box-shadow:0 6px 0 #f0d2b8;font-size:34px;font-weight:900;color:var(--ink);line-height:1}
+.knum small{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.lcard{padding:12px 14px}.lcard svg{width:112px;height:84px}.lcard b{font-size:20px}.lcard .ls{font-size:16px}.lcard .st{font-size:16px;margin-top:4px}
+.lcard.kr{box-shadow:0 6px 0 #dccbf3,0 10px 24px #0001}.lcard.kr:hover{border-color:#8e4fe0}.lcard.kr .num{color:#7b3fc4}
+.lcard .num{font-size:13px}
+.lcard.empty{background:transparent;box-shadow:none;border:3px dashed #ead7c6}
+@media (max-width:860px){.khead{display:none}.krow{grid-template-columns:1fr}.knum{flex-direction:row;gap:8px;padding:8px;font-size:24px}.knum small{margin:0}}
+
+/* таблица кода (2 класс: шифры) и подписи-коды над окошками слова */
+.ctab{display:grid;gap:5px;justify-content:center;margin:0 auto}
+.ctab .cc{min-width:54px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px #e7d3c2;text-align:center;padding:3px 4px}
+.ctab .cc i{display:block;font-style:normal;font-size:22px;font-weight:800;color:#b84a00;border-bottom:2px solid #f3e2d3}
+.ctab .cc b{display:block;font-size:30px;font-weight:800;line-height:1.25}
+.row .lab{font-size:28px;font-weight:800;color:#b84a00;text-align:center;margin-bottom:4px}
+.show.big .card{width:400px;height:300px}
+
+.ktp.one{max-width:760px}.ktp.one .khead,.ktp.one .krow{grid-template-columns:76px minmax(0,1fr)}
+.robo{display:flex;gap:26px;align-items:flex-start}.rmap{border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #0002;background:#fff;line-height:0}
+.rside{width:500px;display:flex;flex-direction:column;gap:10px}.rl{font-size:18px;font-weight:800;color:#b84a00}
+.rcmds{display:flex;flex-wrap:wrap;gap:8px}.rcmds button{border:none;border-radius:12px;background:#1e63d6;color:#fff;font:inherit;font-size:17px;font-weight:700;padding:9px 13px;display:flex;gap:8px;align-items:center;cursor:pointer;box-shadow:0 3px 0 #123f8c}.rcmds b{font-size:22px;line-height:1}
+.rprog{min-height:60px;background:#fff;border:3px dashed #f0b98a;border-radius:16px;padding:9px;display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+.rprog.loop{flex-direction:column;border:none;background:#ffab19;padding:0 0 14px}.rrep{color:#fff;font-size:22px;font-weight:800;padding:8px 14px 0;display:flex;align-items:center;gap:8px}.rrep b{background:#fff;color:#1f2a37;border-radius:18px;min-width:44px;text-align:center;padding:2px 8px}.rrep button{width:34px;height:34px;border:none;border-radius:50%;font-size:22px;font-weight:900;line-height:1;background:#fff3;color:#fff;cursor:pointer}
+.rbody{margin-left:20px;background:#fff;border-radius:12px 0 0 12px;padding:9px;min-height:56px;display:flex;flex-wrap:wrap;gap:7px}
+.chip{width:44px;height:44px;border:3px solid #fff;border-radius:11px;background:#4c97ff;color:#fff;font-size:22px;font-weight:900;line-height:1;cursor:pointer;padding:0;box-shadow:0 2px 6px #0002}.chip.ph{background:#fff;border:3px dashed #c9d4e4;box-shadow:none;box-sizing:border-box}.chip.sel{border-color:var(--acc);background:#1e63d6}.chip.cur{background:#ff6a00}
+.rbtn{display:flex;gap:8px}.rbtn button,.jug button,.jside button,.hs button{border:none;border-radius:12px;font:inherit;font-size:17px;font-weight:800;padding:10px 15px;background:#fff1e6;color:#b84a00;cursor:pointer}.rbtn .rrun{background:#2e9d55;color:#fff}
+.rmsg{min-height:26px;font-size:18px;font-weight:700;color:var(--muted)}.rmsg.bad{color:#d32f2f}.rmsg.ok{color:#2e9d55}
+.pour{display:flex;gap:40px;align-items:flex-end}.jug{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:20px}.jug button{width:220px}.jn{font-size:30px;font-weight:900;color:#1e63d6}.jside{align-self:center;font-size:26px;line-height:1.7;background:#fff;border-radius:18px;padding:18px 26px}
+.pegs{display:flex;gap:16px}.peg{border:4px solid #fff;border-radius:18px;background:#fff;cursor:pointer;font-size:24px;padding:6px}.peg.sel{border-color:var(--acc)}.hs{text-align:center;font-size:22px;margin-top:14px}
+.row.many{gap:12px;flex-wrap:nowrap}.many .slot{width:166px;height:138px}.many .card{width:154px;height:118px}
+.wrap>.row:not(.many){max-width:1090px}
+</style>
+<style>body:not(.shown){visibility:hidden}.bar,.nav{display:none!important}</style>
+</head><body><header class="bar"><button class="logo" id="bHome" title="Все уроки"><i><b style="background:#e53935"></b><b style="background:#fdd835"></b><b style="background:#43a047"></b></i><span id="ltitle">4 класс · I четверть</span></button>
+<div class="prog" id="prog"><i id="pfill"></i></div><div class="count" id="count"></div><div class="score" id="score"></div></header>
+<main id="stage"></main>
+<footer class="nav" id="nav"><button class="nb" id="bPrev">← Назад</button><div class="sp"></div><button class="nb go2" id="bNext">Дальше →</button></footer>
+<script type="text/plain" id="engine">const TITLE = "4 класс · I четверть", TEACHER = "4_klass_1_chetvert_uchitel.html", LBL = {"g": "Гос программа", "gh": "задания в браузере и Scratch", "k": "Кружок", "kh": ""}, APPS = [{"id":"g1","group":"Информатика","num":1,"title":"Алгоритмы","sub":"Точные шаги к результату","icon":"","teacher":"#","screens":[{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"game","lv":{"type":"robot","stars":2,"say":"Робот должен взять коробку и отвезти её в дом. Составь программу.","kid":"Отвези коробку в дом","hint":"Сначала дойди до коробки и возьми её","map":{"w":5,"h":4,"start":[0,3],"box":[2,3],"goal":[4,1],"goalIcon":"🏠","walls":[[1,1],[2,2],[3,1],[0,0],[1,2]]},"cmds":["U","D","L","R","T","P"],"sol":["R","R","T","R","R","U","U","P"],"max":10,"do":["Нажимать команды по порядку: они встают в программу.","«Запустить» — робот выполняет. Ошибка — исправить и запустить снова.","Одно из решений: вправо × 2, взять, вправо × 2, вверх × 2, положить."],"cap":"Отвези коробку в дом"},"n":7,"stage":"Практическая часть"},{"t":"game","lv":{"type":"robot","stars":3,"say":"Помоги роботу доставить коробку на склад. Обходи деревья.","kid":"Доставь коробку на склад","hint":"Коробка совсем рядом. Потом два шага вверх","map":{"w":6,"h":5,"start":[0,4],"box":[1,4],"goal":[5,0],"goalIcon":"🏠","walls":[[0,0],[1,1],[2,3],[3,3,"s"],[2,1],[0,2],[4,3],[5,2,"w"],[3,1],[5,1]]},"cmds":["U","D","L","R","T","P"],"sol":["R","T","U","U","R","R","R","U","U","R","P"],"max":13,"do":["Нажимать команды по порядку: они встают в программу.","«Запустить» — робот выполняет. Ошибка — исправить и запустить снова.","Одно из решений: вправо, взять, вверх × 2, вправо × 3, вверх × 2, вправо, положить."],"cap":"Доставь коробку на склад"},"n":8,"stage":"Практическая часть"},{"t":"game","lv":{"type":"pour","stars":3,"say":"Есть банки на 3 литра и на 5 литров. Получи ровно 1 литр воды.","kid":"Получи ровно 1 литр","hint":"Дважды наполни банку 3 л","caps":[3,5],"goal":1,"sol":["f0","p0","f0","p0"],"do":["Кнопки под банками: «Налить полную», «Вылить», «Перелить».","Решение: налить полную 3 л; перелить из 3 л в другую; налить полную 3 л; перелить из 3 л в другую."],"cap":"Получи ровно 1 литр"},"n":9,"stage":"Практическая часть"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"},{"t":"slide","cls":"text","html":"\u003ci>\u003c/i>"}]}], PICS = {"pour":"\u003csvg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect width=\"200\" height=\"150\" fill=\"#fff3e0\"/>\u003cg transform=\"translate(70 108)\">\u003cellipse cx=\"0\" cy=\"0\" rx=\"36\" ry=\"28\" fill=\"#1e63d6\"/>\u003cpath d=\"M34 -4 Q54 -10 56 -24\" stroke=\"#1e63d6\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/>\u003cpath d=\"M-34 -10 Q-56 -4 -40 14\" stroke=\"#1e63d6\" stroke-width=\"6\" fill=\"none\"/>\u003cellipse cx=\"0\" cy=\"-26\" rx=\"16\" ry=\"6\" fill=\"#1565c0\"/>\u003ccircle cx=\"0\" cy=\"-34\" r=\"5\" fill=\"#1565c0\"/>\u003cpath d=\"M-14 -4 L0 -16 L14 -4 L0 10 Z\" fill=\"#fff\" opacity=\".85\"/>\u003c/g>\u003cg transform=\"rotate(35 140 50)\">\u003cg transform=\"translate(140 50) scale(0.8)\">\u003cpath d=\"M-34 30 L-28 -26 Q0 -40 28 -26 L34 30 Z\" fill=\"#cfd8dc\" stroke=\"#546e7a\" stroke-width=\"3\"/>\u003cpath d=\"M30 -18 Q52 -10 44 16\" fill=\"none\" stroke=\"#546e7a\" stroke-width=\"6\"/>\u003crect x=\"-10\" y=\"-38\" width=\"20\" height=\"8\" rx=\"3\" fill=\"#546e7a\"/>\u003cpath d=\"M-28 -6 L-48 -18\" stroke=\"#546e7a\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cpath d=\"M104 64 Q90 70 84 82\" fill=\"none\" stroke=\"#81d4fa\" stroke-width=\"5\"/>\u003c/svg>","robot":"\u003csvg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\">\u003crect width=\"200\" height=\"150\" fill=\"#fff3c4\"/>\u003cline x1=\"100\" y1=\"12\" x2=\"100\" y2=\"24\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003ccircle cx=\"100\" cy=\"10\" r=\"6\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"/>\u003crect x=\"72\" y=\"24\" width=\"56\" height=\"38\" rx=\"8\" fill=\"#bdbdbd\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003ccircle cx=\"88\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"/>\u003ccircle cx=\"112\" cy=\"40\" r=\"7\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"/>\u003crect x=\"88\" y=\"51\" width=\"24\" height=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"/>\u003crect x=\"62\" y=\"66\" width=\"76\" height=\"52\" fill=\"#039be5\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003crect x=\"80\" y=\"74\" width=\"40\" height=\"18\" fill=\"#b3e5fc\" stroke=\"#1b1b1b\" stroke-width=\"2.5\"/>\u003ccircle cx=\"86\" cy=\"104\" r=\"5\" fill=\"#e53935\" stroke=\"#1b1b1b\" stroke-width=\"2\"/>\u003ccircle cx=\"100\" cy=\"104\" r=\"5\" fill=\"#fdd835\" stroke=\"#1b1b1b\" stroke-width=\"2\"/>\u003ccircle cx=\"114\" cy=\"104\" r=\"5\" fill=\"#43a047\" stroke=\"#1b1b1b\" stroke-width=\"2\"/>\u003crect x=\"44\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003crect x=\"140\" y=\"68\" width=\"16\" height=\"38\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003crect x=\"76\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003crect x=\"108\" y=\"118\" width=\"16\" height=\"22\" fill=\"#6f8fb8\" stroke=\"#1b1b1b\" stroke-width=\"3\"/>\u003c/svg>"}, ABC = ["А", "Б", "В", "Г", "Д", "Е", "Ё"], ABCC = ["#e53935", "#1e63d6", "#43a047", "#1e63d6", "#43a047", "#e53935", "#e53935"];
+// ---------- состояние
+let A = null, idx = 0, sel = null, keyH = null;
+const stars = {}, done = {};
+const stage = document.getElementById("stage");
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+const shuffle = (a, keep) => { const b = a.slice(); for (let k = 0; k < 30; k++) { for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (!keep || b.join() !== a.join()) break; } return b; };
+let AC = null;
+function beep(ok) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const notes = ok ? [660, 880] : [220];
+  notes.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = ok ? "triangle" : "sawtooth";
+  g.gain.setValueAtTime(0.0001, AC.currentTime + i * .12); g.gain.exponentialRampToValueAtTime(ok ? .25 : .12, AC.currentTime + i * .12 + .02);
+  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + i * .12 + .25); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime + i * .12); o.stop(AC.currentTime + i * .12 + .3); }); } catch (e) {} }
+function speak(t) { try { const s = window.speechSynthesis; if (!s) return; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ru-RU"; u.rate = .9;
+  const v = s.getVoices().find(v => v.lang && v.lang.startsWith("ru")); if (v) u.voice = v; s.speak(u); } catch (e) {} }
+function letter(ch) { const k = ABC.indexOf(ch); return `<span style="color:${k >= 0 ? ABCC[k] : "#1f2a37"}">${ch}</span>`; }
+function bad(el) { beep(false); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+function fit(w) { const r = stage.getBoundingClientRect(); w.style.zoom = 1; const h = w.getBoundingClientRect().height;
+  w.style.zoom = Math.max(.5, Math.min(Math.max(.7, Math.min(1.7, r.width / 1080, r.height / 580)), (r.height - 24) / h)); }  // высокий экран (таблица кода) — уменьшаем, чтобы влез
+addEventListener("resize", () => { const w = stage.querySelector(".wrap"); if (w) fit(w); });
+
+// ---------- меню: строки как в КТП — номер урока, слева гос программа, справа кружок
+const isK = a => a.group.startsWith("Кружок");
+function lcard(a, i) {
+  const c = $(`<button class="lcard${isK(a) ? " kr" : ""}" data-id="${a.id}">${a.icon}<div><div class="num">${isK(a) ? LBL.k : LBL.g}</div><b>${a.title}</b><div class="ls">${a.sub}</div>
+    <div class="st">${stars[a.id] ? "★ " + stars[a.id] : "&nbsp;"}</div></div><a class="tlink" href="${a.teacher}" target="_blank" title="Сценарий урока для учителя (файл «${TEACHER}» должен лежать рядом)">Учителю ↗</a></button>`);
+  c.querySelector(".tlink").onclick = (e) => e.stopPropagation();
+  c.onclick = () => openLesson(i); return c;
+}
+function home() {
+  A = null; document.body.classList.add("home"); setKeys(null);
+  document.getElementById("ltitle").textContent = TITLE;
+  const total = Object.values(stars).reduce((a, b) => a + b, 0);
+  document.getElementById("score").textContent = total ? "★ " + total : "";
+  stage.innerHTML = "";
+  const m = $(`<div class="menu"><h1>Уроки информатики</h1><p class="subt">${TITLE} · выбери урок</p><div class="ktp">
+    <div class="khead"><span></span><div class="kh"><b>${LBL.g}</b><i>${LBL.gh}</i></div>${APPS.some(isK) ? `<div class="kh kr"><b>${LBL.k}</b><i>${LBL.kh}</i></div>` : ""}</div></div></div>`);
+  const t = m.querySelector(".ktp"); if (!APPS.some(isK)) t.classList.add("one");
+  [...new Set(APPS.map(a => a.num))].sort((x, y) => x - y).forEach(n => {
+    const row = $(`<div class="krow"><div class="knum"><small>урок</small>${n}</div></div>`);
+    (APPS.some(isK) ? [false, true] : [false]).forEach(k => { const i = APPS.findIndex(a => a.num === n && isK(a) === k);
+      row.appendChild(i < 0 ? $(`<div class="lcard empty"></div>`) : lcard(APPS[i], i)); });
+    t.appendChild(row); });
+  stage.appendChild(m);
+}
+function openLesson(i) { A = APPS[i]; idx = 0; stars[A.id] = stars[A.id] || 0; document.body.classList.remove("home");
+  document.getElementById("ltitle").textContent = `Урок ${A.num}. ${A.title}`; show(); }
+
+// ---------- показ экрана
+function show() {
+  sel = null; setKeys(null); stage.innerHTML = "";
+  const s = A.screens[idx], n = A.screens.length;
+  document.getElementById("pfill").style.width = ((idx + 1) / n * 100) + "%";
+  document.getElementById("count").textContent = `${idx + 1} / ${n}`;
+  document.getElementById("score").textContent = "★ " + (stars[A.id] || 0);
+  document.getElementById("bPrev").disabled = idx === 0;
+  document.getElementById("bNext").textContent = idx === n - 1 ? "Готово ✓" : "Дальше →";
+  if (s.t === "slide") stage.appendChild($(`<section class="slide ${s.cls}">${s.html}</section>`));
+  else if (s.t === "type") typeScreen(s);
+  else gameScreen(s);
+}
+function next() { if (!A) return; if (idx < A.screens.length - 1) { idx++; show(); } else home(); }
+function prev() { if (A && idx > 0) { idx--; show(); } }
+function award(n) { const k = A.id + ":" + idx; if (!done[k]) { done[k] = 1; stars[A.id] += n; } document.getElementById("score").textContent = "★ " + stars[A.id]; }
+function win(n, extra) { award(n); beep(true); setKeys(null);
+  setTimeout(() => { const w = $(`<div class="win"><div class="box"><div class="big">Молодец!</div><div class="st">${"★".repeat(n)}</div>${extra || ""}<button class="go">Дальше →</button></div></div>`);
+    w.querySelector(".go").onclick = () => { w.remove(); next(); }; document.body.appendChild(w); w.querySelector(".go").focus(); }, 400); }
+function frame(stageName, kicker, say, nstars) {
+  const fitd = $(`<div class="fit"><div class="wrap"></div></div>`), wrap = fitd.firstChild;
+  const t = $(`<div class="task"><button class="spk" title="Прочитать вслух">🔊</button><span class="lv">${kicker} ${"★".repeat(nstars || 0)}</span><span>${say}</span></div>`);
+  t.querySelector(".spk").onclick = () => speak(say);
+  wrap.appendChild(t); stage.appendChild(fitd); return wrap;
+}
+
+// ---------- «Напечатай слово»
+const CODE = {KeyQ:"Й",KeyW:"Ц",KeyE:"У",KeyR:"К",KeyT:"Е",KeyY:"Н",KeyU:"Г",KeyI:"Ш",KeyO:"Щ",KeyP:"З",BracketLeft:"Х",BracketRight:"Ъ",
+  KeyA:"Ф",KeyS:"Ы",KeyD:"В",KeyF:"А",KeyG:"П",KeyH:"Р",KeyJ:"О",KeyK:"Л",KeyL:"Д",Semicolon:"Ж",Quote:"Э",
+  KeyZ:"Я",KeyX:"Ч",KeyC:"С",KeyV:"М",KeyB:"И",KeyN:"Т",KeyM:"Ь",Comma:"Б",Period:"Ю",Backquote:"Ё"};
+const norm = (c) => c.toUpperCase().replace("Ё", "Е");
+function typeScreen(s) {
+  const wrap = frame("", `Напечатай слово · ${s.n} из ${s.of}`, s.q, 1);
+  wrap.appendChild($(`<div class="tpic">${s.pic}</div>`));
+  const word = s.word, boxes = $(`<div class="tboxes">${word.split("").map(() => `<div class="tbox"></div>`).join("")}</div>`);
+  wrap.appendChild(boxes);
+  const keys = $(`<div class="keys"><span>Ошибся — <kbd>⌫ Backspace</kbd></span><span>Проверить — <kbd>Enter</kbd></span><button class="hintb">💡 Подсказка</button></div>`);
+  wrap.appendChild(keys);
+  const lay = $(`<div class="lay">Клавиатура на английском. Переключи язык: <kbd>Alt</kbd> + <kbd>Shift</kbd></div>`); wrap.appendChild(lay);
+  let typed = [], hint = -1, solved = false;
+  const B = [...boxes.children];
+  const draw = () => B.forEach((b, i) => { b.className = "tbox" + (i === typed.length ? " cur" : "");
+    b.innerHTML = typed[i] ? typed[i] : (i === hint ? `<span class="ph">${word[i]}</span>` : ""); });
+  const check = () => {
+    if (typed.length < word.length) { bad(boxes); return; }
+    let ok = true; B.forEach((b, i) => { const good = norm(typed[i]) === norm(word[i]); b.classList.add(good ? "ok" : "bad"); if (!good) ok = false; });
+    if (ok) { solved = true; win(1, `<div class="msg">${word}</div>`); } else bad(boxes);
+  };
+  keys.querySelector(".hintb").onclick = () => { hint = typed.length; draw(); };
+  setKeys((e) => {
+    if (solved || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === "Backspace") { typed.pop(); draw(); e.preventDefault(); return; }
+    if (e.key === "Enter") { check(); e.preventDefault(); return; }
+    let ch = null;
+    if (/^[а-яё]$/i.test(e.key)) ch = e.key.toUpperCase();
+    else if (/^[0-9]$/.test(e.key)) ch = e.key;
+    else if (CODE[e.code] && /^[a-z;'\[\],.`]$/i.test(e.key)) { ch = CODE[e.code]; lay.classList.add("on"); }
+    if (!ch) return;
+    e.preventDefault();
+    if (typed.length < word.length) { typed.push(ch); if (hint < typed.length) hint = -1; draw(); if (typed.length === word.length) setTimeout(check, 250); }
+  });
+  draw(); fit(wrap);
+}
+function setKeys(h) { if (keyH) document.removeEventListener("keydown", keyH, true); keyH = h; if (h) document.addEventListener("keydown", h, true); }
+
+// ---------- задания тренажёра «По порядку»
+function makeDrag(el, onDrop) {
+  el.addEventListener("pointerdown", (e) => { e.preventDefault(); const r = el.getBoundingClientRect(); const ghost = el.cloneNode(true);
+    ghost.classList.add("drag"); ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px"; document.body.appendChild(ghost);
+    const dx = e.clientX - r.left, dy = e.clientY - r.top, sx = e.clientX, sy = e.clientY; let moved = false, hot = null;
+    const mv = (ev) => { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6) moved = true;
+      ghost.style.left = ev.clientX - dx + "px"; ghost.style.top = ev.clientY - dy + "px"; el.style.opacity = moved ? .35 : 1;
+      const t = document.elementFromPoint(ev.clientX, ev.clientY); const s = t && t.closest("[data-want]");
+      if (hot && hot !== s) hot.classList.remove("hot"); if (s && !s.dataset.got) { s.classList.add("hot"); hot = s; } };
+    mv(e);
+    const up = (ev) => { document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); ghost.remove(); el.style.opacity = 1;
+      if (hot) hot.classList.remove("hot");
+      if (!moved) { document.querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); sel = el; el.classList.add("sel"); return; }
+      const t = document.elementFromPoint(ev.clientX, ev.clientY); const s = t && t.closest("[data-want]"); if (s) onDrop(el, s); };
+    document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); });
+}
+function dropGame(lv, slots, tiles, fill) {
+  let left = slots.length;
+  const onDrop = (el, s) => { if (s.dataset.got) return;
+    if (s.dataset.want === el.dataset.k) { s.dataset.got = 1; s.classList.add("filled"); fill(s, el); el.remove(); beep(true);
+      if (--left === 0) win(lv.stars, (lv.pic ? PICS[lv.pic] : "") + (lv.done ? `<div class="msg">${lv.done}</div>` : "")); }
+    else { bad(el); bad(s); } };
+  tiles.forEach(t => makeDrag(t, onDrop));
+  slots.forEach(s => s.addEventListener("click", () => { if (sel) { const el = sel; sel.classList.remove("sel"); sel = null; onDrop(el, s); } }));
+}
+function gameScreen(s) {
+  const lv = s.lv, main = frame("", `Задание ${s.n}`, lv.say, lv.stars);
+  if (lv.row) main.appendChild($(`<div class="row">${lv.row.map((c, i) => `<div class="cell" style="${i === lv.rowhl ? "background:#ffeb3b;box-shadow:inset 0 0 0 4px #f2a516" : ""}">${c}</div>`).join("")}</div>`));
+  if (lv.table) main.appendChild($(`<div class="ctab" style="grid-template-columns:repeat(${lv.tcols || lv.table.length},auto)">${lv.table.map(([a, b]) => `<div class="cc"><i>${a}</i><b>${b}</b></div>`).join("")}</div>`));
+  if (lv.show) { const c = lv.show.map(p => `<div class="card">${PICS[p]}</div>`).join(""); main.appendChild($(`<div class="show${lv.showbig ? " big" : ""}">${lv.dir === "before" ? `<span class="q">? →</span>${c}` : lv.dir === "none" ? c : `${c}<span class="q">→ ?</span>`}</div>`)); }
+  if (lv.type === "robot") return robotGame(lv, main);
+  if (lv.type === "pour") return pourGame(lv, main);
+  if (lv.type === "hanoi") return hanoiGame(lv, main);
+  if (lv.type === "story") {
+    const many = lv.cards.length > 5 ? " many" : "", top = $(`<div class="row${many}"></div>`), tray = $(`<div class="row tray${many}"></div>`);
+    const slots = lv.cards.map((c, i) => { const el = $(`<div class="slot" data-want="${c}"><div class="n">${i + 1}</div></div>`); top.appendChild(el); return el; });
+    const tiles = shuffle(lv.cards, true).map(c => { const t = $(`<div class="card" data-k="${c}">${PICS[c]}</div>`); tray.appendChild(t); return t; });
+    main.append(top, tray); dropGame(lv, slots, tiles, (sl, el) => sl.appendChild($(`<div class="card" style="cursor:default">${PICS[el.dataset.k]}</div>`)));
+  } else if (lv.type === "groups") {
+    const top = $(`<div class="row"></div>`), tray = $(`<div class="row tray"></div>`);
+    const bins = lv.groups.map((g, gi) => { const b = $(`<div class="bin" data-want="g${gi}" style="--bc:${g.color}"><div class="bl">${g.lab}</div><div class="bc"></div></div>`); top.appendChild(b); return b; });
+    let left = 0; lv.groups.forEach(g => left += g.keys.length);
+    const all = shuffle([].concat(...lv.groups.map(g => g.keys)));
+    all.forEach(k => { const t = $(`<div class="card sm" data-k="${k}">${PICS[k]}</div>`); tray.appendChild(t);
+      makeDrag(t, (el, b) => { const gi = +b.dataset.want.slice(1);
+        if (lv.groups[gi].keys.includes(el.dataset.k)) { b.querySelector(".bc").appendChild($(`<div class="mini">${PICS[el.dataset.k]}</div>`)); el.remove(); beep(true); if (--left === 0) win(lv.stars); }
+        else { bad(el); bad(b); } }); });
+    bins.forEach(b => b.addEventListener("click", () => { if (sel) { const el = sel; sel.classList.remove("sel"); sel = null;
+      const gi = +b.dataset.want.slice(1); if (lv.groups[gi].keys.includes(el.dataset.k)) { b.querySelector(".bc").appendChild($(`<div class="mini">${PICS[el.dataset.k]}</div>`)); el.remove(); beep(true); if (--left === 0) win(lv.stars); } else { bad(el); bad(b); } } }));
+    main.append(top, tray);
+  } else if (lv.type === "pick") {
+    const row = $(`<div class="row"></div>`);
+    lv.opts.forEach((o, i) => { const b = o[0] === "pic" ? $(`<button class="opt">${PICS[o[1]]}</button>`) : o[0] === "txt" ? $(`<button class="opt txt">${o[1]}</button>`) : $(`<button class="opt abc">${letter(ABC[o[1]])}</button>`);
+      b.onclick = () => { if (i === lv.ok) { b.style.boxShadow = "0 0 0 6px #2e9d55"; win(lv.stars); } else bad(b); }; row.appendChild(b); });
+    main.appendChild(row);
+  } else {
+    const top = $(`<div class="${lv.type === "train" ? "train" : lv.type === "nbr" ? "nbr" : "row"}"></div>`), tray = $(`<div class="row tray"></div>`);
+    const fmt = (v) => lv.abc ? letter(v) : v; const slots = [], keys = [];
+    const gap = (want, lab) => { const g = $(`<div class="gap" data-want="${want}"></div>`); slots.push(g); keys.push(want);
+      if (!lab) return g; const w = $(`<div><div class="lab">${lab}</div></div>`); w.appendChild(g); return w; };
+    if (lv.type === "train") { top.appendChild($(`<svg class="loco" viewBox="0 0 120 110"><rect x="10" y="30" width="80" height="58" rx="8" fill="#e53935"/><rect x="58" y="6" width="40" height="40" rx="6" fill="#1e63d6"/><rect x="18" y="12" width="16" height="22" fill="#455a64"/><circle cx="32" cy="96" r="12" fill="#455a64"/><circle cx="74" cy="96" r="12" fill="#455a64"/><path d="M90 70 L112 84 L90 84 Z" fill="#fdd835"/></svg>`));
+      lv.seq.forEach(v => { const w = $(`<div class="wag"></div>`); w.appendChild(v[0] === "?" ? gap(v.slice(1)) : $(`<div class="cell">${fmt(v)}</div>`)); top.appendChild(w); }); }
+    else if (lv.type === "nbr") { const lb = lv.labs || ["перед", "после"]; top.appendChild(gap(lv.before, lb[0])); top.appendChild($(`<div><div class="lab">&nbsp;</div><div class="cell mid">${fmt(lv.mid)}</div></div>`)); top.appendChild(gap(lv.after, lb[1])); }
+    else lv.word.split("").forEach((ch, i) => top.appendChild(gap(ch, lv.code ? lv.code[i] : null)));
+    const pool = lv.type === "word" ? lv.letters : shuffle(keys.concat(lv.extra || []));
+    const tiles = pool.map(v => { const t = $(`<div class="tile" data-k="${v}">${fmt(v)}</div>`); tray.appendChild(t); return t; });
+    main.append(top, tray); dropGame(lv, slots, tiles, (sl, el) => { sl.innerHTML = fmt(el.dataset.k); });
+  }
+  fit(main);
+}
+
+// ---------- «Робот»: собрать программу из команд, запустить и посмотреть
+const CMD = {U: ["↑", "вверх"], D: ["↓", "вниз"], L: ["←", "влево"], R: ["→", "вправо"], F: ["▲", "шаг вперёд"], A: ["↻", "повернись направо"], B: ["↺", "повернись налево"], T: ["📦", "взять"], P: ["⬇", "положить"]};
+const DV = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+function mapSvg(m, st, trace) {
+  const C = 70, W = m.w * C, H = m.h * C, at = (x, y) => `translate(${x * C} ${y * C})`; let o = `<svg viewBox="-4 -4 ${W + 8} ${H + 8}" width="${W + 8}" height="${H + 8}">`;
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) o += `<rect x="${x * C}" y="${y * C}" width="${C}" height="${C}" fill="${(x + y) % 2 ? "#dcedc8" : "#e8f5e9"}" stroke="#fff" stroke-width="2"/>`;
+  (m.walls || []).forEach(([x, y, k]) => { o += `<g transform="${at(x, y)}">` + (k === "w" ? `<rect x="4" y="12" width="62" height="46" rx="20" fill="#4fc3f7"/><path d="M16 32 q8 -8 16 0 t16 0" stroke="#fff" stroke-width="4" fill="none"/>` : k === "s" ? `<path d="M8 58 Q8 26 30 20 Q58 14 62 58 Z" fill="#90a4ae" stroke="#607d8b" stroke-width="3"/>` : `<rect x="30" y="44" width="10" height="20" fill="#6d4c41"/><circle cx="35" cy="28" r="23" fill="#43a047"/>`) + `</g>`; });
+  if (m.goal) o += `<g transform="${at(...m.goal)}"><rect x="4" y="4" width="62" height="62" rx="10" fill="#fff59d" stroke="#f2a516" stroke-width="4"/><text x="35" y="50" font-size="42" text-anchor="middle">${m.goalIcon || "⭐"}</text></g>`;
+  (m.stars || []).forEach(([x, y], i) => { if (!st.got.includes(i)) o += `<text transform="${at(x, y)}" x="35" y="48" font-size="36" text-anchor="middle">${m.starIcon || "🍎"}</text>`; });
+  if (m.box && !st.has && !st.put) o += `<text transform="${at(...m.box)}" x="35" y="50" font-size="40" text-anchor="middle">${m.boxIcon || "📦"}</text>`;
+  if (st.put) o += `<text transform="${at(...st.put)}" x="35" y="50" font-size="40" text-anchor="middle">${m.boxIcon || "📦"}</text>`;
+  if (trace.length > 1) o += `<path d="M${trace.map(([x, y]) => `${x * C + 35} ${y * C + 35}`).join(" L")}" fill="none" stroke="#ff6a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>`;
+  o += `<g transform="${at(st.x, st.y)}"><rect x="12" y="20" width="46" height="40" rx="10" fill="#1e63d6" stroke="#fff" stroke-width="3"/><rect x="18" y="27" width="34" height="18" rx="6" fill="#0d2b5e"/><circle cx="28" cy="36" r="5" fill="#69f0ae"/><circle cx="42" cy="36" r="5" fill="#69f0ae"/><path d="M35 20 L35 10" stroke="#1e63d6" stroke-width="4"/><circle cx="35" cy="9" r="4" fill="#ff6a00"/>`
+    + (m.turn ? `<g transform="rotate(${st.d * 90} 35 38)"><path d="M23 6 L35 -8 L47 6 Z" fill="#e53935" stroke="#fff" stroke-width="2"/></g>` : "") + (st.has ? `<text x="54" y="24" font-size="24" text-anchor="middle">${m.boxIcon || "📦"}</text>` : "") + `</g>`;
+  return o + "</svg>";
+}
+function robotGame(lv, main) {
+  const m = lv.map, start = () => ({x: m.start[0], y: m.start[1], d: m.start[2] || 0, has: false, put: null, got: []});
+  let prog = (lv.prog || []).slice(), n = lv.loop ? (lv.n0 || 2) : 1, sel = -1, st = start(), trace = [[st.x, st.y]], busy = false, cur = -1;
+  const el = $(`<div class="robo"><div class="rmap"></div><div class="rside"><div class="rl">Команды — нажимай:</div><div class="rcmds">${lv.cmds.map(c => `<button data-c="${c}"><b>${CMD[c][0]}</b>${CMD[c][1]}</button>`).join("")}</div>
+    <div class="rl">${lv.prog ? "Программа с ошибкой — исправь:" : "Твоя программа:"}</div><div class="rprog${lv.loop ? " loop" : ""}"></div>
+    <div class="rbtn"><button class="rrun">▶ Запустить</button><button class="rdel">⌫ Удалить</button><button class="rclr">Сначала</button></div><div class="rmsg"></div></div></div>`);
+  main.appendChild(el);
+  const q = s => el.querySelector(s), msg = (t, k) => { q(".rmsg").textContent = t; q(".rmsg").className = "rmsg " + (k || ""); };
+  const draw = () => { q(".rmap").innerHTML = mapSvg(m, st, trace);
+    const chips = prog.map((c, i) => `<button class="chip${i === sel ? " sel" : ""}${i === cur ? " cur" : ""}" data-i="${i}" title="${CMD[c][1]}">${CMD[c][0]}</button>`).join("") + (prog.length < lv.max ? `<span class="chip ph"></span>` : "");
+    q(".rprog").innerHTML = lv.loop ? `<div class="rrep">повторить <button data-n="-1">−</button><b>${n}</b><button data-n="1">+</button> раз</div><div class="rbody">${chips}</div>` : chips; };
+  const reset = () => { st = start(); trace = [[st.x, st.y]]; cur = -1; };
+  el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || busy) return;
+    if (b.dataset.c) { reset(); msg(""); if (sel >= 0) { prog[sel] = b.dataset.c; sel = -1; } else if (prog.length < lv.max) prog.push(b.dataset.c); else { msg(`Здесь помещается не больше ${lv.max} команд`, "bad"); bad(q(".rprog")); } draw(); }
+    else if (b.dataset.i) { sel = sel === +b.dataset.i ? -1 : +b.dataset.i; if (sel >= 0) msg("Выбери новую команду или нажми «Удалить»"); else msg(""); draw(); }
+    else if (b.dataset.n) { n = Math.max(1, Math.min(9, n + +b.dataset.n)); reset(); draw(); }
+    else if (b.classList.contains("rdel")) { if (sel >= 0) prog.splice(sel, 1); else prog.pop(); sel = -1; reset(); msg(""); draw(); }
+    else if (b.classList.contains("rclr")) { prog = (lv.prog || []).slice(); sel = -1; reset(); msg(""); draw(); }
+    else if (b.classList.contains("rrun")) run(); });
+  async function run() {
+    if (!prog.length) { msg("Сначала собери программу", "bad"); return; }
+    busy = true; sel = -1; reset(); msg("Робот выполняет…"); draw(); const wait = ms => new Promise(r => setTimeout(r, ms)), T = window.FASTROBOT ? 1 : 330; await wait(T);
+    const fail = t => { msg(t, "bad"); beep(false); busy = false; };
+    for (let k = 0; k < n; k++) for (let i = 0; i < prog.length; i++) { if (!el.isConnected) return;
+      const c = prog[i]; cur = i; let v = "UDLR".includes(c) ? {U: 0, R: 1, D: 2, L: 3}[c] : c === "F" ? st.d : -1;
+      if (v >= 0) { const x = st.x + DV[v][0], y = st.y + DV[v][1];
+        if (x < 0 || y < 0 || x >= m.w || y >= m.h) { draw(); return fail("Стоп! Робот вышел бы за край поля. Найди ошибку."); }
+        if ((m.walls || []).some(w => w[0] === x && w[1] === y)) { draw(); return fail("Стоп! Впереди препятствие. Найди ошибку."); }
+        st.x = x; st.y = y; trace.push([x, y]); (m.stars || []).forEach((s, j) => { if (s[0] === x && s[1] === y && !st.got.includes(j)) st.got.push(j); }); }
+      else if (c === "A") st.d = (st.d + 1) % 4; else if (c === "B") st.d = (st.d + 3) % 4;
+      else if (c === "T") { if (m.box && !st.has && st.x === m.box[0] && st.y === m.box[1]) st.has = true; else { draw(); return fail("Здесь нечего взять!"); } }
+      else if (c === "P") { if (st.has) { st.has = false; st.put = [st.x, st.y]; } else { draw(); return fail("В руках у робота ничего нет!"); } }
+      draw(); await wait(T); }
+    cur = -1; draw();
+    const all = st.got.length === (m.stars || []).length, home = !m.goal || (st.x === m.goal[0] && st.y === m.goal[1]), box = !m.box || (st.put && st.put[0] === m.goal[0] && st.put[1] === m.goal[1]);
+    if (m.box && !box) return fail(st.put ? "Груз не на месте. Проверь шаги." : "Груз ещё не доставлен.");
+    if (!home) return fail("Робот не дошёл до цели. Проверь шаги."); if (!all) return fail("Собрано не всё. Проверь шаги.");
+    msg("Программа работает верно!", "ok"); busy = false; win(lv.stars, lv.done ? `<div class="msg">${lv.done}</div>` : "");
+  }
+  draw(); fit(main);
+}
+// ---------- переливания
+function pourGame(lv, main) {
+  const cap = lv.caps; let v = cap.map(() => 0), k = 0, over = false;
+  const el = $(`<div class="pour"></div>`); main.appendChild(el);
+  const draw = () => { el.innerHTML = cap.map((c, i) => { const h = c * 44; return `<div class="jug"><div class="jn">${v[i]} л</div><svg width="150" height="240"><rect x="22" y="${230 - v[i] * 44}" width="106" height="${v[i] * 44}" fill="#4fc3f7"/><path d="M20 ${226 - h} V230 H130 V${226 - h}" fill="none" stroke="#455a64" stroke-width="7" stroke-linejoin="round"/>${Array.from({length: c - 1}, (_, j) => `<path d="M108 ${230 - (j + 1) * 44} h18" stroke="#455a64" stroke-width="3"/>`).join("")}</svg><b>банка ${c} л</b>
+      <button data-a="f${i}">Налить полную</button><button data-a="e${i}">Вылить</button><button data-a="p${i}">Перелить в ${cap[1 - i]} л →</button></div>`; }).join("") + `<div class="jside">Нужно: <b>${lv.goal} л</b><br>Шагов: <b>${k}</b><br><button data-a="r">Сначала</button></div>`; };
+  el.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || over) return; const a = b.dataset.a[0], i = +b.dataset.a[1];
+    if (a === "r") { v = cap.map(() => 0); k = 0; } else { k++; if (a === "f") v[i] = cap[i]; if (a === "e") v[i] = 0; if (a === "p") { const t = Math.min(v[i], cap[1 - i] - v[1 - i]); v[i] -= t; v[1 - i] += t; } }
+    draw(); if (v.includes(lv.goal)) { over = true; win(lv.stars, `<div class="msg">${lv.goal} л — за ${k} шага(ов)</div>`); } });
+  draw(); fit(main);
+}
+// ---------- Ханойская башня
+function hanoiGame(lv, main) {
+  const N = lv.n || 3, COL = ["#e53935", "#43a047", "#1e63d6", "#fdd835"]; let p = [Array.from({length: N}, (_, i) => N - i), [], []], from = -1, k = 0, over = false;
+  const el = $(`<div class="hanoi"><div class="pegs"></div><div class="hs"></div></div>`); main.appendChild(el);
+  const draw = () => { el.querySelector(".pegs").innerHTML = p.map((s, i) => `<button class="peg${i === from ? " sel" : ""}" data-p="${i}"><svg width="260" height="210"><rect x="124" y="30" width="12" height="160" rx="6" fill="#a1887f"/><rect x="10" y="188" width="240" height="16" rx="8" fill="#8d6e63"/>${s.map((d, j) => `<rect x="${130 - 34 - d * 24}" y="${152 - j * 36 - (i === from && j === s.length - 1 ? 26 : 0)}" width="${68 + d * 48}" height="34" rx="17" fill="${COL[d - 1]}" stroke="#fff" stroke-width="3"/>`).join("")}</svg><b>${["А", "Б", "В"][i]}</b></button>`).join("");
+    el.querySelector(".hs").innerHTML = `Ходов: <b>${k}</b> · самое короткое решение: ${2 ** N - 1} <button class="rclr">Сначала</button>`; };
+  el.addEventListener("click", (e) => { if (over) return; if (e.target.closest(".rclr")) { p = [Array.from({length: N}, (_, i) => N - i), [], []]; from = -1; k = 0; draw(); return; }
+    const b = e.target.closest(".peg"); if (!b) return; const i = +b.dataset.p;
+    if (from < 0) { if (p[i].length) from = i; } else if (from === i) from = -1; else { const d = p[from].at(-1), t = p[i].at(-1); if (t && t < d) { bad(b); from = -1; draw(); return; } p[i].push(p[from].pop()); from = -1; k++; beep(true); }
+    draw(); if (p[2].length === N) { over = true; win(lv.stars, `<div class="msg">Ходов: ${k}</div>`); } });
+  draw(); fit(main);
+}
+
+// ---------- кнопки и клавиши
+document.getElementById("bHome").onclick = home;
+document.getElementById("bNext").onclick = next;
+document.getElementById("bPrev").onclick = prev;
+document.addEventListener("keydown", (e) => { if (!A || document.querySelector(".win")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") next(); if (e.key === "ArrowLeft" || e.key === "PageUp") prev(); });
+const q = new URLSearchParams(location.search); const qi = APPS.findIndex(a => a.id === q.get("l"));
+if (qi >= 0) { openLesson(qi); idx = Math.max(0, Math.min(A.screens.length - 1, (+q.get("s") || 1) - 1)); show(); } else home();
+</script>
+<script>
+(() => {
+  const host = window.parent;
+  if (host === window) return;
+  const post = (message) => host.postMessage({ sinf: 1, ...message }, '*');
+  const kept = new Map();
+  let frozen = false;
+  let engine = null;
+
+  // The frame has no origin, so the browser gives it no storage: the lesson page keeps it instead.
+  const storage = {
+    get length() { return kept.size; },
+    key: (i) => [...kept.keys()][i] ?? null,
+    getItem: (key) => kept.get(String(key)) ?? null,
+    setItem: (key, value) => { kept.set(String(key), String(value)); post({ t: 'keep', key: String(key), value: String(value) }); },
+    removeItem: (key) => { if (kept.delete(String(key))) post({ t: 'keep', key: String(key), value: null }); },
+    clear: () => { for (const key of [...kept.keys()]) storage.removeItem(key); },
+  };
+  for (const name of ['sessionStorage', 'localStorage']) {
+    Object.defineProperty(window, name, { configurable: true, value: storage });
+  }
+
+  // Behind the teacher's curtain nothing is typed; this listener stands before the engine's own.
+  const hold = (event) => { if (frozen) { event.stopImmediatePropagation(); event.preventDefault(); } };
+  for (const type of ['keydown', 'keypress', 'keyup', 'beforeinput', 'pointerdown', 'click']) {
+    window.addEventListener(type, hold, true);
+  }
+
+  window.addEventListener('message', (event) => {
+    const m = event.data;
+    if (event.source !== host || !m || m.sinf !== 1) return;
+    if (m.t === 'start' && !engine) {
+      for (const [key, value] of Object.entries(m.kept)) kept.set(key, value);
+      const script = document.createElement('script');
+      script.textContent = document.getElementById('engine').textContent;
+      document.body.append(script);
+      engine = connect({ post, storage, done: m.done });
+      post({ t: 'started' });
+    } else if (m.t === 'show' && engine) {
+      engine.show(m.step);
+      document.body.classList.add('shown');
+      post({ t: 'shown', step: m.step });
+    } else if (m.t === 'freeze') {
+      frozen = m.on;
+      if (frozen && document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    }
+  });
+  post({ t: 'ready' });
+
+  function connect({ post, storage }) {
+    const EXAM = 'exam ';
+    const screen = () => A.screens[idx];
+    window.next = () => post({ t: 'next' });
+    window.prev = () => post({ t: 'prev' });
+    window.home = () => {};
+    const award0 = award;
+    window.award = (n) => {
+      award0(n);
+      if (screen().exam && screen().t === 'quiz') storage.setItem(EXAM + A.id + ':' + idx, String(n));
+      post({ t: 'done', step: idx, stars: n });
+    };
+    // A wrong try is the low beep; "answer all the questions first" beeps too, but is not one.
+    let excused = false;
+    const beep0 = beep;
+    window.beep = (ok) => {
+      beep0(ok);
+      if (!ok && !excused) post({ t: 'miss', step: idx });
+      if (ok) checkSim();
+    };
+    const bad0 = bad;
+    window.bad = (el) => {
+      excused = el.matches('.qb, textarea');
+      try { bad0(el); } finally { excused = false; }
+    };
+    // The training browser and mail count each task; for the lesson it is one task, done when all
+    // but the hardest (three stars) are.
+    function checkSim() {
+      const s = screen();
+      if (s.t !== 'sim') return;
+      const state = SIMS[A.id + ':' + s.kind];
+      if (!state) return;
+      if (s.tasks.every((t) => t.lv === 3 || state.done[t.id])) {
+        post({ t: 'done', step: idx, stars: s.tasks.filter((t) => state.done[t.id]).length });
+      }
+    }
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key.startsWith(EXAM)) exam[key.slice(EXAM.length)] = Number(storage.getItem(key));
+    }
+    A = APPS[0];
+    stars[A.id] = stars[A.id] || 0;
+    document.body.classList.remove('home');
+    return {
+      show(step) {
+        document.querySelectorAll('.win').forEach((w) => w.remove());
+        idx = step;
+        show();
+      },
+    };
+  }
+
+})();
+</script>
+</body></html>

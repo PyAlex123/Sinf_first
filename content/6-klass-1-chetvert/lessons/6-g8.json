@@ -1,0 +1,393 @@
+{
+  "id": "6-g8",
+  "group": "gos",
+  "num": 8,
+  "title": "Контроль версий. Первоначальные образцы (черновики) работы",
+  "sub": "Рисуем пляж и храним черновики",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 8</div><h1 class=\"h5\">Контроль версий. Первоначальные образцы (черновики) работы</h1><p>Рисуем пляж и храним черновики</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>сохранять черновики под разными именами</li><li>возвращаться к старой версии</li><li>собрать рисунок пляжа</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 41</div><h2>Черновик</h2><p class=\"s-big\">Первые попытки. Их не удаляем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📄</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 42</div><h2>Имена версий</h2><p class=\"s-big\">По номеру видно порядок</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"68\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">v1 → v2 → v3</text><text x=\"100\" y=\"100\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">→ Final</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Запомни</div><h2>Сохранить как</h2><p class=\"s-big\">Старый файл останется цел</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"67\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">Сохранить</text><text x=\"100\" y=\"102\" font-size=\"28\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">как…</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Первый вариант работы",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📄</text></svg>",
+      "word": "ЧЕРНОВИК",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "v1, v2, v3 — это номер …",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e3edf8\"></rect><text x=\"100\" y=\"68\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">v1 → v2 → v3</text><text x=\"100\" y=\"100\" font-size=\"26\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">→ Final</text></svg>",
+      "word": "ВЕРСИИ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Место для файлов",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📁</text></svg>",
+      "word": "ПАПКА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Нарисуй небо, море и песок. Сохрани: Beach_v1</h2><p class=\"s-hint\">Кисть и заливка</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1138 745\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Paint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1138\" height=\"745\" href=\"/content/6-klass-1-chetvert/media/c28e57c6f52b8a1f.webp\"></image><image x=\"18\" y=\"172\" width=\"48\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/e3b8a5f43463c490.webp\"></image><rect x=\"18\" y=\"172\" width=\"48\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"78\" y=\"206\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Brushes</text><text x=\"78\" y=\"234\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Кисти</text><image x=\"18\" y=\"268\" width=\"80\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/381254d124a6b938.webp\"></image><rect x=\"18\" y=\"268\" width=\"80\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"110\" y=\"302\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">2. Fill</text><text x=\"110\" y=\"330\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Заливка</text><image x=\"18\" y=\"393\" width=\"96\" height=\"23\" href=\"/content/6-klass-1-chetvert/media/4a8d29de1e50cadd.webp\"></image><rect x=\"18\" y=\"393\" width=\"96\" height=\"23\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"126\" y=\"398\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">3. Colors</text><text x=\"126\" y=\"426\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Палитра</text><rect class=\"hl\" x=\"319\" y=\"61\" width=\"36\" height=\"60\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"234\" y=\"56\" width=\"34\" height=\"34\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"647\" y=\"55\" width=\"202\" height=\"48\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"359\" cy=\"58\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"359\" y=\"64\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"272\" cy=\"53\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"272\" y=\"58\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text><circle cx=\"853\" cy=\"52\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"853\" y=\"58\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Добавь Beachball.jpg, уменьши. Сохрани: Beach_v2</h2><p class=\"s-hint\">Включи «Прозрачное выделение»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1138 745\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Paint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1138\" height=\"745\" href=\"/content/6-klass-1-chetvert/media/313ef9a2a9ed89df.webp\"></image><image x=\"18\" y=\"300\" width=\"62\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/27a8d42476e4c8f9.webp\"></image><rect x=\"18\" y=\"300\" width=\"62\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"92\" y=\"334\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Selection</text><text x=\"92\" y=\"362\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Выделить</text><rect class=\"hl\" x=\"10\" y=\"62\" width=\"42\" height=\"54\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"41\" y=\"230\" width=\"146\" height=\"26\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"56\" cy=\"59\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"56\" y=\"64\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"191\" cy=\"227\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"191\" y=\"232\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Два зонта по краям, между ними замок. Сохрани: Beach_v3</h2><p class=\"s-hint\">BeachUmbrella.jpg вставь два раза</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1138 745\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Paint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1138\" height=\"745\" href=\"/content/6-klass-1-chetvert/media/585916e0feaba491.webp\"></image><image x=\"18\" y=\"189\" width=\"96\" height=\"46\" href=\"/content/6-klass-1-chetvert/media/b0d19d0695d201b3.webp\"></image><rect x=\"18\" y=\"189\" width=\"96\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"126\" y=\"206\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Shapes</text><text x=\"126\" y=\"234\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Фигуры</text><rect class=\"hl\" x=\"372\" y=\"55\" width=\"145\" height=\"70\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"378\" y=\"476\" width=\"221\" height=\"236\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"856\" y=\"476\" width=\"221\" height=\"236\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"521\" cy=\"52\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"521\" y=\"58\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"603\" cy=\"473\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"603\" y=\"478\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text><circle cx=\"1081\" cy=\"473\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"1081\" y=\"478\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Открой Beach_v2, добавь лодку. Сохрани: Beach_v4</h2><p class=\"s-hint\">Нужна именно вторая версия</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1138 745\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Paint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1138\" height=\"745\" href=\"/content/6-klass-1-chetvert/media/6d1a5bbb2dca7512.webp\"></image><rect class=\"hl\" x=\"1\" y=\"21\" width=\"38\" height=\"30\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"5\" y=\"77\" width=\"218\" height=\"30\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"43\" cy=\"18\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"43\" y=\"24\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"227\" cy=\"74\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"227\" y=\"80\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Выбери v3 или v4, дополни. Сохрани: Beach_Final</h2><p class=\"s-hint\">Птицы, надпись, друзья</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1138 745\" class=\"wnd snim\" role=\"img\" aria-label=\"окно Paint\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\"><image x=\"0\" y=\"0\" width=\"1138\" height=\"745\" href=\"/content/6-klass-1-chetvert/media/3e319669ed9c2f81.webp\"></image><image x=\"18\" y=\"172\" width=\"48\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/e3b8a5f43463c490.webp\"></image><rect x=\"18\" y=\"172\" width=\"48\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"78\" y=\"206\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">1. Brushes</text><text x=\"78\" y=\"234\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Кисти</text><image x=\"18\" y=\"268\" width=\"80\" height=\"80\" href=\"/content/6-klass-1-chetvert/media/f76fe7ae382aea4b.webp\"></image><rect x=\"18\" y=\"268\" width=\"80\" height=\"80\" rx=\"5\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"3\"></rect><text x=\"110\" y=\"302\" font-size=\"23\" fill=\"#fff\" text-anchor=\"start\" font-weight=\"700\">2. Text</text><text x=\"110\" y=\"330\" font-size=\"23\" fill=\"#ffc9a3\" text-anchor=\"start\" font-weight=\"700\">Текст</text><rect class=\"hl\" x=\"319\" y=\"61\" width=\"36\" height=\"60\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><rect class=\"hl\" x=\"272\" y=\"60\" width=\"26\" height=\"26\" rx=\"6\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\"></rect><circle cx=\"359\" cy=\"58\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"359\" y=\"64\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">1</text><circle cx=\"302\" cy=\"57\" r=\"13\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"302\" y=\"62\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"700\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">свободное</span><h2>Напиши две причины хранить черновики</h2><p class=\"s-hint\">Вспомни, как вернулся к v2</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><p style=\"font-size:1.5em;line-height:1.6;font-weight:700;margin:.4em\">1. …<br>2. …</p></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Поставь версии по порядку",
+        "kid": "Поставь версии по порядку",
+        "type": "story",
+        "cards": [
+          "s94",
+          "s95",
+          "s96",
+          "s97"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какая команда оставит старый файл?",
+        "kid": "Какая команда оставит старый файл?",
+        "show": [
+          "t_f12"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Сохранить как"
+          ],
+          [
+            "txt",
+            "Закрыть"
+          ],
+          [
+            "txt",
+            "Сохранить"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Зонты в v3 не нравятся. Что открыть, если в v2 их ещё нет?",
+        "kid": "Зонты в v3 не нравятся. Что открыть, если в v2 их ещё нет?",
+        "show": [
+          "ball"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "новый лист"
+          ],
+          [
+            "txt",
+            "Beach_v3"
+          ],
+          [
+            "txt",
+            "Beach_v2"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Какое имя файла лучше?",
+        "kid": "Какое имя файла лучше?",
+        "show": [
+          "e_folder"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "рисунок новый"
+          ],
+          [
+            "txt",
+            "ааа"
+          ],
+          [
+            "txt",
+            "Мой_Сад_в2"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Зачем нужны черновики?",
+        "kid": "Зачем нужны черновики?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Это причина",
+            "color": "#2e9d55",
+            "keys": [
+              "c98_0",
+              "c99_1"
+            ]
+          },
+          {
+            "lab": "Не причина",
+            "color": "#e53935",
+            "keys": [
+              "c100_0",
+              "c101_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: v1, v2, v3",
+        "kid": "Собери слово: v1, v2, v3",
+        "pic": "t_v",
+        "type": "word",
+        "letters": [
+          "Р",
+          "В",
+          "Е",
+          "Я",
+          "С",
+          "И"
+        ],
+        "word": "ВЕРСИЯ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Сохранены Beach_v1 с фоном и Beach_v2 с мячом.</li><li><span class=\"stars\">★★</span> Сохранены v3 с зонтами и замком и v4 с лодкой, сделанная из v2.</li><li><span class=\"stars\">★★★</span> Выбрана лучшая версия, дополнена и сохранена как Beach_Final.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><g transform=\"translate(13.8 6.0) scale(0.863)\"><rect width=\"200\" height=\"160\" fill=\"#fff\"></rect><g transform=\"translate(100 88) rotate(0) scale(1)\"><path d=\"M-80 20H80L56 58H-56Z\" fill=\"#a0522d\"></path><path d=\"M0 -78V20\" stroke=\"#5c3317\" stroke-width=\"7\"></path><path d=\"M6 -74L68 8H6Z\" fill=\"#fff\" stroke=\"#adb5bd\" stroke-width=\"2\"></path><path d=\"M-6 -56L-52 8H-6Z\" fill=\"#ffd43b\"></path></g></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Контрольная работа</h2><p class=\"s-big\">Контрольная и плакат к любимой книге</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📖</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-1-chetvert/scenarios/6-g8.json",
+  "media": [
+    "/content/6-klass-1-chetvert/media/c28e57c6f52b8a1f.webp",
+    "/content/6-klass-1-chetvert/media/e3b8a5f43463c490.webp",
+    "/content/6-klass-1-chetvert/media/381254d124a6b938.webp",
+    "/content/6-klass-1-chetvert/media/4a8d29de1e50cadd.webp",
+    "/content/6-klass-1-chetvert/media/313ef9a2a9ed89df.webp",
+    "/content/6-klass-1-chetvert/media/27a8d42476e4c8f9.webp",
+    "/content/6-klass-1-chetvert/media/585916e0feaba491.webp",
+    "/content/6-klass-1-chetvert/media/b0d19d0695d201b3.webp",
+    "/content/6-klass-1-chetvert/media/6d1a5bbb2dca7512.webp",
+    "/content/6-klass-1-chetvert/media/3e319669ed9c2f81.webp",
+    "/content/6-klass-1-chetvert/media/f76fe7ae382aea4b.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": [
+    {
+      "name": "Beachball.jpg",
+      "url": "/content/6-klass-1-chetvert/files/Beachball.jpg",
+      "size": 11854,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "BeachUmbrella.jpg",
+      "url": "/content/6-klass-1-chetvert/files/BeachUmbrella.jpg",
+      "size": 12377,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "Boat.jpg",
+      "url": "/content/6-klass-1-chetvert/files/Boat.jpg",
+      "size": 10081,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

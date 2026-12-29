@@ -1,0 +1,305 @@
+{
+  "id": "5-g6",
+  "group": "gos",
+  "num": 6,
+  "title": "Кнопка проверки орфографии. Распечатание документа",
+  "sub": "Word помогает найти ошибки",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 6</div><h1 class=\"h5\">Кнопка проверки орфографии. Распечатание документа</h1><p>Word помогает найти ошибки</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакция!</h2><p class=\"s-big\">Мышку берём только по команде «Редакция, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>найти красные линии в письме</li><li>исправить ошибки кнопкой «Правописание»</li><li>узнать, как распечатать документ</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 14</div><h2>Красная линия</h2><p class=\"s-big\">Word не нашёл слово в словаре</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/7e0b3fbbf7e00c77.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 15–16</div><h2>Печать</h2><p class=\"s-big\">Файл → Печать. Сначала смотрим на лист</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"360\" href=\"/content/5-klass-1-chetvert/media/caa7f0f683e75db3.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Устройство, которое печатает на бумаге",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖨️</text></svg>",
+      "word": "ПРИНТЕР",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Правильное написание слов — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg>",
+      "word": "ОРФОГРАФИЯ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Часть экрана с вариантами слов",
+      "pic": "<svg viewBox=\"0 0 640 398\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"398\" href=\"/content/5-klass-1-chetvert/media/b99a1a43cc10a25c.webp\"></image></svg>",
+      "word": "ОКНО",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 1</h2><ol class=\"stp\"><li>Открыть файл Letter.docx.</li><li>Задание 4.1: найти слова с красной линией. Сколько их?</li><li>Рецензирование → Правописание.</li><li>Выбрать верное слово. Повторить до конца письма.</li></ol><p class=\"dl\"><a download=\"Letter.docx\">⬇ Скачать Letter.docx</a></p></div><div class=\"s-fig\"><p class=\"wl\">Письмо с ошибками</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/7e0b3fbbf7e00c77.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Word</div><h2>Часть 2</h2><ol class=\"stp\"><li>Дописать в письмо одно своё предложение и проверить его.</li><li>Файл → Печать: посмотреть на лист. Кнопку «Печать» нажимаем только с разрешения учителя.</li><li>Задание 4.2: объяснить соседу, как распечатать письмо.</li><li>★★★ Напечатать пять слов, из них два с ошибкой. Сосед исправляет.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 640 297\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"297\" href=\"/content/5-klass-1-chetvert/media/cfcba63a4a0f49d2.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какое слово написано верно?",
+        "kid": "Какое слово написано верно?",
+        "show": [
+          "news"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "газета"
+          ],
+          [
+            "txt",
+            "газетта"
+          ],
+          [
+            "txt",
+            "гозета"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Где ошибка?",
+        "kid": "Где ошибка?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Верно",
+            "color": "#2e9d55",
+            "keys": [
+              "c79_0",
+              "c80_1"
+            ]
+          },
+          {
+            "lab": "С ошибкой",
+            "color": "#e53935",
+            "keys": [
+              "c81_0",
+              "c82_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "На какой вкладке кнопка «Правописание»?",
+        "kid": "На какой вкладке кнопка «Правописание»?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Рецензирование"
+          ],
+          [
+            "txt",
+            "Вставка"
+          ],
+          [
+            "txt",
+            "Главная"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как распечатать письмо? Поставь шаги по порядку",
+        "kid": "Как распечатать письмо? Поставь шаги по порядку",
+        "type": "story",
+        "cards": [
+          "s83",
+          "s84",
+          "s85",
+          "s86"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: печатает на бумаге",
+        "kid": "Собери слово: печатает на бумаге",
+        "pic": "printer",
+        "type": "word",
+        "letters": [
+          "Н",
+          "П",
+          "Е",
+          "Т",
+          "Р",
+          "Р",
+          "И"
+        ],
+        "word": "ПРИНТЕР"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Три ошибки в письме исправлены.</li><li><span class=\"stars\">★★</span> Есть своё предложение, ученик объяснил, как печатать.</li><li><span class=\"stars\">★★★</span> Подготовлено задание с ошибками для соседа.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><text x=\"100\" y=\"78\" font-size=\"44\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2a37\">писмо</text><path d=\"M34 100q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0q6 -11 12 0t12 0\" fill=\"none\" stroke=\"#e53935\" stroke-width=\"5\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Кнопка Save и сохранение документа с подходящим именем</h2><p class=\"s-big\">Даём файлу понятное имя</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">💾</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-1-chetvert/scenarios/5-g6.json",
+  "media": [
+    "/content/5-klass-1-chetvert/media/7e0b3fbbf7e00c77.webp",
+    "/content/5-klass-1-chetvert/media/caa7f0f683e75db3.webp",
+    "/content/5-klass-1-chetvert/media/b99a1a43cc10a25c.webp",
+    "/content/5-klass-1-chetvert/media/cfcba63a4a0f49d2.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "Letter.docx",
+      "url": "/content/5-klass-1-chetvert/files/Letter.docx",
+      "size": 36797,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

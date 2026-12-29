@@ -1,0 +1,336 @@
+{
+  "id": "6-g22",
+  "group": "gos",
+  "num": 22,
+  "title": "Рисование новой фигуры с помощью повторения",
+  "sub": "Найди кусок, который повторяется",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Урок 22</div><h1 class=\"h5\">Рисование новой фигуры с помощью повторения</h1><p>Найди кусок, который повторяется</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, программисты!</h2><p class=\"s-big\">Мышку берём только по команде «Программисты, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>нарисовать прямоугольник</li><li>найти повторяющуюся часть</li><li>нарисовать две новые фигуры</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 141</div><h2>Прямоугольник</h2><p class=\"s-big\">Длинная и короткая сторона, 2 раза</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"20.0\" y1=\"95.0\" x2=\"180.0\" y2=\"95.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"95.0\" x2=\"180.0\" y2=\"55.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"55.0\" x2=\"20.0\" y2=\"55.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"55.0\" x2=\"20.0\" y2=\"95.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 142</div><h2>Новые фигуры</h2><p class=\"s-big\">Внутри повтора бывает несколько шагов</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"61.2\" y1=\"133.0\" x2=\"138.8\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"138.8\" y1=\"133.0\" x2=\"158.0\" y2=\"113.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"113.8\" x2=\"158.0\" y2=\"36.2\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"36.2\" x2=\"138.8\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"138.8\" y1=\"17.0\" x2=\"61.2\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"61.2\" y1=\"17.0\" x2=\"42.0\" y2=\"36.2\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"36.2\" x2=\"42.0\" y2=\"113.8\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"113.8\" x2=\"61.2\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Одна линия фигуры — это её…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"20.0\" y1=\"95.0\" x2=\"180.0\" y2=\"95.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"95.0\" x2=\"180.0\" y2=\"55.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"55.0\" x2=\"20.0\" y2=\"55.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"55.0\" x2=\"20.0\" y2=\"95.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "word": "СТОРОНА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Квадрат, круг, треугольник — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"33.0\" y1=\"133.0\" x2=\"167.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"167.0\" y1=\"133.0\" x2=\"100.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"100.0\" y1=\"17.0\" x2=\"33.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "word": "ФИГУРЫ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "У правильной фигуры все стороны…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"42.0\" y1=\"133.0\" x2=\"158.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"133.0\" x2=\"158.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"158.0\" y1=\"17.0\" x2=\"42.0\" y2=\"17.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"42.0\" y1=\"17.0\" x2=\"42.0\" y2=\"133.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg>",
+      "word": "РАВНЫ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Собери 8 команд, с. 141</h2><p class=\"s-hint\">200, 90, 50, 90 и ещё раз</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 735 530\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"225\" height=\"530\" viewBox=\"325 100 225 530\"><image x=\"325\" y=\"100\" width=\"225\" height=\"530\" href=\"/content/6-klass-3-chetvert/media/e3d66431ed9a0ca0.webp\"></image><rect x=\"336\" y=\"302\" width=\"121\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"457\" cy=\"302\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"457\" y=\"307\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">1</text><rect x=\"336\" y=\"432\" width=\"121\" height=\"44\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect><circle cx=\"457\" cy=\"432\" r=\"12\" fill=\"#ff6a00\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"457\" y=\"437\" font-size=\"15\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\">2</text></svg><rect x=\"0\" y=\"0\" width=\"225\" height=\"530\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"237\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/9303ab30bac40dcb.webp\"></image></svg><rect x=\"237\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Повторить 2 раза</h2><p class=\"s-hint\">Какие 4 команды одинаковые?</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 745 454\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"235\" height=\"454\" viewBox=\"325 100 235 454\"><image x=\"325\" y=\"100\" width=\"235\" height=\"454\" href=\"/content/6-klass-3-chetvert/media/71cffbb5d02efef1.webp\"></image><rect x=\"336\" y=\"302\" width=\"214\" height=\"195\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"235\" height=\"454\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"247\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/9303ab30bac40dcb.webp\"></image></svg><rect x=\"247\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Собери 6 команд, с. 142</h2><p class=\"s-hint\">200, 45, 50, 90, 50, 45</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 735 465\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"225\" height=\"465\" viewBox=\"325 100 225 465\"><image x=\"325\" y=\"100\" width=\"225\" height=\"465\" href=\"/content/6-klass-3-chetvert/media/605a401fcbeb0407.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"225\" height=\"465\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"237\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/4a8396d12e2188e0.webp\"></image><rect x=\"873\" y=\"89\" width=\"488\" height=\"368\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"237\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Повторить 2 раза</h2><p class=\"s-hint\">Проверка: повороты дают 360</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 745 519\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"235\" height=\"519\" viewBox=\"325 100 235 519\"><image x=\"325\" y=\"100\" width=\"235\" height=\"519\" href=\"/content/6-klass-3-chetvert/media/c434349e142de691.webp\"></image><rect x=\"336\" y=\"302\" width=\"214\" height=\"260\" rx=\"7\" fill=\"none\" stroke=\"#ff6a00\" stroke-width=\"4\" class=\"hl\"></rect></svg><rect x=\"0\" y=\"0\" width=\"235\" height=\"519\" fill=\"none\" stroke=\"#cfd5dd\"></rect><svg x=\"247\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/b9b268471ee8b78e.webp\"></image></svg><rect x=\"247\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>4 повтора, две разные стороны</h2><p class=\"s-hint\">Возьми 100 и 35</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 498 414\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><svg x=\"0\" y=\"0\" width=\"498\" height=\"414\" viewBox=\"868 48 498 414\"><image x=\"868\" y=\"48\" width=\"498\" height=\"414\" href=\"/content/6-klass-3-chetvert/media/15fa599d4f4f0705.webp\"></image></svg><rect x=\"0\" y=\"0\" width=\"498\" height=\"414\" fill=\"none\" stroke=\"#cfd5dd\"></rect></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Сколько раз повторяется кусок «длинная, короткая»?",
+        "kid": "Сколько раз повторяется кусок «длинная, короткая»?",
+        "show": [
+          "rect"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "4"
+          ],
+          [
+            "txt",
+            "2"
+          ],
+          [
+            "txt",
+            "1"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Какая фигура правильная: все стороны и углы равны?",
+        "kid": "Какая фигура правильная: все стороны и углы равны?",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "rect"
+          ],
+          [
+            "pic",
+            "hexa7"
+          ],
+          [
+            "pic",
+            "square"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Внутри повтора повороты 45 и 45. Сколько повторов, чтобы фигура замкнулась?",
+        "kid": "Внутри повтора повороты 45 и 45. Сколько повторов, чтобы фигура замкнулась?",
+        "show": [
+          "octa7"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "8"
+          ],
+          [
+            "txt",
+            "2"
+          ],
+          [
+            "txt",
+            "4"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Повторить 2 раза: 45, 90, 45. Чему равна сумма всех поворотов?",
+        "kid": "Повторить 2 раза: 45, 90, 45. Чему равна сумма всех поворотов?",
+        "show": [
+          "hexa7"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "360°"
+          ],
+          [
+            "txt",
+            "180°"
+          ],
+          [
+            "txt",
+            "90°"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово",
+        "kid": "Собери слово",
+        "pic": "rect",
+        "type": "word",
+        "letters": [
+          "А",
+          "С",
+          "Т",
+          "Н",
+          "О",
+          "Р",
+          "О"
+        ],
+        "word": "СТОРОНА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Нарисован прямоугольник через повтор.</li><li><span class=\"stars\">★★</span> Нарисована фигура 7.1 с двумя повторами.</li><li><span class=\"stars\">★★★</span> Нарисована фигура 7.2 или своя, сумма поворотов 360.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><line x1=\"40.9\" y1=\"95.9\" x2=\"159.1\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"95.9\" x2=\"180.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"180.0\" y1=\"75.0\" x2=\"159.1\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"159.1\" y1=\"54.1\" x2=\"40.9\" y2=\"54.1\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"40.9\" y1=\"54.1\" x2=\"20.0\" y2=\"75.0\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line><line x1=\"20.0\" y1=\"75.0\" x2=\"40.9\" y2=\"95.9\" stroke=\"#1f4e82\" stroke-width=\"3\" stroke-linecap=\"round\"></line></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Прогнозирование результата программы с помощью блока повторения</h2><p class=\"s-big\">Угадай рисунок до запуска</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔮</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-3-chetvert/scenarios/6-g22.json",
+  "media": [
+    "/content/6-klass-3-chetvert/media/e3d66431ed9a0ca0.webp",
+    "/content/6-klass-3-chetvert/media/9303ab30bac40dcb.webp",
+    "/content/6-klass-3-chetvert/media/71cffbb5d02efef1.webp",
+    "/content/6-klass-3-chetvert/media/605a401fcbeb0407.webp",
+    "/content/6-klass-3-chetvert/media/4a8396d12e2188e0.webp",
+    "/content/6-klass-3-chetvert/media/c434349e142de691.webp",
+    "/content/6-klass-3-chetvert/media/b9b268471ee8b78e.webp",
+    "/content/6-klass-3-chetvert/media/15fa599d4f4f0705.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "scratch"
+  ],
+  "files": []
+}

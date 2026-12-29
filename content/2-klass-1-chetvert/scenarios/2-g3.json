@@ -1,0 +1,85 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 10–11. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Костёр, машина, дятел» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Копирование и перемещение файлов. Флешка."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что источник информации — это объект, от которого её можно получить, и называет, какие виды информации даёт один предмет.</p>",
+  "words": [
+    "источник информации",
+    "объект"
+  ],
+  "before": [
+    "Предмет, который и видно, и слышно, и можно потрогать: будильник или колокольчик."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/04e4eb51a29f74da.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Сегодня мы следопыты: ищем, откуда к нам приходит информация.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e88c8e7a9b4619b5.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Кто нам сообщил, что пора вставать?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Будильник!»</p><p>Скажите тему: «Будильник дал нам информацию. Он её источник».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Что такое источник</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/9e362b3dd44efeb3.webp\" alt=\"Экран: Что такое источник\"></figure><p class=\"note\">Учебник, с. 10</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вместе. Какие слова пропущены?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Объект», «получить».</p><p><b>Каждый предмет — источник какой-то информации.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Утро мальчика</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1b76e60d11b35a7e.webp\" alt=\"Экран: Утро мальчика\"></figure><p class=\"note\">Учебник, с. 10</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мальчик проснулся. Что он узнаёт от солнца? От будильника? От завтрака?</i></blockquote><p class=\"kids\"><span>Дети:</span> Солнце: светло и тепло. Будильник: звон и время. Еда: вид, запах, вкус.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Торт</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/a8352f2eb09cb71a.webp\" alt=\"Экран: Торт\"></figure><p class=\"note\">Учебник, с. 11</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что мы можем узнать о торте? Чем?</i></blockquote><p class=\"kids\"><span>Дети:</span> Видим, пробуем, нюхаем, трогаем. Звука у торта нет.</p><p><b>Один предмет может давать сразу несколько видов информации.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Костёр, машина, дятел</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/41773048679fc60b.webp\" alt=\"Экран: Костёр, машина, дятел\"></figure><p class=\"note\">Учебник, с. 11, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Источниками какой информации являются эти объекты?</i></blockquote><p class=\"kids\"><span>Дети:</span> Костёр: зрительной, звуковой, осязательной, обонятельной. Машина: зрительной, звуковой, обонятельной. Дятел: зрительной и звуковой.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди источники звука</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/80bfb3d6c91194c6.webp\" alt=\"Экран: Найди источники звука\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Нажмите на всё, от чего можно получить звуковую информацию.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Радио, барабан, собака, сирена, пианино</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что здесь источник информации?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/707e02399c44c00c.webp\" alt=\"Экран: Что здесь источник информации?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>От кого или от чего получили сведения?</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) телевизор; 2) книга; 3) учительница; 4) часы</p><p>Похоже на задание 2 рабочей тетради, с. 9.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1d5e29e072dc95d1.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> РАДИО, СОЛНЦЕ, КНИГА</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди на улице источники звука</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8cd6fe5674f80d00.webp\" alt=\"Экран: Найди на улице источники звука\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на картинке на всё подходящее.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Машина шумит; сирена гудит; собака лает; дятел стучит; мотоцикл тарахтит</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Какой источник информации виден в бинокль?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/e345c942b56d6c53.webp\" alt=\"Экран: Какой источник информации виден в бинокль?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Виден только кусочек. Догадайтесь, что это.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Будильник, дятел, фотоаппарат, костёр</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/46bdf1662344fcdb.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Источники: природа или сделал человек?</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/fc2e5c571442709f.webp\" alt=\"Экран: Источники: природа или сделал человек?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Перетащите каждую карточку в свою корзину.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>природа: солнце, дождь, дятел, цветок<br>сделал человек: радио, светофор, будильник, книга</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Остров лжецов и правдолюбов</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/157888f420ee9412.webp\" alt=\"Экран: Остров лжецов и правдолюбов\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Источник может и обмануть! Подумайте, что ответит каждый.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) да; 2) нет; 3) да; 4) дождя нет</p><p>По заданию 3 рабочей тетради, с. 9. Разберите первый вопрос вместе: сначала «как на самом деле», потом «лжец говорит наоборот».</p><p><b>Информацию нужно проверять.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди 6 отличий</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/41426e56d15c7068.webp\" alt=\"Экран: Найди 6 отличий\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Картинки похожи, но не совсем. Найдите отличия.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синяя книга / кактус; телевизор / картина; кот / собака; мяч на другом месте; дойра / барабан; нет: лампа</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Угадай источник по подсказкам</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/7a8431d3f4115b1d.webp\" alt=\"Экран: Угадай источник по подсказкам\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) светофор; 2) солнце; 3) кот; 4) книга</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/866bf1ea5e39055c.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> БУДИЛЬНИК, ИСТОЧНИК</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только источники звука!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/3870c5d04e84cbfe.webp\" alt=\"Экран: Лови только источники звука!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: радио, колокольчик, пианино</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй своё утро: какие источники тебя разбудили?</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8325f624c10b1da4.webp\" alt=\"Экран: Нарисуй своё утро: какие источники тебя разбудили?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/ce13bca4383af5df.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: что в нашем классе источник информации? Какой?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что называется источником информации? Может ли один предмет давать несколько видов? Приведите пример.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Объект, от которого получают информацию». «Да, торт: вид, вкус, запах».</p><p><b>Дома:</b> с. 11, задание 2. Найти дома три источника звуковой информации. Рабочая тетрадь 2026 года — с. 8–9.</p><p><b>В следующий раз:</b> урок 4, «Приёмники информации».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Называет источником того, кто слушает</td><td>«Источник даёт. Кто здесь даёт сведения?»</td></tr><tr><td>Говорит, что книга — не источник, раз молчит</td><td>«Глазами читаем? Значит, она даёт зрительную информацию».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

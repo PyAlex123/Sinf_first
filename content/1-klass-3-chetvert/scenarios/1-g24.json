@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 56–57. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Первый лабиринт», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: ScratchJr, сказка из нескольких страниц. Герой может пройти через лабиринт на одной из страниц."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок проходит лабиринт, идёт по заданному правилу и умеет вернуться из тупика.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/84eea8916669f5fa.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, искатели! Кто бывал в лабиринте? Что делать, если зашёл в тупик?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cc54b9c19b9034d8.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Много дорожек, а выход один. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Лабиринт!»</p><p>Объясните слово «тупик»: дорожка, которая никуда не ведёт. Из тупика возвращаемся назад.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Первый лабиринт</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/60df0831a5be04fd.webp\" alt=\"Экран: Первый лабиринт\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Покажите пальцем вход. Куда идти мышке?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева, рядом с мышкой. В тупик. Внизу, под стеной. Справа. К нему спускаемся сверху.</p><p>Ведите пальцем вместе: вниз мимо цветка, под стеной вправо, вверх, потом направо и вниз к сыру.</p><p><b>Приём: сначала пройти глазами, потом вести рукой.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Книга и ручка</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/7e39c35faee2f5dd.webp\" alt=\"Экран: Книга и ручка\"></figure><p class=\"note\">Учебник, с. 56, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Акмаль идёт домой по правилу: книга, ручка, книга, ручка. Куда шагнуть?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога одна: на каждом шаге подходит только одна соседняя клетка.</p><p>Дети по очереди говорят «книга» или «ручка» и показывают направление.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Мышка и заяц</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/98a861f1208a4835.webp\" alt=\"Экран: Мышка и заяц\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Жмите на стрелки. Зашли в тупик? Вернитесь.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога в лабиринте одна; дорога в лабиринте одна.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алфавитная дорога</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/03fb7a0b158a0de6.webp\" alt=\"Экран: Алфавитная дорога\"></figure><p class=\"note\">Учебник, с. 57, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Мышка идёт по буквам: А, Б, В, Г. Какая дальше?</i></blockquote><p class=\"kids\"><span>Ответы:</span> По алфавиту от А до Я.</p><p>Повесьте алфавит на доску. Кто плохо знает буквы, идёт вместе с соседом.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ключи</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f19bd993abb2a630.webp\" alt=\"Экран: Ключи\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Дверь откроется, когда ключи собраны.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога в лабиринте одна.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Правило дороги</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/ab81c59e3400d9ee.webp\" alt=\"Экран: Правило дороги\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите правило и скажите, что дальше.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ручка, мышка, вправо, Г.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/43c5c6f834897788.webp\" alt=\"Экран: Кроссворд\"></figure><p class=\"note\">Учебник, с. 57, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ЛАБИРИНТ, 2 — ЛОЖКА, 3 — РУЧКА, 4 — ТОРТ.</p><p>Первое слово трудное, его можно продиктовать по буквам: в учебнике оно уже вписано.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/e58d295aa3c207ec.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Идём змейкой между партами (40 с). Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Посмотри на свой палец, потом в окно (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Робот в лабиринте</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/cafdf2ab2010b5e4.webp\" alt=\"Экран: Робот в лабиринте\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Робот сам дорогу не ищет, он делает то, что вы сказали.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →↓↓→→→↓; →→→→↓↓↓↓↑↑←←.</p><p>Вторая программа длинная. Можно ставить по две-три стрелки и пробовать «Пуск».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Большой лабиринт</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/1002e9f0e834e27d.webp\" alt=\"Экран: Большой лабиринт\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Сначала найдите дорогу глазами, потом ведите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога в лабиринте одна.</p><p>Можно идти глазами с конца, от Луны: так бывает легче.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Ёжик и фрукты</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/dd0758b19de8779e.webp\" alt=\"Экран: Ёжик и фрукты\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Правило длиннее: яблоко, груша, лимон. И сначала.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Дорога одна, правило подсказывает каждый шаг.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Алфавит</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/c23d8cf4be4c6405.webp\" alt=\"Экран: Алфавит\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какая буква первая?</i></blockquote><p class=\"kids\"><span>Ответы:</span> А → Б → В → Г; К → Л → М → Н.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/0d8cf527b3868d9b.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Key, звезда, морковь.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/f841286d800ed7cd.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй свой лабиринт для соседа.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/76ac2316d4a38b40.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови только сыр!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-3-chetvert/media/66614d5260745480.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом дети рассказывают, что делали, когда попадали в тупик.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что такое тупик? Что делать, если попал в него?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Дорога, которая кончилась». «Вернуться и попробовать другую».</p><p><b>Дома, по желанию:</b> нарисовать простой лабиринт и дать пройти его маме или папе.</p><p><b>В следующий раз:</b> урок 25, «План дороги».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Сердится в тупике</td><td>«Отлично, эту дорогу мы проверили. Осталось меньше!»</td></tr><tr><td>Жмёт стрелки наугад</td><td>Уберите руку с мышки: сначала проведите пальцем по экрану.</td></tr><tr><td>Застрял на алфавите</td><td>Дайте карточку с алфавитом или посадите рядом с тем, кто читает.</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

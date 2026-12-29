@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Первая страница на HTML</b>. Ученик объясняет, что такое тег, набирает скелет страницы и открывает свой файл в браузере.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 54–59, упражнения 1.1, 1.2"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 10: тот же HTML пригодится на занятиях по веб-дизайну."
+    }
+  ],
+  "goal": "<p>Ученик объясняет, что такое тег, набирает скелет страницы и открывает свой файл в браузере.</p>",
+  "words": [
+    "веб-сайт",
+    "веб-страница",
+    "HTML",
+    "тег",
+    "исходный код",
+    "браузер"
+  ],
+  "before": [
+    "Учебник, с. 54–59.",
+    "На рабочем столе есть место для папки «Веб-сайт»."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! В этой четверти каждый сделает свой сайт. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой сайт вы открывали последним?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Называют сайты.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А из чего он сделан? Что увидим, если заглянем внутрь?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Код.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сейчас проверим. Показываю на проекторе: Chrome, любая страница, Ctrl + U.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: узнать, что такое HTML и тег; набрать скелет страницы; сохранить и открыть свой первый сайт.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Живая страница» — 4 мин</h4><p>Четверо у доски: «html открыть», «body открыть», «body закрыть», «html закрыть». Между ними встаёт ученик «текст».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Встаньте так, чтобы текст оказался внутри body, а body внутри html.»</i></blockquote><p class=\"kids\"><span>Дети:</span> html, body, текст, /body, /html.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Уберу «body закрыть». Что узнает браузер?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Он не знает, где закончилось тело страницы.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Тег</th><th>Что внутри</th></tr><tr><td>&lt;html&gt;</td><td>вся страница</td></tr><tr><td>&lt;head&gt;</td><td>сведения: имя вкладки &lt;title&gt;</td></tr><tr><td>&lt;body&gt;</td><td>всё, что видит посетитель</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Матрёшка тегов</figcaption></figure><h4>Учебник, с. 55–57 — 6 мин</h4><p>Найдите слова «тег», «открывающий», «закрывающий».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем закрывающий тег отличается от открывающего?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Косой чертой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что пишем в head, а что в body?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В head сведения о странице, например имя вкладки. В body всё, что видно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто читает код и показывает страницу?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Браузер.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему нельзя ошибиться даже в одном знаке?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Страница покажется неправильно.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">1. Файл → Сохранить как<br>2. Имя: index.html<br>3. Тип файла: Все файлы<br>4. Кодировка: UTF-8</p></div></div><figcaption><b>Рисунок 2.</b> Как сохранить страницу</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-first\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Первая правка в коде</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Слева файлы сайта, посередине код, справа готовая страница. Найдите слово «Без имени» в коде и на вкладке.»</i></blockquote><ol class=\"do\"><li>Меняют текст между тегами, сами теги не трогают.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/654000b6d1d8dd89.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Имя вкладки и заголовок изменились</figcaption></figure></div><div class=\"stepcard\" id=\"step-skel\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Скелет страницы с нуля</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Код это матрёшка. Самая большая html, внутри голова head и тело body. Что открыли последним, закрываем первым.»</i></blockquote><ol class=\"do\"><li>Набирают восемь строк. Внизу редактор называет строку с ошибкой.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/0aacbbdf3ff94d87.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Скелет набран, ошибок в тегах нет</figcaption></figure></div><div class=\"stepcard\" id=\"step-fix\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Найди четыре ошибки</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Браузер прочитал первую ошибку и решил, что вся страница это имя вкладки. Какая строка виновата?»</i></blockquote><ol class=\"do\"><li>Находят: title не закрыт, пробел перед body, p не закрыт, html не закрыт.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/024758c972fdadfc.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Все четыре ошибки исправлены, страница видна</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: прочитайте глазами самую дальнюю надпись в классе, потом первую строку учебника, 5 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Теги»: «открыть», руки в стороны; «закрыть», обнять себя; ускоряемся, 6 раз.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-fold\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Упражнение 1.1. Папки для сайта</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь работаем по-настоящему, как в учебнике: Блокнот и браузер. Все файлы сайта живут в одной папке.»</i></blockquote><ol class=\"do\"><li>Создают папку «Веб-сайт», внутри неё Images.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1482 468\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1482\" height=\"468\" href=\"/content/8-klass-2-chetvert/media/5a0a8b5684576a76.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Папка «Веб-сайт», внутри папка Images</figcaption></figure></div><div class=\"stepcard\" id=\"step-save\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Упражнение 1.2. Первый файл в Блокноте</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Главную страницу сайта называют index.html. Что будет, если забыть .html?»</i></blockquote><ol class=\"do\"><li>Файл останется обычным текстом. Сохраняют index.html в папку «Веб-сайт».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1752 702\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1752\" height=\"702\" href=\"/content/8-klass-2-chetvert/media/d9e58d29fc71d3d4.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Код в Блокноте и окно «Сохранить как»</figcaption></figure></div><div class=\"stepcard\" id=\"step-open\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Открываем и обновляем страницу</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сохранили в Блокноте, обновили в браузере. Почему страница не меняется сама?»</i></blockquote><ol class=\"do\"><li>Браузер читает файл заново только после F5.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/c33425abfba5c249.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Ctrl + S в Блокноте, F5 в Chrome</figcaption></figure></div><div class=\"stepcard\" id=\"step-two\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Вторая страница</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Новый файл не нужно набирать с нуля. Сохраните под другим именем и поменяйте две строки.»</i></blockquote><ol class=\"do\"><li>Получают вторую страницу. На следующем уроке их соединят ссылкой.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/dee9b39675691650.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Вторая страница сайта</figcaption></figure></div><p class=\"note\">В учебнике нет строки &lt;meta charset=\"utf-8\"&gt;. Мы её добавили: с ней русские буквы видны на любом компьютере.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) html; 2) тег; 3) браузер; 4) /.</p><p><b>Что увидит посетитель?.</b> 1) мой сайт; 2) привет; 3) внутри body.</p><p><b>Расследование: матрёшка сломалась.</b> 1) h1; 2) h1; 3) h1, body, html; 4) &lt;/body&gt;.</p><p><b>Своими словами.</b> Почему так много внимания уделяют написанию HTML-кода без ошибок? (Учебник, с. 87) Образец: Браузер точно выполняет код. Из-за одной ошибки часть страницы не видна или выглядит неправильно, и посетитель уйдёт с сайта.</p><p>Кто закончил раньше: детский файл, урок 10, раздел «Проверь себя» и «Ответь своими словами», потом «Мой редактор» на главном экране.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Покажите соседу страницу в Chrome и код в Блокноте. Пусть найдёт имя вкладки в коде.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто забыл закрыть тег? Как вы это заметили?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое тег?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Команда в угловых скобках.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как заканчивается имя файла страницы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> На .html.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке добавим текст и ссылки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Игру провести устно за одну минуту. Вторую страницу (★★★) дать только быстрым.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Скелет набран, index.html открывается в браузере.</td></tr><tr><td class=\"stars\">★★</td><td>Найдены четыре ошибки, страница изменена через Блокнот и F5.</td></tr><tr><td class=\"stars\">★★★</td><td>Готова вторая страница info.html.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Файл открывается в Блокноте, а не в Chrome.</td><td>Имя получилось index.html.txt. Сохраните заново, тип файла «Все файлы».</td></tr><tr><td>Вместо русских букв непонятные знаки.</td><td>Сохраните в кодировке UTF-8 и проверьте строку meta charset в head.</td></tr><tr><td>Поменяли код, а страница прежняя.</td><td>Сначала Ctrl + S в Блокноте, потом F5 в Chrome.</td></tr></tbody></table>"
+}

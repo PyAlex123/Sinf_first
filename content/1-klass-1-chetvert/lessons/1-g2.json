@@ -1,0 +1,263 @@
+{
+  "id": "1-g2",
+  "group": "gos",
+  "num": 2,
+  "title": "Что мы видим",
+  "sub": "Глаза — наши помощники",
+  "icon": "<svg class=\"it\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M22 78c4-16 14-22 26-20M178 78c-4-16-14-22-26-20\" fill=\"none\" stroke=\"#2b5fb8\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"56\" cy=\"104\" r=\"36\" fill=\"#d6f0fb\" stroke=\"#3f7fe0\" stroke-width=\"10\"></circle><circle cx=\"144\" cy=\"104\" r=\"36\" fill=\"#d6f0fb\" stroke=\"#3f7fe0\" stroke-width=\"10\"></circle><path d=\"M91 98c6-6 12-6 18 0\" fill=\"none\" stroke=\"#3f7fe0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M38 96c4-8 10-12 18-12M126 96c4-8 10-12 18-12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 36,
+      "endMin": 41,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 41,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "frame",
+      "stage": "greeting",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Заходим и садимся",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "goal",
+      "step": 1,
+      "n": null,
+      "extra": false,
+      "title": "Загадка",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": null,
+      "extra": false,
+      "title": "Опыт: без глаз",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": null,
+      "extra": false,
+      "title": "Глаз — орган зрения",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 4,
+      "n": null,
+      "extra": false,
+      "title": "Джасур и Акмаль",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 5,
+      "n": null,
+      "extra": false,
+      "title": "Азиза и Акмаль",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 6,
+      "n": null,
+      "extra": false,
+      "title": "Настроение Мадины",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 1,
+      "extra": false,
+      "title": "Темно! Посвети фонариком и найди всё",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 2,
+      "extra": false,
+      "title": "Кто или что в бинокле?",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 9,
+      "n": 3,
+      "extra": false,
+      "title": "Разложи: что только видим, а что видим и слышим",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 10,
+      "n": 4,
+      "extra": false,
+      "title": "Найди 5 отличий",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 11,
+      "n": 5,
+      "extra": false,
+      "title": "Напечатай слово. Жми на горящую клавишу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": null,
+      "extra": false,
+      "title": "Отдых для глаз и тела",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": false,
+      "title": "Чья это тень? Перетащи картинку на тень",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": false,
+      "title": "Собери лицо, как на смайлике",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 15,
+      "n": 8,
+      "extra": false,
+      "title": "Запоминай! Что исчезло?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 16,
+      "n": 9,
+      "extra": false,
+      "title": "Глаза могут ошибиться. Проверь линейкой!",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 17,
+      "n": 10,
+      "extra": false,
+      "title": "Всё перепуталось! Что здесь спряталось?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 18,
+      "n": 11,
+      "extra": true,
+      "title": "Что видно в окно? Нарисуй",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 19,
+      "n": 12,
+      "extra": true,
+      "title": "Лови только синих бабочек!",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "reflection",
+      "step": 20,
+      "n": null,
+      "extra": false,
+      "title": "Как прошёл урок",
+      "stars": 0
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/1-klass-1-chetvert/scenarios/1-g2.json",
+  "media": [],
+  "frame": "/content/1-klass-1-chetvert/frames/lessons.html#2",
+  "apps": [],
+  "files": []
+}

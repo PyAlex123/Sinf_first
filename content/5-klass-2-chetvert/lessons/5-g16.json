@@ -1,0 +1,396 @@
+{
+  "id": "5-g16",
+  "group": "gos",
+  "num": 16,
+  "title": "Контрольная работа",
+  "sub": "Контрольная и любимый персонаж",
+  "icon": "<svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 16</div><h1 class=\"h5\">Контрольная работа</h1><p>Контрольная и любимый персонаж</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>ответить на 10 вопросов</li><li>нарисовать любимого персонажа</li><li>раскрасить и сохранить рисунок</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">10 заданий</div><h2>Решай сам</h2><p class=\"s-big\">Засчитывается ответ с первой или второй попытки</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Как называется белая область, на которой рисуют?",
+        "kid": "Как называется белая область, на которой рисуют?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "холст (Kanvas)"
+          ],
+          [
+            "txt",
+            "меню"
+          ],
+          [
+            "txt",
+            "палитра"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Каким инструментом провести прямую линию?",
+        "kid": "Каким инструментом провести прямую линию?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Line"
+          ],
+          [
+            "txt",
+            "Eraser"
+          ],
+          [
+            "txt",
+            "Fill"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Что делает кнопка Undo?",
+        "kid": "Что делает кнопка Undo?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "закрашивает фигуру"
+          ],
+          [
+            "txt",
+            "отменяет последнее действие"
+          ],
+          [
+            "txt",
+            "сохраняет рисунок"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 4,
+      "level": {
+        "stars": 1,
+        "say": "Какой инструмент рисует от руки, как карандаш?",
+        "kid": "Какой инструмент рисует от руки, как карандаш?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Select"
+          ],
+          [
+            "txt",
+            "Line"
+          ],
+          [
+            "txt",
+            "Pencil"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 5,
+      "level": {
+        "stars": 1,
+        "say": "Какая кисть похожа на баллончик с краской?",
+        "kid": "Какая кисть похожа на баллончик с краской?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Watercolor"
+          ],
+          [
+            "txt",
+            "Crayon"
+          ],
+          [
+            "txt",
+            "Airbrush"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 6,
+      "level": {
+        "stars": 1,
+        "say": "Чем закрасить фигуру внутри одним щелчком?",
+        "kid": "Чем закрасить фигуру внутри одним щелчком?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Copy"
+          ],
+          [
+            "txt",
+            "Brush"
+          ],
+          [
+            "txt",
+            "Fill"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 7,
+      "level": {
+        "stars": 1,
+        "say": "За что отвечает Color 1?",
+        "kid": "За что отвечает Color 1?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "за цвет внутри фигуры"
+          ],
+          [
+            "txt",
+            "за цвет контура"
+          ],
+          [
+            "txt",
+            "за цвет холста"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 8,
+      "level": {
+        "stars": 1,
+        "say": "Что нужно сделать перед копированием?",
+        "kid": "Что нужно сделать перед копированием?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "сохранить файл"
+          ],
+          [
+            "txt",
+            "выделить часть рисунка"
+          ],
+          [
+            "txt",
+            "взять ластик"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 9,
+      "level": {
+        "stars": 1,
+        "say": "Какая команда убирает часть рисунка с холста?",
+        "kid": "Какая команда убирает часть рисунка с холста?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Cut"
+          ],
+          [
+            "txt",
+            "Copy"
+          ],
+          [
+            "txt",
+            "Paste"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "theory",
+      "n": 10,
+      "level": {
+        "stars": 1,
+        "say": "Рисунок сохраняем первый раз. Какая команда?",
+        "kid": "Рисунок сохраняем первый раз. Какая команда?",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Save as"
+          ],
+          [
+            "txt",
+            "New"
+          ],
+          [
+            "txt",
+            "Open"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>Новый лист: File → New.</li><li>Нарисовать большие части персонажа фигурами: голова и тело.</li><li>Добавить лицо, руки и ноги.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Раскрасить фон и детали: Fill и Brush.</li><li>Одинаковые части делать через Copy и Paste.</li><li>Сохранить: «Персонаж Фамилия».</li><li>★★★ Нарисовать персонажу друга или предмет: дом, мяч, машину.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Проект: есть голова, тело и лицо.</li><li><span class=\"stars\">★★</span> Проект: рисунок цветной и сохранён.</li><li><span class=\"stars\">★★★</span> Проект: есть друг или предмет, видно копирование.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Дальше: таблицы и диаграммы</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎯</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g16.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/d3d1c629f32984cd.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": []
+}

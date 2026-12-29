@@ -1,0 +1,182 @@
+{
+  "id": "9-g68",
+  "group": "gos",
+  "num": 68,
+  "title": "Контрольная работа",
+  "sub": "Десять вопросов и три задания",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "контрольная",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "computer"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 68</div><h1 class=\"h5\">Контрольная работа</h1><p>Десять вопросов и три задания</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня нужно</h2><ul class=\"s-list\"><li>ответить на десять вопросов</li><li>выполнить три задания</li><li>проверить себя перед сдачей</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 2,
+      "n": 1,
+      "extra": false,
+      "title": "Вопросы 1–5",
+      "stars": 5
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 3,
+      "n": 2,
+      "extra": false,
+      "title": "Вопросы 6–10",
+      "stars": 5
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Задание 1. Дипломы по списку</h2><p class=\"s-hint\">68_Diplom.docx и 68_Spisok.xlsx: слияние</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что оценим</th><th></th></tr><tr><td>список подключён</td><td>☐</td></tr><tr><td>три поля на местах, есть пробелы</td><td>☐</td></tr><tr><td>собрано пять дипломов</td><td>☐</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Контрольная работа</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★★</span><h2>Задание 2. Баллы волонтёров</h2><p class=\"s-hint\">68_Model.xlsx: баллы и награды посчитает формула</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что оценим</th><th></th></tr><tr><td>баллы посчитаны формулой</td><td>☐</td></tr><tr><td>награда выбирается сама</td><td>☐</td></tr><tr><td>при G1 = 6 всё пересчиталось</td><td>☐</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 3,
+      "extra": false,
+      "title": "Задание 3. Страница приюта",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 8,
+      "n": 4,
+      "extra": true,
+      "title": "Какая тема четверти пригодится тебе в жизни и где именно?",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Пять дипломов собраны из списка.</li><li><span class=\"stars\">★★</span> Баллы и награды считаются, модель выдержала новую цену.</li><li><span class=\"stars\">★★★</span> Страница готова, все галочки зелёные.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Четверть закончена!</h2><p class=\"s-big\">Учебный год закончен. Приюту «Хвостики» повезло с такой редакцией!</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/f7a6bae0ffe17c5c.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g68.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/2f59f3147f93b801.webp",
+    "/content/9-klass-4-chetvert/media/f7a6bae0ffe17c5c.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g68.html",
+  "apps": [
+    "word",
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "68_Diplom.docx",
+      "url": "/content/9-klass-4-chetvert/files/68_Diplom.docx",
+      "size": 36663,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "68_Model.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/68_Model.xlsx",
+      "size": 5235,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "68_Spisok.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/68_Spisok.xlsx",
+      "size": 5183,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

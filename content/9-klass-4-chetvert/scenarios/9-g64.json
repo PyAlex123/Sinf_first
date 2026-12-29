@@ -1,0 +1,87 @@
+{
+  "lead": "Тема — <b>Содержание, вид, поведение</b>. Ученик собирает страницу из текста, списка, фото и таблицы и видит работу трёх языков.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 279–285"
+    },
+    {
+      "label": "Программа",
+      "value": "Редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "сайт приюта станет основой для своего проекта."
+    }
+  ],
+  "goal": "<p>Ученик собирает страницу из текста, списка, фото и таблицы и видит работу трёх языков.</p>",
+  "words": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "тег",
+    "атрибут",
+    "таблица",
+    "список"
+  ],
+  "before": [
+    "Учебник, с. 279–285.",
+    "Кто болел в 8 классе, начинает с кнопки «Мой редактор» на главном экране."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Приют готов к главному: ему нужен сайт. За три урока сделаем его с нуля. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Представьте человека. Скелет, одежда, движения. Что из этого HTML?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Скелет.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«CSS?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Одежда.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«JavaScript?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Движения.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Точно! Сегодня нужны все три.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: различать три уровня страницы; делать таблицы, списки и фото; находить ошибки в коде.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Скелет, одежда, движение» — 4 мин</h4><p>Учитель называет часть страницы, класс отвечает жестом: HTML, руки в стороны; CSS, поправить воротник; JavaScript, шаг на месте.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Заголовок.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Руки в стороны.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Оранжевый цвет.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Поправляют воротник.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Кнопка считает клики.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шагают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Таблица питомцев.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Руки в стороны.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Язык</th><th>Файл</th><th>Отвечает за</th></tr><tr><td>HTML</td><td>index.html</td><td>содержание</td></tr><tr><td>CSS</td><td>style.css</td><td>внешний вид</td></tr><tr><td>JavaScript</td><td>script.js</td><td>поведение</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Три уровня</figcaption></figure><h4>Учебник, с. 279–285 — 6 мин</h4><p>Найдите, как устроены таблица и список.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что внутри table?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Строки tr, а в них ячейки.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем th отличается от td?»</i></blockquote><p class=\"kids\"><span>Дети:</span> th для шапки, текст жирный.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда ol вместо ul?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда важен порядок.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему CSS держат в отдельном файле?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один файл меняет вид всех страниц.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Код</th><th>Что это</th></tr><tr><td><code>&lt;table&gt;</code></td><td>вся таблица</td></tr><tr><td><code>&lt;tr&gt;</code></td><td>строка</td></tr><tr><td><code>&lt;th&gt;</code></td><td>ячейка шапки</td></tr><tr><td><code>&lt;td&gt;</code></td><td>обычная ячейка</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Таблица в коде</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Напиши, кто мы</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте любой сайт. Что вы читаете первым?»</i></blockquote><ol class=\"do\"><li>Детский файл, урок 64, первый экран с кодом. Между открывающим и закрывающим body написать теги h1, h2 и p с текстом о приюте.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/7fae52e25ab8f1c7.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Справа сразу видна готовая страница</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Добавь список вещей</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Гости спрашивают, что взять. Перечислим.»</i></blockquote><ol class=\"do\"><li>После абзаца: h2 «Что взять с собой», тег ul, внутри три li.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 716\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"716\" href=\"/content/9-klass-4-chetvert/media/8310a6b8fe5bb906.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Порядок не важен, поэтому ul, а не ol</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Поставь фото Барсика</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Интернет медленный, фото не загрузилось. Что увидит гость?»</i></blockquote><ol class=\"do\"><li>Под заголовком тег img: адрес Images/barsik.jpg, width 300, alt с описанием.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/16417a25ec61eedb.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> alt читают и поисковик, и программа для незрячих</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «код и страница»: взгляд влево, вправо, на окно, 8 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Теги»: «открыли», руки в стороны; «закрыли», сложили ладони; «строка», шаг вправо; «ячейка», хлопок.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Сделай таблицу питомцев</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Кличка, вид, возраст. В тексте это каша, а в таблице?»</i></blockquote><ol class=\"do\"><li>h2 «Кому нужен дом», потом table с рамкой. В первой строке три th, в остальных по три td.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/174d6f9bf4d21de4.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> tr это строка, th ячейка шапки, td обычная ячейка</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Включи все три уровня</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Содержание есть. Добавим внешний вид и поведение.»</i></blockquote><ol class=\"do\"><li>index.html: кнопка с id knopka. style.css: цвет для h1. script.js: при щелчке надпись меняется. Нажать кнопку справа.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/79ca2f4acd759a18.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Три файла, у каждого своя работа</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Почини чужую страницу</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Страницу прислал новый волонтёр. Она сломана в четырёх местах.»</i></blockquote><ol class=\"do\"><li>Читать подсказку под кодом, исправлять по одной ошибке и смотреть, что изменилось справа.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/b3643c561c5a0c2f.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> После каждой правки смотрим направо</figcaption></figure></div><p class=\"note\">Шаг 6, ошибки: не закрыт th в шапке; у четверга нет второй ячейки; у фото расширение png вместо jpg и нет alt; список открыт тегом ul, а закрыт тегом ol.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) css; 2) tr; 3) th; 4) описание, если фото не видно.</p><p><b>Предскажи страницу.</b> 1) 3; 2) 25000; 3) с точкой впереди; 4) Меню, Блюдо, Цена.</p><p><b>Расследование: кнопка не работает.</b> 1) JavaScript; 2) knopca; 3) в index.html тегом script; 4) style.css.</p><p><b>Своими словами.</b> Почему внешний вид сайта хранят отдельно от содержания? Образец: Если стили лежат в одном файле CSS, можно поменять цвет сразу на всех страницах и не трогать текст. Один человек пишет содержание, другой занимается дизайном.</p><p>Кто закончил раньше: детский файл, урок 64, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Нажмите кнопку на странице соседа. Что она делает?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какую ошибку в шестом задании было труднее всего найти?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«За что отвечает CSS?»</i></blockquote><p class=\"kids\"><span>Дети:</span> За вид.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А JavaScript?»</i></blockquote><p class=\"kids\"><span>Дети:</span> За поведение.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке у сайта появятся другие страницы и ссылки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Кнопку (JavaScript) показать на проекторе, таблицу сделать всем.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Есть заголовки, абзац и список.</td></tr><tr><td class=\"stars\">★★</td><td>Есть фото с описанием, таблица, работает кнопка.</td></tr><tr><td class=\"stars\">★★★</td><td>Четыре ошибки в чужой странице исправлены.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Фото не видно.</td><td>Имя папки и файла: Images/barsik.jpg, расширение jpg.</td></tr><tr><td>Таблица кривая.</td><td>В одной строке меньше ячеек. Посчитайте td.</td></tr><tr><td>Кнопка молчит.</td><td>id кнопки в HTML и имя в script.js должны совпасть: knopka.</td></tr></tbody></table>"
+}

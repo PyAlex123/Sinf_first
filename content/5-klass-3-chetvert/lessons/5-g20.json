@@ -1,0 +1,311 @@
+{
+  "id": "5-g20",
+  "group": "gos",
+  "num": 20,
+  "title": "Выбор типа диаграммы. Название диаграммы и подписи осей X и Y",
+  "sub": "Столбики или круг",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 20</div><h1 class=\"h5\">Выбор типа диаграммы. Название диаграммы и подписи осей X и Y</h1><p>Столбики или круг</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>различать два типа диаграмм</li><li>построить обе по одной таблице</li><li>добавить название и подписи осей</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 59</div><h2>Гистограмма</h2><p class=\"s-big\">Сравниваем количество</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество животных\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество животных</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"215.0\" y2=\"215.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"220.0\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"190.0\" y2=\"190.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"195.0\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"165.0\" y2=\"165.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"170.0\" text-anchor=\"end\" class=\"fs\">6</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">8</text><line x1=\"56\" x2=\"500\" y1=\"115.0\" y2=\"115.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"120.0\" text-anchor=\"end\" class=\"fs\">10</text><line x1=\"56\" x2=\"500\" y1=\"90.0\" y2=\"90.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"95.0\" text-anchor=\"end\" class=\"fs\">12</text><line x1=\"56\" x2=\"500\" y1=\"65.0\" y2=\"65.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"70.0\" text-anchor=\"end\" class=\"fs\">14</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">16</text><rect x=\"76.5\" y=\"52.5\" width=\"77.0\" height=\"187.5\" fill=\"#2f6fb3\"></rect><text x=\"115.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Пингвин</text><rect x=\"186.5\" y=\"177.5\" width=\"77.0\" height=\"62.5\" fill=\"#2f6fb3\"></rect><text x=\"225.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Лев</text><rect x=\"296.5\" y=\"115.0\" width=\"77.0\" height=\"125.0\" fill=\"#2f6fb3\"></rect><text x=\"335.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жираф</text><rect x=\"406.5\" y=\"152.5\" width=\"77.0\" height=\"87.5\" fill=\"#2f6fb3\"></rect><text x=\"445.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Тигр</text><text x=\"260.0\" y=\"284\" class=\"ft\">Животные</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 59</div><h2>Круговая диаграмма</h2><p class=\"s-big\">Показывает части целого</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Количество животных\"><text x=\"260\" y=\"20\" class=\"ft\">Количество животных</text><path d=\"M160 155L160.0 45.0A110 110 0 0 1 221.6 246.1Z\" fill=\"#2f6fb3\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"75\" width=\"18\" height=\"18\" fill=\"#2f6fb3\"></rect><text x=\"346\" y=\"90\" class=\"fs\">Пингвин</text><path d=\"M160 155L221.6 246.1A110 110 0 0 1 132.3 261.5Z\" fill=\"#e08a1e\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"105\" width=\"18\" height=\"18\" fill=\"#e08a1e\"></rect><text x=\"346\" y=\"120\" class=\"fs\">Лев</text><path d=\"M160 155L132.3 261.5A110 110 0 0 1 57.9 114.0Z\" fill=\"#3c9a5f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"135\" width=\"18\" height=\"18\" fill=\"#3c9a5f\"></rect><text x=\"346\" y=\"150\" class=\"fs\">Жираф</text><path d=\"M160 155L57.9 114.0A110 110 0 0 1 160.0 45.0Z\" fill=\"#c9483f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"165\" width=\"18\" height=\"18\" fill=\"#c9483f\"></rect><text x=\"346\" y=\"180\" class=\"fs\">Тигр</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Что стоит у круговой вместо осей?",
+      "pic": "<svg viewBox=\"0 0 520 280\" role=\"img\" aria-label=\"Количество животных\"><text x=\"260\" y=\"20\" class=\"ft\">Количество животных</text><path d=\"M160 155L160.0 45.0A110 110 0 0 1 221.6 246.1Z\" fill=\"#2f6fb3\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"75\" width=\"18\" height=\"18\" fill=\"#2f6fb3\"></rect><text x=\"346\" y=\"90\" class=\"fs\">Пингвин</text><path d=\"M160 155L221.6 246.1A110 110 0 0 1 132.3 261.5Z\" fill=\"#e08a1e\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"105\" width=\"18\" height=\"18\" fill=\"#e08a1e\"></rect><text x=\"346\" y=\"120\" class=\"fs\">Лев</text><path d=\"M160 155L132.3 261.5A110 110 0 0 1 57.9 114.0Z\" fill=\"#3c9a5f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"135\" width=\"18\" height=\"18\" fill=\"#3c9a5f\"></rect><text x=\"346\" y=\"150\" class=\"fs\">Жираф</text><path d=\"M160 155L57.9 114.0A110 110 0 0 1 160.0 45.0Z\" fill=\"#c9483f\" stroke=\"#fff\" stroke-width=\"2\"></path><rect x=\"320\" y=\"165\" width=\"18\" height=\"18\" fill=\"#c9483f\"></rect><text x=\"346\" y=\"180\" class=\"fs\">Тигр</text></svg>",
+      "word": "ЛЕГЕНДА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Часть целого — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg>",
+      "word": "ДОЛЯ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Прямая внизу или сбоку диаграммы",
+      "pic": "<svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Продажи зонтов\"><text x=\"260.0\" y=\"20\" class=\"ft\">Продажи зонтов</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"200.0\" y2=\"200.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"205.0\" text-anchor=\"end\" class=\"fs\">500</text><line x1=\"56\" x2=\"500\" y1=\"160.0\" y2=\"160.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"165.0\" text-anchor=\"end\" class=\"fs\">1000</text><line x1=\"56\" x2=\"500\" y1=\"120.0\" y2=\"120.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"125.0\" text-anchor=\"end\" class=\"fs\">1500</text><line x1=\"56\" x2=\"500\" y1=\"80.0\" y2=\"80.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"85.0\" text-anchor=\"end\" class=\"fs\">2000</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">2500</text><rect x=\"65.5\" y=\"80.0\" width=\"25.7\" height=\"160.0\" fill=\"#2f6fb3\"></rect><text x=\"78.3\" y=\"258\" text-anchor=\"middle\" class=\"fs\">янв</text><rect x=\"102.2\" y=\"120.0\" width=\"25.7\" height=\"120.0\" fill=\"#2f6fb3\"></rect><text x=\"115.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">фев</text><rect x=\"138.8\" y=\"160.0\" width=\"25.7\" height=\"80.0\" fill=\"#2f6fb3\"></rect><text x=\"151.7\" y=\"258\" text-anchor=\"middle\" class=\"fs\">мар</text><rect x=\"175.5\" y=\"180.0\" width=\"25.7\" height=\"60.0\" fill=\"#2f6fb3\"></rect><text x=\"188.3\" y=\"258\" text-anchor=\"middle\" class=\"fs\">апр</text><rect x=\"212.2\" y=\"200.0\" width=\"25.7\" height=\"40.0\" fill=\"#2f6fb3\"></rect><text x=\"225.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">май</text><rect x=\"248.8\" y=\"220.0\" width=\"25.7\" height=\"20.0\" fill=\"#2f6fb3\"></rect><text x=\"261.7\" y=\"258\" text-anchor=\"middle\" class=\"fs\">июн</text><rect x=\"285.5\" y=\"224.0\" width=\"25.7\" height=\"16.0\" fill=\"#2f6fb3\"></rect><text x=\"298.3\" y=\"258\" text-anchor=\"middle\" class=\"fs\">июл</text><rect x=\"322.2\" y=\"220.0\" width=\"25.7\" height=\"20.0\" fill=\"#2f6fb3\"></rect><text x=\"335.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">авг</text><rect x=\"358.8\" y=\"208.0\" width=\"25.7\" height=\"32.0\" fill=\"#2f6fb3\"></rect><text x=\"371.7\" y=\"258\" text-anchor=\"middle\" class=\"fs\">сен</text><rect x=\"395.5\" y=\"192.0\" width=\"25.7\" height=\"48.0\" fill=\"#2f6fb3\"></rect><text x=\"408.3\" y=\"258\" text-anchor=\"middle\" class=\"fs\">окт</text><rect x=\"432.2\" y=\"144.0\" width=\"25.7\" height=\"96.0\" fill=\"#2f6fb3\"></rect><text x=\"445.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">ноя</text><rect x=\"468.8\" y=\"64.0\" width=\"25.7\" height=\"176.0\" fill=\"#2f6fb3\"></rect><text x=\"481.7\" y=\"258\" text-anchor=\"middle\" class=\"fs\">дек</text><text x=\"260.0\" y=\"284\" class=\"ft\">Месяц</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg>",
+      "word": "ОСЬ",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 1</h2><ol class=\"stp\"><li>Ввести таблицу. A1 «Животное», B1 «Количество». Пингвин 15, Лев 5, Жираф 10, Тигр 7 (таблица со с. 61).</li><li>Выделить A1:B5 → Вставка → значок со столбиками → первая.</li><li>Снова выделить таблицу → Вставка → значок с кругом → первая.</li><li>Поставить диаграммы рядом. Сохранить: «Зоопарк Фамилия».</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 264 208\" class=\"tb\"><rect x=\"1\" y=\"1\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\"></text><rect x=\"41\" y=\"1\" width=\"110\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">A</text><rect x=\"151\" y=\"1\" width=\"110\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"24\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">B</text><rect x=\"1\" y=\"35\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">1</text><rect x=\"41\" y=\"35\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">Животное</text><rect x=\"151\" y=\"35\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"58\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">Количество</text><rect x=\"1\" y=\"69\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">2</text><rect x=\"41\" y=\"69\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Пингвин</text><rect x=\"151\" y=\"69\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"92\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">15</text><rect x=\"1\" y=\"103\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">3</text><rect x=\"41\" y=\"103\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Лев</text><rect x=\"151\" y=\"103\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"126\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">5</text><rect x=\"1\" y=\"137\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">4</text><rect x=\"41\" y=\"137\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Жираф</text><rect x=\"151\" y=\"137\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"160\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">10</text><rect x=\"1\" y=\"171\" width=\"40\" height=\"34\" fill=\"#e7edf4\" stroke=\"#93a0ae\"></rect><text x=\"20.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2a37\">5</text><rect x=\"41\" y=\"171\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"95.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">Тигр</text><rect x=\"151\" y=\"171\" width=\"110\" height=\"34\" fill=\"#fff\" stroke=\"#93a0ae\"></rect><text x=\"205.0\" y=\"194\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2a37\">7</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Excel</div><h2>Часть 2</h2><ol class=\"stp\"><li>Щёлкнуть по названию диаграммы, стереть, напечатать «Количество животных». Сделать это на обеих.</li><li>Выбрать столбчатую → вкладка «Конструктор диаграмм» → Добавить элемент диаграммы → Названия осей → Основная горизонтальная. Напечатать «Животные».</li><li>Так же добавить основную вертикальную: «Количество».</li><li>Под круговой проверить легенду.</li></ol></div><div class=\"s-fig\"><svg viewBox=\"0 0 520 300\" role=\"img\" aria-label=\"Количество животных\"><text x=\"260.0\" y=\"20\" class=\"ft\">Количество животных</text><line x1=\"56\" x2=\"500\" y1=\"240.0\" y2=\"240.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"245.0\" text-anchor=\"end\" class=\"fs\">0</text><line x1=\"56\" x2=\"500\" y1=\"215.0\" y2=\"215.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"220.0\" text-anchor=\"end\" class=\"fs\">2</text><line x1=\"56\" x2=\"500\" y1=\"190.0\" y2=\"190.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"195.0\" text-anchor=\"end\" class=\"fs\">4</text><line x1=\"56\" x2=\"500\" y1=\"165.0\" y2=\"165.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"170.0\" text-anchor=\"end\" class=\"fs\">6</text><line x1=\"56\" x2=\"500\" y1=\"140.0\" y2=\"140.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"145.0\" text-anchor=\"end\" class=\"fs\">8</text><line x1=\"56\" x2=\"500\" y1=\"115.0\" y2=\"115.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"120.0\" text-anchor=\"end\" class=\"fs\">10</text><line x1=\"56\" x2=\"500\" y1=\"90.0\" y2=\"90.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"95.0\" text-anchor=\"end\" class=\"fs\">12</text><line x1=\"56\" x2=\"500\" y1=\"65.0\" y2=\"65.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"70.0\" text-anchor=\"end\" class=\"fs\">14</text><line x1=\"56\" x2=\"500\" y1=\"40.0\" y2=\"40.0\" stroke=\"#d5dbe3\"></line><text x=\"50\" y=\"45.0\" text-anchor=\"end\" class=\"fs\">16</text><rect x=\"76.5\" y=\"52.5\" width=\"77.0\" height=\"187.5\" fill=\"#2f6fb3\"></rect><text x=\"115.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Пингвин</text><rect x=\"186.5\" y=\"177.5\" width=\"77.0\" height=\"62.5\" fill=\"#2f6fb3\"></rect><text x=\"225.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Лев</text><rect x=\"296.5\" y=\"115.0\" width=\"77.0\" height=\"125.0\" fill=\"#2f6fb3\"></rect><text x=\"335.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Жираф</text><rect x=\"406.5\" y=\"152.5\" width=\"77.0\" height=\"87.5\" fill=\"#2f6fb3\"></rect><text x=\"445.0\" y=\"258\" text-anchor=\"middle\" class=\"fs\">Тигр</text><text x=\"260.0\" y=\"284\" class=\"ft\">Животные</text><text transform=\"translate(16 140) rotate(-90)\" class=\"ft\">Количество</text></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Какая это диаграмма?",
+        "kid": "Какая это диаграмма?",
+        "show": [
+          "zoopie"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "круговая"
+          ],
+          [
+            "txt",
+            "пиктограмма"
+          ],
+          [
+            "txt",
+            "гистограмма"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Каких животных больше всего?",
+        "kid": "Каких животных больше всего?",
+        "show": [
+          "zoopie"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "жирафов"
+          ],
+          [
+            "txt",
+            "тигров"
+          ],
+          [
+            "txt",
+            "пингвинов"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Где находится ось X?",
+        "kid": "Где находится ось X?",
+        "show": [
+          "umb"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "внизу"
+          ],
+          [
+            "txt",
+            "слева"
+          ],
+          [
+            "txt",
+            "в центре круга"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 3,
+        "say": "Какую диаграмму выбрать?",
+        "kid": "Какую диаграмму выбрать?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Круговая: части",
+            "color": "#e53935",
+            "keys": [
+              "c38_0",
+              "c39_1"
+            ]
+          },
+          {
+            "lab": "Гистограмма: сравнение",
+            "color": "#2f6fb3",
+            "keys": [
+              "c40_0",
+              "c41_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: цвет и его название",
+        "kid": "Собери слово: цвет и его название",
+        "pic": "zoopie",
+        "type": "word",
+        "letters": [
+          "А",
+          "Е",
+          "Г",
+          "Л",
+          "Е",
+          "Д",
+          "Н"
+        ],
+        "word": "ЛЕГЕНДА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Построены обе диаграммы.</li><li><span class=\"stars\">★★</span> У столбчатой есть название и подписи обеих осей.</li><li><span class=\"stars\">★★★</span> Письменно объяснён выбор диаграммы.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🍕</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Выводы на основе диаграммы. Изменение цвета столбцов гистограммы</h2><p class=\"s-big\">Что говорит диаграмма</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-3-chetvert/scenarios/5-g20.json",
+  "media": [],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": []
+}

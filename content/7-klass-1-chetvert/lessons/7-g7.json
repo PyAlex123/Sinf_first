@@ -1,0 +1,367 @@
+{
+  "id": "7-g7",
+  "group": "gos",
+  "num": 7,
+  "title": "Использование команд форматирования страницы. Использование команды предварительного просмотра",
+  "sub": "Поворот, поля, рамка и просмотр",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 7</div><h1 class=\"h5\">Использование команд форматирования страницы. Использование команды предварительного просмотра</h1><p>Поворот, поля, рамка и просмотр</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, редакторы!</h2><p class=\"s-big\">Мышку берём только по команде «Редакторы, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>повернуть страницу и уменьшить поля</li><li>изменить интервал и добавить рамку</li><li>посмотреть документ перед печатью</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 24</div><h2>Ориентация</h2><p class=\"s-big\">Книжная — высокая, альбомная — широкая</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"55.0\" y=\"11.0\" width=\"90\" height=\"128\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 28</div><h2>Предварительный просмотр</h2><p class=\"s-big\">Смотрим страницу и не тратим бумагу</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🖨️</text></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Пустые края страницы",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"55.0\" y=\"11.0\" width=\"90\" height=\"128\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg>",
+      "word": "ПОЛЯ",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Страница лежит на боку. Она…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg>",
+      "word": "АЛЬБОМНАЯ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия вокруг страницы",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📏</text></svg>",
+      "word": "РАМКА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Сделай страницу альбомной</h2><p class=\"s-hint\">Макет → Ориентация → Альбомная</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 860 420\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"860\" height=\"420\" href=\"/content/7-klass-1-chetvert/media/2016ff76defbc828.webp\"></image><rect class=\"hl\" x=\"41\" y=\"0\" width=\"62\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"109\" cy=\"13\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"109\" y=\"17.7\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"49\" y=\"109\" width=\"104\" height=\"31\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"159\" cy=\"105\" r=\"12.0\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"159\" y=\"110.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Сделай поля узкими</h2><p class=\"s-hint\">Макет → Поля → Узкие</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 640 440\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"440\" href=\"/content/7-klass-1-chetvert/media/9ec7d056fa0b4ae9.webp\"></image><rect class=\"hl\" x=\"5\" y=\"0\" width=\"38\" height=\"66\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"48\" cy=\"11\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"48\" y=\"14.4\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"15\" y=\"127\" width=\"278\" height=\"47\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"298\" cy=\"124\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"298\" y=\"128.0\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Поставь интервал 1,5 в последнем абзаце</h2><p class=\"s-hint\">Главная → Интервал → 1,5</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 330\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"330\" href=\"/content/7-klass-1-chetvert/media/33b39ccc5d9f151a.webp\"></image><rect class=\"hl\" x=\"93\" y=\"31\" width=\"36\" height=\"25\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"134\" cy=\"28\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"134\" y=\"32.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"120\" y=\"102\" width=\"31\" height=\"22\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"156\" cy=\"99\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"156\" y=\"103.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Добавь рамку вокруг страницы</h2><p class=\"s-hint\">Конструктор → Границы страниц</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 516 358\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"516\" height=\"358\" href=\"/content/7-klass-1-chetvert/media/41a6e7bb625e5226.webp\"></image><rect class=\"hl\" x=\"13\" y=\"110\" width=\"82\" height=\"40\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.1\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★★</span><h2>Посмотри, как документ напечатается</h2><p class=\"s-hint\">Файл → Печать</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 790 560\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"790\" height=\"560\" href=\"/content/7-klass-1-chetvert/media/6268fc3791530cc5.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Где альбомная страница?",
+        "kid": "Где альбомная страница?",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "land"
+          ],
+          [
+            "pic",
+            "port"
+          ],
+          [
+            "pic",
+            "one"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Нужно поместить больше текста на странице. Что меняем?",
+        "kid": "Нужно поместить больше текста на странице. Что меняем?",
+        "show": [
+          "port"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "цвет"
+          ],
+          [
+            "txt",
+            "поля на узкие"
+          ],
+          [
+            "txt",
+            "поля на широкие"
+          ]
+        ],
+        "ok": 1
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Учитель просит место между строк для замечаний. Что ставим?",
+        "kid": "Учитель просит место между строк для замечаний. Что ставим?",
+        "show": [
+          "e_book"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "интервал 1,5"
+          ],
+          [
+            "txt",
+            "рамку"
+          ],
+          [
+            "txt",
+            "узкие поля"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Какая страница удобнее?",
+        "kid": "Какая страница удобнее?",
+        "type": "groups",
+        "groups": [
+          {
+            "lab": "Книжная",
+            "color": "#2f6fb3",
+            "keys": [
+              "c76_0",
+              "c77_1"
+            ]
+          },
+          {
+            "lab": "Альбомная",
+            "color": "#2e9d55",
+            "keys": [
+              "c78_0",
+              "c79_1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Где посмотреть страницу перед печатью?",
+        "kid": "Где посмотреть страницу перед печатью?",
+        "show": [
+          "e_print_"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Главная → Заменить"
+          ],
+          [
+            "txt",
+            "Вставка → Рисунки"
+          ],
+          [
+            "txt",
+            "Файл → Печать"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: пустые края страницы",
+        "kid": "Собери слово: пустые края страницы",
+        "pic": "port",
+        "type": "word",
+        "letters": [
+          "Л",
+          "Я",
+          "О",
+          "П"
+        ],
+        "word": "ПОЛЯ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Страница альбомная, поля узкие.</li><li><span class=\"stars\">★★</span> Последний абзац с интервалом 1,5, есть рамка.</li><li><span class=\"stars\">★★★</span> Документ проверен в просмотре, одна ошибка исправлена.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect width=\"200\" height=\"150\" fill=\"#e9eef3\"></rect><rect x=\"30.0\" y=\"26.0\" width=\"140\" height=\"98\" fill=\"#fff\" stroke=\"#4b5a6b\" stroke-width=\"2\"></rect></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Практическое задание: безопасный интернет</h2><p class=\"s-big\">Буклет о безопасности для родителей</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🔒</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-1-chetvert/scenarios/7-g7.json",
+  "media": [
+    "/content/7-klass-1-chetvert/media/2016ff76defbc828.webp",
+    "/content/7-klass-1-chetvert/media/9ec7d056fa0b4ae9.webp",
+    "/content/7-klass-1-chetvert/media/33b39ccc5d9f151a.webp",
+    "/content/7-klass-1-chetvert/media/41a6e7bb625e5226.webp",
+    "/content/7-klass-1-chetvert/media/6268fc3791530cc5.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "word"
+  ],
+  "files": [
+    {
+      "name": "06_School_News_Article.docx",
+      "url": "/content/7-klass-1-chetvert/files/06_School_News_Article.docx",
+      "size": 37411,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

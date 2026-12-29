@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Редактор мультфильмов внутри урока</b>. Ученик делает покадровый мультфильм: копирует кадры, меняет рисунок, выбирает скорость.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 117–123, упражнения 3.1–3.6"
+    },
+    {
+      "label": "Программа",
+      "value": "Детский файл: редактор мультфильмов внутри урока"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "на кружке такие же слои есть в Figma."
+    }
+  ],
+  "goal": "<p>Ученик делает покадровый мультфильм: копирует кадры, меняет рисунок, выбирает скорость.</p>",
+  "words": [
+    "кадр",
+    "временная шкала",
+    "FPS",
+    "калька",
+    "промежуточные кадры"
+  ],
+  "before": [
+    "Учебник, с. 117–123.",
+    "Программы и интернет не нужны."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня каждый сделает свой мультфильм. Мышку берём по команде.»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Листаем блокнот: на каждой странице точка чуть выше. Что увидим?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Точка полетит вверх.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А сколько картинок в секунду видит зритель в кино?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Называют числа.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В кино 24 картинки в секунду. Сегодня соберём свой мультфильм из таких картинок.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: объяснять, что такое кадр, временная шкала и FPS; делать мультфильм из копий кадра; двигать рисунок от кадра к кадру.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Живой мультфильм» — 4 мин</h4><p>Семеро встают в ряд: это временная шкала. Первый держит руку внизу, седьмой высоко над головой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Каждый из вас один кадр. Займите рукой своё место между первым и последним.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Рука поднимается от кадра к кадру.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Я иду вдоль ряда и хлопаю. По хлопку показывает только один кадр. Что видит класс?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Рука поднимается, как в мультфильме.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь хлопаю быстрее. Что изменилось?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Движение быстрее и плавнее.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Уберу кадры 3, 4 и 5. А теперь?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Рука прыгает рывком.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Номер</th><th>Что это</th></tr><tr><td>1</td><td>рабочая область: здесь рисуем</td></tr><tr><td>2</td><td>инструменты</td></tr><tr><td>3</td><td>цвета и толщина</td></tr><tr><td>4</td><td>кадры и скорость</td></tr><tr><td>5</td><td>временная шкала</td></tr><tr><td>6</td><td>задание и проверка</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Окно редактора</figcaption></figure><h4>Учебник, с. 117–122 — 6 мин</h4><p>Найдите «временная шкала», «кадр», «FPS».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое временная шкала?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Лента, на которой кадры стоят по порядку.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что показывает число FPS?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Сколько кадров сменяется за одну секунду.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Мяч летит слева направо. Сколько раз рисуем мяч заново?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Один раз. Дальше копируем кадр и двигаем мяч.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как называют кадры между началом и концом движения?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Промежуточные.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Кнопка</th><th>Что делает</th></tr><tr><td>+ новый</td><td>новый пустой кадр</td></tr><tr><td>+ копия</td><td>копия этого кадра</td></tr><tr><td>− удалить</td><td>удаляет кадр</td></tr><tr><td>Калька</td><td>показывает бледно прошлый кадр</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Кнопки «Кадры»</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Мультипликаторы, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-s1\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Первая буква</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Рисуем первую букву имени слева: остальным тоже нужно место. Упражнение 3.1.»</i></blockquote><ol class=\"do\"><li>Рисовать кистью интереснее, инструмент «Буква» быстрее. Пусть выберут сами.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/1dd82d81f199e1ed.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Первая буква в кадре 1.</figcaption></figure></div><div class=\"stepcard\" id=\"step-s2\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Имя по буквам</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Копия кадра, следующая буква. Копия, буква. Скорость ставим не больше 6 и запускаем.»</i></blockquote><ol class=\"do\"><li>Если имя из двух букв, добавьте третьим кадром восклицательный знак.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/418292126e4c857c.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Три буквы в трёх кадрах, скорость 4.</figcaption></figure></div><div class=\"stepcard\" id=\"step-s3\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Салют из звёзд</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 3.2: одна звезда, один новый кадр. Звезду можно нарисовать или взять из наклеек.»</i></blockquote><ol class=\"do\"><li>Спросите: сколько кадров всего, если в имени 3 буквы и 2 звезды? Пять.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/eed9c01aad68e3ed.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> В каждом новом кадре на одну звезду больше.</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: следите за «мячом», это палец учителя: слева направо, вверх, вниз, по кругу, 6 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Кадры»: учитель считает от 1 до 7, на каждый счёт класс чуть меняет позу: от «росток сидит» до «цветок раскрылся».</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-s4\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Мяч летит</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 3.4. Копия, сдвинуть. Копия, сдвинуть. Калька показывает, где мяч был в прошлом кадре: по ней делаем одинаковые сдвиги.»</i></blockquote><ol class=\"do\"><li>Нарисованный мяч: инструмент «Двигать», щелчок по мячу, потом тянуть.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/3397b211585f06d0.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Шесть кадров, мяч летит слева направо.</figcaption></figure></div><div class=\"stepcard\" id=\"step-s5\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Цветок растёт</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Упражнение 3.3. Каждый кадр: копия и ещё одна точка выше. В конце листья и лепестки.»</i></blockquote><ol class=\"do\"><li>Быстрым предложите: пусть цветок качнётся на ветру в последних двух кадрах.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/4893b419d1ca418f.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Цветок вырос из зелёных точек и раскрылся.</figcaption></figure></div><div class=\"stepcard\" id=\"step-s6\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Фон и герой</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"16\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Для тех, кто успел. Упражнение 3.5: фон лежит на своём слое, поэтому он остаётся на месте в каждом кадре. Можно взять свою картинку: кнопка «+ своя».»</i></blockquote><ol class=\"do\"><li>Спросите: зачем фону свой слой? Чтобы не перерисовывать его в каждом кадре.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/8ae8ccca61388d1f.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Фон космоса и ракета в четырёх кадрах.</figcaption></figure></div><div class=\"stepcard\" id=\"step-s7\"><div class=\"sc-head\"><span class=\"sc-n\">7</span><h4>Почини мультфильм</h4><span class=\"stars free\">свободное</span><button class=\"btn small\" data-open=\"17\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Для тех, кто успел. Кадры перепутаны, один пустой. Смотрим на ленту, удаляем лишний и переставляем кнопками ◀ ▶.»</i></blockquote><ol class=\"do\"><li>Ошибки: третий кадр пустой, вторым стоит пятый.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 2049 942\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"2049\" height=\"942\" href=\"/content/8-klass-3-chetvert/media/dae4713cade28710.webp\"></image></svg></div><figcaption><b>Рисунок 10.</b> Пустой кадр удалён, ракета поднимается в каждом кадре.</figcaption></figure></div><p class=\"note\">Кнопки редактора повторяют Pencil2D из учебника: новый кадр, копия, удалить, скорость, калька. Кто научился здесь, найдёт их и в настоящей программе.</p><p class=\"note\">«Скачать мультфильм» сохраняет файл GIF: он открывается в любом браузере.</p><p class=\"note\">Упражнение 3.6 (мультфильм о хобби) стоит последним экраном «Без отметки», его можно продолжить на уроке 25.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) кадр; 2) временная шкала; 3) 3; 4) больше кадров, а сдвиг меньше.</p><p><b>Найди ошибку.</b> 1) контур мяча не замкнут; 2) появился новый пустой кадр; 3) калька, в мультфильме её не будет; 4) мультфильм мигнёт.</p><p><b>Рассчитай мультфильм.</b> 1) 24; 2) 12; 3) 50; 4) он идёт вдвое быстрее: 1 секунду.</p><p><b>Своими словами.</b> В каком мультфильме нужно больше кадров: бежит кот или неподвижно стоит дом? Объясни почему. Образец: Там, где бежит кот. Лапы и место кота меняются всё время, и без промежуточных кадров будут рывки. Дом не двигается, ему хватит одного кадра.</p><p>Кто закончил раньше: шаги «Без отметки», потом «Мой мультфильм» на главном экране детского файла.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Включите мультфильм и поменяйтесь местами с соседом. Где движение плавное, а где рывок?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы сделаете, чтобы убрать рывок?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Из чего состоит мультфильм?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Из кадров на временной шкале.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Зачем делать копию кадра?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Чтобы не рисовать всё заново.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что такое 6 FPS?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шесть кадров в секунду.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке: анимация в Adobe Spark, с. 124.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Звёзды (★★) сократить до двух кадров. Цветок (★★★) и «Почини мультфильм» дать только быстрым.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Имя появляется по буквам, мультфильм запускается.</td></tr><tr><td class=\"stars\">★★</td><td>Добавлены звёзды, мяч летит через весь экран.</td></tr><tr><td class=\"stars\">★★★</td><td>Цветок вырастает из точек и раскрывается.</td></tr></tbody></table><p>Шаг засчитан, если все галочки зелёные.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Новый кадр пустой, буквы пропали.</td><td>Нажата кнопка «+ новый». Нажмите «Отменить», потом «+ копия».</td></tr><tr><td>Краска залила весь кадр.</td><td>Контур не замкнут. «Отменить», соедините линию, залейте снова.</td></tr><tr><td>Галочка «в каждом кадре больше» не загорается.</td><td>В одном из кадров ничего не добавили или стёрли старое. Пройдите по кадрам на ленте.</td></tr><tr><td>Мультфильм мелькает слишком быстро.</td><td>Уменьшите скорость до 4–6 кадров в секунду.</td></tr><tr><td>Файл закрыли, работа пропала.</td><td>Рисунки хранятся, пока открыта вкладка. В конце шага нажмите «Скачать мультфильм».</td></tr></tbody></table>"
+}

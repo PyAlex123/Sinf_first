@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Своя работа для приюта</b>. Ученик сам выбирает проект, планирует, собирает, проверяет с соседом и защищает за минуту.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 204–296"
+    },
+    {
+      "label": "Программа",
+      "value": "Microsoft Word, Microsoft Excel, PowerPoint или редактор сайта"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "лучшие проекты доделаем на кружке."
+    }
+  ],
+  "goal": "<p>Ученик сам выбирает проект, планирует, собирает, проверяет с соседом и защищает за минуту.</p>",
+  "words": [
+    "проект",
+    "заказчик",
+    "план",
+    "проверка",
+    "защита"
+  ],
+  "before": [
+    "На каждый ПК скопировать папку 67_Proekt.",
+    "На доске написать три проекта.",
+    "Кто делает сайт, открывает «Мой редактор» на главном экране детского файла, картинки приюта там уже есть."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня я не учитель, а директор приюта. У меня три просьбы и сорок пять минут. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Чем проект отличается от упражнения?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет готового ответа.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Кто решает, хорошо ли получилось?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Заказчик.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«С чего начнём?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С плана.</p><h4>Цель урока</h4><p>Сегодня: планировать свою работу; собирать проект из данных; проверять и защищать результат.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Заказчик и исполнитель» — 4 мин</h4><p>Учитель: «Сделайте мне красиво!» Класс задаёт вопросы, пока не станет ясно, что нужно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сделайте мне красиво!»</i></blockquote><p class=\"kids\"><span>Дети:</span> Для кого? Что? Когда нужно?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Для родителей, к субботе, чтобы пришли.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Значит, приглашение или сайт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой вопрос был самым полезным?»</i></blockquote><p class=\"kids\"><span>Дети:</span> «Для кого?»</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Время</th><th>Дело</th></tr><tr><td>2 мин</td><td>выбор и план</td></tr><tr><td>7 мин</td><td>основа и данные</td></tr><tr><td>3 мин</td><td>сосед ищет ошибки</td></tr><tr><td>6 мин</td><td>исправляем и готовим защиту</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Порядок работы</figcaption></figure><h4>План и отметка — 6 мин</h4><p>Разбираем три проекта и уровни.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что сделать первым?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Основу, которая работает.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда украшать?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда основа готова.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что делать, если не успеваем?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Убрать лишнее, оставить главное.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Откуда берём данные?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Из папки 67_Proekt.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><p class=\"big\">Понятно, для кого.<br>Работает.<br>Проверен чужими глазами.</p></div></div><figcaption><b>Рисунок 2.</b> Хороший проект</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Выбери проект и запиши план</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Приюту нужны три команды. Кто вы?»</i></blockquote><ol class=\"do\"><li>Открыть папку 67_Proekt: Tekst.txt, Dannye.xlsx, Images. Выбрать один проект. Записать: для кого, что должно получиться, три шага.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проект</th><th>Что сдаём</th><th>Программы</th></tr><tr><td>А. Письма гостям</td><td>шаблон и 8 писем с датой</td><td>Word, Excel</td></tr><tr><td>Б. Итоги года</td><td>4 слайда с диаграммой и кнопкой</td><td>PowerPoint, Excel</td></tr><tr><td>В. Сайт приюта</td><td>2 страницы, стили, меню</td><td>«Мой редактор»</td></tr></tbody></table></div></div><figcaption><b>Рисунок 3.</b> Три проекта на выбор</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Собери основу</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«За девять минут должно заработать самое важное.»</i></blockquote><ol class=\"do\"><li>А: письмо, подключённый лист «Гости», четыре поля. Б: четыре слайда с заголовками-выводами. В: две страницы и меню между ними.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>А</th><th>Б</th><th>В</th></tr><tr><td>4 поля в письме</td><td>4 слайда с выводами</td><td>2 страницы, меню</td></tr><tr><td>все 8 гостей</td><td>текст с последней парты виден</td><td>все ссылки работают</td></tr></tbody></table></div></div><figcaption><b>Рисунок 4.</b> Минимум на отметку «3»</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Добавь то, чего ждёт заказчик</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Представьте директора приюта. Что он спросит?»</i></blockquote><ol class=\"do\"><li>А: отбор гостей со взносом от 80 000 и отдельное письмо для них. Б: диаграмма из листа «Сборы», выноска, логотип в образце. В: фото с alt, таблица питомцев, style.css.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>А</th><th>Б</th><th>В</th></tr><tr><td>отбор по взносу</td><td>диаграмма и выноска</td><td>таблица и фото</td></tr><tr><td>дата в письме</td><td>логотип на образце</td><td>внешний CSS</td></tr></tbody></table></div></div><figcaption><b>Рисунок 5.</b> Минимум на отметку «4»</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: закрыли на 10 секунд, посмотрели на самое дальнее дерево, моргнули 10 раз, 3 круга.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Команда»: встали в круг, передаём хлопок по кругу, потом в обратную сторону, потом два хлопка сразу.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Проверь по плану</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сами ломаем свою работу, пока это не сделал зритель.»</i></blockquote><ol class=\"do\"><li>Поменяться местами с соседом. Сосед три минуты ищет ошибки и записывает. Вернуться, исправить не меньше двух.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что проверяем</th><th>Нашли</th><th>Исправили</th></tr><tr><td>орфография</td><td>…</td><td>☐</td></tr><tr><td>числа совпадают с таблицей</td><td>…</td><td>☐</td></tr><tr><td>кнопки, ссылки, поля</td><td>…</td><td>☐</td></tr><tr><td>видно с последней парты</td><td>…</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 7.</b> Взгляд со стороны</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Подготовь защиту</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Лучшую работу надо ещё показать.»</i></blockquote><ol class=\"do\"><li>Записать три предложения. Репетиция с соседом по часам. Назвать одну трудность и как её решили.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Секунды</th><th>Говорим</th></tr><tr><td>0–15</td><td>для кого проект</td></tr><tr><td>15–40</td><td>показываю главное</td></tr><tr><td>40–60</td><td>что было трудно и как решил</td></tr></tbody></table></div></div><figcaption><b>Рисунок 8.</b> План минуты</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Свяжи два проекта в один</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«А если команды объединятся?»</i></blockquote><ol class=\"do\"><li>Соединить свою работу с чужой: картинка диаграммы на сайте, адрес сайта в письме, слайд со снимком сайта. Объяснить, зачем это приюту.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Берём</th><th>Добавляем</th><th>Получаем</th></tr><tr><td>письмо</td><td>адрес сайта</td><td>гость узнаёт больше</td></tr><tr><td>сайт</td><td>диаграмму рисунком</td><td>видно, куда идут деньги</td></tr><tr><td>слайды</td><td>снимок сайта</td><td>зал запомнит адрес</td></tr></tbody></table></div></div><figcaption><b>Рисунок 9.</b> Одна система вместо трёх кусочков</figcaption></figure></div><p class=\"note\">Гости со взносом от 80 000: Тимур, Олег, Бахром, Фаррух (4 письма).</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) заказчик; 2) основу, которая работает; 3) свежий взгляд замечает больше; 4) 1.</p><p><b>Выбери программу.</b> 1) слияние в Word; 2) слайды с автоматическим показом; 3) сайт; 4) запрос к базе данных.</p><p><b>Расследование: провал проекта.</b> 1) сначала работает, потом красиво; 2) сверить числа с таблицей; 3) украшения; 4) 9.</p><p><b>Своими словами.</b> Расскажи о своём проекте: для кого он и что было труднее всего? Образец: Я сделал письма для гостей приюта. Труднее всего было с пробелами вокруг полей: имя слипалось со словом. Я включил просмотр результатов и исправил шаблон.</p><p>Кто закончил раньше: детский файл, урок 67, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Трое защищают проект, по минуте каждый. Класс называет одно «здорово» и один вопрос.»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Что вы сделали бы иначе?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что было главным, программа или заказчик?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Заказчик.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке контрольная за четверть. Повторите долларовые ссылки, рассылку и теги.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Связь проектов (★★★) дать домой. Защищают двое.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Выбран проект, есть план, основа работает.</td></tr><tr><td class=\"stars\">★★</td><td>Добавлены данные и оформление, исправлены две ошибки соседа.</td></tr><tr><td class=\"stars\">★★★</td><td>Связаны два проекта, защита уложилась в минуту.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Ученик пять минут выбирает.</td><td>Дать выбор из двух и начать с основы.</td></tr><tr><td>Всё время ушло на шрифт.</td><td>Напомнить: сначала работает, потом красиво.</td></tr><tr><td>Сосед написал «всё хорошо».</td><td>Попросить найти хотя бы одно: опечатку, отступ, число.</td></tr></tbody></table>"
+}

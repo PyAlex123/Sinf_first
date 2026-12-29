@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2023, с. 70–71. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Скажи с „не“», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: LEGO WeDo, звук и свет. Пусть модель пищит, когда ответ неправильный."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок понимает слово «не», отличает правильное от неправильного и находит предмет по подсказкам с «не».</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/29b4816cb2d49ca4.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте! Сегодня я буду ошибаться, а вы меня поправляйте. Сейчас ночь?</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7842e9150af31e6c.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Не рыба, а плавает, не птица, а крякает. Ой, где ошибка? И кто это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Утка! Но она птица!»</p><p>В загадке спрятана ошибка: утка — птица. Если дети заметили, похвалите: они уже ищут неправильное.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Стол Мадины</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/2d0d5f4b72c87e0f.webp\" alt=\"Экран: Стол Мадины\"></figure><p class=\"note\">Учебник, с. 70, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что лежит на столе? Что нужно для урока, а что лишнее?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Читает, учится. Книга, ручка, глобус. Заяц и яблоко. Не школьный предмет.</p><p>Повторите хором: «Ручка — это школьный предмет. Яблоко — это не школьный предмет».</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Скажи с «не»</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/9ddda7f430b61e85.webp\" alt=\"Экран: Скажи с «не»\"></figure><p class=\"note\">Учебник, с. 70, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кошка не на столе. А где? Дорога не прямая. А какая?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Кошка не на столе, кошка под столом. Дорога не прямая, дорога кривая.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди по подсказкам</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7cfa2a2d9be73104.webp\" alt=\"Экран: Найди по подсказкам\"></figure><p class=\"note\">Учебник, с. 71, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Читаю подсказки по одной. После каждой убираем лишнее.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Теннисный мяч. Помидор и лук — овощи, груша — фрукт, машина красная.</p><p>Закрывайте ладонью то, что уже не подходит. Так думает компьютер: проверяет условия по одному.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Домики фигур</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/cd22bddf07b23b25.webp\" alt=\"Экран: Домики фигур\"></figure><p class=\"note\">Учебник, с. 71, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте, где фигура НЕ живёт. Какой домик остался?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Круг в зелёном, квадрат в синем, треугольник в красном.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Знаки «нельзя»</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/fc66f9c2cc8681de.webp\" alt=\"Экран: Знаки «нельзя»\"></figure><p class=\"note\">Учебник, с. 71, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Красная черта означает «не». Что запрещает знак?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Синий круг, собака, мороженое, Акмаль.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нужно и не нужно</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/f8d8cbb28ed9007a.webp\" alt=\"Экран: Нужно и не нужно\"></figure><p class=\"note\">Учебник, с. 70, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Помогите Мадине навести порядок на столе.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Для урока: ручка, тетрадь, линейка, учебник математики. Не для урока: мишка, подушка, яблоко, футбольный мяч.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Да или нет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/a532de7c673fe5b3.webp\" alt=\"Экран: Да или нет\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте внимательно: иногда в предложении есть «не».</i></blockquote><p class=\"kids\"><span>Ответы:</span> Правильно; неправильно; правильно; неправильно.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Кроссворд</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/38c4f57348c4021f.webp\" alt=\"Экран: Кроссворд\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Назовите картинку и впишите слово. Одна буква в клетке.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1 — ЯБЛОКО, 2 — ЛУК, 3 — КОТ.</p><p>Буква на пересечении общая для двух слов. Слова можно печатать на клавиатуре или мышкой.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/7ff7e2e678c64bb6.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Если говорю правду — прыгай. Если нет — присядь! (40 с). Посмотри на свой палец, потом в окно (40 с). Моргай быстро-быстро вместе с совой (20 с). Кошка умывается! Потянись и умойся лапкой (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди «не»</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/b9c0696b4e8e6b80.webp\" alt=\"Экран: Найди «не»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слово «не» маленькое, но меняет всё.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Key, мяч, лампа; рыба, собака, ёжик; огурец, банан, синий круг.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Порядок на столе</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/62f88856d1c68df2.webp\" alt=\"Экран: Порядок на столе\"></figure><p class=\"note\">Учебник, с. 70, вопросы к рисунку</p><blockquote class=\"say\"><span>Учитель:</span> <i>Кто-то спрятал в классе лишнее. Найдите.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Заяц, яблоко, рыба, снеговик; глобус; снеговик.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подсказки с «не»</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/90dd433be69fc58f.webp\" alt=\"Экран: Подсказки с «не»\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>После каждой подсказки убирайте то, что не подходит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Корова, самолёт, жёлтый квадрат.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Красное нельзя</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c8b2a145c318e519.webp\" alt=\"Экран: Красное нельзя\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Правило: не наступать на красное. Найдите дорогу.</i></blockquote><p class=\"kids\"><span>Ответы:</span> →↓↓→→→→↓→↓; →→↓↓←←.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/c9b4cd3f50657953.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Замок, груша, заяц.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/92fb84351b8f160c.webp\" alt=\"Экран: Рисунок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нарисуй знак «Нельзя».</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Успей поймать</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/36a6e31d189b70d9.webp\" alt=\"Экран: Успей поймать\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Лови всё, что не еда!</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-4-chetvert/media/d792c76d8f175615.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом каждый говорит одно предложение со словом «не» про себя.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что меняет слово «не»? Скажите: стол не круглый. А какой?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Смысл становится наоборот». «Квадратный».</p><p><b>Дома, по желанию:</b> загадать взрослому предмет подсказками с «не»: не еда, не большой, не красный…</p><p><b>В следующий раз:</b> урок 31, «Истина — ложь».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Не слышит «не»</td><td>Скажите «не» громче и качните головой. Пусть ребёнок качает вместе с вами.</td></tr><tr><td>Выбирает по первой подсказке</td><td>«Проверь и вторую. Подходит обе?»</td></tr><tr><td>Боится ошибиться</td><td>«Ошибка помогает: мы узнали, что так неправильно».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

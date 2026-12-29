@@ -1,0 +1,82 @@
+{
+  "lead": "Учебник, 2026, с. 6–7. Рабочая тетрадь, с. 3–5. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 игр и 2 задания для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Телевизор и телефон», рефлексию и заключение сократите на 2 минуты каждое. Время за компьютером не трогайте."
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "На кружке тот же номер урока: правила кабинета и посадка за компьютером. Повторите правило «мышку берём по команде» здесь же."
+    },
+    {
+      "label": "Что добавили к учебнику",
+      "value": "Задания с пометкой «Учебник» взяты из него, картинки к ним нарисованы заново. Игры без пометки придуманы к теме, в учебнике их нет."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок называет пять помощников (глаза, уши, нос, язык, руки) и говорит, какой из них помогает узнать о предмете.</p>",
+  "words": [],
+  "before": [
+    "Синяя кнопка читает задание вслух, если в Windows есть русский голос. Если нет, читаете вы."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8f85bf0721782777.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, ребята! Это наш первый урок информатики. С нами будет учиться сова.</i></blockquote><p>На экране учителя открыт первый слайд. Подвигайте мышкой: сова следит за ней глазами. Коротко скажите правило: мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/50dc74c69f174d08.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Угадайте, что это за пять помощников? Они всегда с вами.</i></blockquote><p class=\"kids\"><span>Дети:</span> «Глаза! Уши! Нос! Язык! Руки!» Если молчат: «Чем мы слышим?»</p><p>Нажмите на вопрос, появится ответ. Скажите: «Это наши органы чувств. Сегодня узнаем, кто из них за что отвечает».</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Пять органов чувств</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ba71522363717b1b.webp\" alt=\"Экран: Пять органов чувств\"></figure><p class=\"note\">Учебник, с. 6</p><blockquote class=\"say\"><span>Учитель:</span> <i>Чем мы узнаём, что радуга цветная? А что барабан громкий?</i></blockquote><p class=\"kids\"><span>Дети:</span> Радуга: глаза. Барабан: уши. Роза: нос. Мороженое: язык. Вода: руки.</p><p>Сначала спросите, потом нажмите. Дети показывают орган на себе и повторяют хором.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Семья дома</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/25fca40878d1c664.webp\" alt=\"Экран: Семья дома\"></figure><p class=\"note\">Учебник, с. 6, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Рассмотрите рисунок. Что делает мальчик? Какие звуки он издаёт? Почему у папы недовольное лицо?</i></blockquote><p class=\"kids\"><span>Дети:</span> Мальчик играет громко. Папа слышит шум ушами. Девочка почувствует запах еды носом.</p><p>Нажимайте на вопрос после ответа детей: ответ появится, а место на рисунке обведётся.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Телевизор и телефон</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8ebf1b92777c40d7.webp\" alt=\"Экран: Телевизор и телефон\"></figure><p class=\"note\">Учебник, с. 7, задание 3</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как понять, что телевизор работает? А телефон?</i></blockquote><p class=\"kids\"><span>Дети:</span> Телевизор видно и слышно. Телефон видно, слышно, а ещё он дрожит в руке.</p><p>Под телефоном ребёнок может не назвать руку. Спросите: «А если звук выключен и телефон в кармане?»</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пословица</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/300b3450d723c224.webp\" alt=\"Экран: Пословица\"></figure><p class=\"note\">Учебник, с. 7, задание 4</p><blockquote class=\"say\"><span>Учитель:</span> <i>Как вы понимаете пословицу «Глаза боятся, а руки делают»?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Сначала страшно, а потом получается».</p><p>Свяжите с уроком: «Сейчас сядем за компьютеры. Сначала может быть непривычно, но руки научатся».</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по играм сами. Кнопка «Дальше» включается, когда игра пройдена. Ошибка ничего не отнимает. Если ребёнку нужно пропустить игру, нажмите на следующий кружок в верхней строке.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Помощник и предмет</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/4d56b75a0f07cfc9.webp\" alt=\"Экран: Помощник и предмет\"></figure><p class=\"note\">Рабочая тетрадь, с. 3, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку! Перетащите каждую картинку к её помощнику.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза — радуга; уши — музыка; нос — духи; язык — конфета; руки — лёд.</p><p>Кто не умеет перетаскивать, нажимает на картинку, а потом на место.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Угадай звук</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/8ee02ab1059ea6a3.webp\" alt=\"Экран: Угадай звук\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажмите на ухо и послушайте. Кто или что так звучит?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Бум-бум! — барабан; Ж-ж-ж! — пчела; Динь-динь! — колокольчик; Гав-гав! — собака.</p><p>Звуки идут из браузера, нужны колонки или наушники. Если их нет, звук написан буквами: прочитайте его вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Понюхать, попробовать, услышать</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/b52fd092e7b4b418.webp\" alt=\"Экран: Понюхать, попробовать, услышать\"></figure><p class=\"note\">Учебник, с. 7, задание 2</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что можно понюхать? А попробовать? А услышать?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Роза, духи, суп; банан, печенье, вишня; барабан, радио, петух.</p><p>Напомните: пробовать на вкус можно только еду.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чем мы это делаем</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/def081de1e13da9c.webp\" alt=\"Экран: Чем мы это делаем\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Слушайте вопрос и нажимайте на помощника.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нос; руки; язык; уши; глаза.</p><p>Задание меняется в верхней строке. Синяя кнопка читает его вслух.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/9575ef745192038d.webp\" alt=\"Экран: Напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Буква горит на экране. Найдите такую же на клавиатуре.</i></blockquote><p class=\"kids\"><span>Ответы:</span> НОС, УХО, РУКА.</p><p>Букв дети ещё могут не знать: пусть сравнивают рисунок буквы. Можно нажимать мышкой прямо на экране.</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдых для глаз и тела</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/f0e6dbb2e314cb7b.webp\" alt=\"Экран: Отдых для глаз и тела\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Руки с мышек! Встаём и поворачиваемся к моему экрану.</i></blockquote><p><b>Движения:</b> Следи глазами за бабочкой. Голову не поворачивай (40 с). Моргай быстро-быстро вместе с совой (20 с). Покажи и назови: глаза, уши, нос, язык, руки (40 с). Маши крыльями, как сова: вверх и вниз (40 с). Сова спит — замри. Проснулась — прыгай! (60 с).</p><p>Полоска внизу показывает время, дальше переключаете вы.</p></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, просто продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Пары</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/ecc355de3afe0338.webp\" alt=\"Экран: Пары\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Откройте две карточки. Подходят друг другу? Тогда они останутся.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза и бинокль; уши и наушники; нос и цветок; язык и мороженое.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Три корзинки</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/46e6d29437f9d6e5.webp\" alt=\"Экран: Три корзинки\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Разложите картинки по корзинкам.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слышу: колокольчик, радио, труба. Пробую: лимон, шоколад, арбуз. Трогаю: клубок ниток, снежок.</p><p>Ребёнок может сказать, что арбуз тоже можно потрогать. Верно, похвалите. Кладём туда, где он расскажет о себе больше.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Чья тень</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/0a936d6ac3ab885e.webp\" alt=\"Экран: Чья тень\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Узнайте помощника по тени.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Слева направо: ухо, рука, нос, глаз, язык.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Хитрые вопросы</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/106799bcc5b685f7.webp\" alt=\"Экран: Хитрые вопросы\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Подумайте, кто из помощников выручит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глаза, уши, руки, нос.</p><p>Самое трудное задание урока. Спросите, почему ребёнок так решил.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что исчезло</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/260e92b3af1b47ae.webp\" alt=\"Экран: Что исчезло\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Сова закроет картинки, и одна пропадёт.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Нос, конфета, клубок.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Нарисуй лицо</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/89769916d5d97260.webp\" alt=\"Экран: Нарисуй лицо\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Дорисуйте лицу всех помощников.</i></blockquote><p>Для тех, кто закончил все игры. Правильного ответа нет.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови ноты</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/c6d0e08fb12f65e5.webp\" alt=\"Экран: Лови ноты\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Ловите только ноты.</i></blockquote><p>Нужно поймать 10.</p></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/1-klass-1-chetvert/media/1574fa19ed0f8b02.webp\" alt=\"Экран: Как прошёл урок\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: справился, было трудно или совсем сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Потом 3–4 ребёнка показывают на себе помощника и называют, что он узнаёт.</p><p>Посмотрите дипломы на экранах, отметьте звёзды.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Сколько у нас органов чувств? Назовите их. Кто расскажет, что лимон кислый?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Пять». «Глаза, уши, нос, язык, руки». «Язык».</p><p><b>Дома, по желанию:</b> назвать родителям пять помощников и что каждый узнал за ужином. Если есть рабочая тетрадь 2026 года, подойдут с. 3–5.</p><p><b>В следующий раз:</b> урок 2, «Что мы видим».</p>"
+    }
+  ],
+  "grading": "<p>★ пройдено 4 игры и больше<br>★★ пройдено 7 игр и больше<br>★★★ пройдены все 10 игр</p><p>Счёт виден справа вверху, итог на последнем экране.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Боится взять мышку</td><td>Положите свою ладонь сверху и сделайте одно движение вместе.</td></tr><tr><td>Путает, что относится к языку</td><td>«Это можно съесть? Тогда язык. Нельзя? Значит, другой помощник».</td></tr><tr><td>Нажимает всё подряд</td><td>«Сначала покажи пальцем, потом нажми».</td></tr><tr><td>Не может перетащить картинку</td><td>Можно без перетаскивания: нажать на картинку, потом на место для неё.</td></tr></tbody></table>"
+}

@@ -1,0 +1,360 @@
+{
+  "id": "7-g24",
+  "group": "gos",
+  "num": 24,
+  "title": "Представление результатов электронной таблицы в виде диаграммы",
+  "sub": "Числа становятся рисунком",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">7 класс · Урок 24</div><h1 class=\"h5\">Представление результатов электронной таблицы в виде диаграммы</h1><p>Числа становятся рисунком</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, аналитики!</h2><p class=\"s-big\">Мышку берём только по команде «Аналитики, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>построить гистограмму</li><li>показать прибыль линией</li><li>подписать диаграмму и оси</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 86</div><h2>Гистограмма</h2><p class=\"s-big\">Столбиками удобно сравнивать</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"26\" y=\"20\" width=\"28\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"68\" y=\"38\" width=\"28\" height=\"92\" fill=\"#4472c4\"></rect><rect x=\"110\" y=\"123\" width=\"28\" height=\"7\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"115\" width=\"28\" height=\"15\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H192\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 88</div><h2>Линия</h2><p class=\"s-big\">Показывает, как меняется прибыль</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M14 12V130H192\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M34 100L76 78L118 56L160 34\" stroke=\"#ed7d31\" stroke-width=\"5\" fill=\"none\"></path><circle cx=\"34\" cy=\"100\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"76\" cy=\"78\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"118\" cy=\"56\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"160\" cy=\"34\" r=\"6\" fill=\"#ed7d31\"></circle></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Диаграмма из столбиков",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><rect x=\"26\" y=\"20\" width=\"28\" height=\"110\" fill=\"#4472c4\"></rect><rect x=\"68\" y=\"38\" width=\"28\" height=\"92\" fill=\"#4472c4\"></rect><rect x=\"110\" y=\"123\" width=\"28\" height=\"7\" fill=\"#4472c4\"></rect><rect x=\"152\" y=\"115\" width=\"28\" height=\"15\" fill=\"#4472c4\"></rect><path d=\"M14 12V130H192\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path></svg>",
+      "word": "ГИСТОГРАММА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия с подписями внизу или слева",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Segoe UI,Arial,sans-serif\"><rect width=\"200\" height=\"150\" fill=\"#fff\"></rect><path d=\"M14 12V130H192\" stroke=\"#4b5a6b\" stroke-width=\"3\" fill=\"none\"></path><path d=\"M34 100L76 78L118 56L160 34\" stroke=\"#ed7d31\" stroke-width=\"5\" fill=\"none\"></path><circle cx=\"34\" cy=\"100\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"76\" cy=\"78\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"118\" cy=\"56\" r=\"6\" fill=\"#ed7d31\"></circle><circle cx=\"160\" cy=\"34\" r=\"6\" fill=\"#ed7d31\"></circle></svg>",
+      "word": "ОСЬ",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Рисунок по числам",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg>",
+      "word": "ДИАГРАММА",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Построй столбики по листу «Ручки»</h2><p class=\"s-hint\">Выдели A1:B5 → Вставка → Гистограмма</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 900 340\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"900\" height=\"340\" href=\"/content/7-klass-3-chetvert/media/5128217a544bafb9.webp\"></image><rect class=\"hl\" x=\"535\" y=\"24\" width=\"40\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect><circle cx=\"581\" cy=\"20\" r=\"12.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"581\" y=\"25.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"541\" y=\"72\" width=\"46\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.6\"></rect><circle cx=\"593\" cy=\"68\" r=\"12.4\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"593\" y=\"73.2\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Дай диаграмме понятное название</h2><p class=\"s-hint\">Щёлкни по слову «Количество»</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 1130 540\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1130\" height=\"540\" href=\"/content/7-klass-3-chetvert/media/73266b181cbd50ca.webp\"></image><rect class=\"hl\" x=\"687\" y=\"122\" width=\"156\" height=\"38\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.5\"></rect></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★</span><h2>Узнай прибыль для 250, 300, 350 и 400 участников</h2><p class=\"s-hint\">Меняй B9, ответ записывай в E</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Участники</th><th>Прибыль</th></tr><tr><td>250</td><td>?</td></tr><tr><td>300</td><td>?</td></tr><tr><td>350</td><td>?</td></tr><tr><td>400</td><td>?</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Построй линию по табличке</h2><p class=\"s-hint\">Точечная с прямыми отрезками</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 640 320\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"640\" height=\"320\" href=\"/content/7-klass-3-chetvert/media/3b4125f84e5def22.webp\"></image><rect class=\"hl\" x=\"270\" y=\"67\" width=\"40\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"315\" cy=\"64\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"315\" y=\"68.0\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"414\" y=\"114\" width=\"46\" height=\"46\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.6\"></rect><circle cx=\"465\" cy=\"111\" r=\"9.5\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"465\" y=\"115.0\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Подпиши: внизу участники, слева прибыль</h2><p class=\"s-hint\">Добавить элемент диаграммы → Названия осей</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 700 360\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"700\" height=\"360\" href=\"/content/7-klass-3-chetvert/media/78e5780a5423504d.webp\"></image><rect class=\"hl\" x=\"7\" y=\"25\" width=\"68\" height=\"64\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"80\" cy=\"22\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"80\" y=\"26.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"15\" y=\"110\" width=\"196\" height=\"32\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"216\" cy=\"107\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"216\" y=\"111.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"211\" y=\"112\" width=\"251\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.8\"></rect><circle cx=\"467\" cy=\"109\" r=\"10.2\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"467\" y=\"113.0\" font-size=\"13\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Построй график: первый приз и прибыль</h2><p class=\"s-hint\">Призы 600&nbsp;000, 800&nbsp;000, 1&nbsp;000&nbsp;000, 1&nbsp;200&nbsp;000</p></div><div class=\"s-fig\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Первый приз</th><th>Прибыль</th></tr><tr><td>600&nbsp;000</td><td>?</td></tr><tr><td>800&nbsp;000</td><td>?</td></tr><tr><td>1&nbsp;000&nbsp;000</td><td>?</td></tr><tr><td>1&nbsp;200&nbsp;000</td><td>?</td></tr></tbody></table></div></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 1,
+        "say": "Сравниваем, каких ручек больше. Что строим?",
+        "kid": "Сравниваем, каких ручек больше. Что строим?",
+        "show": [
+          "e_pen"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "линию"
+          ],
+          [
+            "txt",
+            "ничего"
+          ],
+          [
+            "txt",
+            "столбики"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Показываем, как прибыль растёт с числом участников. Что строим?",
+        "kid": "Показываем, как прибыль растёт с числом участников. Что строим?",
+        "show": [
+          "e_line"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "линию"
+          ],
+          [
+            "txt",
+            "столбики"
+          ],
+          [
+            "txt",
+            "анкету"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 1,
+        "say": "Где линия прибыли?",
+        "kid": "Где линия прибыли?",
+        "type": "pick",
+        "opts": [
+          [
+            "pic",
+            "lin"
+          ],
+          [
+            "pic",
+            "tab"
+          ],
+          [
+            "pic",
+            "bars"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Как построить диаграмму?",
+        "kid": "Как построить диаграмму?",
+        "type": "story",
+        "cards": [
+          "s82",
+          "s83",
+          "s84",
+          "s85"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 2,
+        "say": "Линия идёт вниз: приз больше, прибыль…",
+        "kid": "Линия идёт вниз: приз больше, прибыль…",
+        "show": [
+          "e_cup"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "такая же"
+          ],
+          [
+            "txt",
+            "больше"
+          ],
+          [
+            "txt",
+            "меньше"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 6,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: линия с подписями",
+        "kid": "Собери слово: линия с подписями",
+        "pic": "lin",
+        "type": "word",
+        "letters": [
+          "О",
+          "Ь",
+          "С"
+        ],
+        "word": "ОСЬ"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Готова гистограмма с ручками, есть название.</li><li><span class=\"stars\">★★</span> Построена линия прибыли, оси подписаны.</li><li><span class=\"stars\">★★★</span> Построен график для первого приза, сделан вывод.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">📊</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Практическое занятие: Планирование продажи кексов</h2><p class=\"s-big\">Пекарня: расходы и прибыль</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🧁</text></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/7-klass-3-chetvert/scenarios/7-g24.json",
+  "media": [
+    "/content/7-klass-3-chetvert/media/5128217a544bafb9.webp",
+    "/content/7-klass-3-chetvert/media/73266b181cbd50ca.webp",
+    "/content/7-klass-3-chetvert/media/3b4125f84e5def22.webp",
+    "/content/7-klass-3-chetvert/media/78e5780a5423504d.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "24_Vysshaya_liga.xlsx",
+      "url": "/content/7-klass-3-chetvert/files/24_Vysshaya_liga.xlsx",
+      "size": 6406,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

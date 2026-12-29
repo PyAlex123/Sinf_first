@@ -1,0 +1,87 @@
+{
+  "lead": "Учебник «Информатика», 2 класс (Novda), с. 16–17. Теории 8 минут, за компьютером 20 минут: два раза по 10. В уроке 10 заданий и 2 для быстрых.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "За компьютером",
+      "value": "20 минут: 10 + 10"
+    },
+    {
+      "label": "Если урок 40 минут",
+      "value": "Уберите слайд «Какую информацию хранит носитель?» и сократите рефлексию на 2 минуты. Время за компьютером не трогайте."
+    },
+    {
+      "label": "На кружке по КТП",
+      "value": "Посадка и положение рук. Основной ряд клавиатуры."
+    },
+    {
+      "label": "Что из учебника",
+      "value": "Определения и задания, у которых указана страница, взяты из учебника или рабочей тетради. Остальные задания придуманы к ним."
+    }
+  ],
+  "goal": "<p>К концу урока ребёнок объясняет, что такое носитель информации, различает бумажные и электронные носители и называет хотя бы два древних.</p>",
+  "words": [
+    "носитель информации",
+    "бумажный",
+    "электронный",
+    "пергамент"
+  ],
+  "before": [
+    "Настоящие носители, какие есть: книга, тетрадь, флешка, диск."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Заходим и садимся</h4><button type=\"button\" data-open=\"0\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8088933ec78e758c.webp\" alt=\"Экран: Заходим и садимся\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Здравствуйте, исследователи! Как не забыть информацию? Её нужно где-то сохранить. Сегодня узнаем где.</i></blockquote><p>На экране учителя открыт первый слайд. Мышку берём только по команде.</p></div>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 2,
+      "range": "2–4",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Загадка</h4><button type=\"button\" data-open=\"1\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/9d263dd020782914.webp\" alt=\"Экран: Загадка\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Не куст, а с листочками. Что это?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Книга!»</p><p>Спросите: «Что хранится в книге?» — «Информация». Назовите тему.</p></div>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 8,
+      "range": "4–12",
+      "place": "projector",
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Что такое носитель</h4><button type=\"button\" data-open=\"2\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1c638b3945ff2bbc.webp\" alt=\"Экран: Что такое носитель\"></figure><p class=\"note\">Учебник, с. 16</p><blockquote class=\"say\"><span>Учитель:</span> <i>Что делает информация на носителе?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Хранится».</p><p>Покажите настоящие книгу, тетрадь, флешку.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бумажные и электронные</h4><button type=\"button\" data-open=\"3\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1ca186befed98622.webp\" alt=\"Экран: Бумажные и электронные\"></figure><p class=\"note\">Учебник, с. 16</p><blockquote class=\"say\"><span>Учитель:</span> <i>Из чего сделана книга? А что нужно, чтобы прочитать флешку?</i></blockquote><p class=\"kids\"><span>Дети:</span> Книга из бумаги. Флешке нужен компьютер.</p><p><b>Для электронного носителя нужно устройство, для бумажного — только глаза.</b></p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Древние носители</h4><button type=\"button\" data-open=\"4\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/8773a751ac30ec86.webp\" alt=\"Экран: Древние носители\"></figure><p class=\"note\">Учебник, с. 17</p><blockquote class=\"say\"><span>Учитель:</span> <i>Тысячи лет назад бумаги не было. На чём писали люди?</i></blockquote><p class=\"kids\"><span>Дети:</span> Дети предлагают: на камне, на стене, на глине.</p><p>Наскальные рисунки — тоже носитель: информация хранится на камне.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Что хранит каждый носитель</h4><button type=\"button\" data-open=\"5\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/c49db3214552d89c.webp\" alt=\"Экран: Что хранит каждый носитель\"></figure><p class=\"note\">Учебник, с. 17, задание 1</p><blockquote class=\"say\"><span>Учитель:</span> <i>Какую информацию хранят телефон, флешка, книга, ноты, картина?</i></blockquote><p class=\"kids\"><span>Дети:</span> Телефон и флешка — любую. Книга — текст и рисунки. Ноты — символы, по ним играют музыку. Картина — графическую.</p></div>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 24,
+      "range": "12–36",
+      "place": "computer",
+      "html": "<h4>Практика 1 · 12–22</h4><p class=\"note\">Дети идут по заданиям сами. Кнопка «Дальше» включается, когда задание выполнено. Ошибка ничего не отнимает. Чтобы пропустить задание, нажмите на следующий кружок в верхней строке. Кто закончил раньше, помогает соседу словами, мышку не забирает.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Бумажный или электронный?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"6\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/27c40a2128084b6c.webp\" alt=\"Экран: Бумажный или электронный?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Берём мышку. Разложите носители.</i></blockquote><p class=\"kids\"><span>Ответы:</span> <br>бумажные: книга, тетрадь, альбом, письмо<br>электронные: флешка, диск, телефон, планшет</p><p>По заданию 3 рабочей тетради, с. 14.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Где можно сохранить песню, чтобы её слышать?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"7\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/33c49af2053f6657.webp\" alt=\"Экран: Где можно сохранить песню, чтобы её слышать?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какие носители хранят звук?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Телефон, планшет, флешка, диск</p><p>По заданию 2 рабочей тетради, с. 14.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди буквы и напечатай слово</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"8\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/f800d4a8a4b39ecf.webp\" alt=\"Экран: Найди буквы и напечатай слово\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Найдите буквы на своей клавиатуре и напечатайте слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ДИСК, БУМАГА, ФЛЕШКА</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>От древних к новым: расставь по порядку</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"9\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/856ca5f408834618.webp\" alt=\"Экран: От древних к новым: расставь по порядку\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Что появилось раньше всего? А что совсем недавно?</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глина → пергамент → бумажная книга → диск → флешка</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Запоминай! Какой носитель исчез?</h4><span class=\"stars\">★</span><button type=\"button\" data-open=\"10\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/703bb4e8a7bbe77c.webp\" alt=\"Экран: Запоминай! Какой носитель исчез?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Смотрите и запоминайте. Одна картинка исчезнет.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Диск, пергамент, флешка</p></div><h4>Отдых · 22–26</h4><div class=\"stepcard\"><div class=\"sc-head\"><h4>Отдыхаем!</h4><button type=\"button\" data-open=\"11\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/40167afcc8fbf4ea.webp\" alt=\"Экран: Отдыхаем!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Встаём! Отдыхаем!</i></blockquote></div><h4>Практика 2 · 26–36</h4><p class=\"note\">Кто не успел закончить первую половину, продолжает с того места, где остановился.</p><div class=\"stepcard\"><div class=\"sc-head\"><h4>Подбери носитель</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"12\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/2a6bc538721872e6.webp\" alt=\"Экран: Подбери носитель\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Какая информация — такой и носитель.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) на камне; 2) бумага; 3) телефон; 4) тетрадь</p><p>По заданию 4 рабочей тетради, с. 15.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Рисунок из чисел</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"13\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/217c6cecb0034585.webp\" alt=\"Экран: Рисунок из чисел\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>На электронном носителе рисунок записан числами. Проверим, что тут.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ёлка.</p><p>По мотивам задания 5 рабочей тетради, с. 15.</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Найди пары: носитель и название</h4><span class=\"stars\">★★</span><button type=\"button\" data-open=\"14\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/a6d0064b42245771.webp\" alt=\"Экран: Найди пары: носитель и название\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Открываем по две карточки и запоминаем, где что лежит.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Глиняная табличка — глиняная табличка; восковая дощечка — восковая табличка; пергамент — пергамент; флешка — флешка; диск — диск</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Помоги выбрать носитель</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"15\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/1655204ecb3eaa86.webp\" alt=\"Экран: Помоги выбрать носитель\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Читаем вопрос и выбираем ответ.</i></blockquote><p class=\"kids\"><span>Ответы:</span> 1) флешку; 2) в тетради; 3) бумага испортится, и информация пропадёт; 4) сохранить в двух местах</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Собери слово из букв</h4><span class=\"stars\">★★★</span><button type=\"button\" data-open=\"16\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/a68a77060cd6111e.webp\" alt=\"Экран: Собери слово из букв\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте на буквы по порядку, чтобы получилось слово.</i></blockquote><p class=\"kids\"><span>Ответы:</span> ПЕРГАМЕНТ, НОСИТЕЛЬ</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Лови только электронные носители!</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"17\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/c460e67ef787ef7d.webp\" alt=\"Экран: Лови только электронные носители!\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Нажимайте только на нужные картинки, их нужно поймать 10.</i></blockquote><p class=\"kids\"><span>Ответы:</span> Ловим: флешка, диск, телефон</p></div><div class=\"stepcard\"><div class=\"sc-head\"><h4>Оставь послание, как древний человек: только рисунками</h4><span class=\"stars\">для быстрых</span><button type=\"button\" data-open=\"18\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/954905c12c24bd9b.webp\" alt=\"Экран: Оставь послание, как древний человек: только рисунками\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Рисуем мышкой. Правильного ответа нет.</i></blockquote></div>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "36–41",
+      "place": null,
+      "html": "<div class=\"stepcard\"><div class=\"sc-head\"><h4>Как прошёл урок?</h4><button type=\"button\" data-open=\"19\">на экран</button></div><figure class=\"fig\"><img loading=\"lazy\" src=\"/content/2-klass-1-chetvert/media/9a84471f9e3df892.webp\" alt=\"Экран: Как прошёл урок?\"></figure><blockquote class=\"say\"><span>Учитель:</span> <i>Выберите смайлик: всё легко получилось, были затруднения или было сложно.</i></blockquote><p class=\"kids\"><span>Дети:</span> Спросите 3–4 детей: на каком носителе вы сохранили бы секрет? Почему?</p><p>Посмотрите дипломы на экранах, поставьте отметки.</p></div>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 4,
+      "range": "41–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>Что называется носителем информации? Какие носители бумажные, а какие электронные? На чём писали в древности?</i></blockquote><p class=\"kids\"><span>Дети:</span> «Объект, на котором хранится информация». «Книга и тетрадь; диск и флешка». «На глине, воске, пергаменте».</p><p><b>Дома:</b> с. 17, задание 2. Найти дома по одному бумажному и электронному носителю. Рабочая тетрадь 2026 года — с. 14–15.</p><p><b>В следующий раз:</b> урок 7, «Информационные устройства».</p>"
+    }
+  ],
+  "grading": "<p>★ «3» — выполнено 4 задания и больше<br>★★ «4» — выполнено 7 и больше<br>★★★ «5» — выполнены все 10</p><p>Счёт виден справа вверху. «2» сразу не ставим.</p>",
+  "mistakes": "<table class=\"tbl\"><tbody><tr><th>Ребёнок</th><th>Как помочь</th></tr><tr><td>Путает носитель и источник</td><td>«Источник даёт информацию, носитель её хранит. Книга делает и то и другое».</td></tr><tr><td>Относит телефон к устройствам, а не к носителям</td><td>«Верно, это устройство. Но внутри есть память, поэтому он и носитель».</td></tr><tr><td>Не может перетащить карточку</td><td>Можно нажать на карточку, потом на место для неё.</td></tr></tbody></table>"
+}

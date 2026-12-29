@@ -1,0 +1,85 @@
+{
+  "lead": "Тема — <b>Картинка, размер и место</b>. Ученик вставляет картинку, меняет её размер без искажений и ставит рядом с текстом.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 65–70, упражнения 4.1–4.5"
+    },
+    {
+      "label": "Программа",
+      "value": "Блокнот, Google Chrome, редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 12: в Figma картинку тянут за угол, здесь размер задают числами."
+    }
+  ],
+  "goal": "<p>Ученик вставляет картинку, меняет её размер без искажений и ставит рядом с текстом.</p>",
+  "words": [
+    "изображение",
+    "размер",
+    "пиксель",
+    "качество изображения",
+    "float"
+  ],
+  "before": [
+    "Учебник, с. 65–70.",
+    "Сайт Bees с прошлого урока и файл Website_Image.jpg."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сегодня на сайте появятся картинки. Мышку берём по команде. Веб-мастера, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Сайт про пчёл без единой картинки. Что скажете?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Скучно.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если картинка грузится минуту?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Закрою страницу.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Значит, картинка нужна хорошая и не слишком тяжёлая. Сегодня научимся её вставлять.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: вставлять картинку по адресу; менять размер и не портить пропорции; ставить картинку рядом с текстом.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Найди предмет» — 4 мин</h4><p>Учитель называет адрес предмета через косую черту, ученик находит его в классе.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Шкаф/вторая полка/глобус. Стол/ящик/мел. Портфель/пенал/красная ручка.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Находят и показывают.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Адрес картинки такой же: папка, косая черта, файл. Где лежит Images/robot.png?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В папке Images, файл robot.png.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Часть</th><th>Что значит</th></tr><tr><td>src=\"Images/robot.png\"</td><td>где лежит файл</td></tr><tr><td>width=\"300\"</td><td>ширина в пикселях</td></tr><tr><td>height=\"225\"</td><td>высота в пикселях</td></tr><tr><td>style=\"float:right\"</td><td>прижать вправо</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Из чего состоит тег картинки</figcaption></figure><h4>Учебник, с. 65–69 — 6 мин</h4><p>Найдите, что значит src.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«img src сокращение от image source. Это что?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Источник изображения, его адрес.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему у картинки нет закрывающего тега?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Внутри неё нет текста, всё уже сказано в самом теге.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Картинка 800 на 600. Делаем ширину 400. Какая высота?»</i></blockquote><p class=\"kids\"><span>Дети:</span> 300, тоже в два раза меньше.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если поставить 400 на 100?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Картинка сплющится.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Ширина</th><th>Высота</th><th>Результат</th></tr><tr><td>800</td><td>600</td><td>оригинал</td></tr><tr><td>400</td><td>300</td><td>в 2 раза меньше</td></tr><tr><td>400</td><td>100</td><td>сплющилась</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Сохраняем пропорции</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Веб-мастера, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-i\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Вставляем изображение</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сначала папка, потом косая черта, потом имя файла вместе с расширением. Закрывающий тег картинке не нужен.»</i></blockquote><ol class=\"do\"><li>Пишут img с адресом Images/robot.png.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1035\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1035\" href=\"/content/8-klass-2-chetvert/media/4c8774d2310b3064.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Робот появился под заголовком</figcaption></figure></div><div class=\"stepcard\" id=\"step-s\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Меняем размер</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сам файл картинки мы не меняем, только говорим браузеру, как её показать.»</i></blockquote><ol class=\"do\"><li>Ставят размер, видят сплющенного робота, возвращают пропорции.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/45ed7cfc4433594b.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Размер 300 на 225, пропорции сохранены</figcaption></figure></div><div class=\"stepcard\" id=\"step-f\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Картинка справа от текста</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«float значит «плыть». Картинка уплывает к правому краю, текст обтекает её слева.»</i></blockquote><ol class=\"do\"><li>Добавляют style с float:right.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1995 1020\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1995\" height=\"1020\" href=\"/content/8-klass-2-chetvert/media/b621f8c84506b26f.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Робот справа, текст слева</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: посмотрите на палец у носа, потом на окно, 6 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Размер»: «ширина 100», руки чуть шире; «ширина 700», руки в стороны; «высота 500», встали на носки; «float right», шаг вправо.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-b1\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Упражнения 4.1, 4.2. Картинка на сайте о пчёлах</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Имя в коде и имя файла должны совпадать до последней буквы, и расширение тоже.»</i></blockquote><ol class=\"do\"><li>Копируют файл, переименовывают, пишут img под текстом.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/85692ca9da8c8c47.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> Картинка под текстом</figcaption></figure></div><div class=\"stepcard\" id=\"step-b2\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Упражнения 4.3–4.5. 700 на 500, справа</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему строку пришлось перенести выше?»</i></blockquote><ol class=\"do\"><li>Чтобы картинка стояла рядом с текстом, её код пишут перед кодом текста.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 807\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"807\" href=\"/content/8-klass-2-chetvert/media/e74f0c9e58c54b8a.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Картинка 700 на 500 справа от текста</figcaption></figure></div><div class=\"stepcard\" id=\"step-b3\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Половина размера и подпись</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Описание alt видно, если картинка не загрузилась. Его же читает вслух программа для незрячих.»</i></blockquote><ol class=\"do\"><li>Высота получилась 250. С испорченным именем вместо картинки видно описание.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1902 807\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"807\" href=\"/content/8-klass-2-chetvert/media/abec5a30fa81c35f.webp\"></image></svg></div><figcaption><b>Рисунок 9.</b> Ширина 350, высоту браузер посчитал сам</figcaption></figure></div><p class=\"note\">В учебнике адрес написан как ../website/Images/robot.png. Если страница лежит рядом с папкой Images, хватает Images/robot.png, так и делаем.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) не нужен; 2) нужен закрывающий тег; 3) нужен закрывающий тег; 4) не нужен; 5) нужен закрывающий тег.</p><p><b>Прочитай код картинки.</b> 1) images; 2) 400; 3) 2; 4) 150.</p><p><b>Расследование: пустая рамка.</b> 1) robot.jpg; 2) robot.png; 3) png; 4) вид картинки не изменится, только имя: это путаница.</p><p><b>Своими словами.</b> Почему картинку для сайта выбирают не самую маленькую и не самую огромную? Объясни оба случая. Образец: Маленькая картинка плохого качества выглядит размытой. Огромная долго загружается, и посетитель может не дождаться.</p><p>Кто закончил раньше: детский файл, урок 12, раздел «Проверь себя» и «Ответь своими словами», потом «Мой редактор» на главном экране.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Поставьте картинки рядом и сравните с соседом. У кого картинка сплющена?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Как вы это исправили?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Что пишут в src?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Адрес картинки: папка и имя файла.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Как прижать картинку вправо?»</i></blockquote><p class=\"kids\"><span>Дети:</span> float:right.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«На следующем уроке займёмся цветом и шрифтами.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Игру сократить до одного адреса. Упражнение 4.1 (копирование файла) показать на проекторе.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Картинка видна, размер 300 на 225.</td></tr><tr><td class=\"stars\">★★</td><td>Картинка 700 на 500 стоит справа от текста.</td></tr><tr><td class=\"stars\">★★★</td><td>Половина размера без искажений и подпись alt.</td></tr></tbody></table><p>Шаг в редакторе засчитан, если все галочки зелёные. Шаг в Блокноте засчитан, если страница открыта в Chrome и ученик показал строку кода.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Вместо картинки пустая рамка.</td><td>Проверьте папку Images, имя и расширение: jpg или png.</td></tr><tr><td>Картинка сплющена.</td><td>Поделите ширину и высоту на одно число или оставьте только ширину.</td></tr><tr><td>Картинка справа, но текст под ней.</td><td>Перенесите строку с img выше абзаца.</td></tr></tbody></table>"
+}

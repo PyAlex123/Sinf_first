@@ -1,0 +1,227 @@
+{
+  "id": "8-g14",
+  "group": "gos",
+  "num": 14,
+  "title": "Размещение сайта в сети Интернет",
+  "sub": "Домен, хостинг и списки",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">8 класс · Урок 14</div><h1 class=\"h5\">Размещение сайта в сети Интернет</h1><p>Домен, хостинг и списки</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>узнать, как сайт попадает в интернет</li><li>проверить сайт перед публикацией</li><li>сделать список и рейтинг</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 85</div><h2>Хостинг и домен</h2><p class=\"s-big\">Хостинг хранит файлы, домен это имя сайта</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/fd932986d91e5876.webp\"></image></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#dff3ea\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/f7a6bae0ffe17c5c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 82</div><h2>Два вида списков</h2><p class=\"s-big\">ol с номерами, ul с точками</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 975\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"975\" href=\"/content/8-klass-2-chetvert/media/68dfb1b2695f8628.webp\"></image></svg></div><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/65a92d6b0289c941.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 2,
+      "extra": false,
+      "title": "Составь список из трёх героев",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 3,
+      "extra": false,
+      "title": "Добавь рейтинг из пяти героев",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 7,
+      "n": 4,
+      "extra": true,
+      "title": "Почини инструкцию по публикации",
+      "stars": 2
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★</span><h2>Оформи главную страницу магазина</h2><p class=\"s-hint\">Папка Heroes, файл Heroes_Homepage.html, открой в Блокноте. Заголовок: тёмно-синий, 36pt, Arial. Весь остальной текст: чёрный, 18pt, Garamond.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 773\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"773\" href=\"/content/8-klass-2-chetvert/media/577442c359ff11f9.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Добавь картинку и фон</h2><p class=\"s-hint\">Картинка Images/Heroes.jpg: 500 на 300, справа, код сразу под &lt;body&gt;. Фон сайта голубой: lightblue.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1902 840\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"1902\" height=\"840\" href=\"/content/8-klass-2-chetvert/media/52fa11b6673a7ea3.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Блокнот и Chrome</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Сделай ссылку и два списка</h2><p class=\"s-hint\">«Список супергероев» сделай ссылкой на страницу о супергероях. Ниже добавь список героев с точками (в учебнике 10) и рейтинг пяти самых сильных с номерами.</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg shot\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/7d9177b0d9d4c570.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 5,
+      "extra": false,
+      "title": "Можно публиковать?",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 6,
+      "extra": false,
+      "title": "Предскажи список",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 7,
+      "extra": true,
+      "title": "Как обеспечить официальный вид веб-сайта? (Учебник, с. 87) Назови не меньше трёх правил.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Есть список с точками и рейтинг, оформлен текст магазина.</li><li><span class=\"stars\">★★</span> Исправлены два списка, картинка справа, голубой фон.</li><li><span class=\"stars\">★★★</span> Ссылка и два списка на странице магазина.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#e4e0ff\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Итоговый проект «Мой любимый супергерой»</h2><p class=\"s-big\">Мой любимый супергерой</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 948 761\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"948\" height=\"761\" href=\"/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/8-klass-2-chetvert/scenarios/8-g14.json",
+  "media": [
+    "/content/8-klass-2-chetvert/media/9596fe32eb13b02c.webp",
+    "/content/8-klass-2-chetvert/media/fd932986d91e5876.webp",
+    "/content/8-klass-2-chetvert/media/f7a6bae0ffe17c5c.webp",
+    "/content/8-klass-2-chetvert/media/68dfb1b2695f8628.webp",
+    "/content/8-klass-2-chetvert/media/65a92d6b0289c941.webp",
+    "/content/8-klass-2-chetvert/media/577442c359ff11f9.webp",
+    "/content/8-klass-2-chetvert/media/52fa11b6673a7ea3.webp",
+    "/content/8-klass-2-chetvert/media/7d9177b0d9d4c570.webp",
+    "/content/8-klass-2-chetvert/media/d5393a6bf3b2d8e2.webp"
+  ],
+  "frame": "/content/8-klass-2-chetvert/frames/8-g14.html",
+  "apps": [
+    "notepad"
+  ],
+  "files": [
+    {
+      "name": "Heroes.zip",
+      "url": "/content/8-klass-2-chetvert/files/Heroes.zip",
+      "size": 64769,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "14_Heroes.zip",
+      "url": "/content/8-klass-2-chetvert/files/teacher/14_Heroes.zip",
+      "size": 65124,
+      "for": "teacher",
+      "kind": "file"
+    }
+  ]
+}

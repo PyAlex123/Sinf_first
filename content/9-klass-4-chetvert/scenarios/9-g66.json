@@ -1,0 +1,89 @@
+{
+  "lead": "Тема — <b>Сайт готов выйти в мир</b>. Ученик выносит стили в файл, пишет правила для тегов, классов и id, ищет ошибки и готовит сайт к публикации.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 288–296"
+    },
+    {
+      "label": "Программа",
+      "value": "Редактор в детском файле"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "готовый сайт можно выложить на занятии кружка."
+    }
+  ],
+  "goal": "<p>Ученик выносит стили в файл, пишет правила для тегов, классов и id, ищет ошибки и готовит сайт к публикации.</p>",
+  "words": [
+    "селектор",
+    "класс",
+    "id",
+    "внешний стиль",
+    "встроенный стиль",
+    "комментарий",
+    "хостинг",
+    "домен",
+    "FTP"
+  ],
+  "before": [
+    "Учебник, с. 288–296.",
+    "Проверить, что на ПК есть второй браузер (Edge)."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Сайт работает, но выглядит как письмо из прошлого века. Сегодня день дизайна. Редакция, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Школьная форма. Кто решает, какой она будет?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Правило для всех.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А повязка дежурного?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Только у некоторых.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А кабинет директора?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Он один.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Это тег, класс и id. Запомните картинку.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: подключать внешний CSS; писать правила для тега, класса и id; проверять сайт перед публикацией.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Тег, класс, id» — 4 мин</h4><p>Троим дают повязки «дежурный», одному карточку «#староста».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Правило «ученик»: встать.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Встают все.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Правило «.дежурный»: руки вверх.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Поднимают трое.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Правило «#староста»: шаг вперёд.»</i></blockquote><p class=\"kids\"><span>Дети:</span> Выходит один.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Староста ещё и дежурный. Чьё правило сильнее?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Личное, id.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>В CSS</th><th>В HTML</th><th>Кому</th></tr><tr><td>p { }</td><td><code>&lt;p&gt;</code></td><td>всем абзацам</td></tr><tr><td>.kartochka { }</td><td>class=\"kartochka\"</td><td>всем с этим классом</td></tr><tr><td>#menu { }</td><td>id=\"menu\"</td><td>одному элементу</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Три селектора</figcaption></figure><h4>Учебник, с. 288–296 — 6 мин</h4><p>Найдите три места для стилей и порядок публикации.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Где можно писать стиль?»</i></blockquote><p class=\"kids\"><span>Дети:</span> В теге, в head и в отдельном файле.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какое место удобнее всего?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Отдельный файл.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой стиль сильнее?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Тот, что в самом теге.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Что нужно, чтобы сайт увидели все?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Домен, хостинг и загрузить файлы.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Шаг</th><th>Что это</th></tr><tr><td>домен</td><td>имя сайта, его покупают на год</td></tr><tr><td>хостинг</td><td>компьютер, где сайт живёт всегда</td></tr><tr><td>FTP</td><td>способ передать файлы на хостинг</td></tr><tr><td>проверка</td><td>открыть сайт с телефона</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Путь в Интернет</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Редакция, за работу!»</i></blockquote><div class=\"stepcard\" id=\"step-p11\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Перенеси стили в отдельный файл</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"8\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Цвет записан прямо в тегах. А если на сайте сто абзацев?»</i></blockquote><ol class=\"do\"><li>index.html: в head строка link на style.css, убрать атрибуты style. style.css: правила для h1 и p.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 663\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"663\" href=\"/content/9-klass-4-chetvert/media/8e05efcef35ccafd.webp\"></image></svg></div><figcaption><b>Рисунок 3.</b> Один файл отвечает за вид всех страниц</figcaption></figure></div><div class=\"stepcard\" id=\"step-p12\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Задай шрифт и фон всей странице</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Не будем писать шрифт каждому абзацу. Скажем один раз всем.»</i></blockquote><ol class=\"do\"><li>style.css: правило body, шрифт Arial, цвет фона. Проверить: текст читается на фоне?</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 716\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"716\" href=\"/content/9-klass-4-chetvert/media/f04ddac3f40ed3d2.webp\"></image></svg></div><figcaption><b>Рисунок 4.</b> Правило body получают все теги внутри</figcaption></figure></div><div class=\"stepcard\" id=\"step-p13\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Сделай карточки классом</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Питомцев много, карточки одинаковые. Как описать их одним правилом?»</i></blockquote><ol class=\"do\"><li>index.html: class kartochka двум блокам div. style.css: .kartochka, рамка, скругление, отступ, inline-block.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 690\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"690\" href=\"/content/9-klass-4-chetvert/media/b0f20e0eedf204c2.webp\"></image></svg></div><figcaption><b>Рисунок 5.</b> Класс можно дать многим элементам</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: ищем в классе три цвета радуги по порядку, потом смотрим вдаль, 4 круга.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Селекторы»: «все», прыжок; «класс: в тёмном», руки вверх; «id: учитель», показываем на него; «комментарий», палец к губам.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-p21\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Оформи меню</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"12\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Меню на странице одно. Ему нужен не класс, а id.»</i></blockquote><ol class=\"do\"><li>style.css: комментарий, #menu с фоном и отступом, #menu a:hover с другим цветом. Навести мышь на ссылку.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 716\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"716\" href=\"/content/9-klass-4-chetvert/media/200c6d1cc3333f92.webp\"></image></svg></div><figcaption><b>Рисунок 7.</b> id один на странице, в CSS пишем с решёткой</figcaption></figure></div><div class=\"stepcard\" id=\"step-p22\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Найди четыре ошибки в CSS</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«CSS не ругается. Он просто молчит и не работает.»</i></blockquote><ol class=\"do\"><li>Сравнить с правильным видом: точка с запятой, скобка, решётка для id, слово color.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 1400 663\" class=\"fig-svg shot\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1400\" height=\"663\" href=\"/content/9-klass-4-chetvert/media/88d3441f0e0b3cb8.webp\"></image></svg></div><figcaption><b>Рисунок 8.</b> Одна забытая точка с запятой ломает соседнюю строку</figcaption></figure></div><div class=\"stepcard\" id=\"step-p23\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Проверь и подготовь к публикации</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Сайт готов? Или только кажется?»</i></blockquote><ol class=\"do\"><li>Нажать «Скачать сайт», распаковать, открыть index.html в Chrome и в Edge. Заполнить план проверки. Придумать доменное имя, ответить: что такое хостинг и зачем FTP.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Проверяем</th><th>Верно?</th></tr><tr><td>все ссылки ведут куда нужно</td><td>☐</td></tr><tr><td>все картинки видны</td><td>☐</td></tr><tr><td>текст без ошибок</td><td>☐</td></tr><tr><td>в Chrome и в Edge одинаково</td><td>☐</td></tr><tr><td>окно узкое, как телефон: читается</td><td>☐</td></tr><tr><td>главный файл назван index.html</td><td>☐</td></tr></tbody></table></div></div><figcaption><b>Рисунок 9.</b> План проверки сайта</figcaption></figure></div><p class=\"note\">Шаг 5, ошибки: нет точки с запятой после darkorange; не закрыта скобка у .kartochka; .menu вместо #menu; background-colour вместо background-color.</p><h4>Ответы к заданиям детского файла</h4><p><b>Разминка.</b> 1) .; 2) хостинг; 3) один; 4) /* текст */.</p><p><b>Предскажи цвет.</b> 1) синий; 2) красный; 3) зелёный; 4) оранжевый.</p><p><b>Расследование: сайт в Интернете сломан.</b> 1) хостинг различает большие и маленькие буквы; 2) style.css; 3) index.html; 4) до публикации и сразу после.</p><p><b>Своими словами.</b> Когда нужен класс, а когда id? Приведи по примеру со страницы приюта. Образец: Класс нужен, когда элементов много и вид одинаковый: карточки питомцев. id нужен для единственного элемента: меню или метки, к которой ведёт ссылка.</p><p>Кто закончил раньше: детский файл, урок 66, раздел «Проверь себя» и «Ответь своими словами», потом помогает соседу словами, не трогая его мышь.</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Наведите мышь на меню соседа. Видно ли, что это ссылка?»</i></blockquote><blockquote class=\"say\"><span>Учитель:</span> <i>«Какую ошибку нашёл план проверки?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как в CSS пишут класс?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С точкой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А id?»</i></blockquote><p class=\"kids\"><span>Дети:</span> С решёткой.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Дальше ваш собственный проект.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Меню сделать на проекторе вместе, проверку сайта всем.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Стили в файле, заданы шрифт и фон.</td></tr><tr><td class=\"stars\">★★</td><td>Карточки оформлены классом, меню через id, ошибки найдены.</td></tr><tr><td class=\"stars\">★★★</td><td>Сайт скачан и проверен по плану, придуман домен.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил, как он это сделал.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>CSS не действует вообще.</td><td>Нет строки link или в имени файла опечатка.</td></tr><tr><td>Работает только часть правил.</td><td>Выше забыли точку с запятой или скобку.</td></tr><tr><td>Класс не работает.</td><td>Точку пишут только в CSS, в HTML без точки.</td></tr></tbody></table>"
+}

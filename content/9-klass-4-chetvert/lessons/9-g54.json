@@ -1,0 +1,223 @@
+{
+  "id": "9-g54",
+  "group": "gos",
+  "num": 54,
+  "title": "Редактирование таблиц",
+  "sub": "Таблица, которую легко читать",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\"></image></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Урок 54</div><h1 class=\"h5\">Редактирование таблиц</h1><p>Таблица, которую легко читать</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ca3a5f9119cad7a8.webp\"></image></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня мы научимся</h2><ul class=\"s-list\"><li>вставлять строки и объединять ячейки</li><li>выравнивать и переносить текст</li><li>выделять важные числа цветом</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ca3a5f9119cad7a8.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 209–214</div><h2>Таблица в Word</h2><p class=\"s-big\">Вкладка «Макет таблицы»: вставка, объединение, выравнивание</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 520 265\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"520\" height=\"265\" href=\"/content/9-klass-4-chetvert/media/3e8919547baac12b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 209–214</div><h2>Таблица в Excel</h2><p class=\"s-big\">Перенос текста, объединение заголовка, цветовые шкалы</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard bl\"><svg viewBox=\"0 0 440 305\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"440\" height=\"305\" href=\"/content/9-klass-4-chetvert/media/9398b10fc6a4901b.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 1,
+      "extra": false,
+      "title": "Ответь на вопросы",
+      "stars": 2
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 1,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 1</div><span class=\"stars\">★</span><h2>Вставь пропавшую среду</h2><p class=\"s-hint\">Курсор в строку «Вторник» → Макет таблицы → Вставить снизу</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1020 350\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1020\" height=\"350\" href=\"/content/9-klass-4-chetvert/media/88ee36d990c899a6.webp\"></image><rect class=\"hl\" x=\"334\" y=\"23\" width=\"54\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"395\" cy=\"19\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"395\" y=\"24.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"491\" y=\"254\" width=\"472\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.1\"></rect><circle cx=\"970\" cy=\"250\" r=\"13.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"970\" y=\"255.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 2,
+      "level": 1,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 2</div><span class=\"stars\">★</span><h2>Объедини ячейки в шапке</h2><p class=\"s-hint\">Вставь строку сверху → выдели две ячейки → Объединить ячейки</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 800 380\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"800\" height=\"380\" href=\"/content/9-klass-4-chetvert/media/bcff199160c6fcbc.webp\"></image><rect class=\"hl\" x=\"257\" y=\"26\" width=\"132\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"395\" cy=\"23\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"395\" y=\"27.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"426\" y=\"207\" width=\"318\" height=\"28\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.2\"></rect><circle cx=\"750\" cy=\"204\" r=\"11.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"750\" y=\"208.1\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 3,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 3</div><span class=\"stars\">★★</span><h2>Выровняй текст в ячейках</h2><p class=\"s-hint\">Выделить таблицу → выравнивание «По центру»</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 620 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"620\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/166c57aee3d9ffcc.webp\"></image><rect class=\"hl\" x=\"531\" y=\"47\" width=\"26\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"562\" cy=\"44\" r=\"9.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"562\" y=\"47.9\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"9\" y=\"223\" width=\"476\" height=\"166\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"3.5\"></rect><circle cx=\"490\" cy=\"220\" r=\"9.3\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"490\" y=\"223.9\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ca3a5f9119cad7a8.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 4,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 4</div><span class=\"stars\">★★</span><h2>Собери заголовок в Excel</h2><p class=\"s-hint\">A1:C1 → Объединить и поместить в центре</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 760 320\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"320\" href=\"/content/9-klass-4-chetvert/media/61cb98bfc0757a70.webp\"></image><rect class=\"hl\" x=\"412\" y=\"58\" width=\"24\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"441\" cy=\"55\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"441\" y=\"59.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"18\" y=\"151\" width=\"398\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"421\" cy=\"148\" r=\"10.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"421\" y=\"152.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 5,
+      "level": 2,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 5</div><span class=\"stars\">★★</span><h2>Перенеси текст и раскрась числа</h2><p class=\"s-hint\">Перенести текст, потом Условное форматирование → Цветовые шкалы</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 1040 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"1040\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/f9e0a5f74f4c1e0c.webp\"></image><rect class=\"hl\" x=\"594\" y=\"24\" width=\"90\" height=\"68\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"691\" cy=\"20\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"691\" y=\"25.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"573\" y=\"201\" width=\"298\" height=\"32\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"878\" cy=\"197\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"878\" y=\"202.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text><rect class=\"hl\" x=\"886\" y=\"200\" width=\"34\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"5.2\"></rect><circle cx=\"927\" cy=\"196\" r=\"13.9\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"927\" y=\"201.4\" font-size=\"18\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">3</text></svg></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "step": 6,
+      "level": 3,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Microsoft Word и Excel</div><div class=\"s-num\">Шаг 6</div><span class=\"stars\">★★★</span><h2>Подготовь таблицу к печати</h2><p class=\"s-hint\">Вид → снять «Сетка», потом настоящие границы</p></div><div class=\"s-fig\"><svg viewBox=\"0 0 780 420\" class=\"fig-svg shot\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"780\" height=\"420\" href=\"/content/9-klass-4-chetvert/media/2b6e5e448df4416b.webp\"></image><rect class=\"hl\" x=\"527\" y=\"1\" width=\"40\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.1\"></rect><circle cx=\"573\" cy=\"12\" r=\"11.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"573\" y=\"16.5\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"250\" y=\"49\" width=\"66\" height=\"24\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.1\"></rect><circle cx=\"322\" cy=\"46\" r=\"11.1\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"322\" y=\"50.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 12,
+      "n": 2,
+      "extra": false,
+      "title": "Прочитай две таблицы",
+      "stars": 2
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 13,
+      "n": 3,
+      "extra": true,
+      "title": "Расследование: сортировка сломалась",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 14,
+      "n": 4,
+      "extra": true,
+      "title": "Когда таблицу лучше сделать в Word, а когда в Excel? Назови по одному случаю.",
+      "stars": 1
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Какой уровень сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Среда на месте, ячейки «Кто дежурит» объединены.</li><li><span class=\"stars\">★★</span> Текст выровнен, в Excel заголовок, перенос и цвет.</li><li><span class=\"stars\">★★★</span> Сетка убрана, есть свои границы и шапка с заливкой.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffe3ee\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ca3a5f9119cad7a8.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Слияние и рассылка писем</h2><p class=\"s-big\">Одно письмо, восемь адресатов</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><image x=\"35\" y=\"10\" width=\"130\" height=\"130\" href=\"/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp\"></image></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-4-chetvert/scenarios/9-g54.json",
+  "media": [
+    "/content/9-klass-4-chetvert/media/ca3a5f9119cad7a8.webp",
+    "/content/9-klass-4-chetvert/media/3e8919547baac12b.webp",
+    "/content/9-klass-4-chetvert/media/9398b10fc6a4901b.webp",
+    "/content/9-klass-4-chetvert/media/88ee36d990c899a6.webp",
+    "/content/9-klass-4-chetvert/media/bcff199160c6fcbc.webp",
+    "/content/9-klass-4-chetvert/media/166c57aee3d9ffcc.webp",
+    "/content/9-klass-4-chetvert/media/61cb98bfc0757a70.webp",
+    "/content/9-klass-4-chetvert/media/f9e0a5f74f4c1e0c.webp",
+    "/content/9-klass-4-chetvert/media/2b6e5e448df4416b.webp",
+    "/content/9-klass-4-chetvert/media/ccab2a68bf5f12b5.webp"
+  ],
+  "frame": "/content/9-klass-4-chetvert/frames/9-g54.html",
+  "apps": [
+    "word",
+    "excel"
+  ],
+  "files": [
+    {
+      "name": "54_Dezhurstvo.docx",
+      "url": "/content/9-klass-4-chetvert/files/54_Dezhurstvo.docx",
+      "size": 36904,
+      "for": "all",
+      "kind": "file"
+    },
+    {
+      "name": "54_Pitomcy.xlsx",
+      "url": "/content/9-klass-4-chetvert/files/54_Pitomcy.xlsx",
+      "size": 5631,
+      "for": "all",
+      "kind": "file"
+    }
+  ]
+}

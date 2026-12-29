@@ -1,0 +1,86 @@
+{
+  "lead": "Тема — <b>Не перепечатываем, а отправляем</b>. Ученик переносит данные из базы в Word и Excel и строит диаграмму.",
+  "facts": [
+    {
+      "label": "Длительность",
+      "value": "45 минут"
+    },
+    {
+      "label": "Учебник",
+      "value": "с. 116–124, занятия 9.1–9.3, 10.1–10.3"
+    },
+    {
+      "label": "Программа",
+      "value": "Access"
+    },
+    {
+      "label": "Связь с кружком",
+      "value": "занятие 32: данные из программы тоже сохраняют в файл, чтобы открыть в Excel."
+    }
+  ],
+  "goal": "<p>Ученик переносит данные из базы в Word и Excel и строит диаграмму.</p>",
+  "words": [
+    "экспорт",
+    "импорт",
+    "слияние",
+    "сортировка"
+  ],
+  "before": [
+    "База с урока 31.",
+    "Кого не было: 32_Ultimate_League.accdb.",
+    "Проверить, что на ПК открываются Word и Excel.",
+    "Новые файлы дети сохраняют в папку класса."
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "title": "Приветствие",
+      "minutes": 2,
+      "range": "0–2",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Здравствуйте! Турнир заканчивается. Нужны плакат, список для подписей и таблица победителей. Перепечатывать не будем! Мышку берём по команде. Хранители данных, за работу!»</i></blockquote><p class=\"kids\"><span>Дети:</span> садятся ровно, руки на столе.</p>"
+    },
+    {
+      "n": 2,
+      "title": "Постановка цели",
+      "minutes": 3,
+      "range": "2–5",
+      "place": null,
+      "html": "<h4>Вопрос классу</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Нужно десять писем десяти игрокам. В каждом своё имя и свои очки. Сколько раз печатать письмо?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Десять!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А если хватит одного?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Как это?</p><blockquote class=\"say\"><span>Учитель:</span> <i>«База сама подставит имена. Сегодня увидим.»</i></blockquote><h4>Цель урока</h4><p>Сегодня: перенести список игроков в Word; отправить таблицу в Excel и отсортировать; построить диаграмму по играм.</p>"
+    },
+    {
+      "n": 3,
+      "title": "Теоретическая часть",
+      "minutes": 10,
+      "range": "5–15",
+      "place": "projector",
+      "html": "<h4>Игра «Экспорт и импорт» — 4 мин</h4><p>Первый ряд — Access, второй — Excel. По рядам передают карточку «данные».</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Access отдаёт. Как это называется?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Экспорт!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Excel принимает. А это?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Импорт!</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Карточка у Access пропала?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Нет, данные копируются, база остаётся целой.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Что нужно</th><th>Программа</th><th>Способ</th></tr><tr><td>Плакат или список</td><td>Word</td><td>копировать и вставить</td></tr><tr><td>Письмо каждому</td><td>Word</td><td>слияние</td></tr><tr><td>Сортировка, диаграмма</td><td>Excel</td><td>экспорт</td></tr></tbody></table></div></div><figcaption><b>Рисунок 1.</b> Куда отправить данные</figcaption></figure><h4>Учебник, с. 116–123 — 6 мин</h4><p>Найдите три способа для Word и три для Excel.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Какой способ самый простой?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Копировать и вставить.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Когда удобнее слияние?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Когда письмо одно, а людей много.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Почему диаграмму строят в Excel?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Он умеет считать и рисовать графики.</p><p class=\"note\">External Data — «Внешние данные», More — «Дополнительно», Word Merge — «Слияние в Word», Insert Merge Field — «Вставить поле слияния», Preview Results — «Просмотреть результаты». Письма по почте с урока не отправляем, только смотрим.</p><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><table class=\"dt\"><tbody><tr><th>Место</th><th>Имя в игре</th><th>Очки</th></tr><tr><td>1</td><td>Шторм</td><td>180</td></tr><tr><td>2</td><td>Сова</td><td>165</td></tr><tr><td>3</td><td>Робот</td><td>130</td></tr></tbody></table></div></div><figcaption><b>Рисунок 2.</b> Таблица победителей</figcaption></figure>"
+    },
+    {
+      "n": 4,
+      "title": "Практическая часть",
+      "minutes": 22,
+      "range": "15–37",
+      "place": "computer",
+      "html": "<h4>Практика 1 за компьютером — 9 минут</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Хранители данных, за работу!»</i></blockquote><p class=\"note\">Нет Access или стоит WPS: возьмите 32_Ultimate_League.xlsx. Копируйте таблицу из Excel в Word. Для слияния в Word: «Рассылки» → «Выбрать получателей» → «Использовать существующий список» и этот файл.</p><div class=\"stepcard\" id=\"step-cpy\"><div class=\"sc-head\"><span class=\"sc-n\">1</span><h4>Копируем в Word</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"9\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте «Участники». Щёлкните квадратик в углу таблицы: выделилось всё. Копируем.»</i></blockquote><ol class=\"do\"><li>Квадратик слева вверху, Ctrl + C.</li><li>Новый документ Word, Ctrl + V.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 740 220\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"220\" href=\"/content/7-klass-4-chetvert/media/3f578cf5d65dd4de.webp\"></image><rect class=\"hl\" x=\"-3\" y=\"17\" width=\"21\" height=\"20\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div><figcaption><b>Рисунок 3.</b> Навык 9, способ 1: выделяем всю таблицу</figcaption></figure></div><div class=\"stepcard\" id=\"step-pos\"><div class=\"sc-head\"><span class=\"sc-n\">2</span><h4>Список для подписей</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"10\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Организатору нужен лист, где игроки распишутся.»</i></blockquote><ol class=\"do\"><li>Лишние столбцы удалить: оставить имя в игре, имя, фамилию.</li><li>Добавить столбец справа. Он узкий: перейти в него клавишей Tab, написать <b>Подпись</b>.</li><li>Сверху заголовок <b>Ultimate League</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 420 470\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"420\" height=\"470\" href=\"/content/7-klass-4-chetvert/media/c6ad77d4c4f77bc1.webp\"></image></svg></div></div><figcaption><b>Рисунок 4.</b> Занятие 9.2: лист регистрации</figcaption></figure></div><div class=\"stepcard\" id=\"step-xls\"><div class=\"sc-head\"><span class=\"sc-n\">3</span><h4>Экспорт в Excel</h4><span class=\"stars\" title=\"уровень 1\">★</span><button class=\"btn small\" data-open=\"11\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Теперь экспорт. В группе «Экспорт» выбираем Excel.»</i></blockquote><ol class=\"do\"><li>Щёлкнуть таблицу «Участники» слева.</li><li>«Внешние данные» → «Экспорт» → «Excel».</li><li>«Обзор»: папка класса, имя <b>Players</b> → ОК → «Закрыть».</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 760 170\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"760\" height=\"170\" href=\"/content/7-klass-4-chetvert/media/456f6e52721d7b2c.webp\"></image><rect class=\"hl\" x=\"420\" y=\"21\" width=\"34\" height=\"48\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect></svg></div></div><figcaption><b>Рисунок 5.</b> Навык 10, способ 2: кнопка Excel в группе «Экспорт»</figcaption></figure></div><h4>Отдых для глаз и физминутка — 4 минуты</h4><blockquote class=\"say\"><span>Учитель:</span> <i>«Отвернулись от экранов!»</i></blockquote><p>Глаза: «экспорт»: взгляд от носа вдаль, «импорт»: издалека к носу, 5 раз.</p><figure class=\"fig\"><div class=\"fig-box\"><svg viewBox=\"0 0 640 260\" xmlns=\"http://www.w3.org/2000/svg\" class=\"fig-svg\"><path d=\"M90 200 A230 160 0 0 1 550 200\" fill=\"none\" stroke=\"#8e44ad\" stroke-width=\"6\" stroke-dasharray=\"14 10\"></path><path d=\"M84 186 L90 206 L104 192 Z\" fill=\"#8e44ad\"></path><path d=\"M556 186 L550 206 L536 192 Z\" fill=\"#8e44ad\"></path><ellipse cx=\"285\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"285\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><ellipse cx=\"355\" cy=\"190\" rx=\"28\" ry=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"></ellipse><circle cx=\"355\" cy=\"186\" r=\"9\" fill=\"#333\"></circle><text x=\"320\" y=\"248\" font-size=\"20\" font-weight=\"700\" fill=\"#222\" text-anchor=\"middle\">Глаза отдыхают</text></svg></div><figcaption><b>Рисунок 6.</b> Гимнастика для глаз</figcaption></figure><p>Физминутка «Диаграмма»: столбик растёт — тянемся вверх, уменьшается — приседаем.</p><h4>Практика 2 за компьютером — 9 минут</h4><div class=\"stepcard\" id=\"step-srt\"><div class=\"sc-head\"><span class=\"sc-n\">4</span><h4>Кто победил?</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"13\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Откройте Players. Щёлкните одну ячейку в столбце «Очки» и отсортируйте.»</i></blockquote><ol class=\"do\"><li>Вместо даты ####? Расширить столбец.</li><li>Самый сильный игрок наверху.</li><li>Кто занял первое место?</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 840 335\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"840\" height=\"335\" href=\"/content/7-klass-4-chetvert/media/bfc7532476590cc9.webp\"></image><rect class=\"hl\" x=\"587\" y=\"57\" width=\"28\" height=\"26\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"621\" cy=\"53\" r=\"11.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"621\" y=\"58.2\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"403\" y=\"168\" width=\"39\" height=\"166\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.4\"></rect><circle cx=\"448\" cy=\"164\" r=\"11.7\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"448\" y=\"169.2\" font-size=\"15\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 7.</b> Занятие 10.2: кнопка сортировки</figcaption></figure></div><div class=\"stepcard\" id=\"step-dia\"><div class=\"sc-head\"><span class=\"sc-n\">5</span><h4>Диаграмма</h4><span class=\"stars\" title=\"уровень 2\">★★</span><button class=\"btn small\" data-open=\"14\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Нужны два столбца: «Имя в игре» и «Игр сыграно». Второй выделяем с клавишей Ctrl.»</i></blockquote><ol class=\"do\"><li>«Вставка» → маленький значок гистограммы в группе «Диаграммы».</li><li>Название: <b>Сколько игр сыграли</b>.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 460 262\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"460\" height=\"262\" href=\"/content/7-klass-4-chetvert/media/eafea72d68a158ad.webp\"></image></svg></div></div><figcaption><b>Рисунок 8.</b> Занятие 10.3: диаграмма по играм</figcaption></figure></div><div class=\"stepcard\" id=\"step-mrg\"><div class=\"sc-head\"><span class=\"sc-n\">6</span><h4>Письмо каждому</h4><span class=\"stars\" title=\"уровень 3\">★★★</span><button class=\"btn small\" data-open=\"15\">на экран</button></div><blockquote class=\"say\"><span>Учитель:</span> <i>«Одно письмо, а имён десять. Access и Word сделают это вместе.»</i></blockquote><ol class=\"do\"><li>«Слияние в Word» → «Создать новый документ…» → ОК.</li><li>Напечатать: «Здравствуй, », «Вставить поле слияния» → Имя.</li><li>«Просмотреть результаты» и листать стрелками.</li></ol><figure class=\"fig\"><div class=\"fig-box\"><div class=\"fig-svg htm\"><svg viewBox=\"0 0 740 310\" class=\"wnd snim\" role=\"img\" aria-label=\"снимок окна программы\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"740\" height=\"310\" href=\"/content/7-klass-4-chetvert/media/4757b4b5f1b80ccf.webp\"></image><rect class=\"hl\" x=\"333\" y=\"88\" width=\"143\" height=\"212\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"481\" cy=\"85\" r=\"10.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"481\" y=\"89.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">1</text><rect class=\"hl\" x=\"533\" y=\"26\" width=\"69\" height=\"67\" rx=\"5\" fill=\"none\" stroke=\"#f26a1b\" stroke-width=\"4.0\"></rect><circle cx=\"607\" cy=\"23\" r=\"10.6\" fill=\"#f26a1b\" stroke=\"#fff\" stroke-width=\"2\"></circle><text x=\"607\" y=\"27.1\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\" font-family=\"Segoe UI,Roboto,Arial,sans-serif\">2</text></svg></div></div><figcaption><b>Рисунок 9.</b> Навык 9, способ 3: поле (1) и просмотр (2)</figcaption></figure></div><p>Кто закончил раньше: детский файл, урок 32, раздел «Проверь себя».</p>"
+    },
+    {
+      "n": 5,
+      "title": "Рефлексия",
+      "minutes": 5,
+      "range": "37–42",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Кто победил в турнире? Сколько у него очков?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Шторм, 180.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«Сколько минут вы сэкономили, не перепечатывая таблицу?»</i></blockquote>"
+    },
+    {
+      "n": 6,
+      "title": "Заключение",
+      "minutes": 3,
+      "range": "42–45",
+      "place": null,
+      "html": "<blockquote class=\"say\"><span>Учитель:</span> <i>«Как называется отправка данных из программы?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Экспорт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«А приём?»</i></blockquote><p class=\"kids\"><span>Дети:</span> Импорт.</p><blockquote class=\"say\"><span>Учитель:</span> <i>«В следующий раз построим базу для школьной библиотеки.»</i></blockquote><p class=\"note\"><b>Если урок 40 минут:</b> Слияние показать на проекторе, самим сделать копирование и экспорт в Excel.</p>"
+    }
+  ],
+  "grading": "<p>Отметка по шагам урока: все задания ★ «3», плюс ★★ «4», плюс ★★★ «5». Кто не успел ★, отметку «2» сразу не ставим: доделывает в начале следующего урока.</p><table class=\"tbl\"><thead><tr><th>Звёзды</th><th>Что сделано</th></tr></thead><tbody><tr><td class=\"stars\">★</td><td>Список игроков вставлен в Word, есть заголовок.</td></tr><tr><td class=\"stars\">★★</td><td>Данные в Excel отсортированы по очкам.</td></tr><tr><td class=\"stars\">★★★</td><td>Есть диаграмма по играм или письмо с полями слияния.</td></tr></tbody></table><p>Шаг засчитан, если ученик показал результат на экране и ответил на вопрос учителя.</p>",
+  "mistakes": "<table class=\"tbl\"><thead><tr><th>Что случилось</th><th>Почему и что делать</th></tr></thead><tbody><tr><td>Скопировал одну ячейку.</td><td>Щёлкнуть квадратик в левом верхнем углу таблицы: выделится всё.</td></tr><tr><td>Не может найти новый файл.</td><td>Он там, куда указали в «Обзор». Повторить экспорт и прочитать путь.</td></tr><tr><td>Отсортировал один столбец, данные перепутались.</td><td>Ctrl + Z. Щёлкнуть одну ячейку в столбце и согласиться расширить выделение.</td></tr></tbody></table>"
+}

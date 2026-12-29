@@ -1,0 +1,307 @@
+{
+  "id": "5-g12",
+  "group": "gos",
+  "num": 12,
+  "title": "Изменение толщины и цвета линии. Рисование фигур",
+  "sub": "Толстые, тонкие, цветные",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "goal",
+      "title": "цель",
+      "startMin": 2,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "рефлексия",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Урок 12</div><h1 class=\"h5\">Изменение толщины и цвета линии. Рисование фигур</h1><p>Толстые, тонкие, цветные</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Приветствие</div><div class=\"s-num\">Здравствуйте!</div><h2>Здравствуйте, художники!</h2><p class=\"s-big\">Мышку берём только по команде «Художники, за работу!»</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "goal",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Постановка цели</div><div class=\"s-num\">Цель урока</div><h2>Сегодня на уроке</h2><ul class=\"s-list\"><li>менять толщину и цвет линии</li><li>рисовать готовые фигуры</li><li>закрашивать фигуру внутри и по краю</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 31–33</div><h2>Толщина и цвет</h2><p class=\"s-big\">Сначала выбери, потом рисуй</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M40 30h120\" stroke=\"#1f2a37\" stroke-width=\"2\" stroke-linecap=\"round\"></path><path d=\"M40 58h120\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"></path><path d=\"M40 88h120\" stroke=\"#1f2a37\" stroke-width=\"10\" stroke-linecap=\"round\"></path><path d=\"M40 120h120\" stroke=\"#1f2a37\" stroke-width=\"17\" stroke-linecap=\"round\"></path></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/6ec71605bbcaf0b2.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теоретическая часть</div><div class=\"s-num\">Учебник, с. 40</div><h2>Color 1 и Color 2</h2><p class=\"s-big\">Color 1 — контур, Color 2 — внутри</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 560 315\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"315\" href=\"/content/5-klass-2-chetvert/media/951a57fe8f7b05bc.webp\"></image></svg></div></div></div>"
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Набор цветов — это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🎨</text></svg>",
+      "word": "ПАЛИТРА",
+      "n": 1,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Fill закрашивает фигуру внутри. Это…",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><path d=\"M95 30l52 50-48 46-52-50z\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linejoin=\"round\"></path><path d=\"M57 82h86l-44 42z\" fill=\"#e53935\"></path><path d=\"M160 88c14 20 16 34 2 36-14-2-14-16-2-36z\" fill=\"#e53935\"></path></svg>",
+      "word": "ЗАЛИВКА",
+      "n": 2,
+      "of": 3
+    },
+    {
+      "kind": "type",
+      "stage": "practice",
+      "question": "Линия по краю фигуры",
+      "pic": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"55\" y=\"30\" width=\"90\" height=\"90\" fill=\"#fff200\" stroke=\"#3f48cc\" stroke-width=\"13\"></rect></svg>",
+      "word": "КОНТУР",
+      "n": 3,
+      "of": 3
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 1,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 1</h2><ol class=\"stp\"><li>Задание 4.1: четыре линии друг под другом, каждая толще предыдущей.</li><li>Новый лист: File → New. Старый рисунок сохранить или выбрать Don’t save.</li><li>Задание 4.2: радуга, семь дуг. Инструмент Curve, самая толстая линия, каждый раз новый цвет.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 452\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"452\" href=\"/content/5-klass-2-chetvert/media/6ec71605bbcaf0b2.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "practice",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Отдыхаем</div><h2>Отвернулись от экранов!</h2><p class=\"s-big\">Глаза и физминутка вместе с учителем</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div></div>"
+    },
+    {
+      "kind": "step",
+      "stage": "practice",
+      "layout": "prac",
+      "step": 2,
+      "level": null,
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Практическая часть</div><div class=\"s-num\">Работаем: Paint</div><h2>Часть 2</h2><ol class=\"stp\"><li>Задание 5.1: три разные фигуры в ряд.</li><li>Fill: первая красная, вторая жёлтая, третья зелёная.</li><li>★★★ Задание со с. 40: синий контур и жёлтый квадрат, оранжевый контур и фиолетовый круг. Помогут Color 1 и Color 2.</li></ol></div><div class=\"s-fig\"><p class=\"wl\">Образец</p><svg viewBox=\"0 0 560 244\" xmlns=\"http://www.w3.org/2000/svg\"><image width=\"560\" height=\"244\" href=\"/content/5-klass-2-chetvert/media/bbbe1ce8781e2ab8.webp\"></image></svg></div>"
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 1,
+      "level": {
+        "stars": 2,
+        "say": "Какой цвет выбран в Color 1?",
+        "kid": "Какой цвет выбран в Color 1?",
+        "show": [
+          "c12"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "синий"
+          ],
+          [
+            "txt",
+            "жёлтый"
+          ],
+          [
+            "txt",
+            "чёрный"
+          ]
+        ],
+        "ok": 0
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 2,
+      "level": {
+        "stars": 1,
+        "say": "Каким инструментом закрасили фигуры внутри?",
+        "kid": "Каким инструментом закрасили фигуры внутри?",
+        "show": [
+          "p_s1"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "Pencil"
+          ],
+          [
+            "txt",
+            "Select"
+          ],
+          [
+            "txt",
+            "Fill"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 3,
+      "level": {
+        "stars": 2,
+        "say": "Fill закрасил весь лист. Почему?",
+        "kid": "Fill закрасил весь лист. Почему?",
+        "show": [
+          "fill"
+        ],
+        "showbig": true,
+        "dir": "none",
+        "type": "pick",
+        "opts": [
+          [
+            "txt",
+            "фигура слишком большая"
+          ],
+          [
+            "txt",
+            "цвет слишком яркий"
+          ],
+          [
+            "txt",
+            "в контуре была щель"
+          ]
+        ],
+        "ok": 2
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 4,
+      "level": {
+        "stars": 2,
+        "say": "Цвета радуги по порядку. Каких не хватает?",
+        "type": "train",
+        "seq": [
+          "красный",
+          "?оранжевый",
+          "жёлтый",
+          "?зелёный",
+          "голубой"
+        ],
+        "extra": [
+          "чёрный",
+          "белый"
+        ]
+      }
+    },
+    {
+      "kind": "game",
+      "stage": "practice",
+      "n": 5,
+      "level": {
+        "stars": 3,
+        "say": "Собери слово: набор цветов",
+        "kid": "Собери слово: набор цветов",
+        "pic": "palette",
+        "type": "word",
+        "letters": [
+          "Р",
+          "Т",
+          "А",
+          "П",
+          "А",
+          "И",
+          "Л"
+        ],
+        "word": "ПАЛИТРА"
+      }
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Рефлексия</div><div class=\"s-num\">Как получилось?</div><h2>Сколько звёзд сегодня?</h2><ul class=\"s-list\"><li><span class=\"stars\">★</span> Четыре линии разной толщины и радуга.</li><li><span class=\"stars\">★★</span> Три фигуры залиты: красная, жёлтая, зелёная.</li><li><span class=\"stars\">★★★</span> Квадрат и круг, у которых контур и заливка разного цвета.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fff3c4\"></rect><text x=\"100\" y=\"106\" font-size=\"88\" text-anchor=\"middle\">🌈</text></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Заключение</div><div class=\"s-num\">В следующий раз</div><h2>Копирование, вырезание или вставка частей изображения</h2><p class=\"s-big\">Из одной пчелы — три</p></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#fffdfa\"></rect><rect x=\"48\" y=\"25\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect><rect x=\"84\" y=\"48\" width=\"66\" height=\"80\" rx=\"7\" fill=\"#e3edf8\" stroke=\"#1f2a37\" stroke-width=\"6\"></rect></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-2-chetvert/scenarios/5-g12.json",
+  "media": [
+    "/content/5-klass-2-chetvert/media/6ec71605bbcaf0b2.webp",
+    "/content/5-klass-2-chetvert/media/951a57fe8f7b05bc.webp",
+    "/content/5-klass-2-chetvert/media/bbbe1ce8781e2ab8.webp"
+  ],
+  "frame": null,
+  "apps": [
+    "paint"
+  ],
+  "files": []
+}
