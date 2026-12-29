@@ -1,0 +1,151 @@
+{
+  "id": "9-pk7",
+  "group": "krujok",
+  "num": 7,
+  "title": "Установка операционной системы",
+  "sub": "Загружаемся с флешки, настраиваем BIOS и устанавливаем систему.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"9\" width=\"10\" height=\"12\" rx=\"2\"></rect><path d=\"M9 9V3h6v6M11 5.5h.01M13 5.5h.01\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 13,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 13,
+      "endMin": 34,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 7
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 34,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Мастерская ПК · Занятие 7</div><h1 class=\"h5\">Установка операционной системы</h1><p>Загружаемся с флешки, настраиваем BIOS и устанавливаем систему.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"9\" width=\"10\" height=\"12\" rx=\"2\"></rect><path d=\"M9 9V3h6v6M11 5.5h.01M13 5.5h.01\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Установка операционной системы</h2><ul class=\"s-list\"><li>BIOS и UEFI</li><li>Порядок загрузки</li><li>Загрузочная флешка</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"9\" width=\"10\" height=\"12\" rx=\"2\"></rect><path d=\"M9 9V3h6v6M11 5.5h.01M13 5.5h.01\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "План установки системы",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Ставим систему",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "После установки снова открылся установщик. Почему?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Термины",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "Что сделать перед переустановкой системы на рабочем компьютере?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Показ BIOS на настоящем компьютере</h2></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбираем ответы</h2><ul class=\"s-list\"><li><b>После установки снова открылся установщик. Почему?</b> Флешка осталась первой в порядке загрузки. Вынимают флешку или ставят SSD первым.</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Система установлена, компьютер готов к работе.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"9\" width=\"10\" height=\"12\" rx=\"2\"></rect><path d=\"M9 9V3h6v6M11 5.5h.01M13 5.5h.01\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-pk/scenarios/9-pk7.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#9-7",
+  "apps": [],
+  "files": []
+}

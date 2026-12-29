@@ -1,0 +1,163 @@
+{
+  "id": "6-pk1",
+  "group": "krujok",
+  "num": 1,
+  "title": "Характеристики компьютера",
+  "sub": "Понимаем, что значат ядра, гигагерцы и гигабайты.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 14,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 14,
+      "endMin": 36,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 36,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Мастерская ПК · Занятие 1</div><h1 class=\"h5\">Характеристики компьютера</h1><p>Понимаем, что значат ядра, гигагерцы и гигабайты.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Характеристики компьютера</h2><ul class=\"s-list\"><li>Ядра</li><li>Частота</li><li>Объём</li><li>SSD и HDD</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">1 из 2</div><h2>Детали и числа</h2><ul class=\"s-list\"><li><b>Процессор.</b> Ядра работают одновременно, как несколько работников. Частота показывает, сколько тактов в секунду делает ядро.</li><li><b>Оперативная память.</b> Чем больше объём, тем больше программ и вкладок можно держать открытыми.</li><li><b>SSD.</b> В нём нет движущихся частей. Он в десятки раз быстрее жёсткого диска, поэтому система запускается за секунды.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"9\" rx=\"1\"></rect><path d=\"M6 10v3M10 10v3M14 10v3M18 10v3M5 16v2M9 16v2M15 16v2M19 16v2\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"8.5\" width=\"19\" height=\"7\" rx=\"1\"></rect><path d=\"M6 8.5v7M9.5 11h5v2h-5z\"></path><circle cx=\"18.5\" cy=\"12\" r=\"1\"></circle></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">2 из 2</div><h2>Детали и числа</h2><ul class=\"s-list\"><li><b>Видеокарта.</b> У неё есть собственный процессор и своя память. Важна для игр, 3D и видео.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 5v14\"></path><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"9\" rx=\"1.5\"></rect><circle cx=\"9\" cy=\"11.5\" r=\"2.6\"></circle><circle cx=\"16\" cy=\"11.5\" r=\"2.6\"></circle><path d=\"M6 16v2h6v-2\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Детали и числа",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 1,
+      "extra": false,
+      "title": "Прочитайте паспорт компьютера",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 2,
+      "extra": false,
+      "title": "Компьютер тормозит, когда открыто 30 вкладок и редактор. Чего не хватает скорее всего?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 3,
+      "extra": false,
+      "title": "Что ускорит компьютер, а что нет?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 4,
+      "extra": false,
+      "title": "Сколько поместится?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Паспорт своего компьютера</h2><ul class=\"s-list\"><li>«Параметры»</li><li>«Система»</li><li>«О системе»</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбираем ответы</h2><ul class=\"s-list\"><li><b>Компьютер тормозит, когда открыто 30 вкладок и редактор. Чего не хватает скорее всего?</b> Оперативной памяти. Когда память кончается, система переносит данные на накопитель, а он медленнее.</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Вы умеете читать паспорт компьютера.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-pk/scenarios/6-pk1.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#6-1",
+  "apps": [],
+  "files": []
+}

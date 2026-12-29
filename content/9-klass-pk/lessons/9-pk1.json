@@ -1,0 +1,151 @@
+{
+  "id": "9-pk1",
+  "group": "krujok",
+  "num": 1,
+  "title": "Техника безопасности и рабочее место",
+  "sub": "Готовим рабочее место и учимся безопасно работать с оборудованием.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 15,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 15,
+      "endMin": 37,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 37,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Мастерская ПК · Занятие 1</div><h1 class=\"h5\">Техника безопасности и рабочее место</h1><p>Готовим рабочее место и учимся безопасно работать с оборудованием.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Правила</h2><ul class=\"s-list\"><li>Питание</li><li>Статика</li><li>Инструмент</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Что связано с питанием</h2><ul class=\"s-list\"><li><b>Вход питания и выключатель.</b> Перед работой: выключатель блока в «0», затем вынуть кабель. После этого нажать кнопку питания на 5 секунд, чтобы разрядить конденсаторы.</li><li><b>Видеовыходы.</b> Внешние кабели отключают до разборки: зацепившись, они сломают разъём.</li><li><b>Порты USB.</b> Порт даёт питание 5 В. Замыкание в самодельном устройстве может вывести порт из строя.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.500\" y=\"4\" width=\"19\" height=\"12.500\" rx=\"1.500\"></rect><path d=\"M9 20.500h6M12 16.500v4\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"9\" width=\"10\" height=\"12\" rx=\"2\"></rect><path d=\"M9 9V3h6v6M11 5.5h.01M13 5.5h.01\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Что связано с питанием",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 1,
+      "extra": false,
+      "title": "Подготовьте компьютер к разборке",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 2,
+      "extra": false,
+      "title": "Что защищает детали от статического разряда?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 3,
+      "extra": false,
+      "title": "Осторожно, деталь",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 4,
+      "extra": false,
+      "title": "Закончите фразы",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Готовим столы и инструмент для следующего занятия</h2></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Вы знаете правила и готовы к разборке.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v4\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-pk/scenarios/9-pk1.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#9-1",
+  "apps": [],
+  "files": []
+}

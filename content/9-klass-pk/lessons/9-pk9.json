@@ -1,0 +1,145 @@
+{
+  "id": "9-pk9",
+  "group": "krujok",
+  "num": 9,
+  "title": "Практикум: подбор конфигурации",
+  "sub": "Подбираем компьютер под задачу клиента и объясняем выбор.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 3,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 3,
+      "endMin": 8,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 8,
+      "endMin": 32,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 10
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 32,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">9 класс · Мастерская ПК · Занятие 9</div><h1 class=\"h5\">Практикум: подбор конфигурации</h1><p>Подбираем компьютер под задачу клиента и объясняем выбор.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Как читать заказ</h2><ul class=\"s-list\"><li>Задача</li><li>Требования</li><li>Бюджет</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Задача и главная деталь",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Заказ 1: рабочее место программиста",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Заказ 2: студия монтажа",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Смета с апгрейдом",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "Клиент просит «самый мощный процессор», а играет в 4K. Что посоветуете?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Защита конфигурации у доски</h2></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Модуль пройден: вы подбираете, собираете и обслуживаете компьютер.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/9-klass-pk/scenarios/9-pk9.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#9-9",
+  "apps": [],
+  "files": []
+}

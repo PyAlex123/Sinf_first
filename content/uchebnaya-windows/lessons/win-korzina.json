@@ -1,0 +1,117 @@
+{
+  "id": "win-korzina",
+  "group": "krujok",
+  "num": 5,
+  "title": "Корзина",
+  "sub": "Удалить, вернуть, очистить. Отменить ошибку.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M10 13h28l-3 29a3 3 0 0 1-3 2.700H16A3 3 0 0 1 13 42z\" fill=\"#dcebf5\" stroke=\"#7c97aa\" stroke-width=\"1.600\"></path><rect x=\"7\" y=\"9\" width=\"34\" height=\"5\" rx=\"2\" fill=\"#b9d0de\" stroke=\"#7c97aa\" stroke-width=\"1.400\"></rect><path d=\"m19 22 1 15m9-15-1 15m-4-15v15\" stroke=\"#7c97aa\" stroke-width=\"2\" stroke-linecap=\"round\"></path></svg></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "начало",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 10,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 10,
+      "endMin": 32,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 32,
+      "endMin": 35,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Учебная Windows · Тема 5</div><h1 class=\"h5\">Корзина</h1><p>Удалить, вернуть, очистить. Отменить ошибку.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M10 13h28l-3 29a3 3 0 0 1-3 2.700H16A3 3 0 0 1 13 42z\" fill=\"#dcebf5\" stroke=\"#7c97aa\" stroke-width=\"1.600\"></path><rect x=\"7\" y=\"9\" width=\"34\" height=\"5\" rx=\"2\" fill=\"#b9d0de\" stroke=\"#7c97aa\" stroke-width=\"1.400\"></rect><path d=\"m19 22 1 15m9-15-1 15m-4-15v15\" stroke=\"#7c97aa\" stroke-width=\"2\" stroke-linecap=\"round\"></path></svg></svg></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Удалённое не пропадает сразу",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Убери лишнее",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Спаси файл",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Машина времени",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "Большая уборка",
+      "stars": 3
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Итог</div><h2>Корзина</h2><ul class=\"s-list\"><li>Убери лишнее</li><li>Спаси файл</li><li>Машина времени</li><li>Большая уборка</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M10 13h28l-3 29a3 3 0 0 1-3 2.700H16A3 3 0 0 1 13 42z\" fill=\"#dcebf5\" stroke=\"#7c97aa\" stroke-width=\"1.600\"></path><rect x=\"7\" y=\"9\" width=\"34\" height=\"5\" rx=\"2\" fill=\"#b9d0de\" stroke=\"#7c97aa\" stroke-width=\"1.400\"></rect><path d=\"m19 22 1 15m9-15-1 15m-4-15v15\" stroke=\"#7c97aa\" stroke-width=\"2\" stroke-linecap=\"round\"></path></svg></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/uchebnaya-windows/scenarios/win-korzina.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/windows.html#korzina",
+  "apps": [],
+  "files": []
+}

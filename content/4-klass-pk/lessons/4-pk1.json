@@ -1,0 +1,163 @@
+{
+  "id": "4-pk1",
+  "group": "krujok",
+  "num": 1,
+  "title": "Из чего состоит компьютер",
+  "sub": "Узнаём части компьютера и что делает каждая.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 5,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 5,
+      "endMin": 13,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 13,
+      "endMin": 35,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 35,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">4 класс · Мастерская ПК · Занятие 1</div><h1 class=\"h5\">Из чего состоит компьютер</h1><p>Узнаём части компьютера и что делает каждая.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Что из этого есть дома?</h2></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">1 из 2</div><h2>Рабочее место</h2><ul class=\"s-list\"><li><b>Системный блок.</b> Это и есть сам компьютер. Внутри спрятаны все важные детали.</li><li><b>Монитор.</b> Показывает картинку: буквы, игры, видео.</li><li><b>Клавиатура.</b> С её помощью мы печатаем буквы и цифры.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.500\" y=\"4\" width=\"19\" height=\"12.500\" rx=\"1.500\"></rect><path d=\"M9 20.500h6M12 16.500v4\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"></rect><path d=\"M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">2 из 2</div><h2>Рабочее место</h2><ul class=\"s-list\"><li><b>Мышь.</b> Двигает стрелку на экране. Кнопкой мы выбираем и открываем.</li><li><b>Наушники.</b> Через них мы слышим звук и не мешаем другим.</li><li><b>Принтер.</b> Печатает рисунки и тексты на бумаге.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"5\"></rect><path d=\"M12 7v3\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"></path><rect x=\"2.500\" y=\"14\" width=\"4.500\" height=\"6\" rx=\"1.500\"></rect><rect x=\"17\" y=\"14\" width=\"4.500\" height=\"6\" rx=\"1.500\"></rect></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Рабочее место",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 1,
+      "extra": false,
+      "title": "Покажи",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 2,
+      "extra": false,
+      "title": "Кто сообщает компьютеру, а кто показывает нам?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 3,
+      "extra": false,
+      "title": "Соедини устройство и его работу",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 4,
+      "extra": false,
+      "title": "Аня выключила монитор. Что стало с компьютером?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Показываем те же части на настоящем компьютере</h2></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбираем ответы</h2><ul class=\"s-list\"><li><b>Аня выключила монитор. Что стало с компьютером?</b> Он работает, просто картинки не видно. Компьютер выключают через меню «Пуск», а не кнопкой монитора.</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Теперь ты знаешь главные части компьютера.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/4-klass-pk/scenarios/4-pk1.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#4-1",
+  "apps": [],
+  "files": []
+}

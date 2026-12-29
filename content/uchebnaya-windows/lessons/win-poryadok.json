@@ -1,0 +1,108 @@
+{
+  "id": "win-poryadok",
+  "group": "krujok",
+  "num": 12,
+  "title": "Большая уборка",
+  "sub": "Итоговый практикум: всё сразу, без пошаговых подсказок.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M4 12a3 3 0 0 1 3-3h11l5 5h18a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#e0a010\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#ffcf48\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v1H4z\" fill=\"#ffe08a\"></path></svg></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "начало",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 10,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 10,
+      "endMin": 32,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 32,
+      "endMin": 35,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Учебная Windows · Тема 12</div><h1 class=\"h5\">Большая уборка</h1><p>Итоговый практикум: всё сразу, без пошаговых подсказок.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M4 12a3 3 0 0 1 3-3h11l5 5h18a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#e0a010\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#ffcf48\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v1H4z\" fill=\"#ffe08a\"></path></svg></svg></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Четыре правила порядка",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Стол после урока",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Компьютерный магазин",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Новости редакции",
+      "stars": 3
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Итог</div><h2>Большая уборка</h2><ul class=\"s-list\"><li>Стол после урока</li><li>Компьютерный магазин</li><li>Новости редакции</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><path d=\"M4 12a3 3 0 0 1 3-3h11l5 5h18a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#e0a010\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z\" fill=\"#ffcf48\"></path><path d=\"M4 20a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v1H4z\" fill=\"#ffe08a\"></path></svg></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/uchebnaya-windows/scenarios/win-poryadok.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/windows.html#poryadok",
+  "apps": [],
+  "files": []
+}

@@ -1,0 +1,56 @@
+{
+  "id": "6-klass-pk",
+  "title": "6 класс · Мастерская ПК",
+  "lessons": [
+    {
+      "id": "6-pk1",
+      "group": "krujok",
+      "num": 1,
+      "title": "Характеристики компьютера",
+      "sub": "Понимаем, что значат ядра, гигагерцы и гигабайты.",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"></rect><rect x=\"9.5\" y=\"9.5\" width=\"5\" height=\"5\"></rect><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"></path></g></svg>",
+      "screens": 13
+    },
+    {
+      "id": "6-pk2",
+      "group": "krujok",
+      "num": 2,
+      "title": "Совместимость деталей",
+      "sub": "Проверяем, подходят ли детали друг к другу, и собираем заказ в бюджет.",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg>",
+      "screens": 12
+    },
+    {
+      "id": "6-pk3",
+      "group": "krujok",
+      "num": 3,
+      "title": "Подключение устройств и драйверы",
+      "sub": "Подключаем принтеры и другие устройства и устанавливаем драйвер.",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg>",
+      "screens": 11
+    },
+    {
+      "id": "6-pk4",
+      "group": "krujok",
+      "num": 4,
+      "title": "Сборка под заказ",
+      "sub": "Подбираем детали для игрового компьютера и собираем его.",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 5v14\"></path><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"9\" rx=\"1.5\"></rect><circle cx=\"9\" cy=\"11.5\" r=\"2.6\"></circle><circle cx=\"16\" cy=\"11.5\" r=\"2.6\"></circle><path d=\"M6 16v2h6v-2\"></path></g></svg>",
+      "screens": 9
+    },
+    {
+      "id": "6-pk5",
+      "group": "krujok",
+      "num": 5,
+      "title": "Ремонтная мастерская",
+      "sub": "Ищем причину неисправности и устраняем её.",
+      "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.5v8\"></path><path d=\"M7.2 6.6a7.5 7.5 0 1 0 9.6 0\"></path></g></svg>",
+      "screens": 10
+    }
+  ],
+  "abc": [],
+  "abcColors": [],
+  "svgDefs": "",
+  "styles": "/content/9-klass-3-chetvert/lesson.css",
+  "pics": "/content/6-klass-pk/pics.json"
+}

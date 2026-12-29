@@ -1,0 +1,169 @@
+{
+  "id": "5-pk1",
+  "group": "krujok",
+  "num": 1,
+  "title": "Что внутри системного блока",
+  "sub": "Называем детали и объясняем, зачем нужна каждая.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 13,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 13,
+      "endMin": 35,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 35,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">5 класс · Мастерская ПК · Занятие 1</div><h1 class=\"h5\">Что внутри системного блока</h1><p>Называем детали и объясняем, зачем нужна каждая.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Рассказ о деталях по 3D-модели на экране</h2></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">1 из 3</div><h2>Компьютер изнутри</h2><ul class=\"s-list\"><li><b>Материнская плата.</b> Соединяет все детали. По дорожкам на плате они обмениваются данными и получают питание.</li><li><b>Кулер, а под ним процессор.</b> Процессор выполняет команды программ и сильно греется. Кулер отводит от него тепло.</li><li><b>Оперативная память.</b> Хранит данные программ, которые открыты сейчас. После выключения очищается.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect><rect x=\"7\" y=\"7\" width=\"6\" height=\"6\"></rect><path d=\"M16.5 7v7M19 7v7M7 17h10\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.8\"></circle><path d=\"M12 10.2c-1.5-3 .5-5.5 3-5.5M13.8 12c3-1.5 5.5.5 5.5 3M12 13.8c1.5 3-.5 5.5-3 5.5M10.2 12c-3 1.5-5.5-.5-5.5-3\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"9\" rx=\"1\"></rect><path d=\"M6 10v3M10 10v3M14 10v3M18 10v3M5 16v2M9 16v2M15 16v2M19 16v2\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">2 из 3</div><h2>Компьютер изнутри</h2><ul class=\"s-list\"><li><b>SSD-накопитель.</b> Хранит систему, программы и файлы. Данные остаются и без питания.</li><li><b>Видеокарта.</b> Рассчитывает изображение и передаёт его на монитор.</li><li><b>Блок питания.</b> Превращает 220 вольт из розетки в безопасное низкое напряжение для деталей.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"8.5\" width=\"19\" height=\"7\" rx=\"1\"></rect><path d=\"M6 8.5v7M9.5 11h5v2h-5z\"></path><circle cx=\"18.5\" cy=\"12\" r=\"1\"></circle></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 5v14\"></path><rect x=\"2.5\" y=\"7\" width=\"19\" height=\"9\" rx=\"1.5\"></rect><circle cx=\"9\" cy=\"11.5\" r=\"2.6\"></circle><circle cx=\"16\" cy=\"11.5\" r=\"2.6\"></circle><path d=\"M6 16v2h6v-2\"></path></g></svg></div><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"></rect><circle cx=\"10\" cy=\"12\" r=\"4\"></circle><path d=\"M17.5 9v6\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><div class=\"s-num\">3 из 3</div><h2>Компьютер изнутри</h2><ul class=\"s-list\"><li><b>Вентиляторы корпуса.</b> Передние затягивают холодный воздух, задний выбрасывает горячий.</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.8\"></circle><path d=\"M12 10.2c-1.5-3 .5-5.5 3-5.5M13.8 12c3-1.5 5.5.5 5.5 3M12 13.8c1.5 3-.5 5.5-3 5.5M10.2 12c-3 1.5-5.5-.5-5.5-3\"></path></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": null,
+      "extra": false,
+      "title": "Компьютер изнутри",
+      "stars": 0
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 1,
+      "extra": false,
+      "title": "Найдите деталь",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 2,
+      "extra": false,
+      "title": "Соедините деталь и её работу",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 3,
+      "extra": false,
+      "title": "Ответьте одним словом",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 4,
+      "extra": false,
+      "title": "Отключили свет, и несохранённый рисунок пропал. Почему?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбор учебного системного блока в группах</h2></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбираем ответы</h2><ul class=\"s-list\"><li><b>Отключили свет, и несохранённый рисунок пропал. Почему?</b> Он был только в оперативной памяти. Оперативная память очищается без питания. Команда «Сохранить» переносит работу на накопитель.</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Вы умеете находить детали и объяснять их работу.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"18\" rx=\"1.5\"></rect><circle cx=\"12\" cy=\"9\" r=\"3.4\"></circle><path d=\"M8 16.5h5M16 16.5h.01M7 20.5v1.3M17 20.5v1.3\"></path></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/5-klass-pk/scenarios/5-pk1.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#5-1",
+  "apps": [],
+  "files": []
+}

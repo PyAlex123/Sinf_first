@@ -1,0 +1,151 @@
+{
+  "id": "6-pk3",
+  "group": "krujok",
+  "num": 3,
+  "title": "Подключение устройств и драйверы",
+  "sub": "Подключаем принтеры и другие устройства и устанавливаем драйвер.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "приветствие",
+      "startMin": 0,
+      "endMin": 4,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 4,
+      "endMin": 12,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 12,
+      "endMin": 35,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 10
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "reflection",
+      "title": "закрепление",
+      "startMin": 35,
+      "endMin": 42,
+      "place": null
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 42,
+      "endMin": 45,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">6 класс · Мастерская ПК · Занятие 3</div><h1 class=\"h5\">Подключение устройств и драйверы</h1><p>Подключаем принтеры и другие устройства и устанавливаем драйвер.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg></div></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "theory",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Теория</div><h2>Драйвер как переводчик между системой и устройством</h2></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg></div></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Подключаем мастерскую",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Что такое драйвер?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Принтер подключён, но не печатает",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Как установить новый принтер?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "Откуда можно брать драйверы?",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": null,
+      "extra": true,
+      "title": "Свободная мастерская",
+      "stars": 0
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Свой диспетчер устройств</h2><ul class=\"s-list\"><li>Найти мышь</li><li>Принтер</li><li>Видеокарту</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "reflection",
+      "layout": "text wide",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Закрепление</div><h2>Разбираем ответы</h2><ul class=\"s-list\"><li><b>Что такое драйвер?</b> Программа, которая учит систему работать с устройством. Драйвер работает как переводчик между системой и устройством.</li></ul></div>"
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Итог</div><h1 class=\"h5\">Вы умеете подключить устройство и найти для него драйвер.</h1></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#ffeccf\"></rect><g transform=\"translate(46 21) scale(4.5)\" fill=\"none\" stroke=\"#b5650a\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 8V3h10v5M7 17H4a1.500 1.500 0 0 1-1.500-1.500v-5A2.500 2.500 0 0 1 5 8h14a2.500 2.500 0 0 1 2.500 2.500v5A1.500 1.500 0 0 1 20 17h-3\"></path><rect x=\"7\" y=\"14\" width=\"10\" height=\"7\"></rect></g></svg></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/6-klass-pk/scenarios/6-pk3.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/pk.html#6-3",
+  "apps": [],
+  "files": []
+}

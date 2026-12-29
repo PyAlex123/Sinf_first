@@ -1,0 +1,135 @@
+{
+  "id": "win-terminal",
+  "group": "krujok",
+  "num": 11,
+  "title": "Командная строка",
+  "sub": "cd, dir, mkdir, copy, ren, move, del: те же действия, но словами.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\" fill=\"#1f262d\"></rect><path d=\"m11 17 7 7-7 7m11 1h12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.200\"></path></svg></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "начало",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 10,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 10,
+      "endMin": 32,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 32,
+      "endMin": 35,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Учебная Windows · Тема 11</div><h1 class=\"h5\">Командная строка</h1><p>cd, dir, mkdir, copy, ren, move, del: те же действия, но словами.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\" fill=\"#1f262d\"></rect><path d=\"m11 17 7 7-7 7m11 1h12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.200\"></path></svg></svg></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Управляем словами",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Копия, переезд, удаление",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Осмотрись",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Каркас сайта",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "COPY и REN",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 6,
+      "extra": false,
+      "title": "Найди сокровище",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 7,
+      "extra": false,
+      "title": "Уборка одной рукой",
+      "stars": 3
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Итог</div><h2>Командная строка</h2><ul class=\"s-list\"><li>Осмотрись</li><li>Каркас сайта</li><li>COPY и REN</li><li>Найди сокровище</li><li>Уборка одной рукой</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"4\" fill=\"#1f262d\"></rect><path d=\"m11 17 7 7-7 7m11 1h12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.200\"></path></svg></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/uchebnaya-windows/scenarios/win-terminal.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/windows.html#terminal",
+  "apps": [],
+  "files": []
+}

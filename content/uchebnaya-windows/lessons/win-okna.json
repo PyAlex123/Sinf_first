@@ -1,0 +1,135 @@
+{
+  "id": "win-okna",
+  "group": "krujok",
+  "num": 1,
+  "title": "Рабочий стол и окна",
+  "sub": "Открыть, свернуть, развернуть, закрыть. Включить и выключить компьютер.",
+  "icon": "<svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"7\" width=\"40\" height=\"28\" rx=\"3\" fill=\"#39434f\"></rect><rect x=\"7\" y=\"10\" width=\"34\" height=\"22\" fill=\"#4db4f0\"></rect><path d=\"M7 32 24 17l17 15z\" fill=\"#2b8fd0\"></path><path d=\"M19 35h10l2 6H17z\" fill=\"#8b97a3\"></path><rect x=\"13\" y=\"40\" width=\"22\" height=\"3\" rx=\"1.5\" fill=\"#5d6a76\"></rect></svg></svg>",
+  "stages": [
+    {
+      "key": "greeting",
+      "title": "начало",
+      "startMin": 0,
+      "endMin": 2,
+      "place": null
+    },
+    {
+      "key": "theory",
+      "title": "теория",
+      "startMin": 2,
+      "endMin": 10,
+      "place": "projector"
+    },
+    {
+      "key": "practice",
+      "title": "практика",
+      "startMin": 10,
+      "endMin": 32,
+      "place": "computer",
+      "parts": [
+        {
+          "kind": "work",
+          "minutes": 9
+        },
+        {
+          "kind": "rest",
+          "minutes": 4
+        },
+        {
+          "kind": "work",
+          "minutes": 9
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "title": "итог",
+      "startMin": 32,
+      "endMin": 35,
+      "place": null
+    }
+  ],
+  "screens": [
+    {
+      "kind": "slide",
+      "stage": "greeting",
+      "layout": "title",
+      "html": "<div class=\"s-title\"><div class=\"s-kicker\">Учебная Windows · Тема 1</div><h1 class=\"h5\">Рабочий стол и окна</h1><p>Открыть, свернуть, развернуть, закрыть. Включить и выключить компьютер.</p></div><div class=\"s-fig\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"7\" width=\"40\" height=\"28\" rx=\"3\" fill=\"#39434f\"></rect><rect x=\"7\" y=\"10\" width=\"34\" height=\"22\" fill=\"#4db4f0\"></rect><path d=\"M7 32 24 17l17 15z\" fill=\"#2b8fd0\"></path><path d=\"M19 35h10l2 6H17z\" fill=\"#8b97a3\"></path><rect x=\"13\" y=\"40\" width=\"22\" height=\"3\" rx=\"1.5\" fill=\"#5d6a76\"></rect></svg></svg></div></div>"
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 0,
+      "n": 1,
+      "extra": false,
+      "title": "Что мы видим на экране",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "theory",
+      "step": 1,
+      "n": 2,
+      "extra": false,
+      "title": "Три кнопки окна",
+      "stars": 1
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 2,
+      "n": 3,
+      "extra": false,
+      "title": "Открой «Этот компьютер»",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 3,
+      "n": 4,
+      "extra": false,
+      "title": "Три кнопки окна",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 4,
+      "n": 5,
+      "extra": false,
+      "title": "Наведи порядок на экране",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 5,
+      "n": 6,
+      "extra": false,
+      "title": "Запусти программу",
+      "stars": 3
+    },
+    {
+      "kind": "frame",
+      "stage": "practice",
+      "step": 6,
+      "n": 7,
+      "extra": false,
+      "title": "Выключи и включи",
+      "stars": 3
+    },
+    {
+      "kind": "slide",
+      "stage": "summary",
+      "layout": "text",
+      "html": "<div class=\"s-text\"><div class=\"s-stage\">Итог</div><h2>Рабочий стол и окна</h2><ul class=\"s-list\"><li>Открой «Этот компьютер»</li><li>Три кнопки окна</li><li>Наведи порядок на экране</li><li>Запусти программу</li><li>Выключи и включи</li></ul></div><div class=\"s-fig\"><div class=\"pp\"><div class=\"pcard\"><svg viewBox=\"0 0 200 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"150\" fill=\"#d9ecff\"></rect><svg x=\"45\" y=\"20\" width=\"110\" height=\"110\" viewBox=\"0 0 48 48\"><rect x=\"4\" y=\"7\" width=\"40\" height=\"28\" rx=\"3\" fill=\"#39434f\"></rect><rect x=\"7\" y=\"10\" width=\"34\" height=\"22\" fill=\"#4db4f0\"></rect><path d=\"M7 32 24 17l17 15z\" fill=\"#2b8fd0\"></path><path d=\"M19 35h10l2 6H17z\" fill=\"#8b97a3\"></path><rect x=\"13\" y=\"40\" width=\"22\" height=\"3\" rx=\"1.5\" fill=\"#5d6a76\"></rect></svg></svg></div></div></div>"
+    }
+  ],
+  "teacherScenario": null,
+  "teacherPrep": "/content/uchebnaya-windows/scenarios/win-okna.json",
+  "media": [],
+  "frame": "/content/trenazhyory/frames/windows.html#okna",
+  "apps": [],
+  "files": []
+}
