@@ -13,3 +13,6 @@ pnpm-lock.yaml
 
 # Эталонные файлы проверщиков: байты должны остаться как есть (tools/fixtures)
 packages/checkers/fixtures
+
+# Записи карты проверки (pnpm quest): их пишет сама карта
+tools/quest/results

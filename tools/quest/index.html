@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Карта проверки Sinf</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="who">
+        <h1>Карта проверки</h1>
+        <p id="rank"></p>
+      </div>
+      <div class="xp" role="img" id="xp"><i></i></div>
+      <div class="acts">
+        <button type="button" class="btn sun" id="own">Своя находка</button>
+        <button type="button" class="btn dark" id="all">Мои замечания <b id="count">0</b></button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Что показать">
+      <label class="chip"><input type="checkbox" id="fast" /> Быстрый маршрут</label>
+      <label class="chip"><input type="checkbox" id="web" /> Только в браузере</label>
+      <button type="button" class="btn quiet" id="next">К следующему заданию</button>
+      <span class="site">
+        Сайт:
+        <input
+          id="site"
+          type="url"
+          spellcheck="false"
+          aria-label="Адрес сайта, который проверяем"
+        />
+        <span id="sitestate"></span>
+      </span>
+    </nav>
+
+    <main id="map" aria-label="Карта заданий"></main>
+
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <dialog id="photo" aria-label="Скриншот"><img alt="Скриншот" /></dialog>
+    <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+    <noscript>Карте нужен JavaScript.</noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
