@@ -176,7 +176,8 @@ const CONNECT_WORKSHOP = String.raw`
 export const WORKSHOP_CHROME =
   '#l-exit,#l-title,#l-dots,#l-home{display:none!important}' +
   '#l-head{justify-content:flex-end}' +
-  '.l-done h3,.l-done ul,[data-go="list"],[data-go="next"]{display:none!important}';
+  '.l-done h3,.l-done ul,[data-go="list"],[data-go="next"]{display:none!important}' +
+  '.no-webgl .fallback p{font-size:24px;line-height:1.4;max-width:26em}';
 
 /** The training Windows: a topic is `theory(i)`, a page with a question, and `task(i)`. */
 const CONNECT_WINDOWS = String.raw`

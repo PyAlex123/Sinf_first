@@ -116,6 +116,14 @@
   /** Two columns only where there are both: a course may be of the club alone (stage 14). */
   const both = $derived(rows.some((r) => r.krujok) && rows.some((r) => r.gos));
 
+  /** The club's lessons of a quarter are of Paint; those of the simulators are only of the club. */
+  const groupLabel = (lesson: LessonSummary): string =>
+    t(
+      lesson.group === 'krujok' && course && courseQuarter(course.id) === null
+        ? 'yearPlan.group.krujok'
+        : `teacher.group.${lesson.group}`,
+    );
+
   /** What this teacher has read of the lessons' preparation (stage 9, L2). */
   let prepStates = $state<PrepListResponse['lessons'] | null>(null);
 
@@ -235,7 +243,7 @@
                 <div class="lcard" class:kr={lesson.group === 'krujok'}>
                   <div class="icon">{@html lesson.icon}</div>
                   <div class="info">
-                    <div class="group">{t(`teacher.group.${lesson.group}`)}</div>
+                    <div class="group">{groupLabel(lesson)}</div>
                     <b>{lesson.title}</b>
                     <div class="ls">{lesson.sub}</div>
                     <div class="ls">
