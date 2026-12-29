@@ -19,7 +19,8 @@
     "quest": "node tools/quest/serve.mjs",
     "seed": "pnpm --filter @sinf/server seed",
     "import:html": "pnpm --filter @sinf/server import:html",
-    "import:year": "pnpm --filter @sinf/server import:year"
+    "import:year": "pnpm --filter @sinf/server import:year",
+    "import:trainers": "pnpm --filter @sinf/server import:trainers"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

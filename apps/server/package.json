@@ -15,6 +15,7 @@
     "seed": "tsx --conditions=@sinf/source src/cli/seed.ts",
     "import:html": "tsx --conditions=@sinf/source src/cli/import-html.ts",
     "import:year": "tsx --conditions=@sinf/source src/cli/import-year.ts",
+    "import:trainers": "tsx --conditions=@sinf/source src/cli/import-trainers.ts",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/ws": "^8.18.2",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "parse5": "^8.1.1",
     "pino-pretty": "^13.2.0",
     "sharp": "^0.35.5",

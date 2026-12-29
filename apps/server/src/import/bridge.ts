@@ -6,7 +6,7 @@
  * Messages are the ones of `packages/shared/src/frame.ts`. This text runs in the frame, not here,
  * so it is plain browser JavaScript in a string.
  */
-const COMMON = String.raw`
+export const COMMON = String.raw`
 (() => {
   const host = window.parent;
   if (host === window) return;
@@ -56,7 +56,7 @@ const COMMON = String.raw`
   post({ t: 'ready' });
 `;
 
-const END = String.raw`
+export const END = String.raw`
 })();
 `;
 

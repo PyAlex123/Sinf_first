@@ -7,7 +7,7 @@ import { isFrameScreen, type KidsSource, type RawApp } from './sources.js';
  * The page of a lesson's frame (ADR-041): the author's stylesheet, engine and data, and the bridge.
  * It loads nothing: pictures and fonts are inside, and its policy forbids the network.
  */
-interface FramePage {
+export interface FramePage {
   title: string;
   css: string;
   /** Hides what the player draws itself: the header, "Назад" and "Дальше". */
@@ -15,16 +15,18 @@ interface FramePage {
   body: string;
   code: string;
   bridge: string;
+  /** Marks the page as answered: an engine that rewrites the classes of `body` needs another place. */
+  shown?: string;
 }
 
-function framePage(page: FramePage): string {
+export function framePage(page: FramePage): string {
   // The engine is kept as text until the player answers: it reads its storage as it starts.
   return `<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${FRAME_CSP}">
 <title>${escapeHtml(page.title)}</title>
 <style>${page.css}</style>
-<style>body:not(.shown){visibility:hidden}${page.chromeCss}</style>
+<style>${page.shown ?? 'body:not(.shown)'}{visibility:hidden}${page.chromeCss}</style>
 </head><body>${page.body}
 <script type="text/plain" id="engine">${page.code}</script>
 <script>${page.bridge}</script>

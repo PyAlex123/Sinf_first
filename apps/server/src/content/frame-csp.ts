@@ -15,14 +15,16 @@ export const FRAME_CSP = [
 ].join('; ');
 
 /**
- * A site the children work in — the training mail, the training internet (stage 13, L5). The same
- * walls, but its own pictures and a search form that leads to its own pages.
+ * A site the children work in — the training mail, the training internet (stage 13, L5), the training
+ * Windows (stage 14). The same walls, but its own pictures and a search form that leads to its own
+ * pages.
  */
 export const PAGE_CSP = [
   "default-src 'none'",
   "script-src 'unsafe-inline'",
   "style-src 'unsafe-inline'",
   "img-src 'self' data:",
+  'font-src data:',
   "base-uri 'none'",
   "form-action 'self'",
 ].join('; ');

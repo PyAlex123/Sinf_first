@@ -13,6 +13,10 @@ import { loginTeacher, testApp, testContent, type TestApp } from './helpers.js';
  * goes through the single access point that a licence check will later sit in (ADR-009).
  */
 
+/** The folders of the material: the courses and the pages of the simulators all of them share (stage 14). */
+const SIMULATORS = 'trenazhyory';
+const folders = () => [...testContent().courses.map((c) => c.id), SIMULATORS].sort();
+
 let t: TestApp;
 let cookie: string;
 
@@ -50,7 +54,13 @@ describe('the manifest', () => {
     const res = await manifest({ cookie });
     expect(res.statusCode).toBe(200);
     const body = ContentManifestSchema.parse(res.json());
-    expect(body.courses.map((c) => c.id)).toEqual(testContent().courses.map((c) => c.id));
+    expect(body.courses.map((c) => c.id).sort()).toEqual(folders());
+    // Without them a lesson of the simulators opens on the site and not in the classroom.
+    expect(body.courses.find((c) => c.id === SIMULATORS)?.files.map((f) => f.path)).toEqual([
+      'trenazhyory/frames/pk.html',
+      'trenazhyory/frames/windows.html',
+      'trenazhyory/pages/uchebnaya-windows.html',
+    ]);
 
     const course = body.courses.find((c) => c.id === '1-klass-2-chetvert');
     if (!course) throw new Error('no course');
@@ -128,9 +138,7 @@ describe('who may download the material', () => {
     const token = await pairedDevice();
     const res = await manifest({ authorization: `Device ${token}` });
     expect(res.statusCode).toBe(200);
-    expect(ContentManifestSchema.parse(res.json()).courses).toHaveLength(
-      testContent().courses.length,
-    );
+    expect(ContentManifestSchema.parse(res.json()).courses).toHaveLength(folders().length);
   });
 
   it('shuts the door on a computer the school unpaired', async () => {

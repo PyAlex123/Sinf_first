@@ -1,7 +1,7 @@
-import { spawn } from 'node:child_process';
 import { parse } from 'parse5';
 import { z } from 'zod';
 import { findAll, textContent } from './dom.js';
+import { runIsolated } from './isolated.js';
 
 /**
  * Reads the children's file of the author's second engine (`engine.js`, STAGE13): grades 1–3 keep a
@@ -55,11 +55,9 @@ export async function readStepsFile(html: string): Promise<StepsSource> {
     lessons: z
       .array(StepsLessonSchema)
       .min(1)
-      .parse(JSON.parse(await runLessons(code))),
+      .parse(JSON.parse(await runIsolated(READER, code))),
   };
 }
-
-const RUN_LIMIT_MS = 30_000;
 
 /** Runs in the child process: `require` is all it has, the page's script gets none of it. */
 const READER = String.raw`
@@ -99,26 +97,3 @@ function collect() {
   })));
 }
 `;
-
-function runLessons(code: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['--permission', '-e', READER], {
-      // Nothing of ours is in its environment; Windows needs its own folder to start a program.
-      env: process.env['SystemRoot'] ? { SystemRoot: process.env['SystemRoot'] } : {},
-      stdio: ['pipe', 'pipe', 'pipe'],
-      timeout: RUN_LIMIT_MS,
-      windowsHide: true,
-    });
-    const out: Buffer[] = [];
-    const err: Buffer[] = [];
-    child.stdout.on('data', (chunk: Buffer) => out.push(chunk));
-    child.stderr.on('data', (chunk: Buffer) => err.push(chunk));
-    child.on('error', reject);
-    child.on('close', (exit) => {
-      if (exit === 0) resolve(Buffer.concat(out).toString('utf8'));
-      else reject(new Error(`Lessons were not read: ${Buffer.concat(err).toString('utf8')}`));
-    });
-    child.stdin.on('error', () => {}); // the reason is in stderr
-    child.stdin.end(code);
-  });
-}

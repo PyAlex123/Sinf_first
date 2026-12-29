@@ -17,7 +17,8 @@ import { testContent } from './helpers.js';
  * against the schemas; here — that what they name is there, and that nothing is lost on the way.
  */
 const content = testContent();
-const courses = content.courses.filter((course) => courseGrade(course.id) !== null);
+// The workshop's courses are of a grade but of no quarter: `trainers.test.ts` (stage 14).
+const courses = content.courses.filter((course) => courseQuarter(course.id) !== null);
 const lessons = courses.flatMap((course) =>
   course.lessons.map((summary): Lesson => {
     const lesson = content.getLesson(summary.id);
