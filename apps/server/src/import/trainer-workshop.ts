@@ -248,7 +248,7 @@ const GRADING =
 /**
  * A row of the author's plan as a slide: "Теория: сокет, тип памяти, мощность" is a heading and a
  * list, "Беседа: что из этого есть дома? Показ на экране" — the question. `lesson` is the heading of
- * a list that is called no more than "Теория".
+ * a list that is called no more than "Теория". Two things or one are a sentence, and stay one.
  */
 export function rowSlide(row: string, lesson: string): { title: string; items: string[] } {
   const [, head, rest] = /^([^:]+): (.+)$/.exec(row) ?? [];
@@ -256,7 +256,8 @@ export function rowSlide(row: string, lesson: string): { title: string; items: s
   const question = /^[^?]+\?/.exec(rest)?.[0];
   if (question) return { title: upperFirst(question), items: [] };
   const items = rest.split(', ').map((item) => escapeHtml(upperFirst(item)));
-  if (head !== 'Теория') return { title: head, items };
+  if (head !== 'Теория')
+    return items.length > 2 ? { title: head, items } : { title: row, items: [] };
   return items.length === 1 ? { title: upperFirst(rest), items: [] } : { title: lesson, items };
 }
 
@@ -368,7 +369,7 @@ function screensOf(
     stars: 0,
   });
   screens.push(
-    listSlide('reflection', { label: 'Закрепление', ...rowSlide(closing ?? raw.goal, raw.title) }),
+    listSlide('reflection', { label: 'Закрепление', title: closing ?? raw.goal, items: [] }),
   );
   const answers = tasks.flatMap((task) =>
     task.type === 'choice' && task.why

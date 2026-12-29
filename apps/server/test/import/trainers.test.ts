@@ -156,6 +156,10 @@ describe('the workshop', () => {
     expect(rowSlide('Беседа: что из этого есть дома? Показ на экране', 'x').title).toBe(
       'Что из этого есть дома?',
     );
+    expect(rowSlide('Условия: ошибки считаются', 'x')).toEqual({
+      title: 'Условия: ошибки считаются',
+      items: [],
+    });
     expect(rowSlide('Разбор ошибок', 'x')).toEqual({ title: 'Разбор ошибок', items: [] });
   });
 
