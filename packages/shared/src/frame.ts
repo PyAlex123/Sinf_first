@@ -26,6 +26,8 @@ export type FrameCommand =
   /** `kept` — its storage as it was; `done` — steps the child has done already. */
   | { t: 'start'; kept: Record<string, string>; done: number[] }
   | { t: 'show'; step: number }
+  /** Another screen covers the frame: a simulator in 3D stops drawing (ADR-042). */
+  | { t: 'hide' }
   | { t: 'freeze'; on: boolean };
 
 /** The longest thing a task may keep between screens: a child's site or cartoon. */

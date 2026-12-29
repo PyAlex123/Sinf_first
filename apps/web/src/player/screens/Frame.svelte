@@ -102,9 +102,9 @@
   }
 
   $effect(() => {
-    if (started && step !== null) {
+    if (started) {
       const next = step;
-      untrack(() => send({ t: 'show', step: next }));
+      untrack(() => send(next === null ? { t: 'hide' } : { t: 'show', step: next }));
     }
   });
   $effect(() => {

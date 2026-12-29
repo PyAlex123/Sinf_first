@@ -56,16 +56,28 @@
       .filter((g): g is number => g !== null)
       .sort((a, b) => a - b),
   );
-  /** Courses of no grade: the sample of a practice in a real program. */
+  /** Courses of no grade: the sample of a practice in a real program, the training Windows. */
   const samples = $derived((courses ?? []).filter((c) => courseGrade(c.id) === null));
+  /** A course of a grade that is of no quarter — the workshop (stage 14) — stands after the quarters. */
+  const LAST = 5;
   const quarters = (g: number | null): Course[] =>
     (courses ?? [])
       .filter((c) => g !== null && courseGrade(c.id) === g)
-      .sort((a, b) => (courseQuarter(a.id) ?? 0) - (courseQuarter(b.id) ?? 0));
+      .sort((a, b) => (courseQuarter(a.id) ?? LAST) - (courseQuarter(b.id) ?? LAST));
   const now = quarterOn(new Date().toISOString().slice(0, 10));
   /** The course of a grade to begin with: the quarter that goes on, else the last there is. */
-  const current = (g: number | null): Course | null =>
-    quarters(g).find((c) => (courseQuarter(c.id) ?? 0) >= now) ?? quarters(g).at(-1) ?? null;
+  const current = (g: number | null): Course | null => {
+    const all = quarters(g);
+    const year = all.filter((c) => courseQuarter(c.id) !== null);
+    return year.find((c) => (courseQuarter(c.id) ?? 0) >= now) ?? year.at(-1) ?? all.at(-1) ?? null;
+  };
+  /** What a course is called beside its grade: its quarter, or its own name ("4 класс · Мастерская ПК"). */
+  function courseLabel(c: Course): string {
+    const quarter = courseQuarter(c.id);
+    return quarter === null
+      ? (c.title.split(' · ').at(-1) ?? c.title)
+      : t('programs.quarter', { n: ROMAN[quarter - 1] ?? '' });
+  }
 
   // svelte-ignore state_referenced_locally
   let coursePicked = $state<string | null>(query.get('course'));
@@ -101,7 +113,8 @@
     }
     return list.sort((a, b) => a.num - b.num);
   });
-  const hasClub = $derived(rows.some((r) => r.krujok));
+  /** Two columns only where there are both: a course may be of the club alone (stage 14). */
+  const both = $derived(rows.some((r) => r.krujok) && rows.some((r) => r.gos));
 
   /** What this teacher has read of the lessons' preparation (stage 9, L2). */
   let prepStates = $state<PrepListResponse['lessons'] | null>(null);
@@ -200,14 +213,11 @@
             size="sm"
             selected={course?.id ?? null}
             onselect={pick}
-            items={quarters(grade).map((c) => ({
-              id: c.id,
-              label: t('programs.quarter', { n: ROMAN[(courseQuarter(c.id) ?? 1) - 1] ?? '' }),
-            }))}
+            items={quarters(grade).map((c) => ({ id: c.id, label: courseLabel(c) }))}
           />
         {/if}
       </div>
-      {#if hasClub}
+      {#if both}
         <div class="khead" aria-hidden="true">
           <span></span>
           <div class="kh">{t('teacher.group.gos')}</div>
@@ -215,11 +225,11 @@
         </div>
       {/if}
       {#each rows as row, n (n)}
-        <div class="krow" class:one={!hasClub}>
+        <div class="krow" class:one={!both}>
           <div class="knum">
             <small>{t('teacher.lesson.number', { num: '' }).trim()}</small>{row.num}
           </div>
-          {#each hasClub ? [row.gos, row.krujok] : [row.gos] as lesson, i (i)}
+          {#each both ? [row.gos, row.krujok] : [row.gos ?? row.krujok] as lesson, i (i)}
             {#if lesson}
               <Card padded={false}>
                 <div class="lcard" class:kr={lesson.group === 'krujok'}>
@@ -299,7 +309,7 @@
     gap: var(--space-3);
     align-items: stretch;
   }
-  /* Without club lessons there is one column, and a card needs no more than its text. */
+  /* One column where there is one kind of lessons, and a card needs no more than its text. */
   .krow.one {
     grid-template-columns: 56px minmax(0, 760px);
   }
