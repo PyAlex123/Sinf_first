@@ -7,6 +7,7 @@
     practiceBoard,
     stageScreenRange,
     type LessonApp,
+    type LessonFile,
     type LessonPrep,
     type SessionSummary,
   } from '@sinf/shared';
@@ -23,6 +24,8 @@
   import { dialogs } from '../../lib/ui/dialogs.svelte.js';
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import LessonFiles from '../../lib/ui/LessonFiles.svelte';
+  import LessonPage from '../../lib/ui/LessonPage.svelte';
   import { Pointing } from '../../lib/ui/pointing.svelte.js';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
@@ -70,6 +73,9 @@
   let index = $state(0);
   let zoomed = $state<string | null>(null);
   let scenarioOpen = $state(false);
+  /** The list of the lesson's files, and the lesson's site the teacher has open (stage 13, L5). */
+  let filesOpen = $state(false);
+  let site = $state<LessonFile | null>(null);
   /** The teacher's own notes to this lesson's screens (stage 9, L3). */
   let notes = $state<LessonNotes | null>(null);
 
@@ -811,6 +817,33 @@
                 {/if}
               </section>
             {/if}
+            {#if bundle.lesson.files.length > 0}
+              <!-- Files of the author's lesson (stage 13, L5). -->
+              <section class="card scenario">
+                <button
+                  type="button"
+                  class="scnhead"
+                  aria-expanded={filesOpen}
+                  data-files-toggle
+                  onclick={() => (filesOpen = !filesOpen)}
+                >
+                  <span>
+                    <b>{t('lessonFiles.title')}</b>
+                    <span class="soft">· {bundle.lesson.files.length}</span>
+                  </span>
+                  <Icon name={filesOpen ? 'up' : 'down'} size={18} />
+                </button>
+                {#if filesOpen}
+                  <div class="scnbody">
+                    <p class="hint">{t('lessonFiles.hint')}</p>
+                    <LessonFiles
+                      files={bundle.lesson.files}
+                      onPage={(page: LessonFile) => (site = page)}
+                    />
+                  </div>
+                {/if}
+              </section>
+            {/if}
             <p class="hint">{t('session.keys')}</p>
           </div>
         {/if}
@@ -854,6 +887,7 @@
     {/if}
   {/if}
 </div>
+{#if site}<LessonPage page={site} open onClose={() => (site = null)} />{/if}
 
 <style>
   .screen {
@@ -998,6 +1032,10 @@
   /* While the pointer is on, the slide is a pointing surface and says so. */
   .player.pointing {
     cursor: crosshair;
+  }
+  /* The author's engine (ADR-041) would keep the movements to itself. */
+  .player.pointing :global(iframe) {
+    pointer-events: none;
   }
   .bar {
     display: flex;

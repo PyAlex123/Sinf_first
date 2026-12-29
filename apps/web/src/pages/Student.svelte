@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, ApiError } from '../lib/api.js';
-  import { boardTasks, stageScreenRange } from '@sinf/shared';
+  import { boardTasks, lessonPrograms, stageScreenRange } from '@sinf/shared';
   import { loadLessonBundle, type LessonBundle } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
   import { appName } from '../lib/apps.js';
@@ -16,6 +16,7 @@
     PRACTICE_STAGE_KEY,
     QUIZ_OPTION_LETTERS,
     isRoomAppId,
+    normalizeFileName,
     realMsUntilStageEnd,
     type AppId,
     type LessonApp,
@@ -33,6 +34,8 @@
   import LessonPlayer from '../player/LessonPlayer.svelte';
   import ShownTask from '../player/ShownTask.svelte';
   import FilesPanel from '../lib/ui/FilesPanel.svelte';
+  import LessonFiles from '../lib/ui/LessonFiles.svelte';
+  import LessonPage from '../lib/ui/LessonPage.svelte';
   import PracticeCard from '../lib/ui/PracticeCard.svelte';
   import { capitalize } from './teacher/session/names.js';
   import LessonBar from './student/LessonBar.svelte';
@@ -233,7 +236,8 @@
   const inPractice = $derived(
     !!session && !!bundle && bundle.lesson.stages[session.stage.index]?.key === PRACTICE_STAGE_KEY,
   );
-  const paintLesson = $derived(!!bundle?.lesson.screens.some((s) => s.kind === 'step'));
+  /** Programs the lesson itself is done in: those its author named, or Paint of a club lesson. */
+  const authorApps = $derived<LessonApp[]>(bundle ? lessonPrograms(bundle.lesson) : []);
   /** A lesson program is open on this computer (H6; the app tells). */
   let paintRunning = $state(false);
 
@@ -249,8 +253,10 @@
   const taskApp = $derived<LessonApp | null>(
     task && (LESSON_APPS as readonly string[]).includes(task.app) ? (task.app as LessonApp) : null,
   );
-  /** The lesson's own programs, whatever the stage: Paint of a club lesson, the task's program. */
-  const ownApps = $derived<LessonApp[]>(paintLesson ? ['paint'] : taskApp ? [taskApp] : []);
+  /** The lesson's own programs, whatever the stage; without them, the task's program. */
+  const ownApps = $derived<LessonApp[]>(
+    authorApps.length > 0 ? authorApps : taskApp ? [taskApp] : [],
+  );
   const lessonApps = $derived<LessonApp[]>(inPractice ? ownApps : []);
   /**
    * "Показать экран учителю" (S1.14, ADR-039): in a browser on a computer, over HTTPS, while the
@@ -260,7 +266,7 @@
     inPractice &&
       !ended &&
       platform.role !== 'student' &&
-      (paintLesson || !!task) &&
+      (authorApps.length > 0 || !!task) &&
       canShareScreen(),
   );
   /** The program opens the practice's file from the lesson's working folder (H15). */
@@ -298,6 +304,27 @@
     }),
   );
   let programsOpen = $state(false);
+  /**
+   * Sites of the lesson (stage 13, L5): the training mail, the training internet. For the practice,
+   * like its programs, and any time on the child's own screen; once opened they stay loaded.
+   */
+  const sites = $derived(
+    inPractice || free ? (bundle?.lesson.files ?? []).filter((f) => f.kind === 'page') : [],
+  );
+  /** Files of the lesson that cannot be in "Мои работы": folders in one archive. */
+  const archives = $derived(
+    (bundle?.lesson.files ?? []).filter(
+      (f) => f.kind === 'file' && f.for === 'all' && !normalizeFileName(f.name).ok,
+    ),
+  );
+  let siteOpen = $state<string | null>(null);
+  let sitesSeen = $state<string[]>([]);
+  function toggleSite(url: string): void {
+    siteOpen = siteOpen === url ? null : url;
+    if (!sitesSeen.includes(url)) sitesSeen = [...sitesSeen, url];
+    programsOpen = false;
+    filesOpen = false;
+  }
   /**
    * The warm-up of the waiting room (STAGE10 S8): opened by the child, closed with the room — a
    * lesson put aside and taken up again starts with the card, not with the game.
@@ -669,6 +696,7 @@
               onScreenDone={(i: number, stars: number) => store?.screenDone(i, stars)}
               onMiss={(i: number) => store?.screenMiss(i)}
               seed={me?.number ?? 0}
+              keepKey={me ? `${sessionId}:${me.id}` : ''}
               misses={me?.misses ?? {}}
               polled={me?.polled ?? []}
               pollShown={session?.pollShown ?? null}
@@ -703,6 +731,14 @@
             />
           </div>
         {/if}
+        {#each sites.filter((s) => sitesSeen.includes(s.url)) as site (site.url)}
+          <LessonPage
+            page={site}
+            over="box"
+            open={siteOpen === site.url && !lock && !resting && !quiz && !shownToAll}
+            onClose={() => (siteOpen = null)}
+          />
+        {/each}
         {#if programsOpen && !lock}
           <!-- "Мои программы" (STAGE10 S7): over the lesson because the child opened it. -->
           <div class="filesover" role="dialog" aria-label={t('programs.title')} data-programs-panel>
@@ -734,6 +770,11 @@
                 {t('common.close')}
               </Button>
             </div>
+            {#if archives.length > 0}
+              <div class="programsbody">
+                <LessonFiles files={archives} onPage={() => {}} />
+              </div>
+            {/if}
             <FilesPanel access={{ kind: 'lesson', sessionId, token: filesToken }} />
           </div>
         {/if}
@@ -801,6 +842,20 @@
             </button>
           {/if}
         {/if}
+        {#if !lock && !resting && !quiz}
+          {#each sites as site (site.url)}
+            <button
+              type="button"
+              class="filesbtn"
+              aria-expanded={siteOpen === site.url}
+              data-site={site.url}
+              onclick={() => toggleSite(site.url)}
+            >
+              <Icon name="screen" size={20} />
+              {site.name}
+            </button>
+          {/each}
+        {/if}
         {#if programs.length > 0 && !quiz}
           <!-- "Мои программы" (S7): on every stage, beside "Мои работы". -->
           <button
@@ -813,6 +868,7 @@
             onclick={() => {
               programsOpen = !programsOpen;
               filesOpen = false;
+              siteOpen = null;
             }}
           >
             <Icon name="programs" size={20} />
@@ -824,7 +880,10 @@
             type="button"
             class="filesbtn"
             aria-expanded={filesOpen}
-            onclick={() => (filesOpen = !filesOpen)}
+            onclick={() => {
+              filesOpen = !filesOpen;
+              siteOpen = null;
+            }}
           >
             <Icon name="folder" size={20} />
             {t('files.title')}

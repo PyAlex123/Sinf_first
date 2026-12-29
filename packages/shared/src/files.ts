@@ -46,6 +46,10 @@ export const ALLOWED_EXTENSIONS = [
   'py',
   'sb3',
   'ino',
+  // The author's lessons (stage 13): Access, sound for a presentation, Pencil2D.
+  'accdb',
+  'mp3',
+  'pclx',
 ] as const;
 export type AllowedExtension = (typeof ALLOWED_EXTENSIONS)[number];
 

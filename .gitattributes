@@ -1,1 +1,5 @@
 *.cmd text eol=crlf
+# Lesson files and author pages are handed out byte for byte (stage 13)
+content/*/files/** -text
+content/*/pages/** -text
+content/*/frames/** -text

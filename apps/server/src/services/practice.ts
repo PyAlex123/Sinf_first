@@ -7,6 +7,7 @@ import {
   checkState,
   fileNameKey,
   isPracticeFile,
+  normalizeFileName,
   type PracticeMarks,
   type SetPracticeMarks,
 } from '@sinf/shared';
@@ -19,8 +20,8 @@ import { blobPath, collect, storeUpload } from './student-files.js';
 /**
  * The practice of a lesson in a real program (CLAUDE.md §4.7–4.8; stage 3, H16; ADR-016, addendum).
  *
- * - When a child logs into a lesson with a practice task, the task's template goes into their
- *   "Мои работы" — unless a file of that name is there already: then it is their work and stays.
+ * - When a child logs into a lesson with a practice task, the task's template and the files of the
+ *   lesson (stage 13, L5) go into their "Мои работы" — unless a file of that name is there already: then it is their work and stays.
  *   The classroom app brings it into the working folder and opens it in the program (H15); in a
  *   browser the child downloads it from the folder.
  * - Every save of a file of the practice's kind, from the classroom app or a browser lesson, is
@@ -34,7 +35,7 @@ import { blobPath, collect, storeUpload } from './student-files.js';
 
 /** How long after the practice's end a save still counts as handed in. */
 export const HAND_IN_GRACE_MS = 30_000;
-/** Where a template in a child's folder came from, as the folder shows it. */
+/** Where a template or a lesson's file in a child's folder came from, as the folder shows it. */
 const TEMPLATE_ORIGIN = 'задание';
 
 export class PracticeService {
@@ -64,36 +65,51 @@ export class PracticeService {
     );
   }
 
-  /** The template into the child's folder at login; a file already there is the child's and stays. */
-  async placeTemplate(sessionId: string, studentId: string): Promise<void> {
+  /** What the lesson brings into the child's folder at login: the template and the lesson's files. */
+  async placeFiles(sessionId: string, studentId: string): Promise<void> {
     const lessonId = this.lessonOf(sessionId);
     if (!lessonId) return;
     const task = this.content.getPractice(lessonId);
-    const path = this.content.templatePath(lessonId);
-    if (!task || !path) return;
+    const template = this.content.templatePath(lessonId);
+    const files = task && template ? [{ name: task.fileName, path: template }] : [];
+    // An archive cannot be a child's work: it is only downloaded, from the list of the lesson.
+    files.push(...this.content.childFiles(lessonId).filter((f) => normalizeFileName(f.name).ok));
+    for (const file of files) {
+      await this.placeFile(sessionId, studentId, file).catch((error: unknown) => {
+        this.log.error({ err: error, sessionId, studentId, file: file.name }, 'file not placed');
+      });
+    }
+  }
+
+  /** A file already there under this name is the child's and stays. */
+  private async placeFile(
+    sessionId: string,
+    studentId: string,
+    file: { name: string; path: string },
+  ): Promise<void> {
     const there = this.db
       .select({ id: schema.studentFiles.id })
       .from(schema.studentFiles)
       .where(
         and(
           eq(schema.studentFiles.studentId, studentId),
-          eq(schema.studentFiles.nameKey, fileNameKey(task.fileName)),
+          eq(schema.studentFiles.nameKey, fileNameKey(file.name)),
           isNull(schema.studentFiles.deletedAt),
         ),
       )
       .get();
     if (there) return;
-    const bytes = await readFile(path);
+    const bytes = await readFile(file.path);
     await storeUpload(this.db, this.dataDir, {
       studentId,
-      rawName: task.fileName,
+      rawName: file.name,
       baseSha: null,
       origin: TEMPLATE_ORIGIN,
       body: Readable.from([bytes]),
       declaredSize: bytes.length,
       trackChanges: this.trackChanges(),
     });
-    this.log.info({ sessionId, studentId, file: task.fileName }, 'practice template placed');
+    this.log.info({ sessionId, studentId, file: file.name }, 'lesson file placed');
   }
 
   /**

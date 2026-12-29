@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import fastifyCookie from '@fastify/cookie';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastify';
@@ -25,6 +25,7 @@ import { RetentionWorker } from './services/retention.js';
 import { createMailer, type Mailer } from './services/mailer.js';
 import { demoRoutes } from './routes/demo.js';
 import { buildContentManifest } from './content/manifest.js';
+import { FRAME_CSP, PAGE_CSP } from './content/frame-csp.js';
 import { contentSyncRoutes } from './routes/content-sync.js';
 import { deviceRoutes } from './routes/devices.js';
 import { healthRoutes } from './routes/health.js';
@@ -189,6 +190,23 @@ export async function buildApp(
         'Cache-Control',
         immutable ? `public, max-age=${YEAR_SECONDS}, immutable` : 'no-cache',
       );
+      const [, folder] = relative(ctx.config.contentDir, path).split(sep);
+      if (folder === 'frames') {
+        // The author's engine (ADR-041): even opened by its own address it has no origin of ours.
+        void res.header(
+          'Content-Security-Policy',
+          `${FRAME_CSP}; sandbox allow-scripts allow-downloads`,
+        );
+      } else if (folder === 'pages') {
+        void res.header(
+          'Content-Security-Policy',
+          `${PAGE_CSP}; sandbox allow-scripts allow-forms allow-downloads`,
+        );
+      } else if (folder === 'files') {
+        // Files of a lesson are saved, never opened as a page of the platform.
+        void res.header('Content-Disposition', 'attachment');
+        void res.header('X-Content-Type-Options', 'nosniff');
+      }
     },
   });
 
@@ -211,7 +229,7 @@ export async function buildApp(
   await app.register(deviceRoutes, { prefix: '/api' });
   await app.register(contentSyncRoutes, {
     prefix: '/api',
-    manifest: buildContentManifest(ctx.config.contentDir),
+    manifest: () => buildContentManifest(ctx.config.contentDir),
   });
   await app.register(syncRoutes, { prefix: '/api', worker });
   await app.register(sessionRoutes, { prefix: '/api', store });

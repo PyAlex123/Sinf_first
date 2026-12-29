@@ -72,6 +72,7 @@ public static class WorkFolder
     [
         "docx", "doc", "odt", "rtf", "txt", "pdf", "xlsx", "xls", "ods", "csv", "pptx", "ppt", "odp",
         "png", "jpg", "jpeg", "gif", "bmp", "webp", "html", "htm", "css", "py", "sb3", "ino",
+        "accdb", "mp3", "pclx",
     ];
 
     /// <summary>

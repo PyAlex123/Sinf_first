@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import {
+  CONTENT_URL_PREFIX,
   CourseSchema,
   isPracticeFile,
   LessonSchema,
@@ -33,6 +34,8 @@ export interface ContentStore {
   getPractice(lessonId: string): PracticeTask | undefined;
   /** Where the task's template lies on disk, checked at startup; null when the task has none. */
   templatePath(lessonId: string): string | null;
+  /** Files the lesson brings for every child (stage 13, L5), and where they lie on disk. */
+  childFiles(lessonId: string): readonly { name: string; path: string }[];
 }
 
 export function loadContent(contentDir: string): ContentStore {
@@ -97,7 +100,21 @@ export function loadContent(contentDir: string): ContentStore {
     getQuiz: (id) => quizzes.get(id),
     getPractice: (id) => practices.get(id),
     templatePath: (id) => templates.get(id) ?? null,
+    childFiles: (id) =>
+      (lessons.get(id)?.files ?? [])
+        .filter((file) => file.kind === 'file' && file.for === 'all')
+        .map((file) => ({ name: file.name, path: pathOf(contentDir, file.url) })),
   };
+}
+
+/** `/content/<course>/files/x.docx` → the file on disk, never outside the content folder. */
+function pathOf(contentDir: string, url: string): string {
+  const root = normalize(contentDir);
+  const path = normalize(join(root, url.slice(CONTENT_URL_PREFIX.length)));
+  if (!path.startsWith(root.endsWith(sep) ? root : root + sep)) {
+    throw new Error(`"${url}" is not in the content folder`);
+  }
+  return path;
 }
 
 function readJson(file: string): unknown {

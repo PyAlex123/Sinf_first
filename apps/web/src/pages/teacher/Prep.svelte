@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PREP_STEPS, type LessonPrep } from '@sinf/shared';
+  import { PREP_STEPS, type LessonFile, type LessonPrep } from '@sinf/shared';
   import { onMount } from 'svelte';
   import { api, ApiError } from '../../lib/api.js';
   import { loadLessonBundle, type LessonBundle } from '../../lib/content.js';
@@ -13,6 +13,8 @@
   import EmptyState from '../../lib/ui/EmptyState.svelte';
   import FocusBar from '../../lib/ui/FocusBar.svelte';
   import Icon from '../../lib/ui/Icon.svelte';
+  import LessonFiles from '../../lib/ui/LessonFiles.svelte';
+  import LessonPage from '../../lib/ui/LessonPage.svelte';
   import Notice from '../../lib/ui/Notice.svelte';
   import QuizOption from '../../lib/ui/QuizOption.svelte';
   import ScenarioHtml from '../../lib/ui/ScenarioHtml.svelte';
@@ -42,6 +44,8 @@
   let screen = $state(0);
   let starting = $state(false);
   let startError = $state<string | null>(null);
+  /** A site of the lesson the teacher looks at (stage 13, L5). */
+  let site = $state<LessonFile | null>(null);
   /**
    * The steps this teacher has opened, kept by the server (stage 9, L2): the lesson's first start
    * asks about the preparation until all of them were.
@@ -327,6 +331,13 @@
               </section>
             {/if}
           </div>
+          {#if lesson.files.length > 0}
+            <section class="box">
+              <h3>{t('lessonFiles.title')}</h3>
+              <p class="muted small">{t('lessonFiles.hint')}</p>
+              <LessonFiles files={lesson.files} onPage={(page: LessonFile) => (site = page)} />
+            </section>
+          {/if}
           {#if !prep}<Notice kind="info">{noPrep}</Notice>{/if}
         {:else if step === 'scenario'}
           <nav class="jump" aria-label={t('prep.stages.jump')}>
@@ -437,6 +448,7 @@
     </p>
   {/if}
 </div>
+{#if site}<LessonPage page={site} open onClose={() => (site = null)} />{/if}
 
 <style>
   .prep {
