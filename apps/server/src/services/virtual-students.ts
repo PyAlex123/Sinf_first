@@ -3,6 +3,7 @@ import {
   lockFor,
   MISSES_TO_PASS,
   PROTOCOL_VERSION,
+  screenMaxStars,
   stageScreenRange,
   type ClientMessage,
   type Lesson,
@@ -336,7 +337,8 @@ export class VirtualStudents {
       (screen.kind === 'game' ||
         screen.kind === 'type' ||
         screen.kind === 'question' ||
-        screen.kind === 'task');
+        screen.kind === 'task' ||
+        (screen.kind === 'frame' && screen.n !== null));
     if (screen && trainer && !p.doneScreens.includes(index) && !bot.gaveUp.has(index)) {
       if (screen.kind === 'question') {
         // A test has one try: a weaker child answers it too, and is wrong more often (W4).
@@ -349,7 +351,7 @@ export class VirtualStudents {
         return;
       }
       if (this.random() < bot.profile.skill) {
-        const stars = screen.kind === 'game' ? screen.level.stars : 1;
+        const stars = screenMaxStars(screen);
         this.send(sessionId, bot, now, {
           v: PROTOCOL_VERSION,
           type: 'student.screen.done',

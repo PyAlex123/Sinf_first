@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LessonAppSchema, type LessonApp } from './lesson-apps.js';
 import { PollModeSchema } from './polls.js';
 import { TaskSchema } from './tasks.js';
 
@@ -74,10 +75,18 @@ const levelBase = {
   pic: nonEmpty.optional(),
   /** PICS keys shown above the task, with an arrow in direction `dir`. */
   show: z.array(nonEmpty).min(1).optional(),
+  /** Draws the `show` pictures large: a screenshot the child has to read. */
+  showbig: z.boolean().optional(),
   dir: z.enum(['before', 'after', 'none']).optional(),
   /** A row of cells shown above the task; `rowhl` is the highlighted index. */
   row: z.array(nonEmpty).min(1).optional(),
   rowhl: z.number().int().nonnegative().optional(),
+  /** A code table shown above the task: pairs "sign — meaning", in `tcols` columns. */
+  table: z
+    .array(z.tuple([nonEmpty, nonEmpty]))
+    .min(1)
+    .optional(),
+  tcols: z.number().int().min(1).max(20).optional(),
   /** Values are letters of ABC and are drawn in their colors. */
   abc: z.boolean().optional(),
 };
@@ -137,6 +146,11 @@ export const WordLevelSchema = z
     type: z.literal('word'),
     letters: z.array(nonEmpty).min(1),
     word: nonEmpty,
+    /** The coded word: what stands above each gap, one sign per letter. */
+    code: z.array(nonEmpty).min(1).optional(),
+  })
+  .refine((l) => !l.code || l.code.length === l.word.length, {
+    message: 'code must have a sign for every letter of word',
   })
   .refine((l) => [...l.word].sort().join('') === [...l.letters].sort().join(''), {
     message: 'letters must be an anagram of word',
@@ -191,10 +205,12 @@ export const SlideScreenSchema = z.strictObject({
   html,
 });
 
-/** Step-by-step practice in Paint. */
+/** A step of the practice in a real program (`Lesson.apps`; without it — Paint, as in the clubs). */
 export const StepScreenSchema = z.strictObject({
   kind: z.literal('step'),
   stage: StageKeySchema,
+  /** The author's other look of a step: a numbered list beside a sample (grade 5). */
+  layout: z.literal('prac').optional(),
   /** Step number from "Шаг N", `null` if the slide has none. */
   step: z.number().int().positive().nullable(),
   /** Difficulty in stars, `free` for a free task, `null` if not marked. */
@@ -302,6 +318,30 @@ export const PollScreenSchema = z.strictObject({
 });
 export type PollScreen = z.infer<typeof PollScreenSchema>;
 
+/** The most stars one screen may give: a control sheet gives one for every right answer. */
+export const MAX_SCREEN_STARS = 10;
+
+/**
+ * A step the author's own engine shows, in an isolated frame (stage 13, ADR-041): a control sheet,
+ * a chain of questions, the site editor, the games of grades 1–4. The page of the frame is the
+ * lesson's (`Lesson.frame`); the screen only says which step of it to open.
+ */
+export const FrameScreenSchema = z.strictObject({
+  kind: z.literal('frame'),
+  stage: StageKeySchema,
+  /** Step of the author's engine, from 0. */
+  step: z.number().int().nonnegative(),
+  /** Task number shown to the teacher ("Задание n"); `null` — a step to look at, not to solve. */
+  n: z.number().int().positive().nullable(),
+  /** A task for the quick ones: nobody has to do it to go on. */
+  extra: z.boolean().default(false),
+  /** What the step is about, for the teacher's lists; the child reads the task in the frame. */
+  title: z.string().max(300),
+  /** The most stars the step gives. */
+  stars: z.number().int().min(0).max(MAX_SCREEN_STARS),
+});
+export type FrameScreen = z.infer<typeof FrameScreenSchema>;
+
 export const ScreenSchema = z.discriminatedUnion('kind', [
   SlideScreenSchema,
   StepScreenSchema,
@@ -310,6 +350,7 @@ export const ScreenSchema = z.discriminatedUnion('kind', [
   QuestionScreenSchema,
   TaskScreenSchema,
   PollScreenSchema,
+  FrameScreenSchema,
 ]);
 export type Screen = z.infer<typeof ScreenSchema>;
 export type ScreenKind = Screen['kind'];
@@ -321,11 +362,13 @@ export const SCREEN_KINDS = [
   'question',
   'task',
   'poll',
+  'frame',
 ] as const satisfies readonly ScreenKind[];
 
-/** The most stars one screen can give: a trainer level its own; a typed word, a question, a task one. */
+/** The most stars one screen can give: a trainer level and a frame their own; a typed word, a question, a task one. */
 export function screenMaxStars(screen: Screen): number {
   if (screen.kind === 'game') return screen.level.stars;
+  if (screen.kind === 'frame') return screen.stars;
   if (screen.kind === 'type' || screen.kind === 'question' || screen.kind === 'task') return 1;
   return 0;
 }
@@ -373,6 +416,19 @@ export const LessonPrepSchema = z.strictObject({
 });
 export type LessonPrep = z.infer<typeof LessonPrepSchema>;
 
+/** A file that goes with a lesson: a blank to fill in, a picture, a table (stage 13, L5). */
+export const LessonFileSchema = z.strictObject({
+  /** Name the file is saved under. */
+  name: nonEmpty.max(120),
+  url: contentUrl,
+  size: z.number().int().nonnegative(),
+  /** `teacher` — a finished work or a key: children do not see it. */
+  for: z.enum(['all', 'teacher']),
+  /** `page` — a site to work in ("Учебная почта"): it opens on the platform and is not downloaded. */
+  kind: z.enum(['file', 'page']),
+});
+export type LessonFile = z.infer<typeof LessonFileSchema>;
+
 export const LessonSchema = z
   .strictObject({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -390,6 +446,12 @@ export const LessonSchema = z
     teacherPrep: contentUrl.nullable().default(null),
     /** Every media URL the lesson's screens reference (and nothing else), for preloading and caching. */
     media: z.array(contentUrl),
+    /** Page of the author's engine that shows the `frame` screens (ADR-041). */
+    frame: contentUrl.nullable().default(null),
+    /** Programs of the practice (CLAUDE.md §4.2); left out — Paint, if the lesson has steps. */
+    apps: z.array(LessonAppSchema).optional(),
+    /** Files the lesson needs, in the order of the lesson. */
+    files: z.array(LessonFileSchema).default([]),
   })
   .superRefine((lesson, ctx) => {
     const keys = new Set(lesson.stages.map((s) => s.key));
@@ -402,6 +464,9 @@ export const LessonSchema = z
         });
       }
     });
+    if (lesson.frame === null && lesson.screens.some((s) => s.kind === 'frame')) {
+      ctx.addIssue({ code: 'custom', message: 'frame screens need a frame page', path: ['frame'] });
+    }
     lesson.stages.forEach((stage, i) => {
       const prev = lesson.stages[i - 1];
       if (prev && prev.endMin !== stage.startMin) {
@@ -414,6 +479,12 @@ export const LessonSchema = z
     });
   });
 export type Lesson = z.infer<typeof LessonSchema>;
+
+/** The lesson's own programs: those the author named; without them, steps mean Paint (S1.11). */
+export function lessonPrograms(lesson: Pick<Lesson, 'apps' | 'screens'>): LessonApp[] {
+  if (lesson.apps) return lesson.apps;
+  return lesson.screens.some((s) => s.kind === 'step') ? ['paint'] : [];
+}
 
 export const LessonSummarySchema = z.strictObject({
   id: LessonSchema.shape.id,
@@ -447,7 +518,11 @@ export const CourseSchema = z
   });
 export type Course = z.infer<typeof CourseSchema>;
 
-export const PicsSchema = z.record(z.string().regex(/^[A-Za-z0-9_]+$/), svg);
+/** Pictures are inline SVG; a few of the author's are small HTML mock-ups of a window. */
+export const PicsSchema = z.record(
+  z.string().regex(/^[A-Za-z0-9_]+$/),
+  z.string().regex(/^<(svg|div)\b/),
+);
 export type Pics = z.infer<typeof PicsSchema>;
 
 /** URL prefix under which the server serves `content/<courseId>/…`. */

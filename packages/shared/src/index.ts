@@ -4,7 +4,9 @@
  */
 
 export * from './locale.js';
+export * from './lesson-apps.js';
 export * from './lesson.js';
+export * from './frame.js';
 export * from './api.js';
 export * from './roster.js';
 export * from './class-names.js';

@@ -23,18 +23,22 @@
 </script>
 
 <div class="row">
-  {#each run.game.slots as slot (slot.id)}
-    <div
-      class="gap"
-      class:filled={slot.filled.length > 0}
-      data-slot={slot.id}
-      data-full={slot.filled.length > 0}
-      role="button"
-      tabindex="0"
-      onclick={(e) => run.tapSlot(slot.id, e.currentTarget)}
-      onkeydown={(e) => isActivate(e) && run.tapSlot(slot.id, e.currentTarget)}
-    >
-      {#if slot.filled[0]}<Letter value={slot.filled[0].key} {abc} {abcColors} {colored} />{/if}
+  {#each run.game.slots as slot, i (slot.id)}
+    {@const code = level.code?.[i]}
+    <div>
+      {#if code !== undefined}<div class="lab">{code}</div>{/if}
+      <div
+        class="gap"
+        class:filled={slot.filled.length > 0}
+        data-slot={slot.id}
+        data-full={slot.filled.length > 0}
+        role="button"
+        tabindex="0"
+        onclick={(e) => run.tapSlot(slot.id, e.currentTarget)}
+        onkeydown={(e) => isActivate(e) && run.tapSlot(slot.id, e.currentTarget)}
+      >
+        {#if slot.filled[0]}<Letter value={slot.filled[0].key} {abc} {abcColors} {colored} />{/if}
+      </div>
     </div>
   {/each}
 </div>

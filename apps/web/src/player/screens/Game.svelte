@@ -63,8 +63,19 @@
       </div>
     {/if}
 
+    {#if level.table}
+      <div
+        class="ctab"
+        style:grid-template-columns="repeat({level.tcols ?? level.table.length}, auto)"
+      >
+        {#each level.table as [code, letter], i (i)}
+          <div class="cc"><i>{code}</i><b>{letter}</b></div>
+        {/each}
+      </div>
+    {/if}
+
     {#if level.show}
-      <div class="show">
+      <div class="show" class:big={level.showbig}>
         {#if level.dir === 'before'}<span class="q">? →</span>{/if}
         {#each level.show as key (key)}
           <div class="card">{@html pics[key] ?? ''}</div>

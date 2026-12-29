@@ -1,4 +1,4 @@
-import type { Stage, StageKey, StagePart } from '@sinf/shared';
+import { STAGE_KEYS, type Stage, type StageKey, type StagePart } from '@sinf/shared';
 import { findAll, hasClass, textContent, type ParentNode } from './dom.js';
 
 /** Stage names on children's slides (`.s-stage`) and in trainer levels (`stage`). */
@@ -9,13 +9,33 @@ const SCREEN_STAGE_NAMES: Record<string, StageKey> = {
   'практическая часть': 'practice',
   рефлексия: 'reflection',
   заключение: 'summary',
+  // Grades 5–9 name what the children do instead of the stage; all of it is the practice.
+  разминка: 'practice',
+  'проверь себя': 'practice',
+  'проверь себя · цепочка': 'practice',
+  'ответь своими словами': 'practice',
+  контрольная: 'practice',
+  'редактор в детском файле': 'practice',
 };
+
+/** A step in a named program ("Microsoft Word, Microsoft Excel") or of the editor ("Практика · шаг 2"). */
+const PRACTICE_STAGE = [
+  /^практика · шаг \d+$/,
+  /^(microsoft (word|excel|access|powerpoint)|проводник windows|блокнот и chrome|pencil2d)\b/,
+];
+
+/** The control sheet: the lesson has the theory's minutes for it, unless it has theory as well. */
+const CONTROL_STAGE = 'контрольная работа';
+/** "Without a mark": the screen belongs to whatever stage it stands in. */
+const UNMARKED_STAGE = 'без отметки';
 
 /** Stage labels in the teacher's timeline ("0–2 приветствие · 2–5 цель · …"). */
 const TIMELINE_STAGE_NAMES: Record<string, StageKey> = {
   приветствие: 'greeting',
+  привет: 'greeting',
   цель: 'goal',
   теория: 'theory',
+  контрольная: 'theory',
   практика: 'practice',
   рефлексия: 'reflection',
   выставка: 'reflection',
@@ -26,11 +46,48 @@ const TIMELINE_STAGE_NAMES: Record<string, StageKey> = {
 const normalize = (value: string): string => value.trim().toLowerCase().replace(/\s+/g, ' ');
 
 export function screenStageKey(name: string): StageKey {
-  const key = SCREEN_STAGE_NAMES[normalize(name)];
+  const label = normalize(name);
+  const key =
+    SCREEN_STAGE_NAMES[label] ??
+    (PRACTICE_STAGE.some((pattern) => pattern.test(label)) ? 'practice' : undefined);
   if (!key) {
     throw new Error(`Unknown screen stage "${name}"`);
   }
   return key;
+}
+
+/**
+ * Stages of a lesson's screens from the names the author wrote on them (`null` — none). The result is
+ * what the player relies on: each stage is one run of screens, in the order of the lesson.
+ */
+export function screenStages(names: readonly (string | null)[]): {
+  stages: StageKey[];
+  /** The children solve the control sheet in the theory's minutes, each at their own computer. */
+  controlInTheory: boolean;
+} {
+  const labels = names.map((name) => (name === null ? null : normalize(name)));
+  const controlInTheory =
+    labels.includes(CONTROL_STAGE) &&
+    !labels.some((label) => label !== null && SCREEN_STAGE_NAMES[label] === 'theory');
+  const known = labels.map((label): StageKey | null => {
+    if (label === null || label === UNMARKED_STAGE) return null;
+    if (label === CONTROL_STAGE) return controlInTheory ? 'theory' : 'practice';
+    return screenStageKey(label);
+  });
+  // An unmarked screen goes with the one before it; other nameless ones, with the one after.
+  labels.forEach((label, i) => {
+    if (label === UNMARKED_STAGE) known[i] = known[i - 1] ?? null;
+  });
+  const stages = fillMissingStages(known);
+  let last = -1;
+  stages.forEach((stage, i) => {
+    const place = STAGE_KEYS.indexOf(stage);
+    if (place < last) {
+      throw new Error(`Screen ${i + 1}: stage "${stage}" comes back after a later one`);
+    }
+    last = place;
+  });
+  return { stages, controlInTheory };
 }
 
 /**
@@ -94,11 +151,13 @@ export function parseTimelineSegment(range: string, label: string, place: Stage[
   const startMin = Number(minutes[1]);
   const endMin = Number(minutes[2]);
   const [namePart = '', partsPart] = label.split(':');
-  const title = normalize(namePart);
-  const key = TIMELINE_STAGE_NAMES[title];
+  const name = normalize(namePart);
+  const key = TIMELINE_STAGE_NAMES[name];
   if (!key) {
     throw new Error(`Unknown timeline stage "${label}"`);
   }
+  // The author's short word for a narrow strip; the platform has room for the whole one.
+  const title = name === 'привет' ? 'приветствие' : name;
   const stage: Stage = { key, title, startMin, endMin, place };
   if (partsPart !== undefined) {
     const parts = parseParts(partsPart);

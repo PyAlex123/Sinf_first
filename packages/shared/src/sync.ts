@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { LicenseTermsSchema } from './license.js';
 import { SchoolSettingsSchema } from './school.js';
 import { ClassSettingsSchema, SchoolRoleSchema } from './api.js';
+import { MAX_SCREEN_STARS } from './lesson.js';
 import { LocaleSchema } from './locale.js';
 import { AttendanceMarkSchema, AttendanceStatusSchema } from './results.js';
 import { CheckReportSchema, PracticeMarksSchema } from './practice.js';
@@ -111,7 +112,7 @@ export const LessonSyncAttendanceSchema = z.strictObject({
 export const LessonSyncScreenResultSchema = z.strictObject({
   studentId: id,
   screenIndex: z.number().int().nonnegative(),
-  stars: z.number().int().min(0).max(3),
+  stars: z.number().int().min(0).max(MAX_SCREEN_STARS),
   attempts: z.number().int().positive(),
   firstAt: at,
   lastAt: at,

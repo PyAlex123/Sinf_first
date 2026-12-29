@@ -19,10 +19,10 @@ import {
   type PollMode,
   type PollSummary,
 } from './polls.js';
+import type { LessonApp } from './lesson-apps.js';
 import {
   PROTOCOL_VERSION,
   type ClientMessage,
-  type LessonApp,
   type RoomApp,
   isRoomAppId,
   type LockTargets,

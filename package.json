@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck",
     "seed": "pnpm --filter @sinf/server seed",
-    "import:html": "pnpm --filter @sinf/server import:html"
+    "import:html": "pnpm --filter @sinf/server import:html",
+    "import:year": "pnpm --filter @sinf/server import:year"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

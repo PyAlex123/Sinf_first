@@ -72,16 +72,19 @@
       </span>
       <b class="count">{t('session.of.n', { n: row.done, total: row.total })}</b>
       <span class="who">{@render chips(row.at)}</span>
-      <button
-        type="button"
-        class="showit"
-        title={t('show.do')}
-        aria-label={`${t('show.do')}: ${label(row)}`}
-        data-board-show={row.screen}
-        onclick={() => onShow(row.screen)}
-      >
-        <Icon name="screen" size={16} /><span>{t('show.do')}</span>
-      </button>
+      <!-- The author's own task (ADR-041) plays in a frame: its moves cannot be repeated elsewhere. -->
+      {#if row.kind !== 'frame'}
+        <button
+          type="button"
+          class="showit"
+          title={t('show.do')}
+          aria-label={`${t('show.do')}: ${label(row)}`}
+          data-board-show={row.screen}
+          onclick={() => onShow(row.screen)}
+        >
+          <Icon name="screen" size={16} /><span>{t('show.do')}</span>
+        </button>
+      {/if}
     </div>
   {/each}
 {/snippet}

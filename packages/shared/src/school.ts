@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { FILE_QUOTA_BYTES, MAX_FILE_BYTES } from './files.js';
 import { DEFAULT_KTP_CHANGE_PERCENT } from './ktp.js';
-import { LESSON_APPS, LessonAppSchema } from './protocol.js';
+import { LESSON_APPS, LessonAppSchema } from './lesson-apps.js';
 
 /**
  * The rules of a school (CLAUDE.md §3.4, §4.9, §4.10, §6 School.settings; stage 5, A1; ADR-021):

@@ -100,6 +100,16 @@ export const ClassesOverviewResponseSchema = z.strictObject({
 });
 export type ClassesOverviewResponse = z.infer<typeof ClassesOverviewResponseSchema>;
 
+/**
+ * The first course imported: its trainer pictures are the picture codes children log in with (their
+ * cards are printed), and its stylesheet dresses the player for lessons that have none of their own.
+ */
+export const BASE_COURSE_ID = '1-klass-2-chetvert';
+
+export function baseCourse<T extends { id: string }>(courses: readonly T[]): T | undefined {
+  return courses.find((c) => c.id === BASE_COURSE_ID) ?? courses[0];
+}
+
 /** The grade a course of imported lessons is for: `1-klass-2-chetvert` → 1. */
 export function courseGrade(courseId: string): number | null {
   const found = /^(\d{1,2})-klass\b/.exec(courseId);

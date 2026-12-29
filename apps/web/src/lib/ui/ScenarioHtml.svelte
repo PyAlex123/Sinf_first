@@ -78,6 +78,13 @@
   .scn :global(.fig) {
     max-width: 640px;
   }
+  /* Pictures of the second engine are photographs of the lesson's screens (stage 13). */
+  .scn :global(.fig img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
   .scn :global(.fig-box svg) {
     display: block;
     width: 100%;

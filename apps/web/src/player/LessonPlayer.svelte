@@ -3,6 +3,7 @@
   import { onMount, untrack } from 'svelte';
   import { mediaUrls, preload } from '../lib/content.js';
   import { t } from '../lib/i18n/index.svelte.js';
+  import Frame from './screens/Frame.svelte';
   import Game from './screens/Game.svelte';
   import Slide from './screens/Slide.svelte';
   import TypeWord from './screens/TypeWord.svelte';
@@ -33,6 +34,7 @@
     onNavigate,
     onMiss,
     seed = 0,
+    keepKey = '',
     misses = {},
     polled = [],
     pollShown = null,
@@ -78,6 +80,11 @@
     onMiss?: (index: number) => void;
     /** Mixes the cards of a task (stage 11, E2): the child's number, so neighbours differ. */
     seed?: number;
+    /**
+     * Whose work it is: what the author's engine keeps between screens (ADR-041) stays in this tab
+     * under this name, so a page opened again goes on from it. Without it, only until the page closes.
+     */
+    keepKey?: string;
     /** Wrong tries the lesson already knows of, by screen number. */
     misses?: Readonly<Record<string, number>>;
     /** Reflections this viewer has answered, by screen number. */
@@ -172,6 +179,44 @@
     onScreenDone?.(index, stars);
   }
 
+  /** The author's engine says a step is done (ADR-041); by then the class may be on another one. */
+  function handleFrameDone(step: number, stars: number): void {
+    const at = lesson.screens.findIndex((s) => s.kind === 'frame' && s.step === step);
+    const done = lesson.screens[at];
+    // A step only to look at is not a task: nothing to count.
+    if (done?.kind !== 'frame' || done.n === null || allDone.has(at)) return;
+    const earned = Math.min(stars, done.stars);
+    localDone = [...localDone, at];
+    localStars += earned;
+    onScreenDone?.(at, earned);
+  }
+
+  /** Steps of the frame done already, for an engine that starts now. */
+  const doneSteps = $derived(
+    lesson.screens.flatMap((s, i) => (s.kind === 'frame' && allDone.has(i) ? [s.step] : [])),
+  );
+
+  /**
+   * A page key pressed in the frame, or the engine's own "Дальше": the same as the key pressed here,
+   * so whoever listens — this player, the teacher's panel, the projector — turns the screen.
+   */
+  let stage = $state<HTMLElement>();
+  function turnFromFrame(key: 'PageDown' | 'PageUp'): void {
+    stage?.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, bubbles: true }));
+  }
+
+  /** The frame is loaded with the screen before its first one, and stays: it holds the child's work. */
+  let framed = $state(false);
+  $effect(() => {
+    if (screen?.kind === 'frame' || lesson.screens[index + 1]?.kind === 'frame') framed = true;
+  });
+  /** Steps to look at are pressed by the teacher as well: a card turns, an answer opens. */
+  const watched = $derived(
+    screen?.kind === 'slide' ||
+      screen?.kind === 'step' ||
+      (screen?.kind === 'frame' && screen.n === null),
+  );
+
   function closeWin(): void {
     win = null;
     if (navigation === 'free') go(index + 1);
@@ -210,9 +255,24 @@
 
   <main
     class="stage"
-    inert={!interactive && !!screen && screen.kind !== 'slide' && screen.kind !== 'step'}
+    bind:this={stage}
+    inert={!interactive && !!screen && !watched}
     data-show-only={interactive ? undefined : ''}
   >
+    {#if lesson.frame && framed}
+      <Frame
+        src={lesson.frame}
+        step={screen?.kind === 'frame' ? screen.step : null}
+        {frozen}
+        {interactive}
+        {keepKey}
+        done={doneSteps}
+        title={screen?.kind === 'frame' ? screen.title : lesson.title}
+        onDone={handleFrameDone}
+        onMiss={() => screen?.kind === 'frame' && screen.n !== null && onMiss?.(index)}
+        onTurn={turnFromFrame}
+      />
+    {/if}
     {#if screen}
       {#key index}
         {#if screen.kind === 'slide' || screen.kind === 'step'}

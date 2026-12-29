@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { LESSON_APPS, LessonAppSchema } from './lesson-apps.js';
+import { MAX_SCREEN_STARS } from './lesson.js';
 import { PracticeCheckStateSchema } from './practice.js';
 import { PollAnswerSchema, PollSummarySchema, PollValueSchema } from './polls.js';
 
@@ -219,24 +221,6 @@ export const ShowSchema = z.strictObject({
     .nullable(),
 });
 export type Show = z.infer<typeof ShowSchema>;
-
-/**
- * Programs a classroom computer may open (H15): only ids travel, a student computer finds the
- * program itself and opens nothing else (apps/desktop-core/AppCatalog.cs).
- */
-export const LESSON_APPS = [
-  'paint',
-  'notepad',
-  'word',
-  'excel',
-  'powerpoint',
-  // Stage 6, B5: shown only on a computer where they are installed.
-  'scratch',
-  'arduino',
-  'python',
-] as const;
-export const LessonAppSchema = z.enum(LESSON_APPS);
-export type LessonApp = z.infer<typeof LessonAppSchema>;
 
 /**
  * A program of the classroom (K8, ADR-029): set on the teacher's computer, beyond the eight above.
@@ -528,7 +512,8 @@ export const ClientMessageSchema = z.discriminatedUnion('type', [
     v,
     type: z.literal('student.screen.done'),
     index: screenIndex,
-    stars: z.number().int().min(0).max(3),
+    /** What the screen may give at most is the lesson's to say (`screenMaxStars`). */
+    stars: z.number().int().min(0).max(MAX_SCREEN_STARS),
   }),
   /** "Я сделал этот шаг" on a step of the Paint practice, and the same button pressed again (S1.11). */
   z.strictObject({

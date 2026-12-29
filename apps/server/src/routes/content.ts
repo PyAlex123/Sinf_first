@@ -8,7 +8,9 @@ const LessonParams = z.object({ id: z.string().regex(/^[a-z0-9-]+$/) });
 export const contentRoutes: FastifyPluginCallback = (app, _opts, done) => {
   const { content } = app.ctx;
 
-  app.get('/courses', (): CourseListResponse => ({ courses: [...content.courses] }));
+  // The list is for choosing a lesson; the drawings its slides share come with the lesson's course.
+  const courses = content.courses.map((course) => ({ ...course, svgDefs: '' }));
+  app.get('/courses', (): CourseListResponse => ({ courses }));
 
   app.get('/lessons/:id', (request): Lesson => {
     const { id } = LessonParams.parse(request.params);

@@ -1,3 +1,4 @@
+import { baseCourse } from '@sinf/shared';
 import type { Course, Lesson, Pics, PracticeTask, Quiz } from '@sinf/shared';
 import { api } from './api.js';
 
@@ -21,7 +22,7 @@ const picsByUrl = new Map<string, Promise<Pics>>();
 const lessons = new Map<string, Promise<Lesson>>();
 const quizzes = new Map<string, Promise<Quiz | null>>();
 const practices = new Map<string, Promise<PracticeTask | null>>();
-const styles = new Set<string>();
+const lessonCourses = new Map<string, Promise<Course>>();
 
 export async function loadCourses(): Promise<Course[]> {
   coursesPromise ??= api.courses().then((r) => r.courses);
@@ -30,6 +31,7 @@ export async function loadCourses(): Promise<Course[]> {
 
 /** A teacher's lesson changes in the constructor: the next load must not come from this page's cache. */
 export function forgetLesson(id: string): void {
+  lessonCourses.delete(id);
   lessons.delete(id);
   quizzes.delete(id);
   practices.delete(id);
@@ -45,11 +47,15 @@ export async function loadLesson(id: string): Promise<Lesson> {
 }
 
 export async function loadLessonBundle(lessonId: string): Promise<LessonBundle> {
-  const courses = await loadCourses();
-  // A teacher's own lesson is in no course of the list: the server makes one for it (ADR-019).
-  const course =
-    courses.find((c) => c.lessons.some((l) => l.id === lessonId)) ??
-    (await api.lessonCourse(lessonId));
+  // Only this lesson's course: nine grades of them are a lot for a child's computer. A teacher's own
+  // lesson is in none of them, and the server makes one for it (ADR-019).
+  let pending = lessonCourses.get(lessonId);
+  if (!pending) {
+    pending = api.lessonCourse(lessonId);
+    lessonCourses.set(lessonId, pending);
+    pending.catch(() => lessonCourses.delete(lessonId));
+  }
+  const course = await pending;
   let pics = picsByUrl.get(course.pics);
   if (!pics) {
     pics = api.pics(course.pics);
@@ -84,10 +90,10 @@ export async function loadQuiz(lessonId: string): Promise<Quiz | null> {
   return pending;
 }
 
-/** Trainer pictures of the first course (used for picture codes on cards and the class list). */
+/** Trainer pictures of the base course (used for picture codes on cards and the class list). */
 export async function loadPics(): Promise<Pics> {
   const courses = await loadCourses();
-  const course = courses[0];
+  const course = baseCourse(courses);
   if (!course) return {};
   let pics = picsByUrl.get(course.pics);
   if (!pics) {
@@ -97,12 +103,18 @@ export async function loadPics(): Promise<Pics> {
   return pics;
 }
 
+/**
+ * The author's stylesheet of the lesson on the page. Every course has its own with the same class
+ * names, so the last one asked for is the only one kept — once it is loaded, not before.
+ */
 export function ensureStylesheet(href: string): void {
-  if (styles.has(href)) return;
-  styles.add(href);
+  const sheets = [...document.head.querySelectorAll<HTMLLinkElement>('link[data-lesson-css]')];
+  if (sheets.at(-1)?.getAttribute('href') === href) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
   link.href = href;
+  link.dataset['lessonCss'] = '';
+  link.addEventListener('load', () => sheets.forEach((sheet) => sheet.remove()));
   document.head.appendChild(link);
 }
 

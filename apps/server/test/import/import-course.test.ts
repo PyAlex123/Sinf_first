@@ -50,6 +50,7 @@ describe('importCourse', () => {
       task: 0,
       poll: 0,
       game: 2,
+      frame: 0,
       total: 11,
     });
     expect(report.stagesFound).toBe(2);

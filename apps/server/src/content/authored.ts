@@ -4,6 +4,7 @@ import {
   authoredToLesson,
   AuthoredLessonDocSchema,
   AssetExtensionSchema,
+  baseCourse,
   isAuthoredLessonId,
   type Course,
   type Lesson,
@@ -69,9 +70,9 @@ export function withAuthoredLessons(content: ContentStore, db: Db, dataDir: stri
     return built;
   };
 
-  /** The author's first course lends its slide styles; a teacher's lesson has no pictures of its own. */
+  /** The author's base course lends its slide styles; a teacher's lesson has no pictures of its own. */
   const ownCourse = (lesson: Lesson): Course | undefined => {
-    const base = content.courses[0];
+    const base = baseCourse(content.courses);
     if (!base) return undefined;
     return {
       ...base,
@@ -102,6 +103,7 @@ export function withAuthoredLessons(content: ContentStore, db: Db, dataDir: stri
     },
     getQuiz: (id) => content.getQuiz(id) ?? build(id)?.quiz ?? undefined,
     getPractice: (id) => content.getPractice(id) ?? build(id)?.practice ?? undefined,
+    childFiles: (id) => content.childFiles(id),
     templatePath: (id) => {
       const fromContent = content.templatePath(id);
       if (fromContent) return fromContent;

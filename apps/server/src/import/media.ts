@@ -7,6 +7,19 @@ export const MAX_IMAGE_WIDTH = 1190;
 export const MAX_IMAGE_BYTES = 150 * 1024;
 const QUALITY_STEPS = [80, 72, 64, 56, 48, 40, 32] as const;
 
+/** How large a picture may stay. */
+export interface ImageBudget {
+  maxWidth: number;
+  /** The first quality to try; it goes down from here until the picture fits. */
+  quality: number;
+}
+const LESSON_IMAGE: ImageBudget = { maxWidth: MAX_IMAGE_WIDTH, quality: 80 };
+/**
+ * Screenshots of the teacher's scenario: read beside the text, never on the projector. There are
+ * thousands of them in nine grades, and they are most of the content's weight.
+ */
+export const SCENARIO_IMAGE: ImageBudget = { maxWidth: 900, quality: 56 };
+
 export interface MediaFile {
   /** File name inside `media/`: content hash + `.webp`. */
   name: string;
@@ -23,11 +36,11 @@ export function decodeDataImage(url: string): Buffer | undefined {
 }
 
 /** Re-encodes an image to WebP within the width and size budget, lowering quality until it fits. */
-export async function toWebp(source: Buffer): Promise<Buffer> {
+export async function toWebp(source: Buffer, budget = LESSON_IMAGE): Promise<Buffer> {
   let last: Buffer | undefined;
-  for (const quality of QUALITY_STEPS) {
+  for (const quality of QUALITY_STEPS.filter((q) => q <= budget.quality)) {
     last = await sharp(source)
-      .resize({ width: MAX_IMAGE_WIDTH, withoutEnlargement: true })
+      .resize({ width: budget.maxWidth, withoutEnlargement: true })
       .webp({ quality, effort: 4 })
       .toBuffer();
     if (last.length <= MAX_IMAGE_BYTES) {
@@ -54,8 +67,11 @@ export class MediaStore {
 
   constructor(private readonly courseId: string) {}
 
-  /** Encodes source images in advance (in parallel); later `url()` calls are synchronous. */
-  async prepare(sources: Iterable<Buffer>): Promise<void> {
+  /**
+   * Encodes source images in advance (in parallel); later `url()` calls are synchronous. A picture
+   * already prepared keeps its first budget: the children's slides go first.
+   */
+  async prepare(sources: Iterable<Buffer>, budget?: ImageBudget): Promise<void> {
     const pending = new Map<string, Buffer>();
     for (const source of sources) {
       const key = sha256(source);
@@ -65,7 +81,7 @@ export class MediaStore {
     }
     await Promise.all(
       [...pending].map(async ([key, source]) => {
-        const bytes = await toWebp(source);
+        const bytes = await toWebp(source, budget);
         const name = `${sha256(bytes).slice(0, 16)}.webp`;
         this.bySource.set(key, { name, bytes, sourceBytes: source.length });
       }),

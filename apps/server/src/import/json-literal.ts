@@ -5,16 +5,7 @@
 
 /** Finds `name = <JSON value>` (after `const|let|var` or a comma) and returns the parsed value. */
 export function extractJsonAssignment(source: string, name: string): unknown {
-  const pattern = new RegExp(
-    `(?:\\b(?:const|let|var)\\s+|,\\s*)${escapeRegExp(name)}\\s*=\\s*`,
-    'g',
-  );
-  const match = pattern.exec(source);
-  if (!match) {
-    throw new Error(`Variable "${name}" not found`);
-  }
-  const start = match.index + match[0].length;
-  const end = scanJsonValue(source, start);
+  const { start, end } = findJsonAssignment(source, name);
   try {
     return JSON.parse(source.slice(start, end)) as unknown;
   } catch (error) {
@@ -22,6 +13,33 @@ export function extractJsonAssignment(source: string, name: string): unknown {
       cause: error,
     });
   }
+}
+
+/** The same source with the value of `name` replaced; the new value is safe inside `<script>`. */
+export function replaceJsonAssignment(source: string, name: string, value: unknown): string {
+  const { start, end } = findJsonAssignment(source, name);
+  return source.slice(0, start) + scriptJson(value) + source.slice(end);
+}
+
+/** JSON for an inline script: no `<`, so no `</script>` or `<!--` can appear in it. */
+export function scriptJson(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c');
+}
+
+export function hasAssignment(source: string, name: string): boolean {
+  return assignmentPattern(name).test(source);
+}
+
+const assignmentPattern = (name: string): RegExp =>
+  new RegExp(`(?:\\b(?:const|let|var)\\s+|,\\s*)${escapeRegExp(name)}\\s*=\\s*`, 'g');
+
+function findJsonAssignment(source: string, name: string): { start: number; end: number } {
+  const match = assignmentPattern(name).exec(source);
+  if (!match) {
+    throw new Error(`Variable "${name}" not found`);
+  }
+  const start = match.index + match[0].length;
+  return { start, end: scanJsonValue(source, start) };
 }
 
 /** Returns the index just after the JSON value (string, array or object) that starts at `start`. */

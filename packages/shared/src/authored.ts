@@ -593,6 +593,8 @@ export function authoredToLesson(source: AuthoredSource): Lesson {
     teacherScenario: null,
     teacherPrep: authoredPlanFilled(source.doc) ? ownPrepUrl(source.id) : null,
     media: [...media],
+    frame: null,
+    files: [],
   };
 }
 
